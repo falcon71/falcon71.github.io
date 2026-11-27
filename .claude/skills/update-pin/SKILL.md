@@ -104,6 +104,12 @@ never a fork). Tell a writer **where** to look (the page, the screen ids, the fi
 the real manual and are not a writer's source. Remove each `kln90b#NN` comment once its paragraph describes the fixed
 behavior. New bugs go through style guide section 5.
 
+Once the commits have been worked in, check every comment that still cites an issue:
+`grep -rn "kln90b#[0-9]" kln90b/src kln90b/screens`, plus any that cite this repository's issues. Read each cited
+issue (`issue_read` of the github MCP server). If it was closed as not planned (`state_reason` `not_planned`), the
+behavior the paragraph describes stays, so remove the comment and leave the paragraph as it is. Comments on open
+issues stay.
+
 ## 4. Finish
 
 `npm run build` in `kln90b/` passes without new `[page links]` warnings. Run `npm run screens` once more on the
