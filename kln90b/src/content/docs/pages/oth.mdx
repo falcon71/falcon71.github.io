@@ -26,7 +26,11 @@ The OTH pages exist on the left side only. You reach them with the left outer kn
 
 ## OTH 1: flight service stations
 
-OTH 1 gives the two nearest points of contact with a flight service station, one per page, so that you know whom to call for weather and flight plan services. Each page names the station and its service type (`FSS`, `RDO` or `INF`) on the first two lines and lists one to four frequencies below. The simulator has no flight service station facilities of its own, so the unit takes the stations and their frequencies from the airports of [the nearest airport list](/kln90b/operation/nearest/#the-nearest-lists), the ones that APT 4 lists as `RDO` or `AFIS`: the page follows your position and the nearest airport criteria of SET 3. With two contacts the page identification shows `OTH+1` ([Pages with a plus sign](/kln90b/unit/controls-and-display/#pages-with-a-plus-sign)). Where no airport of the list has a contact, the page shows `NO NEAREST` and `FSS` on the line below.
+OTH 1 gives the two nearest points of contact with a flight service station, one per page, so that you know whom to call for weather and flight plan services. Each page names the station and its service type (`FSS`, `RDO` or `INF`) at the top, on one line or two for a long name, and lists one to four frequencies below. At KSEA, for example, it shows the station SEATTLE and its frequency:
+
+<KlnScreen screen="pages/oth/oth-1-seattle" />
+
+The simulator's data has no flight service stations at VORs, so the unit reads them only from the frequencies of the airports of [the nearest airport list](/kln90b/operation/nearest/#the-nearest-lists), the ones that APT 4 lists as `RDO` or `AFIS`. The page follows your position and the nearest airport criteria of SET 3. With two contacts the page identification shows `OTH+1` ([Pages with a plus sign](/kln90b/unit/controls-and-display/#pages-with-a-plus-sign)). Where no airport of the list has a contact, the page shows `NO NEAREST` and `FSS` on the line below.
 
 <KlnScreen screen="pages/oth/oth-1" />
 

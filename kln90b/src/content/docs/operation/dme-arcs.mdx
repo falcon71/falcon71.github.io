@@ -44,6 +44,16 @@ The unit does not compute the waypoint again while you fly, nor when you press <
 A procedure selected on the ground or far from the arc keeps a DME arc waypoint that fits where the aircraft was at the selection, not the way you will fly to the arc. Yakima airport lies on the 247 radial of YKM, within the arc of GROMO4, so GROMO4 selected before takeoff starts its arc at `D247I`, whatever heading you are given after takeoff. Select the procedure again when you are near the arc, or move the waypoint ([Moving the DME arc waypoint](#moving-the-dme-arc-waypoint)).
 </Callout>
 
+The DME arc waypoint is a waypoint of the procedure that no database holds. No identifier entry finds it, and only `MOVE ?` changes it. As the active waypoint it shows on the INT page as its ACT page, with the letter of the fix at the beginning of the arc whose place it takes, `I` for GROMO. Like every INT page, it shows the radial and the distance from the nearest VOR, here YKM, the reference VOR of the arc:
+
+<KlnScreen screen="dme-arcs/act-arc-waypoint" />
+
+The waypoints of an arc in an approach cannot be edited in FPL 0 ([`INVALID ADD` and `INVALID DEL`](/kln90b/operation/approaches/#invalid-add-and-invalid-del)). Those of a SID or a STAR can, like the other waypoints of the procedure ([Editing the waypoints of a procedure](/kln90b/operation/departures-arrivals/#editing-the-waypoints-of-a-procedure)), but the DME arc waypoint and the end of the arc stay together:
+
+- <kbd>CLR</kbd> on the DME arc waypoint asks `MOVE ?`, not `DEL` ([`MOVE ?` in FPL 0](#move--in-fpl-0)).
+- **Deleting the waypoint at the end of the arc** deletes the DME arc waypoint with it, and the arc. The leg from the waypoint before the arc to the waypoint after it is a straight leg.
+- **Nothing can be inserted in front of the waypoint at the end of the arc:** the unit shows `INVALID ADD`.
+
 ### The name of a DME arc waypoint
 
 The name of a DME arc waypoint says where it lies on the arc:
@@ -153,18 +163,6 @@ In the example the unit reads the indicator, which was set to the desired track 
 <KlnScreen screen="dme-arcs/nav-3-obs" />
 
 NAV 2 and Super NAV 5 no longer show the reference VOR of the arc, and the map draws the course line instead of the arc. Back in leg mode with the end of the arc ahead, the unit flies to it as a direct-to along the selected course, not along the arc ([Changing between the modes](/kln90b/operation/modes-of-operation/#changing-between-the-modes)); cancel the direct-to to get the arc back, as above. Where a holding pattern follows the arc, `IF REQUIRED SELECT OBS` asks for OBS mode at its fix after the arc ([`IF REQUIRED SELECT OBS`](/kln90b/operation/departures-arrivals/#if-required-select-obs)).
-
-## The DME arc waypoint as a waypoint
-
-The DME arc waypoint is a waypoint of the procedure that no database holds. No identifier entry finds it, and only `MOVE ?` changes it. As the active waypoint it shows on the INT page as its ACT page, with the letter of the fix at the beginning of the arc whose place it takes, `I` for GROMO. Like every INT page, it shows the radial and the distance from the nearest VOR, here YKM, the reference VOR of the arc:
-
-<KlnScreen screen="dme-arcs/act-arc-waypoint" />
-
-The waypoints of an arc in an approach cannot be edited in FPL 0 ([`INVALID ADD` and `INVALID DEL`](/kln90b/operation/approaches/#invalid-add-and-invalid-del)). Those of a SID or a STAR can, like the other waypoints of the procedure ([Editing the waypoints of a procedure](/kln90b/operation/departures-arrivals/#editing-the-waypoints-of-a-procedure)), but the DME arc waypoint and the end of the arc stay together:
-
-- <kbd>CLR</kbd> on the DME arc waypoint asks `MOVE ?`, not `DEL` ([`MOVE ?` in FPL 0](#move--in-fpl-0)).
-- **Deleting the waypoint at the end of the arc** deletes the DME arc waypoint with it, and the arc. The leg from the waypoint before the arc to the waypoint after it is a straight leg.
-- **Nothing can be inserted in front of the waypoint at the end of the arc:** the unit shows `INVALID ADD`.
 
 ## Where to go next
 
