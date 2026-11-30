@@ -8,9 +8,13 @@ description: Use when the maintainer asks to update, move or bump the kln90b pin
 ## Overview
 
 The manual describes the kln90b commit it is pinned to. Moving the pin is three jobs in one branch: move the
-submodule, make every screen generate again, and bring the manual's text in line with what changed between the old
+submodule, make every screen generate again, and check the manual's text against what changed between the old
 and the new pin. The mechanics are in `kln90b/generator/README.md` ("Moving the pin") and the procedure in
 `docs/style-guide.md`, section 19; this skill adds what those leave out.
+
+**The manual's depth does not follow the size of the diff.** The style guide sets the depth (sections 2 and 8), and
+a pin move does not change it. Much of kln90b's work is on details and edge cases that the manual never described
+and should not start to describe. A pin move that changes no sentence of the manual is a valid result.
 
 **You are the coordinator for this work** (`docs/coordinator-prompt.md`). You move the pin, fix the generator and the
 screen descriptions, and commit. You write no manual text: writers and reviewers do, as subagents.
@@ -95,14 +99,51 @@ writers may not.
   hardware), `kln90b/data/navdata` and `kln90b/services` (procedures, EFB).
 - The major version for the footer (`kln90b/src/components/Footer.astro`).
 
+### Decide what reaches the manual
+
+Before any writer starts, sort every change you collected. This is your decision as coordinator, not the writer's: a
+writer who is pointed at changed code takes the pointer as an order to write about it. A change gets a writer only if
+one of these holds:
+
+- **The manual now says something wrong.** Read the paragraphs and field explanations that cover the changed
+  behavior, at the depth they have today. A sentence that no longer matches the unit is rewritten. A `kln90b#NN`
+  comment always counts: its paragraph describes the old behavior.
+- **A pilot in normal use now sees or does something different**: a new or removed page, field, message or
+  installation option, a step that is new or gone, a changed screen. Every changed, added or removed screen gets a
+  look at its field explanations and at the text of the pages that show it, even if the look ends without an edit.
+
+Every other change gets no writer, whatever its size in the diff: a corrected edge case that the manual never
+mentioned, a state only a failure brings, a case a pilot hardly ever meets, the order or timing of internal steps
+(style guide, section 8: "Only details that change what the pilot does or expects", "No section and no screen for a
+case a pilot hardly ever meets"). The text that covers the feature was right before and is right now. If you are
+not sure whether a change passes, it does not; list it for the maintainer (section 4) instead of starting a writer.
+
+Keep the changes you left out in your scratchpad, each with a line on why. If nothing passes, no writer starts, and
+the text work is done.
+
+### Writers and reviewers
+
 Record in the coordinator's plan (`docs/manual-plan.md` and the package files in `docs/plan/`) only what it holds
 anyway: the status of each page to rewrite, and in the package's file the screens added or removed. The list of what changed stays in your scratchpad, because writers read
-the plan. Then start one writer per affected page group and a
+the plan. Then start one writer per page group that has a change which passed, and a
 reviewer for each draft, with the prompts of `docs/coordinator-prompt.md` ("Starting agents"; `model` always set,
 never a fork). Tell a writer **where** to look (the page, the screen ids, the files and functions that changed, the
 `kln90b#NN` comments to resolve), never **what** changed: commit messages, issues and kln90b's `docs/` paraphrase
-the real manual and are not a writer's source. Remove each `kln90b#NN` comment once its paragraph describes the fixed
-behavior. New bugs go through style guide section 5.
+the real manual and are not a writer's source. Point only at the code of the changes that passed. Remove each
+`kln90b#NN` comment once its paragraph describes the fixed behavior. New bugs go through style guide section 5.
+
+Every writer's prompt for a pin move also says:
+
+- The task is to check that the page is still true of the unit and to correct what is not. The page's level of
+  detail is right as it is and stays.
+- "Nothing to change" is a valid result, and so is a paragraph that gets shorter. Return it with the reason.
+- A fact the page did not carry before is added only if it changes what a pilot does or expects in normal use
+  (style guide, section 8). That the code handles a case is no reason to describe it.
+- Return, next to the usual list, every sentence added and every sentence removed.
+
+Every reviewer's prompt also says: go through the sentences the draft adds, one by one, and report each that a
+pilot in normal use would not miss, even when it is true. A correct sentence that deepens the page beyond its
+neighbors is a finding. A draft that grew much more than the screens changed is suspect as a whole.
 
 Once the commits have been worked in, check every comment that still cites an issue:
 `grep -rn "kln90b#[0-9]" kln90b/src kln90b/screens`, plus any that cite this repository's issues. Read each cited
@@ -114,7 +155,9 @@ issues stay.
 
 `npm run build` in `kln90b/` passes without new `[page links]` warnings. Run `npm run screens` once more on the
 committed tree: it must leave `git status` clean. Report to the maintainer what moved, which screens changed or went,
-which pages were rewritten, and what could not be checked (the tutorial flights are flown by the maintainer only).
+which pages were rewritten (or that none was), what changed in kln90b and was left out of the manual with the reason
+for each, so that the maintainer can overrule it, and what could not be checked (the tutorial flights are flown by
+the maintainer only).
 Merge into main only after the maintainer approves, then delete the branch with `git branch -d`.
 
 ## Common mistakes
@@ -125,3 +168,5 @@ Merge into main only after the maintainer approves, then delete the branch with 
 - Answering a message before the unit has posted it: the screen passes only because it is captured before the
   message comes, and a screen with a few more steps on the same shared state flashes `msg`.
 - Passing a writer the content of a commit message or an issue instead of the code to read.
+- Starting a writer for every file that changed. A large diff in edge-case handling is no reason for new text; the
+  manual gets deeper with every pin move until it reads like the code.

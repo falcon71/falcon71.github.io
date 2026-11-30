@@ -1148,10 +1148,16 @@ session in this repository and asks for an update to that release. The session:
    text around it on every page that shows it.
 5. Regenerates the download files of External hardware with `npm run hardware-files` in `kln90b/`; a changed file
    means the H events changed, and the page is checked against them.
-6. Updates the pages for every other user-visible change: new or removed pages and fields, changed behavior, new
-   messages, changed installation options (in pilot terms).
+6. Updates the pages for every other change a pilot meets in normal use: new or removed pages and fields, changed
+   behavior, new messages, changed installation options (in pilot terms).
 7. Updates the version in the footer if the major version changed.
 8. Hands the result to review like any other change.
+
+**An update does not deepen the manual.** The depth is the one section 8 sets, whatever the release worked on. A
+release that corrects edge cases and details the manual never described changes no text: what the manual says
+about the feature was right before and is right after. The session rewrites a sentence that is now wrong and
+describes what a pilot in normal use now sees or does differently, and nothing else. An update that moves the pin,
+regenerates the screens and changes no sentence is a valid result (maintainer, 2026-11-30).
 
 The kln90b repository is not touched and not told.
 
