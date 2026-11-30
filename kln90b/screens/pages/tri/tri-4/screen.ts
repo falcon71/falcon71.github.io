@@ -7,7 +7,7 @@ defineScreen(import.meta.url, {
 	boot: {position: place('KSEA'), storage: TRIP_ENTRIES},
 	steps: async u => {
 		await u.panel.selectPage('L', 'TRI 3');
-		await enterRoute(u, 'KGEG', 'KSFF');
+		await enterRoute(u, 'KPDX', 'KSEA');
 		await u.panel.selectPage('L', 'TRI 4');
 		await wait(3000);
 	},

@@ -4,7 +4,7 @@ show left
 layout split
 status yes
 text
-|    d›KSEA | 0         |
+|     ›KSEA | 0         |
 |ηηηΓηθηηηηη|           |
 |DIS  45.0nm|CREATE NEW |
 |GS    123kt|WPT AT:    |

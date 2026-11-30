@@ -6,10 +6,10 @@ status yes
 text
 |STATE NAV A| 0         |
 | SV SNR ELE|           |
-| 01  50 15°|CREATE NEW |
-| 03  50 07°|WPT AT:    |
-| 06  50 35°|USER POS?  |
-| 12  49 19°|PRES POS?  |
+| 01  49 15°|CREATE NEW |
+| 03  49 07°|WPT AT:    |
+| 13  49 06°|USER POS?  |
+| 14  49 33°|PRES POS?  |
 |STA+1|enr-leg msg|SUP  |
 mask
 |.......................|

@@ -8,8 +8,8 @@ text
 |           |           |
 |  01 JUN 26|CREATE NEW |
 |        PDT|WPT AT:    |
-|RISE  --:--|USER POS?  |
-|SET   --:--|PRES POS?  |
+|RISE  NEVER|USER POS?  |
+|SET   NEVER|PRES POS?  |
 |CAL 7|enr-leg    |SUP  |
 mask
 |.......................|

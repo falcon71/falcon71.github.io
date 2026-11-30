@@ -9,7 +9,7 @@ text
 |IND 00000ft|DIS  15.0nm|
 |SEL:00000ft|GS    140kt|
 |OHKAR:-00nm|ETE     :06|
-|ANGLE: 0.0°|BRG    060°|
+|ANGLE:+0.0°|BRG    060°|
 |NAV 4|enr-leg    |NAV 1|
 mask
 |.......................|

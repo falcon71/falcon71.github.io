@@ -118,7 +118,13 @@ async function generate(dir: string, id: string, d: ScreenDescription): Promise<
 			+ 'or set keepMessages for a screen that shows msg');
 	}
 	const mask = capture.cells.map(row => row.map(c => c.attr as CellAttr));
-	const fields = locateFields(text, capture.layout, d.show, d.fields, capture.status);
+	let fields: ReturnType<typeof locateFields>;
+	try {
+		fields = locateFields(text, capture.layout, d.show, d.fields, capture.status);
+	} catch (e) {
+		// A locator that finds nothing is fixed against what the unit shows: the error carries the captured text
+		throw new Error(`${(e as Error).message}\nThe captured screen:\n${text.map(row => `|${row}|`).join('\n')}`);
+	}
 	// What the cursor marks opens the field it marks, wherever the pilot points at it
 	extendToCursor(fields, mask, capture.layout, d.show);
 	const maps = mapsOf(capture, d.show);
@@ -168,5 +174,7 @@ export async function generateScreen(dir: string, d: ScreenDescription): Promise
 /** Registers the test that generates the screen of the folder that contains the module at `moduleUrl` (`import.meta.url`). */
 export function defineScreen(moduleUrl: string, d: ScreenDescription): void {
 	const dir = path.dirname(fileURLToPath(moduleUrl));
-	it(screenId(dir), () => generateScreen(dir, d), 120_000);
+	// Some screens of the second tutorial fly long legs and take most of two minutes when they run alone; a full run, with
+	// every other screen beside them, takes them past two minutes
+	it(screenId(dir), () => generateScreen(dir, d), 300_000);
 }

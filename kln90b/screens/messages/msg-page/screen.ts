@@ -28,7 +28,7 @@ defineScreen(import.meta.url, {
 	fields: [
 		{id: 'raim', find: [{re: /RAIM NOT AVAILABLE/, area: 'F'}, {re: /CROSS CHECK POSITION/, area: 'F'}]},
 		{id: 'time', find: [{re: /SYSTEM TIME UPDATED/, area: 'F'}, {re: /TO GPS TIME/, area: 'F'}]},
-		{id: 'position', find: [{re: /POSITION DIFFERS FROM/, area: 'F'}, {re: /LAST POSITION BY >2nm/i, area: 'F'}]},
+		{id: 'position', find: [{re: /POSITION DIFFERS FROM/, area: 'F'}, {re: /LAST POSITION BY > 2NM/, area: 'F'}]},
 		{id: 'mode', find: {re: /enr-leg/, area: 'S'}},
 		{id: 'msg', find: {re: /msg/, area: 'S'}},
 	],

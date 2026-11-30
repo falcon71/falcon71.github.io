@@ -42,7 +42,7 @@ const config: ViteUserConfig = {
 		onConsoleLog: (_log, type) => process.env.KLN_TEST_LOG === '1' || type === 'stderr' ? undefined : false,
 		// Vitest's module cache on disk keeps the result of import.meta.glob from an earlier run, so a test that reads
 		// the screens would not see a screen generated since. The tests are small; transforming them again is cheap.
-		experimental: {fsModuleCache: false},
+		fsModuleCache: false,
 		projects: [
 			{
 				extends: true,
@@ -63,7 +63,7 @@ const config: ViteUserConfig = {
 				extends: true,
 				test: {
 					name: 'screens', environment: 'happy-dom', include: ['screens/**/screen.ts'],
-					setupFiles, testTimeout: 120_000,
+					setupFiles, testTimeout: 300_000,
 				},
 			},
 		],

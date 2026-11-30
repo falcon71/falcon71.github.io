@@ -9,7 +9,7 @@ text
 |BARO:29.92"|IND 07500ft|
 |ALERT: ON ›|SEL:09000ft|
 |WARN:±300ft|     :-00nm|
-|           |ANGLE: 0.0°|
+|           |ANGLE:+0.0°|
 | CRSR|enr-leg    |CRSR |
 mask
 |.......................|

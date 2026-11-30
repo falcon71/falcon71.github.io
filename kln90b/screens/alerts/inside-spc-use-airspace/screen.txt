@@ -6,7 +6,7 @@ status yes
 text
 |INSIDE SPC USE AIRSPACE|
 | SEATTLE CLASS B   CL B|
-| BELOW 7000ft          |
+| BELOW 10000ft         |
 |                       |
 |                       |
 |                       |
@@ -22,6 +22,6 @@ mask
 field message 0 0 23
 field name 1 1 16
 field type 1 19 23
-field limits 2 1 13
+field limits 2 1 14
 field mode 6 6 13
 field msg 6 14 17

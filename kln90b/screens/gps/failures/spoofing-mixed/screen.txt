@@ -4,12 +4,12 @@ show left
 layout split
 status yes
 text
-|STATE NAV D| 0         |
+|STATE NAV A| 0         |
 | SV SNR ELE|           |
-| 01  48 21°|CREATE NEW |
-| 07  41 22°|WPT AT:    |
-| 08  35 07°|USER POS?  |
-| 14  41 77°|PRES POS?  |
+| 01  50 23°|CREATE NEW |
+|*13  00 53°|WPT AT:    |
+|*14  00 77°|USER POS?  |
+|*15  00 31°|PRES POS?  |
 |STA+1|enr-leg msg|SUP  |
 mask
 |.......................|
@@ -22,7 +22,7 @@ mask
 field state 0 0 11
 field list 1 1 11
 field list 2 1 11
-field list 3 1 11
-field list 4 1 11
-field list 5 1 11
+field list 3 0 11
+field list 4 0 11
+field list 5 0 11
 field page 6 0 5

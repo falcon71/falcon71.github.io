@@ -1,11 +1,14 @@
-import {defineScreen, place} from '../../../generator/api.ts';
+import {defineScreen} from '../../../generator/api.ts';
+import {SEARCHING_BOOT, startSearching} from '../../shared/no-fix.ts';
 import {positionRows} from '../../shared/positions.ts';
 
 defineScreen(import.meta.url, {
 	title: 'An airport on the right page and the cursor on the waypoint field of SET 1',
 	show: 'both',
-	boot: {position: place('KSEA')},
+	// The unit searches for the satellites and has no position yet: SET 1 shows CONFIRM? only then, or after a change
+	boot: SEARCHING_BOOT,
 	steps: async u => {
+		await startSearching(u);
 		await u.panel.selectPage('R', 'APT 1');
 		await u.panel.cursor('R');
 		await u.panel.enterIdent('R', 'KBFI');

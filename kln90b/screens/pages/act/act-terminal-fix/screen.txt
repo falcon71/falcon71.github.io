@@ -4,7 +4,7 @@ show right
 layout split
 status yes
 text
-|PRESENT POS|›   CAKPU T|
+|PRESENT POS|›   CAKPU I|
 |           |REF:  BKE  |
 |BKE  250°fr|RAD: 093.9°|
 |     25.1nm|DIS: 11.3nm|

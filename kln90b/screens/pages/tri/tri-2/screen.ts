@@ -8,7 +8,7 @@ defineScreen(import.meta.url, {
 	steps: async u => {
 		await u.panel.selectPage('L', 'TRI 1');
 		await u.panel.cursor('L');
-		await enterWaypoint(u, 'KPWT');
+		await enterWaypoint(u, 'KBLI');
 		await u.panel.cursor('L');
 		await u.panel.selectPage('L', 'TRI 2');
 		await wait(3000);

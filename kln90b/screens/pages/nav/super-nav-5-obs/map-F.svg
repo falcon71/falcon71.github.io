@@ -81,6 +81,15 @@
 <path d="M74 54h2v1h-2z"/>
 <path d="M74 55h1v1h-1zM76 55h1v1h-1z"/>
 </g>
+<g data-field="waypoints" data-draw="label KBFI KBFI" data-box="49 44 23 7">
+<path d="M49 44h1v1h-1zM53 44h1v1h-1zM55 44h4v1h-4zM61 44h5v1h-5zM69 44h3v1h-3z"/>
+<path d="M49 45h1v1h-1zM52 45h1v1h-1zM55 45h1v1h-1zM59 45h1v1h-1zM61 45h1v1h-1zM70 45h1v1h-1z"/>
+<path d="M49 46h1v1h-1zM51 46h1v1h-1zM55 46h1v1h-1zM59 46h1v1h-1zM61 46h1v1h-1zM70 46h1v1h-1z"/>
+<path d="M49 47h2v1h-2zM55 47h4v1h-4zM61 47h4v1h-4zM70 47h1v1h-1z"/>
+<path d="M49 48h1v1h-1zM51 48h1v1h-1zM55 48h1v1h-1zM59 48h1v1h-1zM61 48h1v1h-1zM70 48h1v1h-1z"/>
+<path d="M49 49h1v1h-1zM52 49h1v1h-1zM55 49h1v1h-1zM59 49h1v1h-1zM61 49h1v1h-1zM70 49h1v1h-1z"/>
+<path d="M49 50h1v1h-1zM53 50h1v1h-1zM55 50h4v1h-4zM61 50h1v1h-1zM69 50h3v1h-3z"/>
+</g>
 <g data-field="waypoints" data-draw="icon @ KPAE" data-box="74 26 3 3">
 <path d="M74 26h3v1h-3z"/>
 <path d="M74 27h3v1h-3z"/>
@@ -100,14 +109,14 @@
 <path d="M72 59h3v1h-3z"/>
 <path d="M72 60h3v1h-3z"/>
 </g>
-<g data-field="waypoints" data-draw="label KSEA KSEA" data-box="48 50 23 7">
-<path d="M48 50h1v1h-1zM52 50h1v1h-1zM55 50h3v1h-3zM60 50h5v1h-5zM67 50h3v1h-3z"/>
-<path d="M48 51h1v1h-1zM51 51h1v1h-1zM54 51h1v1h-1zM58 51h1v1h-1zM60 51h1v1h-1zM66 51h1v1h-1zM70 51h1v1h-1z"/>
-<path d="M48 52h1v1h-1zM50 52h1v1h-1zM54 52h1v1h-1zM60 52h1v1h-1zM66 52h1v1h-1zM70 52h1v1h-1z"/>
-<path d="M48 53h2v1h-2zM55 53h3v1h-3zM60 53h4v1h-4zM66 53h5v1h-5z"/>
-<path d="M48 54h1v1h-1zM50 54h1v1h-1zM58 54h1v1h-1zM60 54h1v1h-1zM66 54h1v1h-1zM70 54h1v1h-1z"/>
-<path d="M48 55h1v1h-1zM51 55h1v1h-1zM54 55h1v1h-1zM58 55h1v1h-1zM60 55h1v1h-1zM66 55h1v1h-1zM70 55h1v1h-1z"/>
-<path d="M48 56h1v1h-1zM52 56h1v1h-1zM55 56h3v1h-3zM60 56h5v1h-5zM66 56h1v1h-1zM70 56h1v1h-1z"/>
+<g data-field="waypoints" data-draw="label KSEA KSEA" data-box="76 62 23 7">
+<path d="M76 62h1v1h-1zM80 62h1v1h-1zM83 62h3v1h-3zM88 62h5v1h-5zM95 62h3v1h-3z"/>
+<path d="M76 63h1v1h-1zM79 63h1v1h-1zM82 63h1v1h-1zM86 63h1v1h-1zM88 63h1v1h-1zM94 63h1v1h-1zM98 63h1v1h-1z"/>
+<path d="M76 64h1v1h-1zM78 64h1v1h-1zM82 64h1v1h-1zM88 64h1v1h-1zM94 64h1v1h-1zM98 64h1v1h-1z"/>
+<path d="M76 65h2v1h-2zM83 65h3v1h-3zM88 65h4v1h-4zM94 65h5v1h-5z"/>
+<path d="M76 66h1v1h-1zM78 66h1v1h-1zM86 66h1v1h-1zM88 66h1v1h-1zM94 66h1v1h-1zM98 66h1v1h-1z"/>
+<path d="M76 67h1v1h-1zM79 67h1v1h-1zM82 67h1v1h-1zM86 67h1v1h-1zM88 67h1v1h-1zM94 67h1v1h-1zM98 67h1v1h-1z"/>
+<path d="M76 68h1v1h-1zM80 68h1v1h-1zM83 68h3v1h-3zM88 68h5v1h-5zM94 68h1v1h-1zM98 68h1v1h-1z"/>
 </g>
 <g data-field="aircraft" data-draw="icon $ 47.6493,-122.2985" data-box="72 43 5 5">
 <path d="M74 43h1v1h-1z"/>

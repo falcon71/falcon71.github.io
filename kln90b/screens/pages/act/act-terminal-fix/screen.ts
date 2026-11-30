@@ -19,7 +19,7 @@ defineScreen(import.meta.url, {
 		{id: 'arrow', find: {re: /›/, area: 'R', row: 0}},
 		{id: 'number', find: {area: 'R', row: 0, from: 1, to: 4}},
 		{id: 'ident', find: {re: /CAKPU/, area: 'R', row: 0}},
-		{id: 'type', find: {re: /T$/, area: 'R', row: 0}},
+		{id: 'type', find: {re: /I$/, area: 'R', row: 0}},
 		{id: 'ref', find: {area: 'R', row: 1}},
 		{id: 'rad', find: {area: 'R', row: 2}},
 		{id: 'dis', find: {area: 'R', row: 3}},

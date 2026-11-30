@@ -5,7 +5,7 @@ layout split
 status yes
 text
 |           |DIS     ETE|
-|  1:KSEA   |----  --:--|
+|  1:KSEA   |           |
 |  2:       |           |
 |           |           |
 |           |           |
@@ -22,7 +22,6 @@ mask
 field plan 1 2 8
 field plan 2 2 4
 field header 0 12 23
-field dashes 1 12 23
 field lname 6 0 5
 field mode 6 6 13
 field rname 6 18 23

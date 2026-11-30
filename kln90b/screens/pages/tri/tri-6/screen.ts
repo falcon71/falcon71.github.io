@@ -8,7 +8,9 @@ defineScreen(import.meta.url, {
 	show: 'left',
 	boot: {position: place('KPDX'), storage: {...TRIP_ENTRIES, ...savedFlightplan(0, ROUTE.map(facility))}},
 	steps: async u => {
-		await u.panel.selectPage('L', 'TRI 6');
+		// Turning back onto TRI 6 shows its last page; from TRI 5 the knob reaches the first
+		await u.panel.selectPage('L', 'TRI 5');
+		await u.panel.inner('L', 1);
 		await wait(3000);
 	},
 	fields: [

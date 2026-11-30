@@ -9,7 +9,7 @@ const feet = (meters: number) => Math.round(UnitType.METER.convertTo(meters, Uni
 describe('the airspaces of the extract', () => {
 	it('gives each Center the first frequency of its ARTCC', () => {
 		const centers = boundaries().filter(b => b.type === BoundaryType.Center);
-		expect(centers.map(b => b.name)).toEqual(['SALT LAKE CITY', 'SEATTLE']);
+		expect(centers.map(b => b.name)).toEqual(['KZLC SALT LAKE CITY', 'KZSE SEATTLE']);
 		expect(centers.map(b => (b as any).frequency)).toEqual([
 			{freqMHz: 128.35, name: 'SALT LAKE CITY'}, {freqMHz: 124.85, name: 'SEATTLE'},
 		]);

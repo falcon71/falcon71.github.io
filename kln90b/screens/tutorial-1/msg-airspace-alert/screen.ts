@@ -15,11 +15,11 @@ defineScreen(import.meta.url, {
 		await u.panel.msg();
 	},
 	fields: [
-		// Two messages of three lines each: the Seattle Class B is stored in parts with different ceilings
-		{id: 'message', find: [{area: 'F', row: 0}, {area: 'F', row: 3}]},
-		{id: 'name', find: [{re: /SEATTLE CLASS B/, area: 'F', row: 1}, {re: /SEATTLE CLASS B/, area: 'F', row: 4}]},
-		{id: 'type', find: [{re: /CL B/, area: 'F', row: 1}, {re: /CL B/, area: 'F', row: 4}]},
-		{id: 'limits', find: [{re: /BELOW \d+ft/, area: 'F', row: 2}, {re: /BELOW \d+ft/, area: 'F', row: 5}]},
+		// One message of three lines: the unit alerts the Seattle Class B once, over all its parts
+		{id: 'message', find: {area: 'F', row: 0}},
+		{id: 'name', find: {re: /SEATTLE CLASS B/, area: 'F', row: 1}},
+		{id: 'type', find: {re: /CL B/, area: 'F', row: 1}},
+		{id: 'limits', find: {re: /BELOW \d+ft/, area: 'F', row: 2}},
 		{id: 'mode', find: {re: /enr-leg/, area: 'S'}},
 		{id: 'msg', find: {re: /msg/, area: 'S'}},
 	],

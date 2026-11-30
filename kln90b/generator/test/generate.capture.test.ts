@@ -217,6 +217,14 @@ describe('generateScreen', () => {
 		await expect(generateScreen(dir, d)).rejects.toThrow(/^screen nav-1-smoke: field dis: .*matches nothing/);
 	});
 
+	it('shows the captured screen, every row between bars, when a field matches nothing', async () => {
+		const dir = copyFixture();
+		const d = nav1({fields: [{id: 'page', find: {area: 'S', row: 0, from: 0, to: 5}}, {id: 'dis', find: /NOWHERE/}]});
+		// Six rows of the two pages and the status line, which names the page
+		await expect(generateScreen(dir, d)).rejects.toThrow(
+			/matches nothing\nThe captured screen:\n(\|[^|\n]{11}\|[^|\n]{11}\|\n){6}\|NAV 1\|[^\n]*\|$/);
+	});
+
 	it('rejects a folder name that is not a screen id', async () => {
 		const dir = path.join(copyFixture(), '..', 'Not_An_Id');
 		fs.mkdirSync(dir);

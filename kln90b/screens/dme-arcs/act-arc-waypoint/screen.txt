@@ -4,7 +4,7 @@ show right
 layout split
 status yes
 text
-|           |› 2 D247I S|
+|           |› 2 D247I I|
 |Á 1:KYKM   |REF:  YKM  |
 |ÂGROMO4-SID|RAD: 247.3°|
 |À 2.D247I  |DIS:  9.0nm|

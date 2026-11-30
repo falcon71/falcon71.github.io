@@ -9,7 +9,7 @@ text
 |TK     ---°|CREATE NEW |
 |FLY - -.-nm|WPT AT:    |
 |MSA -----ft|USER POS?  |
-|ESA 10200ft|PRES POS?  |
+|ESA -----ft|PRES POS?  |
 |NAV 3|enr-leg msg|SUP  |
 mask
 |.......................|

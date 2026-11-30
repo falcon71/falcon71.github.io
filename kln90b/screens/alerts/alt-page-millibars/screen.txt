@@ -9,7 +9,7 @@ text
 |ALERT:  OFF|IND 07500ft|
 |           |SEL:00000ft|
 |           |     :-00nm|
-|           |ANGLE: 0.0°|
+|           |ANGLE:+0.0°|
 | CRSR|enr-leg    |CRSR |
 mask
 |.......................|

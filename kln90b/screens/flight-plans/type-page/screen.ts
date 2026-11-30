@@ -15,8 +15,8 @@ function makeTerminal(u: HeadlessUnit): void {
 	const oldUid = ICAO.getUid(plain.icaoStruct);
 	const terminal = intersection('NNUTT', plain.lat, plain.lon, {region: plain.icaoStruct.region, airport: 'KPDX'});
 	const apt = u.navdata.all().find(f => f.icaoStruct.ident === 'KPDX' && 'arrivals' in f) as AirportFacility;
-	const legsOf = (legs: FlightPlanLeg[]) => legs.forEach(l => {
-		if (l.fixIcaoStruct.ident === 'NNUTT') l.fixIcaoStruct = terminal.icaoStruct;
+	const legsOf = (legs: readonly Readonly<FlightPlanLeg>[]) => legs.forEach(l => {
+		if (l.fixIcaoStruct.ident === 'NNUTT') (l as FlightPlanLeg).fixIcaoStruct = terminal.icaoStruct;
 	});
 	for (const p of apt.arrivals) {
 		legsOf(p.commonLegs);
