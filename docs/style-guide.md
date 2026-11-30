@@ -56,8 +56,7 @@ GitHub wiki of the kln90b project.
   1.x for FS2020 is mentioned only on the Installation page and by the download buttons of the home page, so that
   FS2020 users download the right release.
 - **The simulation, not the real unit.** A feature the real unit has and the simulation lacks is not mentioned at all,
-  because it is useless to a simulator pilot. Where the simulator lacks the data a feature needs, say so in one sentence
-  (OTH 1 shows no flight service stations, because the simulator has none).
+  because it is useless to a simulator pilot. Where the simulator lacks the data a feature needs, say so in one sentence.
 - **Nothing that matters only in real aviation.** Database subscriptions, certification paperwork, the flight manual
   supplement, antenna installation and the like are left out.
 - **Other products are not explained.** How to install or update the simulator's navigation data, or how to operate
@@ -554,7 +553,7 @@ Use these forms. A writer who needs a new one reports it to the coordinator, who
 | DME arc waypoint (also the one the unit computes where you join the arc) | arc entry |
 | the beginning of the arc, the end of the arc (of a DME arc as published) | published start fix, end fix |
 | the present radial is within the arc, outside the arc | abeam the arc |
-| the reference VOR of the arc (the VOR a DME arc is flown around; on the SUP page of the DME arc waypoint it is the reference waypoint) | the VOR of the arc, the arc's VOR |
+| the reference VOR of the arc (the VOR a DME arc is flown around) | the VOR of the arc, the arc's VOR |
 | several pages with one page name ("there is more than one APT 3 page", shown by the `+`) | subpage |
 | SID, STAR; SIDs, STARs; SID and STAR procedures; a SID procedure, a STAR procedure | departure, arrival (as names of the procedures) |
 | suffix (the letter after a waypoint of a loaded procedure) | mark, marker |
@@ -568,7 +567,7 @@ Use these forms. A writer who needs a new one reports it to the coordinator, who
 | frequency type (of a frequency on APT 4) | frequency label |
 | terminal area (`TMA` on APT 1) | terminal control area |
 | pilot-controlled lighting (`LPC` on APT 1 and APT 3) | lighting you turn on by radio |
-| terminal waypoint (a waypoint of a SID, a STAR or an approach, shown on the INT page; `T` on the ACT pages) | terminal fix, fix of a terminal procedure |
+| terminal waypoint (a point of a SID, a STAR or an approach with a coded identifier that contains a digit, such as CF12; `T` on the ACT pages; no identifier entry and no scan finds it; a named fix of a procedure is an intersection) | terminal fix, fix of a terminal procedure |
 | user-defined intersection; supplemental waypoint | |
 | published magnetic variation (of a VOR) | magnetic variation of the station |
 | the class `U` of a VOR: undefined | unknown |

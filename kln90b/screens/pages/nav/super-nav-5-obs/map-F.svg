@@ -81,7 +81,7 @@
 <path d="M74 54h2v1h-2z"/>
 <path d="M74 55h1v1h-1zM76 55h1v1h-1z"/>
 </g>
-<g data-field="waypoints" data-draw="label KBFI KBFI" data-box="49 44 23 7">
+<g data-field="active-waypoint" data-draw="label KBFI KBFI" data-box="49 44 23 7">
 <path d="M49 44h1v1h-1zM53 44h1v1h-1zM55 44h4v1h-4zM61 44h5v1h-5zM69 44h3v1h-3z"/>
 <path d="M49 45h1v1h-1zM52 45h1v1h-1zM55 45h1v1h-1zM59 45h1v1h-1zM61 45h1v1h-1zM70 45h1v1h-1z"/>
 <path d="M49 46h1v1h-1zM51 46h1v1h-1zM55 46h1v1h-1zM59 46h1v1h-1zM61 46h1v1h-1zM70 46h1v1h-1z"/>

@@ -6,7 +6,6 @@ sidebar:
 ---
 
 import KlnScreen from '../../../components/KlnScreen.astro';
-import Callout from '../../../components/Callout.astro';
 import Term from '../../../components/Term.astro';
 
 The TRI pages of the KLN 90B are its trip planning pages, on the left side. TRI 0 holds the true airspeed and the wind. TRI 1, TRI 3 and TRI 5 give the distance, the time and the fuel of a trip from your present position, between two waypoints or along a flight plan. TRI 2, TRI 4 and TRI 6 give the minimum en route safe altitude and the areas of special use airspace along the same route.
@@ -25,12 +24,6 @@ The two pages of a pair show the same entry, so that a waypoint or a flight plan
 
 The unit keeps every entry of the TRI pages while it is off. A digit takes effect at once, and a waypoint is approved with <kbd>ENT</kbd> ([Entering data with the cursor](/kln90b/unit/controls-and-display/#entering-data-with-the-cursor)). An identifier that no waypoint has raises [`NO SUCH WPT`](/kln90b/lists/status-line-messages/#no-such-wpt), and the TRI pages do not offer to create a waypoint. <kbd>CLR</kbd> and then <kbd>ENT</kbd> blank a waypoint, and the figures go to dashes. At the next power-on the unit looks the waypoints up in the database again, and a waypoint that the database no longer holds is blank.
 
-<Callout kind="info">
-A TRI page works out its figures when you select it or approve a waypoint on it, and keeps them while it is shown. On TRI 1 and TRI 2 the distance, the bearing, the time, the safe altitude and the list of airspaces therefore stay as they were when the aircraft moves on, and a page that you selected before the unit was NAV ready stays dashed. Turn to another page and back to get the figures of the moment.
-</Callout>
-
-{/* kln90b#528: describes the current behavior; the fix updates the values of TRI 1 and TRI 2 while the page is shown */}
-
 ## TRI 0: true airspeed and wind
 
 TRI 0 holds the true airspeed and the wind that TRI 1, TRI 3 and TRI 5 plan with. It needs no GPS position.
@@ -45,7 +38,7 @@ The unit works out the groundspeed with the true course of the leg, so the diffe
 
 ## TRI 1: from the present position
 
-TRI 1 gives the distance, the bearing, the groundspeed, the estimated time en route and the fuel required from where the aircraft is to one waypoint. Use it to see what is left to a destination or an alternate.
+TRI 1 gives the distance, the bearing, the groundspeed, the estimated time en route and the fuel required from where the aircraft is to one waypoint. Use it to see what is left to a destination or an alternate. The figures follow the aircraft about once a second while the page is shown.
 
 <KlnScreen screen="pages/tri/tri-1" />
 
@@ -55,7 +48,7 @@ With the cursor on the groundspeed, you can type another one, to see the time an
 
 <KlnScreen screen="pages/tri/tri-1-gs" />
 
-The unit forgets the groundspeed you typed when you leave the page or enter another waypoint on it, and a groundspeed of `000` turns the time and the fuel required to dashes. TRI 3 and TRI 5 take a typed groundspeed the same way.
+The groundspeed you typed stays while the page is shown, and the time follows the distance at that speed. The unit forgets it when you leave the page or enter another waypoint on it, and a groundspeed of `000` turns the time and the fuel required to dashes. TRI 3 and TRI 5 take a typed groundspeed the same way.
 
 ### TRI 1 without a position or a waypoint
 
@@ -75,7 +68,7 @@ TRI 2 shows the minimum en route safe altitude and the areas of special use airs
 
 <KlnScreen screen="pages/tri/tri-2-none" />
 
-TRI 2 needs a unit that is NAV ready and a waypoint, as TRI 1 does. Without either, the lines under the heading stay blank, with no `ESA` line either. The `ESA` line and the list appear together, a few seconds after the page opens; until then only the heading line shows.
+TRI 2 needs a unit that is NAV ready and a waypoint, as TRI 1 does. Without either, the lines under the heading stay blank, with no `ESA` line either; with a waypoint and no position, the search starts once the unit is NAV ready. While the unit searches, which takes a few seconds, the page shows `ESA -----ft` and `COMPUTING`. Unlike TRI 1, TRI 2 does not follow the aircraft: it keeps the list and the `ESA` of the route as they were when the unit searched, so after a long leg they can name areas you have passed. A new search starts when you enter another waypoint.
 
 ## TRI 3: between two waypoints
 
@@ -93,7 +86,7 @@ TRI 4 shows the minimum en route safe altitude and the areas of special use airs
 
 <KlnScreen screen="pages/tri/tri-4" />
 
-TRI 4 needs no GPS position. With either waypoint blank, the lines under the heading stay blank. The `ESA` line and the list work as on TRI 2, and when the list is longer than one page the page identification reads `TRI+4`:
+TRI 4 needs no GPS position. With either waypoint blank, the lines under the heading stay blank. The `ESA` line and the list work as on TRI 2, and when the list is longer than one page the page identification reads `TRI+4`. This is the second page of a list of two, which has no heading and no `ESA` line:
 
 <KlnScreen screen="pages/tri/tri-4-plus" />
 
@@ -155,19 +148,9 @@ The route is a straight line between its waypoints on the map. An airspace is li
 
 Each airspace takes two lines. The first holds the first 11 characters of the name. The second holds the rest of the name, as far as it fits in front of the type, and the type: a name of 11 characters or fewer leaves the second line with the type alone, as in ` REST`. The names are as the airspace data gives them, which are long, so most are cut. The unit shows no identifier, no limits and no frequency.
 
-An airspace of several sectors is listed once for each sector, under the same name; the TRI 4 screen shows Spokane Class C twice. A route through Seattle Class B lists `SEATTLE CLA` and `SS B CL B` more than once, as the screens of TRI 2 and of the second page of TRI 4 show. You cannot tell the sectors apart on the page.
-
-{/* kln90b#523: describes the current behavior; the fix lists each area once */}
-
 ### The pages of the list
 
-A page holds five lines. The `ESA` line takes the first line of the first page, which therefore holds two airspaces, and every later page holds five more lines of the list. When the list needs more than one page, the page identification reads `TRI+2`, `TRI+4` or `TRI+6`, and with the cursor off the left inner knob turns through the pages and then on to the next TRI page. Turned back onto a list from the page after it (from TRI 3 to TRI 2, from TRI 5 to TRI 4, from TRI 0 to TRI 6), the knob lands on the first page of the list, not the last.
-
-{/* kln90b#525: describes the current behavior; the fix lands on the last page of the list */}
-
-The list breaks after every fifth line and takes no notice that an airspace needs two. From the second page on, the name of an airspace can therefore stand on the last line of a page with its type on the first line of the next, and the pairs on the pages that follow are out of step with them.
-
-{/* kln90b#526: describes the current behavior; the fix keeps each area whole on one page */}
+The first page holds the `ESA` line and two airspaces. Every later page holds up to three airspaces on its six lines, with no heading and no `ESA` line, and an airspace never splits between two pages. When the list needs more than one page, the page identification reads `TRI+2`, `TRI+4` or `TRI+6`, and with the cursor off the left inner knob turns through the pages and then on to the next TRI page.
 
 The `+` appears only when the list is complete.
 

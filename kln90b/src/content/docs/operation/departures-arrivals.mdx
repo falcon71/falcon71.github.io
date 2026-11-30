@@ -106,7 +106,7 @@ Copies between two procedures raise no message: a STAR and an approach that shar
 
 The unit puts a SID right after its airport in FPL 0, and a STAR right in front of its airport. When an approach to that airport already stands in front of the airport, the STAR goes in front of the approach, so that FPL 0 reads STAR, approach, airport. An airport that the unit adds with the procedure goes to the start of FPL 0 for a SID and to the end for a STAR.
 
-When the airport stands in FPL 0 more than once, as on a round trip, the unit uses its first occurrence for every procedure. That suits a SID, but a STAR or an approach for the airport goes in front of the first occurrence, at the start of the flight, not in front of the destination. On a round trip, delete the departure airport from the start of FPL 0 once you no longer need it, and then load the STAR. {/* kln90b#480: describes the current behavior; the fix makes the unit insert it before the last occurrence of the airport */}
+When the airport stands in FPL 0 more than once, as on a round trip, a SID goes after its first occurrence, and a STAR or an approach in front of its last.
 
 The unit does not check where the airport stands: a SID goes after its airport even when the airport is the destination.
 
@@ -186,7 +186,7 @@ The unit flies the waypoints of a SID or a STAR as legs of FPL 0, like any other
 
 What the unit dropped of the procedure you fly yourself: the climb from the runway and the headings of a SID, the vectors of a STAR, the holding patterns and procedure turns, and the altitude and speed restrictions. On a SID that starts with a heading, fly the heading, and fly direct to the first waypoint when you are cleared to it ([Direct-to](/kln90b/operation/direct-to/)). Where the SID has you intercept a published course to the first waypoint, [OBS mode](/kln90b/operation/modes-of-operation/#obs-mode) does it: with the first waypoint as the active waypoint, set the published course as the selected course.
 
-When the procedure goes in between the from waypoint and the active waypoint, as a SID loaded on the ground with the route already in FPL 0 does, the unit makes the leg of FPL 0 closest to the aircraft the active leg. A procedure loaded farther ahead, such as a STAR loaded en route, leaves the active leg as it is ([Editing the active flight plan](/kln90b/operation/flight-plans/#editing-the-active-flight-plan)).
+Loading a procedure in leg mode makes the leg of FPL 0 closest to the aircraft the active leg, as every edit of FPL 0 does ([Editing the active flight plan](/kln90b/operation/flight-plans/#editing-the-active-flight-plan)). A SID loaded on the ground with the route already in FPL 0 can therefore change the active leg, while a STAR loaded en route leaves the leg you fly along active.
 
 The unit keeps the procedures in FPL 0 over a short power-off only; [What the unit keeps while it is off](/kln90b/unit/power-on/#what-the-unit-keeps-while-it-is-off) gives the time.
 

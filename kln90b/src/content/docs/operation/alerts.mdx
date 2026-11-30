@@ -62,10 +62,10 @@ To turn altitude alerting on and set the selected altitude:
 
 1. Press <kbd>ALT</kbd>. The ALT page appears on the left and NAV 4 on the right, each with its cursor on.
 2. Turn the left outer knob until the cursor is on the alert, and turn the left inner knob to `ON`. The warn altitude appears below it.
-3. Enter the selected altitude on NAV 4 with the right knobs ([NAV 4: altitude and VNAV](/kln90b/pages/nav/#nav-4-altitude-and-vnav)). Each step on a digit takes effect at once and starts the alert over, so a step that brings the selected altitude within 1,000 ft of your altitude sounds the three tones, and the next such step sounds them again. {/* kln90b#520: describes the current behavior; the fix starts the alert over only once the entry is complete */}
+3. Enter the selected altitude on NAV 4 with the right knobs ([NAV 4: altitude and VNAV](/kln90b/pages/nav/#nav-4-altitude-and-vnav)). Each step on a digit takes effect at once and starts the alert over, so a step that brings the selected altitude within 1,000 ft of your altitude sounds the three tones, and the next such step sounds them again.
 4. Press <kbd>ALT</kbd> to close both pages.
 
-The selected altitude is 0 after every power-on, and the unit treats 0 like any other altitude, while the alert stays on or off as you left it. With the alert left on, a power-on near 0 ft, at a field below about 1,000 ft, sounds the three tones of an approach once, or the two of reaching 0 ft when the indicated altitude is 0, before you can enter anything. To avoid it, turn the alert off before you turn the unit off at such a field. {/* kln90b#518: describes the current behavior; the fix treats a selected altitude of 0 as none */}
+The selected altitude is 0 after every power-on, while the alert stays on or off as you left it. A selected altitude of 0 counts as none: the alert sounds nothing until you enter one.
 
 ### The aural alarm
 
@@ -87,7 +87,7 @@ Because of the rounding, the three tones come when you are within about 1,050 ft
 
 The four tones of the altitude deviation alert follow only after you have reached the selected altitude. If you climb to 4,800 ft with 5,000 ft selected and turn back, you hear the three tones and no more. After a deviation, the unit counts you as approaching again: you hear the two tones when you return to the selected altitude, and the three tones again once you have left the 1,000 ft around it and come back. Entering a new selected altitude starts over, and the old one gives no deviation tones.
 
-A switched-off alert does not follow your flight. When you turn the alert on while you are within 1,000 ft of the selected altitude, the three tones sound at once. The unit also keeps how far the alert had come while the alert was off: if you reached the selected altitude, turned the alert off, flew more than the warn altitude away and turned it on again, the four tones sound at once. {/* kln90b#519: describes the current behavior; the fix starts the alert fresh when you turn it on */}
+A switched-off alert does not follow your flight: turning it on starts the alert over, as a new selected altitude does. When you turn the alert on while you are within 1,000 ft of the selected altitude, the three tones sound at once.
 
 SET 9 holds the volume of the tones, from 00 to 99, 99 to start with.
 
@@ -145,7 +145,7 @@ The unit warns you of an area: the line ahead meets it, or it is within the marg
 ```
 AIRSPACE ALERT:
  SEATTLE CLASS B   CL B
- BELOW 7000FT
+ BELOW 10000FT
 ```
 
 <KlnScreen screen="alerts/airspace-alert" />
@@ -161,7 +161,7 @@ You are inside an area of special use airspace, laterally and, within the buffer
 ```
 INSIDE SPC USE AIRSPACE
  SEATTLE CLASS B   CL B
- BELOW 7000FT
+ BELOW 10000FT
 ```
 
 <KlnScreen screen="alerts/inside-spc-use-airspace" />

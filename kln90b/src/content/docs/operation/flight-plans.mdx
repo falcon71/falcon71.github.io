@@ -93,7 +93,7 @@ To take the waypoint of the right page into a flight plan:
 
 On the blank waypoint position at the end, the first <kbd>ENT</kbd> takes the waypoint directly.
 
-**Note:** After the approval the cursor stands on the waypoint that the new one went in front of, so a further <kbd>ENT</kbd> inserts the same waypoint again. Turn the cursor off, or move it on with the outer knob. When the right page is no waypoint page, <kbd>ENT</kbd> on a waypoint opens an empty row in front of it, and <kbd>CLR</kbd> closes the row again. {/* kln90b#504: describes the current behavior; the fix makes ENT do nothing when the right page is no waypoint page */}
+**Note:** After the approval the cursor stands on the waypoint that the new one went in front of, so a further <kbd>ENT</kbd> inserts the same waypoint again. Turn the cursor off, or move it on with the outer knob.
 
 ## Deleting a waypoint
 
@@ -131,7 +131,7 @@ FPL 0 asks first. When an addition would exceed the limits, the left page shows 
 
 <KlnScreen screen="flight-plans/make-room" />
 
-The question comes with the first turn of the left inner knob on a waypoint or on the blank waypoint position, with a typed key and with the <kbd>ENT</kbd> that takes the waypoint of the right page. The waypoint that goes is always the first one, waypoint 1; an airport takes the waypoints of its SID with it.
+The question comes with the first turn of the left inner knob on a waypoint or on the blank waypoint position, with a typed key, with the <kbd>ENT</kbd> that takes the waypoint of the right page, and on the REF page before it makes a reference waypoint for FPL 0. The waypoint that goes is always the first one, waypoint 1; an airport takes the waypoints of its SID with it.
 
 - **<kbd>ENT</kbd>** deletes the first waypoint, puts the cursor back in front of the waypoint you started at and, if the plan still has no room, asks again. When there is room, the new row opens.
 - **<kbd>CLR</kbd> or the left <kbd>CRSR</kbd>** cancels the addition and leaves the plan as it was. The knobs do nothing while the question is shown.
@@ -140,7 +140,7 @@ When the first waypoint is part of the active leg, the unit asks nothing: the ro
 
 ## The waypoint type identification page
 
-When you add a terminal waypoint that a SID or a STAR of its airport flies over, the unit asks how you use it. The question comes after you approve the waypoint page on any FPL page, for a waypoint that you enter or take from the right page. It does not come inside a SID or a STAR, nor for the waypoints that the REF and CTR pages and the EFB create.
+When you add a fix that a SID or a STAR of its airport flies over, the unit asks how you use it. The question comes after you approve the waypoint page on any FPL page, for a waypoint that you enter or take from the right page. It does not come inside a SID or a STAR, nor for the waypoints that the REF and CTR pages and the EFB create.
 
 The page shows the identifier, `TYPE WPT`, and the two answers `1 EN ROUTE?` and `2 SID/STAR?`. The cursor is on the first answer, and the waypoint page stays on the right side. The waypoint is not in the plan until you answer.
 
@@ -170,7 +170,7 @@ The unit does not start at the first waypoint. It makes the leg of the new FPL 0
 
 <KlnScreen screen="flight-plans/after-use" />
 
-If a [direct-to](/kln90b/operation/direct-to/) is active when you activate a plan, the direct-to stays active and goes on to its waypoint. FPL 0 then usually shows no active leg symbol and no arrow, even when the plan holds the waypoint. {/* kln90b#503: describes the current behavior; the fix finds the direct-to waypoint in the new FPL 0, shows the arrow at it and goes on along the plan after it */}
+If a [direct-to](/kln90b/operation/direct-to/) is active when you activate a plan in leg mode, the unit cancels it, whether or not the plan holds the waypoint. In [OBS mode](/kln90b/operation/modes-of-operation/#obs-mode) the active waypoint and the selected course stay; when the new FPL 0 holds the waypoint, it shows the arrow at it.
 
 ### Activating a flight plan inverted
 
@@ -220,7 +220,7 @@ To delete a flight plan:
 
 3. Press <kbd>ENT</kbd>. The unit deletes every waypoint of the plan and turns the cursor off. An empty numbered flight plan shows `LOAD FPL 0?` again.
 
-Press <kbd>CLR</kbd> again to withdraw the question, which also turns the cursor off. Withdraw it with <kbd>CLR</kbd> and not with a knob: after a turn of the outer knob the cursor is on a waypoint, but `DELETE FPL?` stays on the top line, although <kbd>ENT</kbd> no longer deletes the plan. {/* kln90b#505: describes the current behavior; the fix withdraws the question when the cursor leaves it, so this advice can go */}
+Press <kbd>CLR</kbd> again to withdraw the question, which also turns the cursor off. Moving the cursor off the question with the outer knob withdraws it too.
 
 Deleting FPL 0 empties the active plan, and nothing is active afterward. A direct-to that is active stays.
 
@@ -234,16 +234,17 @@ In [OBS mode](/kln90b/operation/modes-of-operation/#obs-mode) you fly the select
 
 ## Editing the active flight plan
 
-You edit FPL 0 in flight the way you edit any plan ([Adding a waypoint](#adding-a-waypoint), [Deleting a waypoint](#deleting-a-waypoint)), with or without a GPS position. What the unit does with the active leg depends on where you edit:
+You edit FPL 0 in flight the way you edit any plan ([Adding a waypoint](#adding-a-waypoint), [Deleting a waypoint](#deleting-a-waypoint)), with or without a GPS position. In leg mode, with a leg of FPL 0 active, every insertion and every deletion makes the leg of FPL 0 that is closest to the aircraft the active leg. While you fly along the active leg, that is the active leg itself, so what changes depends on where you edit:
 
-- **In front of the from waypoint, or earlier:** the active leg stays.
-- **In front of the active waypoint,** between it and the from waypoint: the new waypoint becomes the active waypoint at once, and the leg runs from the old from waypoint, however far away the new waypoint is.
-- **After the active waypoint:** the active leg stays. When you insert a waypoint after it, or delete the one after it, the unit computes the turn at the active waypoint again for the new next leg.
-- **Deleting the active waypoint:** the unit activates the leg of the remaining plan that is closest to the aircraft, as for a deleted from waypoint. That is usually the leg from the old from waypoint to the next waypoint, but not always.
-- **Deleting the from waypoint:** the unit activates the leg of the remaining plan that is closest to the aircraft.
-- **Deleting the waypoint of a direct-to:** the direct-to goes on to the waypoint, which is no longer in the plan, and nothing follows it.
+- **In front of the from waypoint, or after the active waypoint:** the active leg stays, unless the edit makes a leg that is closer to the aircraft, such as a new leg that runs right where you are. When you insert a waypoint right after the active waypoint, or delete the one after it, the unit computes the turn at the active waypoint again for the new next leg.
+- **In front of the active waypoint,** between it and the from waypoint: the active leg becomes two legs, and the one closer to the aircraft becomes active. That is either the leg to the new waypoint, which becomes the active waypoint however far away it is, or the leg from the new waypoint to the old active waypoint.
+- **Deleting the active waypoint or the from waypoint:** the unit activates the leg of the remaining plan that is closest to the aircraft. For a deleted active waypoint, that is usually the leg from the old from waypoint to the next waypoint, but not always.
 
-Activating a plan or loading a route from the EFB replaces FPL 0 as a whole, and the unit activates the leg closest to the aircraft.
+If you have strayed from the active leg so that another leg of FPL 0 is closer, any edit, wherever it is, makes that leg active.
+
+During a direct-to and in OBS mode, the active waypoint stays through every edit. When you delete it from the plan, the unit goes on to it, and nothing follows it.
+
+Activating a plan or loading a route from the EFB replaces FPL 0 as a whole; in leg mode the unit activates the leg closest to the aircraft ([Activating a flight plan](#activating-a-flight-plan)).
 
 ## Procedures in the flight plan
 
@@ -273,7 +274,7 @@ The reference waypoint is the point of the plan closest to the waypoint you ente
 
 <RefWaypoint caption="The leg KPDX to KSEA and the waypoint you enter, the VOR OLM. The reference waypoint OLMA lies at the foot of the line at right angles from OLM to the leg; the SUP page shows OLM as the reference with the radial and the distance of OLMA from it." />
 
-If the reference waypoint lies between the from waypoint and the active waypoint of FPL 0, it becomes the active waypoint, as for any insertion.
+If the reference waypoint lies between the from waypoint and the active waypoint of FPL 0, the leg closer to the aircraft becomes active, as for any insertion: before you pass the reference waypoint it becomes the active waypoint, after that the active waypoint stays and the leg runs from the reference waypoint.
 
 The unit names the reference waypoint with the first four characters of the identifier of the waypoint you entered and the first free letter from `A`, such as `OLMA`. It is a supplemental user waypoint, which the unit deletes at power-off and power-on when no flight plan uses it and it is not the active waypoint ([Waypoints the unit creates by itself](/kln90b/operation/user-waypoints/#waypoints-the-unit-creates-by-itself)). `USR DB FULL` shows when the user database has no room ([`USR DB FULL`](/kln90b/operation/user-waypoints/#usr-db-full)).
 
@@ -286,7 +287,7 @@ CTR 1 works on the plan of the FPL page on the left side and shows `DISPLAY DESI
 To insert center waypoints:
 
 1. Show the plan on the left side, and turn the right outer knob to CTR 1. It shows `PRESS ENT TO COMPUTE CTR WPTS`.
-2. Press <kbd>ENT</kbd>. After a few seconds the page shows how many new waypoints it found, such as `1 NEW WPT`. A route that crosses no boundary shows `0 NEW WPTS`.
+2. Press <kbd>ENT</kbd>. After a few seconds the page shows how many new waypoints it found, such as `1 NEW WPT`. When there is nothing to insert, because the route crosses no boundary or the plan already holds its center waypoints, the page shows `NO NEW CTR WPTS FOUND`.
 
    <KlnScreen screen="flight-plans/ctr-computed" />
 
@@ -297,8 +298,6 @@ To insert center waypoints:
 The unit names a center waypoint with the identifier of the nearest VOR and a free two-digit number, such as `BKE00`. Legs between two approach waypoints are left out.
 
 <CtrWaypoint caption="The route of the screens above, KPDX to KBKE. The dashed line is the boundary between the two Centers; the unit puts the center waypoint BKE00 where the route crosses it." />
-
-A second computation for a plan that already holds center waypoints does not list the inserted ones, and it can create a center waypoint close to an inserted one, with its two Centers swapped; delete the center waypoints from the plan before you compute again. {/* kln90b#508: describes the current behavior; the fix makes the unit recognize the center waypoints the plan already holds */}
 
 When the new waypoints do not fit, the page shows `NOT ENOUGH ROOM IN FPL` and creates nothing ([`NOT ENOUGH ROOM IN FPL`](/kln90b/pages/ctr/#not-enough-room-in-fpl)). `USR DB FULL` is possible here too.
 
@@ -312,7 +311,7 @@ Like the reference waypoints, center waypoints are supplemental user waypoints t
 The real unit has no EFB. In the simulator, the route you plan in the EFB can go straight into FPL 0.
 </Callout>
 
-You load a route from the EFB when you plan in the EFB and want the KLN 90B to fly it. Send the route with the send to avionics function of the EFB. The route replaces FPL 0 at once, and the numbered flight plans stay as they are. The left page shows FPL 0 with the cursor off, and the unit activates the leg closest to the aircraft. The right page and an active direct-to are not touched.
+You load a route from the EFB when you plan in the EFB and want the KLN 90B to fly it. Send the route with the send to avionics function of the EFB. The route replaces FPL 0 at once, and the numbered flight plans stay as they are. The left page shows FPL 0 with the cursor off, and the unit treats the route as a plan you activate: in leg mode it cancels a direct-to and activates the leg closest to the aircraft ([Activating a flight plan](#activating-a-flight-plan)). The right page is not touched.
 
 The unit takes the route in any state, even while it is off or while the self test waits for approval; a route with procedures that arrives while it is off loses them at the next power-on ([What the unit keeps while it is off](/kln90b/unit/power-on/#what-the-unit-keeps-while-it-is-off)). An aircraft that hot-swaps the unit ignores the route while the KLN 90B is not the unit in use.
 
@@ -322,9 +321,9 @@ The route enters FPL 0 in this order: the departure airport, the SID, the en rou
 
 - airports, VORs, NDBs and intersections from the database, and user waypoints that the unit holds;
 - an airway, as the fixes between the fix before it and the exit fix, in either direction; where the airway or the fix cannot be found, the unit flies direct to the exit fix;
-- a SID, a STAR or an approach exactly where APT 7 or APT 8 would let you load it as the route names it: a transition or runway that the route names, a STAR with its transition, an approach that starts at the named <Term t="IAF" />, and the [DME arc waypoints](/kln90b/operation/dme-arcs/#the-dme-arc-waypoint) that APT 7 or APT 8 creates. An approach in the route loads even in a unit that is not installed for approaches. There, selecting `CHANGE APR?` on the approach header brings up an error, and `DELETE APR?` removes the approach. {/* kln90b#479: describes the current behavior; the fix keeps the approach out of FPL 0 in a unit without approaches */}
+- a SID, a STAR or an approach exactly where APT 7 or APT 8 would let you load it as the route names it: a transition or runway that the route names, a STAR with its transition, an approach that starts at the named <Term t="IAF" />, and the [DME arc waypoints](/kln90b/operation/dme-arcs/#the-dme-arc-waypoint) that APT 7 or APT 8 creates.
 
-**What the unit drops:** a waypoint that the database lacks, which includes a departure or destination airport; a procedure it cannot take as a whole (a SID with several runways when the route names none, an ILS approach, a STAR with an <Term t="RF leg" />, a missing transition, an approach with no initial approach fix); and everything after the first leg that exceeds the limits. For each dropped waypoint the MSG page shows `WAYPOINT xxxxx DELETED`, one message per identifier ([the list entry](/kln90b/lists/messages/#waypoint-xxxxx-deleted)). When there are many, one `OTHER WAYPOINTS DELETED` stands for the rest. A procedure that the airport does not have is dropped without a message. A waypoint type identification page is not asked: a fly-over waypoint arrives as an ordinary en route waypoint.
+**What the unit drops:** a waypoint that the database lacks, which includes a departure or destination airport; a procedure it cannot take as a whole (a SID with several runways when the route names none, an ILS approach, a STAR with an <Term t="RF leg" />, a missing transition, an approach with no initial approach fix, any approach in a unit that is not installed for approaches); and everything after the first leg that exceeds the limits. For each dropped waypoint the MSG page shows `WAYPOINT xxxxx DELETED`, one message per identifier ([the list entry](/kln90b/lists/messages/#waypoint-xxxxx-deleted)). When there are many, one `OTHER WAYPOINTS DELETED` stands for the rest. A procedure that the airport does not have is dropped without a message. A waypoint type identification page is not asked: a fly-over waypoint arrives as an ordinary en route waypoint.
 
 **The limits** are those of FPL 0, and the destination airport counts among the waypoints you enter. A procedure is taken whole or not at all. The unit cuts the route at the first leg or procedure that does not fit and drops everything after it, even a procedure that would fit alone. A route one waypoint over the limit loses its last en route fix, not its destination.
 

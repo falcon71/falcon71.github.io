@@ -48,8 +48,6 @@ To plan a trip from the present position:
 
 Enter the fuel flow and the reserve fuel in the same unit, whichever you like; the fuel required, `F REQ`, comes out in that unit. They are the same entries on TRI 1, TRI 3 and TRI 5.
 
-TRI 1 computes its figures when you approve the waypoint or select the page, and does not follow the aircraft. Select the page again for the figures of the moment ([The TRI pages](/kln90b/pages/tri/#the-tri-pages-planning-a-trip)). {/* kln90b#528: describes the current behavior; the fix updates the figures while the page is shown */}
-
 To see the time and the fuel at a speed other than the computed one, such as your climb speed, move the cursor to `GS`, the groundspeed, and enter that speed.
 
 ### Planning between two waypoints
@@ -142,9 +140,9 @@ The flight timer counts the time of your flight. D/T 4 shows the time at which i
 
 <KlnScreen screen="pages/dt/dt-4" />
 
-With `GS > 30kt`, the choice of a new unit, the timer counts while the groundspeed is 30 kt or more. {/* kln90b#522: describes the current behavior; the fix makes the timer start above 30 kt as SET 4 says */} Below that speed it stops and keeps its count, and it goes on from there when you speed up again, so a stop on the way does not reset it. `DEP` is the time at which the groundspeed first reached that speed.
+With `GS > 30kt`, the choice of a new unit, the timer counts while the groundspeed is above 30 kt. At that speed or below it stops and keeps its count, and it goes on from there when you speed up again, so a stop on the way does not reset it. `DEP` is the time at which the groundspeed first rose above that speed.
 
-With `POWER IS ON`, the timer counts for as long as the unit is on, and `DEP` is the time of its first second. Where you choose `POWER IS ON` while the unit is on, the timer goes on from its count and counts every second from then on; the time below that speed before your choice stays uncounted, and `DEP` keeps the departure time it had.
+With `POWER IS ON`, the timer counts for as long as the unit is on, and `DEP` is the time of its first second. Where you choose `POWER IS ON` while the unit is on, the timer goes on from its count and counts every second from then on; the time at that speed or below before your choice stays uncounted, and `DEP` keeps the departure time it had.
 
 To choose when the flight timer counts:
 

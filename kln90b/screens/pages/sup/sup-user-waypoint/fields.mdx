@@ -3,15 +3,15 @@
 </Field>
 
 <Field id="ref" title="Reference waypoint">
-	The waypoint that `RAD` and `DIS` are measured from. For a waypoint that was not made from a reference, the unit fills it in with the VOR nearest to the waypoint after a search, and the field shows underscores until it has found one ([The reference waypoint](/kln90b/pages/int/#the-reference-waypoint)). You can enter any waypoint instead: the unit shows it on its waypoint page for approval, and the page then shows radial and distance from it. A new reference moves nothing. <kbd>CLR</kbd> on `REF` empties the reference, which then shows underscores, but leaves `RAD` and `DIS` as they were, and a radial or a distance you enter afterwards then moves nothing. {/* kln90b#490: describes the current behavior; the fix keeps RAD and DIS in step with the position */}
+	The waypoint that `RAD` and `DIS` are measured from. The unit fills it in with the VOR nearest to the waypoint after a search, and the field shows underscores until it has found one ([The reference waypoint](/kln90b/pages/int/#the-reference-waypoint)). You can enter any waypoint instead: the unit shows it on its waypoint page for approval, and the page then shows radial and distance from it. A new reference moves nothing. A reference you entered is replaced by the nearest VOR when you change the latitude or the longitude: `REF`, `RAD` and `DIS` then show underscores for a few seconds. When you approve a waypoint that the REF page has just made, the field shows the waypoint you entered on the REF page instead.
 </Field>
 
 <Field id="rad" title="Radial from the reference waypoint">
-	The magnetic course from the reference waypoint to the user waypoint, in degrees and tenths, magnetic with the variation of the reference. A new radial moves the user waypoint along the new radial at the same distance from the reference waypoint. As long as there is no reference waypoint, a radial you enter is shown but moves nothing. After you change the latitude or the longitude, the radial and the distance keep their old values until the page is shown again; a reference waypoint, a center waypoint or a DME arc waypoint that the unit made keeps the radial and the distance it was made with even then. {/* kln90b#490: describes the current behavior; the fix keeps RAD and DIS in step with the position */}
+	The magnetic course from the reference waypoint to the user waypoint, in degrees and tenths, magnetic with the variation of the reference. A new radial moves the user waypoint along the new radial at the same distance from the reference waypoint. As long as there is no reference waypoint, a radial you enter is shown but moves nothing.
 </Field>
 
 <Field id="dis" title="Distance from the reference waypoint">
-	The distance from the reference waypoint to the user waypoint in NM, to a tenth. A new distance moves the user waypoint along the same radial. As long as there is no reference waypoint, a distance you enter is shown but moves nothing. After you change the latitude or the longitude, the radial and the distance keep their old values until the page is shown again; a reference waypoint, a center waypoint or a DME arc waypoint that the unit made keeps the radial and the distance it was made with even then. {/* kln90b#490: describes the current behavior; the fix keeps RAD and DIS in step with the position */}
+	The distance from the reference waypoint to the user waypoint in NM, to a tenth. A new distance moves the user waypoint along the same radial. As long as there is no reference waypoint, a distance you enter is shown but moves nothing.
 </Field>
 
 <Field id="lat" title="Latitude of the user waypoint">

@@ -1,5 +1,5 @@
 <Field id="fob" title="Fuel on board, with the cursor on">
-	The fuel on board, a whole number from 0 to 99999, with the cursor on it. The colon after `FOB` says that the aircraft does not send the fuel, so you enter it: each step of the left inner knob changes it by 1, and the change takes effect at once, so you need no <kbd>ENT</kbd>. The unit does not burn the entry down in flight, and it forgets the entry when it is turned off: after the next power-on the fuel on board is 0. {/* kln90b#530: describes the current behavior; the fix makes the entry count down with the fuel flow and survive a power cycle */}
+	The fuel on board, a whole number from 0 to 99999, with the cursor on it. The colon after `FOB` says that the aircraft does not send the fuel, so you enter it: each step of the left inner knob changes it by 1, and the change takes effect at once, so you need no <kbd>ENT</kbd>. Where the aircraft sends the fuel used, the unit counts the entry down by it; the unit keeps the entry while it is off.
 </Field>
 
 <Field id="res" title="Fuel reserve">

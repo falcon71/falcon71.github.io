@@ -1,6 +1,6 @@
 ---
 title: OTH pages
-description: What the OTH pages show (the Center at your position, user waypoints, airport remarks, fuel and air data), how to enter the fuel on board and the fuel reserve, what SET FUEL ON BOARD asks, which pages your unit has and how the air data pages are named.
+description: What the OTH pages show (the nearest flight service stations, the Center at your position, user waypoints, airport remarks, fuel and air data), how to enter the fuel on board and the fuel reserve, what SET FUEL ON BOARD asks, which pages your unit has and how the air data pages are named.
 sidebar:
   order: 9
 ---
@@ -26,7 +26,7 @@ The OTH pages exist on the left side only. You reach them with the left outer kn
 
 ## OTH 1: flight service stations
 
-OTH 1 is the page for the nearest flight service station. The simulator has no flight service stations, so the page shows `NO NEAREST` and `FSS` on the line below.
+OTH 1 gives the two nearest points of contact with a flight service station, one per page, so that you know whom to call for weather and flight plan services. Each page names the station and its service type (`FSS`, `RDO` or `INF`) on the first two lines and lists one to four frequencies below. The simulator has no flight service station facilities of its own, so the unit takes the stations and their frequencies from the airports of [the nearest airport list](/kln90b/operation/nearest/#the-nearest-lists), the ones that APT 4 lists as `RDO` or `AFIS`: the page follows your position and the nearest airport criteria of SET 3. With two contacts the page identification shows `OTH+1` ([Pages with a plus sign](/kln90b/unit/controls-and-display/#pages-with-a-plus-sign)). Where no airport of the list has a contact, the page shows `NO NEAREST` and `FSS` on the line below.
 
 <KlnScreen screen="pages/oth/oth-1" />
 
@@ -107,10 +107,8 @@ To enter the fuel on board:
 [Fields the knob changes directly](/kln90b/unit/controls-and-display/#fields-the-knob-changes-directly) explains such fields.
 
 <Callout kind="info">
-The unit does not burn the fuel you entered down. It shows the value until you change it, and the landing fuel on board, the extra fuel, the endurance and the range are worked out from it, so enter it again when the figure drifts from your gauges. The unit forgets the entry when it is turned off, and after the next power-on the fuel on board is 0.
+The landing fuel on board, the extra fuel, the endurance and the range are worked out from the figure you entered. The unit counts it down by the fuel used that the aircraft sends and keeps it while it is off, but it cannot know about refueling, so enter it again after you refuel. Where the aircraft sends no fuel used, the figure stays as you entered it until you change it.
 </Callout>
-
-{/* kln90b#530: describes the current behavior; the fix makes the entry count down with the fuel flow and survive a power cycle */}
 
 ### `SET FUEL ON BOARD`
 

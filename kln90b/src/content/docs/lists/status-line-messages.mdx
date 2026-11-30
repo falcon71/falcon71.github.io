@@ -37,7 +37,7 @@ You changed the magnetic variation of a user VOR that is the active waypoint. Th
 
 ## `INVALID ADD`
 
-You tried to insert or add a waypoint on a waypoint of an approach in FPL 0, with the left inner knob, <kbd>ENT</kbd> or a typed character. The waypoints of an approach cannot be changed, and nothing is inserted. See [`INVALID ADD` and `INVALID DEL`](/kln90b/operation/approaches/#invalid-add-and-invalid-del).
+You tried to insert or add a waypoint on a waypoint of an approach in FPL 0, or on the waypoint at the end of the DME arc of a SID or a STAR, with the left inner knob, <kbd>ENT</kbd> or a typed character. The waypoints of an approach cannot be changed, nothing comes between a DME arc waypoint and the end of its arc, and nothing is inserted. See [`INVALID ADD` and `INVALID DEL`](/kln90b/operation/approaches/#invalid-add-and-invalid-del) and [The DME arc waypoint as a waypoint](/kln90b/operation/dme-arcs/#the-dme-arc-waypoint-as-a-waypoint).
 
 ## `INVALID DEL`
 
@@ -73,7 +73,7 @@ You selected the INT page, and the complete list of intersections is empty. It a
 
 ## `NO INTRCEPT`
 
-You selected `MOVE ?` on the DME arc waypoint of an approach, and the unit found no point to move it to: your actual track does not meet the arc between its first and last radial, or the groundspeed is too low for a track. The waypoint stays where it was. Turn to a heading that crosses the arc and select `MOVE ?` again. See [`NO INTRCEPT`](/kln90b/operation/dme-arcs/#no-intrcept).
+You selected `MOVE ?` on the DME arc waypoint of an approach, a SID or a STAR, and the unit found no point to move it to: your actual track does not meet the arc between its first and last radial, or the groundspeed is too low for a track. The waypoint stays where it was. Turn to a heading that crosses the arc and select `MOVE ?` again. See [`NO INTRCEPT`](/kln90b/operation/dme-arcs/#no-intrcept).
 
 ## `NO NDB WPTS`
 

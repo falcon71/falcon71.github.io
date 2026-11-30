@@ -3,7 +3,7 @@
 </Field>
 
 <Field id="wpt" title="Waypoint">
-	The waypoint whose sunrise and sunset the page gives. The first time CAL 7 is shown after power-on, it holds the destination waypoint of the active flight plan (where FPL 0 holds an approach, its missed approach point while that lies ahead), or the waypoint of a direct-to outside the flight plan, and it is blank where there is neither. You enter another waypoint with its identifier and <kbd>ENT</kbd>, as in any field of a left page; an identifier that is in no database raises [`NO SUCH WPT`](/kln90b/lists/status-line-messages/#no-such-wpt). A waypoint that you enter stays until the unit is turned off; a blank field takes the destination again the next time the page is shown.
+	The waypoint whose sunrise and sunset the page gives. Each time you turn to CAL 7, it holds the destination waypoint of the active flight plan (where FPL 0 holds an approach, its missed approach point while that lies ahead), or the waypoint of a direct-to outside the flight plan, until you enter one of your own; it is blank where there is neither. You enter another waypoint with its identifier and <kbd>ENT</kbd>, as in any field of a left page; an identifier that is in no database raises [`NO SUCH WPT`](/kln90b/lists/status-line-messages/#no-such-wpt). A waypoint that you enter stays until the unit is turned off, whatever the destination does; if you clear the field, it stays blank until you enter another.
 </Field>
 
 <Field id="date" title="Date">
@@ -15,11 +15,11 @@
 </Field>
 
 <Field id="rise" title="Time of sunrise">
-	`RISE` is the time of sunrise at the waypoint on the date, in the time zone shown, to the minute. It shows dashes (`--:--`) where the page has no waypoint and where the sun does not rise on that date.
+	`RISE` is the time of sunrise at the waypoint on the date, in the time zone shown, to the minute. It shows `NEVER` where the page has no waypoint and where the sun does not rise on that date.
 </Field>
 
 <Field id="set" title="Time of sunset">
-	`SET` is the time of sunset at the waypoint on the date, in the time zone shown, to the minute. It shows dashes (`--:--`) where the page has no waypoint and where the sun does not set on that date.
+	`SET` is the time of sunset at the waypoint on the date, in the time zone shown, to the minute. It shows `NEVER` where the page has no waypoint and where the sun does not set on that date.
 </Field>
 
 <Field id="crsr" title="CRSR annunciation">

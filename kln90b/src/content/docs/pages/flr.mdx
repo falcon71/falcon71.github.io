@@ -68,16 +68,13 @@ With the cursor on the hours, the first turn of the left inner knob in either di
 
 ### Servicing the unit
 
-Pressing <kbd>ENT</kbd> on `SERVICE?` does not service the unit yet. The field reads `CONFIRM?` and the cursor stays on it. <kbd>CLR</kbd> withdraws the question.
+Pressing <kbd>ENT</kbd> on `SERVICE?` does not service the unit yet. The field reads `CONFIRM?` and the cursor stays on it. <kbd>CLR</kbd> withdraws the question, and so does moving the cursor to the hours or turning it off.
 
 <KlnScreen screen="pages/flr/flr-1-confirm" />
 
 <kbd>ENT</kbd> on `CONFIRM?` services the unit; [Service](/kln90b/operation/failures/#service) lists everything it does and what it leaves alone. The field reads `SERVICE?` again and the cursor goes off, so that the status line shows `FLR 1` again. For a few seconds `SERVICED` stands in the middle of the status line.
 
 <KlnScreen screen="pages/flr/flr-1-serviced" rows="7" />
-
-{/* kln90b#483: describes the current behavior; the fix withdraws the question when the cursor leaves the field or goes off */}
-The question does not go away when the cursor leaves the field. If you turn the cursor off or move it away after the first <kbd>ENT</kbd>, `CONFIRM?` stays in the field, and when you come back to it, one <kbd>ENT</kbd> services the unit. A `CONFIRM?` that the cursor is not on does not flash. The question goes only when you press <kbd>CLR</kbd> on the field, turn to another FLR page or close the FLR pages.
 
 ## FLR 2: the active failures
 

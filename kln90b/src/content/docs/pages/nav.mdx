@@ -103,7 +103,7 @@ Without an active waypoint there is no leg, so `DTK`, `FLY` and `ESA` show dashe
 
 ### NAV 3 without a position
 
-Without a position, `DTK`, `TK`, `FLY` and `MSA` show dashes, while `ESA` still shows a value for the route, worked out from the last position that the unit knew. {/* kln90b#502: describes the current behavior; the fix makes ESA show dashes without a position */}
+Without a position, `DTK`, `TK`, `FLY`, `MSA` and `ESA` show dashes.
 
 <KlnScreen screen="pages/nav/nav-3-no-gps" />
 
@@ -113,7 +113,7 @@ Without a position, `DTK`, `TK`, `FLY` and `MSA` show dashes, while `ESA` still 
 
 **The sectors.** The unit holds one minimum safe altitude for every sector of one degree of latitude by one degree of longitude. Each value includes a clearance above the terrain of the sector, about 1,000 ft over low terrain and about 2,000 ft over high terrain; obstacles such as towers are not included. The data covers the world from 56°S to 75°N. `MSA` changes as you cross into the next sector and shows dashes without a position and outside the data.
 
-**The route.** `ESA` is the highest minimum safe altitude of every sector that your planned path crosses. In leg mode with an active leg of FPL 0, that path is the way from your position to the active waypoint and every leg of FPL 0 after it, up to the destination, or up to the missed approach point where FPL 0 holds an approach. In OBS mode, and on a direct-to to a waypoint that FPL 0 does not hold, it is only the way to the active waypoint. The unit treats every leg as a straight line between its waypoints, DME arcs included. The sector you are in always counts, so `ESA` is never lower than `MSA`. It shows dashes without an active waypoint, and when a sector of the path lies outside the data.
+**The route.** `ESA` is the highest minimum safe altitude of every sector that your planned path crosses. In leg mode with an active leg of FPL 0, that path is the way from your position to the active waypoint and every leg of FPL 0 after it, up to the destination, or up to the missed approach point where FPL 0 holds an approach. In OBS mode, and on a direct-to to a waypoint that FPL 0 does not hold, it is only the way to the active waypoint. The unit treats every leg as a straight line between its waypoints, DME arcs included. The sector you are in always counts, so `ESA` is never lower than `MSA`. It shows dashes without a position or an active waypoint, and when a sector of the path lies outside the data.
 
 In the example the aircraft is 10 NM out of Seattle-Tacoma toward Yakima. `MSA` is the value of its own sector, and `ESA` is higher because the route crosses the Cascades.
 
@@ -217,7 +217,7 @@ The message prompt <Term t="MSG">`MSG`</Term> stands over the map above the rang
 The legs of FPL 0, the course line of OBS mode, the direct-to arrow and the aircraft follow the rules of [What NAV 5 draws](#what-nav-5-draws), and the map orientations work as on NAV 5 ([The map orientation](#the-map-orientation)). Three things differ:
 
 - Every waypoint of FPL 0 on the map carries a small square and its identifier, not a number, also while the map is decluttered.
-- An active waypoint that FPL 0 does not hold, after a direct-to or in OBS mode, carries a star without an identifier; the left side of Super NAV 5 names the waypoint. {/* kln90b#499: describes the current behavior; the fix makes the map write the identifier next to the star */}
+- An active waypoint that FPL 0 does not hold, after a direct-to or in OBS mode, carries a star and its identifier.
 - The VOR, NDB and APT selections of the pop-up menu add the nearest VORs, NDBs and airports ([The VOR, NDB and APT selections](#the-vor-ndb-and-apt-selections)).
 
 The map is blank without a position, and in actual track up while the unit shows no actual track ([The map is blank in actual track up](#the-map-is-blank-in-actual-track-up)); the left side stays.
@@ -236,7 +236,7 @@ The three fields offer these choices, and the unit starts with `ETE`, `DTK` and 
 
 While the active leg is a DME arc, field 2 shows `DTK` whatever you chose. While the aircraft is on an arc, or an arc lies ahead on the route, field 3 shows `ARC` and the radial of the aircraft from the reference VOR of the arc, whatever you chose ([NAV 2 and Super NAV 5 on an arc](/kln90b/operation/dme-arcs/#nav-2-and-super-nav-5-on-an-arc)).
 
-In OBS mode field 2 shows `OBS` and the selected course in place of `DTK`, and the mode shows `ENR` or `ARM` with the course. With a colon after `OBS` you set the course on the unit: the cursor has one more stop in the row of field 2, between field 3 and field 2, and each step of the inner knob changes the course by 1° ([The selected course](/kln90b/operation/modes-of-operation/#the-selected-course)). If field 2 shows `BRG` or `RAD` then, the course is not on the screen, yet the cursor still stops once between field 3 and field 2, and the inner knob changes the selected course there; you see it only in the mode, which shows the new course. {/* kln90b#500: describes the current behavior; the fix makes the cursor skip the hidden course */}
+In OBS mode field 2 shows `OBS` and the selected course in place of `DTK`, and the mode shows `ENR` or `ARM` with the course. With a colon after `OBS` you set the course on the unit: the cursor has one more stop in the row of field 2, between field 3 and field 2, and each step of the inner knob changes the course by 1° ([The selected course](/kln90b/operation/modes-of-operation/#the-selected-course)). While field 2 shows `BRG` or `RAD`, the course is not on the screen and the cursor has no stop for it.
 
 In the example the selected course is about 45° off the line between the two waypoints of FPL 0: the course line runs through the active waypoint along the selected course, independent of the route.
 

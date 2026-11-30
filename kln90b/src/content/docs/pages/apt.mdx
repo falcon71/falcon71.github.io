@@ -79,19 +79,13 @@ APT 3 shows the runways of the airport, first as a diagram and then as a list of
 
 <KlnScreen screen="pages/apt/apt-3-diagram-kpdx" />
 
-The diagram is the first APT 3 page of an airport that has runways, and the status line therefore reads `APT+3`. It shows no identifier and no top line, so the page has no field: the right <kbd>CRSR</kbd> does nothing, and you cannot change the identifier there. Scanning works. At an airport whose runway data lists a helipad, the diagram can stay blank, while the list pages work.
-
-{/* kln90b#476: describes the current behavior (whether the simulator's own data has such runway entries is unverified); the fix makes the unit draw the diagram without them */}
+The diagram is the first APT 3 page of an airport that has runways, and the status line therefore reads `APT+3`. It shows no identifier and no top line, so the page has no field: the right <kbd>CRSR</kbd> does nothing, and you cannot change the identifier there. Scanning works.
 
 The runway list follows: the unit lists at most the five longest runways, longest first, two runways per page.
 
 <KlnScreen screen="pages/apt/apt-3-list-ksea" />
 
-An airport without a runway entry has no diagram, and its one page reads `RUNWAY DATA NOT AVAILABLE`. If you enter an identifier that no airport has while a list page is shown, and then correct it to an airport that has a diagram, the unit shows that diagram and turns the cursor off, so that the next click of the right inner knob selects another page instead of changing a character.
-
-{/* kln90b#475: describes the current behavior; the fix makes the unit stay on the list page with the cursor on */}
-
-A user-defined airport has one page, which holds its single runway: the length and the surface, which you enter. The runway you enter decides whether the airport can be in the nearest list ([Setting the nearest airport criteria](/kln90b/operation/nearest/#setting-the-nearest-airport-criteria)).
+An airport without a runway entry has no diagram, and its one page reads `RUNWAY DATA NOT AVAILABLE`. A user-defined airport has one page, which holds its single runway: the length and the surface, which you enter. The runway you enter decides whether the airport can be in the nearest list ([Setting the nearest airport criteria](/kln90b/operation/nearest/#setting-the-nearest-airport-criteria)).
 
 <KlnScreen screen="pages/apt/apt-3-user-airport" />
 
@@ -115,18 +109,15 @@ Each line holds a frequency type and a frequency in MHz with two decimals; the u
 | `APR` | Approach control |
 | `DEP` | Departure control |
 | `CTR` | A center, where it provides approach and departure control |
-| `AFIS` | A flight service station of the airport (aerodrome flight information service) |
+| `AFIS` | Aerodrome flight information service |
+| `RDO` | A radio service, such as a flight service station |
 | `AWOS` | Automated weather observing system |
 | `ASOS` | Automated surface observing system |
 | `PTAX` | Pre-taxi clearance |
 
 A frequency of another type is listed without a frequency type. A frequency of no type is not listed.
 
-The page shows five frequencies. An airport with more than five has more pages, and the status line reads `APT+4`; the inner knob steps through them. If you change the airport while a later page is shown and the new airport has fewer pages, the page shows the new identifier with blank lines until you turn the right inner knob one click counterclockwise.
-
-{/* kln90b#474: describes the current behavior; the fix makes the unit show the first frequency page of the new airport */}
-
-An airport without a usable frequency, and every user-defined airport, shows `COMM FREQ DATA NOT AVAILABLE`.
+The page shows five frequencies. An airport with more than five has more pages, and the status line reads `APT+4`; the inner knob steps through them. An airport without a usable frequency, and every user-defined airport, shows `COMM FREQ DATA NOT AVAILABLE`.
 
 <KlnScreen screen="pages/apt/apt-4-no-data" />
 

@@ -17,12 +17,11 @@ The SET pages are left pages, and the unit keeps their options while it is off. 
 
 ## SET 1: initial position
 
-{/* kln90b#521: describes the current behavior; the fix makes SET 1 follow the aircraft while the cursor is off */}
-SET 1 shows the position, the groundspeed and the heading as they were when you selected the page, and lets you replace the position. You use it when the unit is not NAV ready and its position is wrong, so that the search for satellites starts from the right place.
+SET 1 shows the position the unit believes, kept up to date until you enter something, and lets you replace it. You use it when the unit is not NAV ready and its position is wrong, so that the search for satellites starts from the right place.
 
 <KlnScreen screen="pages/set/set-1" />
 
-With the cursor on, you give the unit a position in one of two ways: you enter the identifier of a waypoint close to the aircraft in `WPT:`, which works as in any field of a left page ([In a field of a left page](/kln90b/operation/waypoints/#in-a-field-of-a-left-page)), or you enter the latitude and the longitude. You can enter the groundspeed and the heading too, but they have no effect on the search for satellites. `CONFIRM?` gives the unit what you entered.
+With the cursor on, you give the unit a position in one of two ways: you enter the identifier of a waypoint close to the aircraft in `WPT:`, which works as in any field of a left page ([In a field of a left page](/kln90b/operation/waypoints/#in-a-field-of-a-left-page)), or you enter the latitude and the longitude. You can enter the groundspeed and the heading too, but they have no effect on the search for satellites. `CONFIRM?` gives the unit what you entered. Leaving the page drops an entry that you have not confirmed.
 
 <KlnScreen screen="pages/set/set-1-latitude-entry" />
 
@@ -62,8 +61,7 @@ With the cursor on, the left inner knob changes the minimum length by one step:
 
 ## SET 4: flight timer
 
-{/* kln90b#522: the timer runs at 30 kt or more now; the fix makes it run only above 30 kt */}
-SET 4 sets when the [flight timer](/kln90b/operation/trip-planning/#the-flight-timer) runs: with `GS > 30kt`, while the groundspeed is at or above that speed, or for as long as the unit is on (`POWER IS ON`). The change takes effect at once, also while the timer runs.
+SET 4 sets when the [flight timer](/kln90b/operation/trip-planning/#the-flight-timer) runs: with `GS > 30kt`, while the groundspeed is above that speed, or for as long as the unit is on (`POWER IS ON`). The change takes effect at once, also while the timer runs.
 
 <KlnScreen screen="pages/set/set-4" />
 

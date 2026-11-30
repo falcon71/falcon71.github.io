@@ -26,7 +26,7 @@ To fly direct to a waypoint that you enter:
 3. Press <kbd>ENT</kbd>. The unit shows the waypoint page of the identifier on the right so that you can check that it is the right place, and the enter prompt <Term t="ENT">`ENT`</Term> flashes in the status line. If it is not the right place, turn the left inner knob to enter the identifier again.
 4. Press <kbd>ENT</kbd> again to approve the waypoint page. The direct-to is active: the Direct To page closes, the left page comes back with its cursor off, and the right side shows NAV 1.
 
-When more than one waypoint has the identifier, the first <kbd>ENT</kbd> shows the Duplicate Waypoint page, and the waypoint page follows your choice. [Entering an identifier](/kln90b/operation/waypoints/#entering-an-identifier) explains the entry and [Approving the waypoint page](/kln90b/operation/waypoints/#approving-the-waypoint-page) what the second <kbd>ENT</kbd> does. An identifier that no waypoint has brings up the offer to create one; see [Creating a waypoint from the Direct To page or a flight plan](/kln90b/operation/user-waypoints/#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan). The page finds an identifier among all waypoint types, localizers and VOTs included, which the VOR page never takes. {/* kln90b#489: describes the current behavior; the fix makes the Direct To page skip localizers and VOTs as the VOR page does */}
+When more than one waypoint has the identifier, the first <kbd>ENT</kbd> shows the Duplicate Waypoint page, and the waypoint page follows your choice. [Entering an identifier](/kln90b/operation/waypoints/#entering-an-identifier) explains the entry and [Approving the waypoint page](/kln90b/operation/waypoints/#approving-the-waypoint-page) what the second <kbd>ENT</kbd> does. An identifier that no waypoint has brings up the offer to create one; see [Creating a waypoint from the Direct To page or a flight plan](/kln90b/operation/user-waypoints/#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan).
 
 <Callout kind="info">
 The Direct To page often opens with a waypoint already in it, and then one <kbd>ENT</kbd> is enough. That waypoint is not always the active one: with the page of another waypoint on the right, the page offers that one. Look at the right side before you press <kbd>ENT</kbd>. [The default waypoint](#the-default-waypoint) lists the rules.
@@ -62,8 +62,6 @@ To fly direct to the default waypoint:
 2. Check the right side. If it is not the waypoint you want, enter another identifier with the left inner knob, or leave the page ([Leaving the Direct To page](#leaving-the-direct-to-page)).
 3. Press <kbd>ENT</kbd>. The direct-to is active: the Direct To page closes, and the left page comes back with its cursor off.
 
-A waypoint page that shows a user waypoint you have deleted on OTH 3 still offers it, and the unit makes the direct-to to it. {/* kln90b#487: describes the current behavior; the fix moves the waypoint page on to another waypoint after the deletion */}
-
 ## Leaving the Direct To page
 
 You close the Direct To page without a direct-to by turning its cursor off and then turning a left knob.
@@ -73,7 +71,7 @@ To close the Direct To page without a direct-to:
 1. Press the left <kbd>CRSR</kbd>. The unit drops the waypoint that waits for approval, and the right side shows its own page again. The status line shows `DIR` where it showed `CRSR`.
 2. Turn a left knob. The page closes, and the same step acts on the page beneath, so that the left outer knob also moves that page on to the next page type.
 
-<kbd>ENT</kbd> on a blank identifier closes the page too, but it cancels the direct-to that is active ([Canceling a direct-to](#canceling-a-direct-to)). <DirectToKey /> pressed again while the page is shown does nothing in leg mode; in OBS mode it switches between the `DIRECT TO` and the `ACTIVATE` annunciation ([Flying a direct-to in OBS mode](#flying-a-direct-to-in-obs-mode)). [Pages that no knob reaches](/kln90b/unit/controls-and-display/#pages-that-no-knob-reaches) explains how the knobs act on such pages.
+<kbd>ENT</kbd> on a blank identifier closes the page too, but in leg mode it cancels the direct-to that is active ([Canceling a direct-to](#canceling-a-direct-to)). <DirectToKey /> pressed again while the page is shown does nothing in leg mode; in OBS mode it switches between the `DIRECT TO` and the `ACTIVATE` annunciation ([Flying a direct-to in OBS mode](#flying-a-direct-to-in-obs-mode)). [Pages that no knob reaches](/kln90b/unit/controls-and-display/#pages-that-no-knob-reaches) explains how the knobs act on such pages.
 
 ## Flying direct to a waypoint of the flight plan
 
@@ -90,9 +88,7 @@ To fly direct to a waypoint of FPL 0:
 
 When you reach the waypoint, the unit sequences on to the next leg of FPL 0, with [waypoint alerting](/kln90b/operation/sequencing/#waypoint-alerting) as for any leg. A direct-to to a waypoint that FPL 0 does not hold leaves FPL 0 alone too, but nothing follows it: the unit does not sequence on, and the direct-to stays until you replace or cancel it. [Editing the active flight plan](/kln90b/operation/flight-plans/#editing-the-active-flight-plan) explains how to edit FPL 0.
 
-Only a direct-to from FPL 0 with the cursor on a waypoint keeps which occurrence you chose when FPL 0 holds the waypoint twice. A typed identifier, a recentering, the window of Super NAV 5, an ACT page and the first waypoint of the missed approach all go to the first occurrence in FPL 0, and the plan resumes after that one.
-
-{/* kln90b#493: describes the current behavior; the fix keeps the occurrence for a recentering, the window of Super NAV 5, the ACT pages and the first waypoint of the missed approach */}
+When FPL 0 holds the waypoint twice, a typed identifier and an APT, VOR, NDB, INT or SUP page on the right side go to the first occurrence in FPL 0, and the plan resumes after that one. To fly to a later occurrence, select it on FPL 0 or on its ACT page.
 
 ## Recentering the D-bar
 
@@ -117,7 +113,7 @@ To cancel a direct-to:
 2. Press <kbd>CLR</kbd>. The identifier goes blank, and the right side shows its own page again.
 3. Press <kbd>ENT</kbd>. The page closes and the direct-to is canceled. The left page returns with its cursor off.
 
-The closest leg is often the leg you flew before the direct-to, but it need not be. The same three steps with no direct-to active select the closest leg anew, which can move the active waypoint to another leg. In OBS mode the cancel keeps OBS mode and the selected course, which NAV 3 and the mode annunciation still show, but the D-bar shows the deviation from the new active leg of FPL 0, not from the selected course. Check the course on the external indicator, or press the GPS CRS switch to change to leg mode, or change on MOD 1 in an aircraft without one ([Selecting leg or OBS mode](/kln90b/operation/modes-of-operation/#selecting-leg-or-obs-mode)). {/* kln90b#496: describes the current behavior; the fix lays the selected course through the new active waypoint */}
+The closest leg is often the leg you flew before the direct-to, but it need not be. The same three steps with no direct-to active select the closest leg anew, which can move the active waypoint to another leg. In OBS mode the three steps change nothing: the active waypoint, the selected course and the D-bar stay as they were. To go back to FPL 0 from there, change to leg mode ([Changing between the modes](/kln90b/operation/modes-of-operation/#changing-between-the-modes)), and if the unit then flies a direct-to, cancel it with the same three steps.
 
 ## Flying a direct-to in OBS mode
 

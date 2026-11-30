@@ -41,9 +41,7 @@ The sky holds 32 satellites. Their orbits come from the ephemeris data that the 
 
 The positions of the satellites are recomputed every 5 seconds. That is why the satellites' elevations on STA 1 and the <Term t="EPE" /> on STA 2 change in steps, never in between.
 
-A satellite is in view when it stands high enough above the horizon: 4.5° at sea level. From altitude the horizon lies lower, so a satellite counts as in view down to about 1.4° at FL350. Only the search after power-on uses a fixed limit of 5° for the satellites it expects (see [Finding the satellites](#finding-the-satellites)); once found, a satellite is tracked by this horizon rule. The receiver has eight channels and tracks at most eight satellites at a time. Usually more are in view; it then picks those that give the best geometry, and changes the pick as satellites rise and set. Once the unit navigates, STA 1 lists the satellites of the eight channels.
-
-{/* kln90b#477: describes the current behavior; the fix makes the unit track and use no satellite below 5° */}
+A satellite is in view when it stands at least 5° above the horizon, at every altitude; the search after power-on uses the same limit (see [Finding the satellites](#finding-the-satellites)). The receiver has eight channels and tracks at most eight satellites at a time. Usually more are in view; it then picks those that give the best geometry, and changes the pick as satellites rise and set. Once the unit navigates, STA 1 lists the satellites of the eight channels.
 
 ## Signal strength
 
@@ -63,9 +61,7 @@ So the SNR column of STA 1 drifts by a dB or two within a minute, more for the l
 
 <GpsSignalCurve caption="The signal strength over the elevation above the antenna, before the offset of the satellite's generation, the fade and the jitter. A tracked satellite is lost below 30 dB-Hz and found again only at 35; the dots mark where the curve crosses them, at 1.2° and 3.2°. Above 30° the curve rises slowly to 50 overhead." />
 
-One rule decides when a satellite is lost and found, whatever weakened it: a satellite the receiver tracks is lost when its SNR falls below 30, and a lost or new satellite is found again only at 35 or more. The gap of 5 dB keeps a satellite near the limit from coming and going every second. At sea level a satellite rises into view at 4.5° with about 37 dB-Hz, so the horizon decides. From high altitude the signal decides for a rising satellite, which is found at about 3°; a setting one is kept down to the horizon, about 1.4° at FL350.
-
-{/* kln90b#477: describes the current behavior; the fix makes the unit track and use no satellite below 5° */}
+One rule decides when a satellite is lost and found, whatever weakened it: a satellite the receiver tracks is lost when its SNR falls below 30, and a lost or new satellite is found again only at 35 or more. The gap of 5 dB keeps a satellite near the limit from coming and going every second. A satellite rising into view at 5° is already above the 35 dB-Hz at which it is found, so at every altitude the limit of 5° decides and not the signal, unless something has weakened it.
 
 ### The antenna in a bank
 
@@ -159,8 +155,6 @@ STA 5 and the activation of an approach predict RAIM with a second, imagined rec
 
 The unit has its own clock, which runs on a battery while the unit is off. While the unit has a position, the satellites set the clock every second. If they move it by more than 10 minutes, the unit posts `SYSTEM TIME UPDATED`. Without a position the clock runs on by itself. GPS time in the simulation is the simulator's time.
 
-{/* kln90b#478: describes the current behavior; the fix makes the clock follow the simulator's time without a position too */}
-
 GPS counts weeks only up to 1024, about 19.6 years, and then starts again at zero. The receiver works with that count and takes the era from the unit's clock. A date wrong by a whole 1024 weeks therefore stays wrong after the first position, as happened to older receivers at the rollovers of 1999 and 2019.
 
 ## The simulated failures in the model
@@ -223,13 +217,13 @@ A channel that tracks a real satellite keeps it until the rule of 30 dB-Hz loses
 - **The mixed phase.** Fake satellites take the freed channels, and the receiver solves with real and fake satellites together. They claim two different positions and times, so their ranges do not fit: the position and the groundspeed wander off, away from both the true and the false position, and RAIM, where it is available, posts `RAIM POSITION ERROR`.
 - **Capture.** Every channel holds a fake satellite. The position jumps to the false position, the groundspeed falls to 0 and the track disappears, because the fake sky is that of a receiver standing still. The satellites set the unit's clock to the false time, which posts `SYSTEM TIME UPDATED`.
 
-In the mixed phase the fake satellites stand out on STA 1 only by their strength: here `01` at 21° reads 48, while the real satellites, weakened by the spoofer's noise, read 35 to 41.
+In the mixed phase the fake satellites stand out on STA 1 only by their strength: here `01` at 23° reads 50, where a real satellite at that elevation reads about 45. The fake satellites that the receiver still searches for show a `*`, and the real ones still in use, reading just above the 30 dB-Hz at which they are lost, stand on the second page of the list.
 
 <KlnScreen screen="gps/failures/spoofing-mixed" />
 
 When you fly straight at the spoofer at a jet's speed, the real satellites can all be gone before the first fake satellite is in use; then there is no mixed phase, and the position jumps. When the false time lies far from the true one, few of the satellites the receiver expects are in the fake sky, and the unit has no position at all until it gives up after 5 minutes and searches the whole sky, as in `INIT`; then it is captured.
 
-A captured receiver sees a world that fits: STA 1 shows a navigation state with strong satellites and STA 2 a small EPE, and RAIM finds nothing, because all ranges claim the same false position. One thing on STA 1 gives the spoofer away: all fake signals reach the aircraft at the same level, so every fake satellite reads the same SNR, give or take the jitter, whatever elevation STA 1 shows for it. A fake satellite at 10° reads 50 dB-Hz, where a real one would read about 41; here `03` at 7° reads 50.
+A captured receiver sees a world that fits: STA 1 shows a navigation state with strong satellites and STA 2 a small EPE, and RAIM finds nothing, because all ranges claim the same false position. One thing on STA 1 gives the spoofer away: all fake signals reach the aircraft at the same level, so every fake satellite reads the same SNR, give or take the jitter, whatever elevation STA 1 shows for it. A fake satellite at 10° reads about 50 dB-Hz, where a real one would read about 41; here `03` at 7° reads 49.
 
 <KlnScreen screen="gps/failures/spoofing-captured" />
 
@@ -243,7 +237,6 @@ A failed antenna (`GPS ANTENNA`), a receiver that does not answer (`GPS RCVR`) a
 
 <KlnScreen screen="pages/sta/sta-1-failed" />
 
-{/* kln90b#484: with a jammer or a spoofer active too, the loss is counted on top of the full noise rise; the fix weakens the transmitter by the loss as well. The paragraph describes the loss alone */}
 A lower antenna gain (`ANT GAIN`) takes 6 to 15 dB, drawn when the failure becomes active, from every signal, real and fake, as a noise rise would, but the same everywhere and in every attitude. It posts no message: you see it only through the rule of 30 and 35 dB-Hz. With the smallest loss the receiver keeps nearly every satellite, but finds a lost one again only above about 10°. With the largest it loses every satellite below about 22° and finds a lost one again only high in the sky, so after a power-on it finds hardly any. Here a satellite at 77° reads 35 and the one at 7° is lost:
 
 <KlnScreen screen="gps/failures/ant-gain" />
@@ -252,4 +245,4 @@ Other failures of the receiver act on the search after power-on ([Finding the sa
 
 ## Where the model simplifies
 
-The model reproduces what a receiver shows, not every piece of physics behind it. The orbits are those of one day in 2022 and repeat weekly. Relativity and the errors of the satellites' clocks are left out, except the error of the faulty satellite's clock that the failure adds. That error enters the range alone, where a real clock that ran away like this would also bias the Doppler shift and with it the groundspeed. Every simulated satellite reports itself healthy, the faulty one included. The earth is a sphere for the question of what is in view, and, for the reach of the transmitters, a sphere with a radius a third larger, as is usual for radio waves. Apart from the simulated failures, only the earth, the tilt of the antenna and the fade weaken a signal: mountains and hangars neither block a satellite nor shield you from a jammer. The sizes of the range errors, the antenna curve, the thresholds of 30 and 35 dB-Hz, the factor of RAIM and the false-alarm rate of its test are numbers the simulation chooses, and so are the transmitters' mast, their loss beyond the horizon, the antenna's gain toward the ground and the sizes the failures draw; the limits of 2, 1 and 0.3 NM are the standard ones for GPS receivers of the unit's class.
+The model reproduces what a receiver shows, not every piece of physics behind it. The orbits are those of one day in 2022 and repeat weekly. Relativity and the errors of the satellites' clocks are left out, except the error of the faulty satellite's clock that the failure adds. That error enters the range alone, where a real clock that ran away like this would also bias the Doppler shift and with it the groundspeed. Every simulated satellite reports itself healthy, the faulty one included. The earth is a sphere for the horizon that the 5° are measured from, and, for the reach of the transmitters, a sphere with a radius a third larger, as is usual for radio waves. Apart from the simulated failures, only the earth, the tilt of the antenna and the fade weaken a signal: mountains and hangars neither block a satellite nor shield you from a jammer. The sizes of the range errors, the antenna curve, the thresholds of 30 and 35 dB-Hz, the factor of RAIM and the false-alarm rate of its test are numbers the simulation chooses, and so are the transmitters' mast, their loss beyond the horizon, the antenna's gain toward the ground and the sizes the failures draw; the limits of 2, 1 and 0.3 NM are the standard ones for GPS receivers of the unit's class.

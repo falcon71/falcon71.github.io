@@ -100,7 +100,7 @@ A D/T page shows dashes where the unit has no value to give, and a blank where t
 
   <KlnScreen screen="pages/dt/dt-1-fpl-0-stopped" />
 
-- **No active waypoint.** The unit has no active waypoint while FPL 0 holds fewer than two waypoints with no direct-to. It has none before it is NAV ready either, unless it kept an active leg while it was off. Then every waypoint of FPL 0 beside an FPL page shows dashes in its distance, and in its time or desired track. Beside any other page the first block shows no identifier and dashes, and no second block appears ([No active waypoint](/kln90b/operation/modes-of-operation/#no-active-waypoint)). D/T 4 shows no destination waypoint. A leg kept while the unit was off stays active before the unit is NAV ready, and the page then shows what it shows while the unit flags its navigation (below).
+- **No active waypoint.** The unit has no active waypoint while FPL 0 holds fewer than two waypoints with no direct-to. It has none before it is NAV ready either, unless it kept an active leg while it was off. Then the first waypoint of FPL 0 beside an FPL page shows nothing in its distance and its time or desired track, and every later waypoint shows dashes. Beside any other page the first block shows no identifier and dashes, and no second block appears ([No active waypoint](/kln90b/operation/modes-of-operation/#no-active-waypoint)). D/T 4 shows no destination waypoint. A leg kept while the unit was off stays active before the unit is NAV ready, and the page then shows what it shows while the unit flags its navigation (below).
 
   <KlnScreen screen="pages/dt/dt-1-fpl-0-no-active" />
 
@@ -108,9 +108,7 @@ A D/T page shows dashes where the unit has no value to give, and a blank where t
 
   <KlnScreen screen="pages/dt/dt-1-fpl-0-direct-to" />
 
-While the unit flags its navigation, beside FPL 0 the row of the active waypoint reads 0 with dashes for the time, and each later row gives only the legs from the active waypoint on, with a time at the last groundspeed. Beside any other page, the distance in the second block of D/T 3 is only the length of the leg after the active waypoint.
-
-{/* kln90b#506: describes the current behavior; the fix makes the distances show dashes like the active waypoint while the unit flags its navigation */}
+While the unit flags its navigation, beside FPL 0 the row of the active waypoint and each later row show dashes in the distance and in the time or desired track. Beside any other page, the second block of D/T 3 shows dashes in its distance and its desired track.
 
 ## Where the D/T pages are used
 

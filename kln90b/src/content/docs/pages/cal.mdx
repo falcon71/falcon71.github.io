@@ -68,9 +68,7 @@ With a heading input, the heading line is blank and the unit uses the heading of
 
 <KlnScreen screen="pages/cal/cal-3-heading" />
 
-The page does not check that the unit is NAV ready. Without a fix, it calculates with the last groundspeed and track, which are 0 and 000 after power-on; on the ground, the groundspeed is 0. In both cases the wind it shows is as strong as the true airspeed and blows from your heading. Read the wind only in flight, with the unit NAV ready. {/* kln90b#529: describes the current behavior; the fix shows dashes for the wind values while the unit is not NAV ready */}
-
-[Finding the wind in flight](/kln90b/operation/trip-planning/#finding-the-wind-in-flight) uses CAL 2 and CAL 3 together.
+The page does not check that the unit is NAV ready. Without a fix, it calculates with the last groundspeed and track, which are 0 and 000 after power-on; on the ground, the groundspeed is 0. In both cases the wind it shows is as strong as the true airspeed and blows from your heading. Read the wind only in flight, with the unit NAV ready. [Finding the wind in flight](/kln90b/operation/trip-planning/#finding-the-wind-in-flight) uses CAL 2 and CAL 3 together.
 
 ## CAL 4: VNAV angle
 
@@ -110,11 +108,11 @@ CAL 7 gives the times of sunrise and sunset at a waypoint on a date. You use it 
 
 <KlnScreen screen="pages/cal/cal-7" />
 
-The first time you show CAL 7 after power-on, it starts with the destination waypoint of the active flight plan, or with the waypoint of a [direct-to](/kln90b/operation/direct-to/) outside the flight plan, with today's date in the time zone that the page shows, and with the system time zone. Where FPL 0 holds an approach, the destination is its missed approach point while that lies ahead, not the airport. Without a flight plan or a direct-to, the waypoint is blank, and `RISE` and `SET` show `--:--`.
+Until you enter a waypoint, CAL 7 shows the destination waypoint of the active flight plan, or the waypoint of a [direct-to](/kln90b/operation/direct-to/) outside the flight plan, as it is each time you turn to the page. Where FPL 0 holds an approach, the destination is its missed approach point while that lies ahead, not the airport. Without a flight plan or a direct-to, the waypoint is blank, and `RISE` and `SET` show `NEVER`. The first time you show the page after power-on, it starts with today's date in the time zone that the page shows, and with the system time zone.
 
 <KlnScreen screen="pages/cal/cal-7-blank" />
 
-You enter a waypoint as in any field of a left page ([In a field of a left page](/kln90b/operation/waypoints/#in-a-field-of-a-left-page)); a waypoint that you enter stays until you turn the unit off, while a blank field takes the destination again the next time you show the page. The unit works out the times for the waypoint, not for the position of the aircraft. It shows them in the time zone of the page, to the minute, so a sunrise that falls on another day in UTC shows only its clock time. The page starts in the system time zone whatever the waypoint is, so choose the zone of the waypoint to read its local times; changing the zone changes the times and keeps the date.
+You enter a waypoint as in any field of a left page ([In a field of a left page](/kln90b/operation/waypoints/#in-a-field-of-a-left-page)); a waypoint that you enter stays until you turn the unit off, whatever the destination does. If you clear the field, it stays blank until you enter another waypoint. The unit works out the times for the waypoint, not for the position of the aircraft. It shows them in the time zone of the page, to the minute, so a sunrise that falls on another day in UTC shows only its clock time. The page starts in the system time zone whatever the waypoint is, so choose the zone of the waypoint to read its local times; changing the zone changes the times and keeps the date.
 
 The times change only after <kbd>ENT</kbd> takes the date.
 
@@ -122,7 +120,7 @@ The times change only after <kbd>ENT</kbd> takes the date.
 
 The date accepts the years 1988 to 2087. A date that does not exist, such as 30 FEB, raises [`INVALID ENT`](/kln90b/lists/status-line-messages/#invalid-ent) and leaves the old date. The date does not follow the clock: after midnight it stays on the day you started with, until you enter another.
 
-Where the sun does not rise or does not set on the date, in the far north in summer or in winter, both lines show `--:--`; the page does not tell the two cases apart, nor from a blank waypoint.
+Where the sun does not rise or does not set on the date, in the far north in summer or in winter, both lines show `NEVER`; the page does not tell the two cases apart.
 
 ## Where the CAL pages are used
 

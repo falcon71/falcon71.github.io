@@ -313,11 +313,11 @@ At 120 kt, about 8 NM before RADDY, field 1 changes from `V ARM` to `V` and the 
 
 <KlnScreen screen="tutorial-2/super-nav-5-vnav-countdown" />
 
-Shortly before the descent point, about 5 NM before HUMPP, `MSG` flashes over the map for `VNV ALERT`. The unit raises it while neither side shows NAV 4, and Super NAV 5 does not count, although it shows the countdown ([`VNV ALERT`](/kln90b/operation/vnav/#vnv-alert)). Press <kbd>MSG</kbd> to read it, and <kbd>MSG</kbd> again to return to Super NAV 5. The message stays, and the message prompt with it, until VNAV becomes active.
+Shortly before the descent point, about 5 NM before HUMPP, `MSG` flashes over the map for `VNV ALERT`. The unit raises it because neither side shows NAV 4 when it falls due, and Super NAV 5 does not count, although it shows the countdown ([`VNV ALERT`](/kln90b/operation/vnav/#vnv-alert)). Press <kbd>MSG</kbd> to read it, and <kbd>MSG</kbd> again to return to Super NAV 5.
 
 About 2 NM before HUMPP three things happen at the same moment: VNAV becomes active, the unit arms the approach, and `MSG` flashes for `PRESS ALT TO SET BARO`, which comes with the arming. The descent point and the arming are independent of each other: the descent point comes from your altitude and the angle, the arming from the distance to Boeing Field, and on this route, at 10,000 ft, the two happen to lie together. What you see:
 
-- Field 1 shows `V` and the advisory altitude: this is your descent point ([Flying the vertical path](/kln90b/operation/vnav/#flying-the-vertical-path)). `VNV ALERT` goes.
+- Field 1 shows `V` and the advisory altitude: this is your descent point ([Flying the vertical path](/kln90b/operation/vnav/#flying-the-vertical-path)).
 - The mode on the left side of Super NAV 5 shows <Term t="ARM-LEG">`ARM-LEG`</Term>, and the ARM annunciator of the GPS APR switch lights. The unit arms the approach by itself as you come near Boeing Field ([Arming the approach](/kln90b/operation/approaches/#arming-the-approach)); you do not press the switch.
 - The message prompt `MSG` over the map flashes for `PRESS ALT TO SET BARO`, which asks you to check the baro setting before the approach ([`PRESS ALT TO SET BARO`](/kln90b/operation/approaches/#press-alt-to-set-baro)). Where an air data system supplies the baro setting, the message does not come, and you skip the steps below.
 
@@ -378,7 +378,7 @@ To fly the missed approach instead, once you have passed the threshold:
 
    <KlnScreen screen="tutorial-2/direct-to-fevas" />
 
-2. Press <kbd>ENT</kbd>. The unit flies direct to FEVAS and turns the right side to NAV 1, so Super NAV 5 gives way to NAV 5 on the left and NAV 1 on the right; turn the right inner knob to NAV 5 to bring the map back ([What the unit does](/kln90b/operation/direct-to/#what-the-unit-does)). The unit returns to `ARM-LEG`, the scale widens to ±1.00 NM at once, and `PRESS ALT TO SET BARO` comes again; answer it with <kbd>ALT</kbd> as before when you have time. {/* kln90b#513: describes the current behavior; the fix makes the message come only on the change from an en route mode into an arm mode */}
+2. Press <kbd>ENT</kbd>. The unit flies direct to FEVAS and turns the right side to NAV 1, so Super NAV 5 gives way to NAV 5 on the left and NAV 1 on the right; turn the right inner knob to NAV 5 to bring the map back ([What the unit does](/kln90b/operation/direct-to/#what-the-unit-does)). The unit returns to `ARM-LEG`, and the scale widens to ±1.00 NM at once.
 3. Fly the missed approach as the chart says. The unit sequences over FEVAS and GRRAM to LOFAL, the <Term t="MAHP" />, and where the course turns, a course message may ask you to turn your indicator.
 
 Near LOFAL the unit raises `IF REQUIRED SELECT OBS` for the holding pattern of the chart ([`IF REQUIRED SELECT OBS`](/kln90b/operation/departures-arrivals/#if-required-select-obs)). In leg mode the unit flies over LOFAL and on to KBFI, so you hold in OBS mode.
@@ -386,9 +386,9 @@ Near LOFAL the unit raises `IF REQUIRED SELECT OBS` for the holding pattern of t
 To hold at LOFAL:
 
 1. Turn your CDI or HSI to the inbound course of the hold from the chart.
-2. Before you reach LOFAL, press the GPS CRS switch. The unit changes to OBS mode: the mode on the left side of Super NAV 5 shows `ARM` and the course, Approach Arm-OBS mode, and `PRESS ALT TO SET BARO` comes once more; answer it with <kbd>ALT</kbd>. {/* kln90b#513: describes the current behavior; the fix makes the message come only on the change from an en route mode into an arm mode */}
+2. Before you reach LOFAL, press the GPS CRS switch. The unit changes to OBS mode: the mode on the left side of Super NAV 5 shows `ARM` and the course, Approach Arm-OBS mode.
 3. Fly the hold by the chart, as at TITON. LOFAL stays the active waypoint the whole time.
-4. To leave the hold, press the GPS CRS switch on the inbound leg, with LOFAL ahead. The unit changes to leg mode: the mode shows `ARM-LEG` again, and `PRESS ALT TO SET BARO` comes again; answer it with <kbd>ALT</kbd>. The unit flies to LOFAL and goes on along FPL 0 to KBFI. {/* kln90b#513: describes the current behavior; the fix makes the message come only on the change from an en route mode into an arm mode */}
+4. To leave the hold, press the GPS CRS switch on the inbound leg, with LOFAL ahead. The unit changes to leg mode: the mode shows `ARM-LEG` again. The unit flies to LOFAL and goes on along FPL 0 to KBFI.
 
 Without a GPS CRS switch, turn the left outer knob to the MOD pages and the left inner knob to MOD 2 and press <kbd>ENT</kbd> in step 2, and turn the left inner knob to MOD 1 and press <kbd>ENT</kbd> in step 4.
 

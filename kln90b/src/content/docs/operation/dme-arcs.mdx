@@ -11,7 +11,7 @@ import Term from '../../../components/Term.astro';
 import DmeArcEntry from '../../../components/drawings/DmeArcEntry.astro';
 import DmeArcMove from '../../../components/drawings/DmeArcMove.astro';
 
-The KLN 90B flies the DME arc of a <Term t="SID" />, a <Term t="STAR" /> or an approach as a curved leg around its reference VOR. The arc starts at a DME arc waypoint that the unit computes once, from where the aircraft is when you select the procedure, and nothing moves it later: to join the arc where your actual track crosses it, you move the waypoint yourself with `MOVE ?` on Super NAV 5. On the arc the D-bar follows the curve, but the distance, the time and the bearing are measured straight to the end of the arc.
+The KLN 90B flies the DME arc of a <Term t="SID" />, a <Term t="STAR" /> or an approach as a curved leg around its reference VOR. The arc starts at a DME arc waypoint that the unit computes once, from where the aircraft is when you select the procedure, and nothing moves it later: to join the arc where your actual track crosses it, you move the waypoint yourself with `MOVE ?` on Super NAV 5 or in FPL 0. On the arc the D-bar follows the curve, but the distance, the time and the bearing are measured straight to the end of the arc.
 
 ## Arcs in a procedure
 
@@ -63,7 +63,7 @@ You move the DME arc waypoint to join the arc where your actual track crosses it
 
 The move takes the actual track at the moment you press <kbd>ENT</kbd>, so fly the heading to the arc first and let `TK` settle. Without an actual track the unit cannot move the waypoint ([`NO INTRCEPT`](#no-intrcept)).
 
-`MOVE ?` on Super NAV 5 works for the arc of every procedure. To join the arc where you are:
+To move the DME arc waypoint on Super NAV 5:
 
 1. Fly a heading that crosses the arc between its first and last radial.
 2. Select NAV 5 on the left side and on the right side. The unit shows Super NAV 5.
@@ -84,13 +84,9 @@ The leg to the moved waypoint still starts at the waypoint in front of it, so th
 
 ### `MOVE ?` in FPL 0
 
-<Callout kind="availability">
-Approaches, and with them `MOVE ?` in FPL 0, are available only if the unit is installed for non-precision approaches. Not every aircraft has such an installation.
-</Callout>
+You can also move the DME arc waypoint in FPL 0, where you see the procedure together with the rest of the flight plan.
 
-You can also move the DME arc waypoint of an approach in FPL 0, where you see the approach together with the rest of the flight plan.
-
-To move the DME arc waypoint of an approach in FPL 0:
+To move the DME arc waypoint in FPL 0:
 
 1. Turn the left outer knob to the FPL pages and the left inner knob to FPL 0.
 2. Press the left <kbd>CRSR</kbd>.
@@ -101,8 +97,6 @@ To move the DME arc waypoint of an approach in FPL 0:
 
 5. Press <kbd>ENT</kbd>. The DME arc waypoint moves to where your actual track meets the arc, and the row shows its new name.
 6. Press the left <kbd>CRSR</kbd> to turn the cursor off.
-
-**Note:** FPL 0 offers `MOVE ?` for an approach only. On the DME arc waypoint of a SID or a STAR, <kbd>CLR</kbd> asks `DEL` and the identifier, as on any waypoint, and <kbd>ENT</kbd> deletes the waypoint, and the arc with it ([The DME arc waypoint as a waypoint](#the-dme-arc-waypoint-as-a-waypoint)). Move the waypoint of a SID or a STAR on Super NAV 5. {/* kln90b#509: describes the current behavior; the fix makes FPL 0 offer MOVE ? for the arcs of SIDs and STARs too */}
 
 ### `NO INTRCEPT`
 
@@ -162,24 +156,15 @@ NAV 2 and Super NAV 5 no longer show the reference VOR of the arc, and the map d
 
 ## The DME arc waypoint as a waypoint
 
-The DME arc waypoint is a supplemental waypoint that the unit creates by itself ([Waypoints the unit creates by itself](/kln90b/operation/user-waypoints/#waypoints-the-unit-creates-by-itself)). As the active waypoint it shows on the SUP page as its ACT page, with the reference VOR of the arc as the reference, the radial and the radius of the arc:
+The DME arc waypoint is a waypoint of the procedure that no database holds. No identifier entry finds it, and only `MOVE ?` changes it. As the active waypoint it shows on the INT page as its ACT page, with the letter of the fix at the beginning of the arc whose place it takes, `I` for GROMO. Like every INT page, it shows the radial and the distance from the nearest VOR, here YKM, the reference VOR of the arc:
 
 <KlnScreen screen="dme-arcs/act-arc-waypoint" />
 
-The unit adds the DME arc waypoint to the user database as soon as it computes it, when the waypoints of the procedure appear, before `LOAD IN FPL`. OTH 3 lists it with the type `S`. The unit deletes it at a power-off or power-on once no flight plan uses it, so a waypoint of a selection that you stepped back from or never loaded stays on OTH 3 until then. Two exceptions:
+The waypoints of an arc in an approach cannot be edited in FPL 0 ([`INVALID ADD` and `INVALID DEL`](/kln90b/operation/approaches/#invalid-add-and-invalid-del)). Those of a SID or a STAR can, like the other waypoints of the procedure ([Editing the waypoints of a procedure](/kln90b/operation/departures-arrivals/#editing-the-waypoints-of-a-procedure)), but the DME arc waypoint and the end of the arc stay together:
 
-- **The user database is full:** the unit does not add the waypoint and shows no message. The arc works all the same, and OTH 3 does not list the waypoint. {/* kln90b#512: describes the current behavior; the fix stores a moved waypoint, and a full database raises its message */}
-- **A moved waypoint** is not added to the user database at all, and OTH 3 does not list it. The waypoint it replaced stays on OTH 3 until the unit deletes it as unused. {/* kln90b#512: describes the current behavior; the fix stores a moved waypoint, and a full database raises its message */}
-
-The waypoints of an arc in an approach cannot be edited in FPL 0 ([`INVALID ADD` and `INVALID DEL`](/kln90b/operation/approaches/#invalid-add-and-invalid-del)). Those of a SID or a STAR can, like the other waypoints of the procedure ([Editing the waypoints of a procedure](/kln90b/operation/departures-arrivals/#editing-the-waypoints-of-a-procedure)), but the arc does not follow the edit:
-
-- **Deleting the DME arc waypoint** deletes the arc. The leg from the waypoint before it to the end of the arc is a straight leg.
-- **Deleting the waypoint at the end of the arc** leaves the arc in place: the unit flies the leg from the DME arc waypoint to the next waypoint around the reference VOR, at the radius of the arc, wherever that waypoint lies. {/* kln90b#511: describes the current behavior; the fix makes the leg after the edit a straight leg */}
-- **A waypoint inserted in front of the waypoint at the end of the arc** is reached along the arc. The leg from it to the waypoint at the end of the arc is a straight leg. {/* kln90b#511: describes the current behavior; the fix makes the leg after the edit a straight leg */}
-
-The SUP page lets you change the radial, the distance and the position of a DME arc waypoint as of any user waypoint, and the waypoint in FPL 0 moves with it. The arc does not move, and the name stays. A new radial within the arc at the same distance keeps the waypoint on the arc, and the unit joins the arc there. A new distance, latitude or longitude takes the waypoint off the arc. Once it is the active waypoint and the aircraft moves, with turn anticipation on, the unit shows an error window that asks you to report the error. The window comes back every second after you close it, and the unit does not sequence the waypoint when you pass it. {/* kln90b#510: describes the current behavior; the fix shows no error and keeps the edited waypoint usable */}
-
-Leave the waypoints of an arc as they are: move the DME arc waypoint with `MOVE ?` instead of deleting or editing it.
+- <kbd>CLR</kbd> on the DME arc waypoint asks `MOVE ?`, not `DEL` ([`MOVE ?` in FPL 0](#move--in-fpl-0)).
+- **Deleting the waypoint at the end of the arc** deletes the DME arc waypoint with it, and the arc. The leg from the waypoint before the arc to the waypoint after it is a straight leg.
+- **Nothing can be inserted in front of the waypoint at the end of the arc:** the unit shows `INVALID ADD`.
 
 ## Where to go next
 

@@ -148,7 +148,7 @@ To correct the position on SET 1:
 5. Press <kbd>ENT</kbd> again. The unit puts the latitude and longitude of the waypoint on SET 1 and moves the cursor to `CONFIRM?`.
 6. Press <kbd>ENT</kbd>. The unit takes the position, and the cursor goes off.
 
-The closer the waypoint is to the aircraft, the shorter the search. To drop the entry, turn the cursor off before the last <kbd>ENT</kbd>.
+The closer the waypoint is to the aircraft, the shorter the search. To drop the entry, turn the left inner knob to another page before the last <kbd>ENT</kbd>: the page forgets what you entered and shows the position of the unit again.
 
 You can enter the latitude and longitude instead of an identifier. The first step of the left inner knob on either opens its entry, as here on the latitude:
 
@@ -170,7 +170,7 @@ To correct the date and the time on SET 2:
 
 SET 2 takes no date and no time once the unit is NAV ready; the cursor skips them. The Self Test page takes the date and the time too, until you approve it.
 
-A correction that moves the database from current to expired or back posts `RECYCLE POWER TO USE`: turn the unit off and on, so that the Database page judges the new date ([Waypoints and the database](/kln90b/operation/waypoints/#recycle-power-to-use)). The receiver's messages about the first position are in [Messages of the receiver](/kln90b/operation/gps-receiver/#messages-of-the-receiver): `POSITION DIFFERS FROM` `LAST POSITION BY >2NM`, which says that the first position lies more than 2 NM from where the unit was turned off, and `SYSTEM TIME UPDATED` `TO GPS TIME`.
+A correction that moves the database from current to expired or back posts `RECYCLE POWER TO USE`: turn the unit off and on, so that the Database page judges the new date ([Waypoints and the database](/kln90b/operation/waypoints/#recycle-power-to-use)). The receiver's messages about the first position are in [Messages of the receiver](/kln90b/operation/gps-receiver/#messages-of-the-receiver): `POSITION DIFFERS FROM` `LAST POSITION BY > 2NM`, which says that the first position lies more than 2 NM from where the unit was turned off, and `SYSTEM TIME UPDATED` `TO GPS TIME`.
 
 If the unit does not become NAV ready:
 
@@ -188,7 +188,7 @@ The unit keeps its data while it is off, and it forgets some of it after more th
 - the four lines of the Turn-On page, the system time zone, and the baro setting and its unit;
 - the user waypoints, the flight plans and the airport remarks, and the waypoint that each waypoint page showed last;
 - the last position, the clock and the receiver's almanac and ephemeris data;
-- the settings of the pages: the nearest airport criteria, the airspace and altitude alerts, turn anticipation, the flight timer setting, the maps of NAV 5 and Super NAV 5, and the entries on CAL 1 to CAL 5 and the TRI pages, the fuel reserve of OTH 5 and OTH 6, and the acquisition setting on SET 10;
+- the settings of the pages: the nearest airport criteria, the airspace and altitude alerts, turn anticipation, the flight timer setting, the maps of NAV 5 and Super NAV 5, and the entries on CAL 1 to CAL 5 and the TRI pages, the fuel reserve of OTH 5 and OTH 6, the fuel on board that you enter on OTH 5, and the acquisition setting on SET 10;
 - the total operational time and the number of power-ons on STA 4.
 
 **Kept for up to five minutes:** the procedures in FPL 0, the direct-to and the magnetic variation that you entered. After more than five minutes off the unit drops them. A restart of the simulator drops them too. After a longer time off, the unit makes the leg of FPL 0 closest to the aircraft active once it is NAV ready, where a direct-to or a leg of a procedure was active. With fewer than two waypoints in FPL 0 nothing is active then. An active leg of FPL 0 that is no leg of a procedure stays active for any time off while the simulator runs. After a restart of the simulator, the unit makes the closest leg active once it is NAV ready. [The first pages](#the-first-pages) still show the waypoint that was active when you turned the unit off.
@@ -197,7 +197,7 @@ The unit keeps its data while it is off, and it forgets some of it after more th
 
 - the course mode, which starts in leg mode, with no selected course, and the [CDI scale factor](/kln90b/operation/modes-of-operation/#the-cdi-scale-factor);
 - the approach arm mode and the entries of NAV 4, including the selected altitude and the VNAV entries;
-- the departure time and the flight timer of D/T 4, the entries of CAL 6 and CAL 7 and the fuel on board;
+- the departure time and the flight timer of D/T 4, the entries of CAL 6 and CAL 7;
 - the page last shown in each page type;
 - the messages ([Messages](/kln90b/operation/messages/#messages-after-a-power-on) says how they come back).
 

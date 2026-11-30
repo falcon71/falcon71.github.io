@@ -32,8 +32,8 @@ defineScreen(import.meta.url, {
 		{id: 'track', find: {re: /Ö\d{3}°/, area: 'F', row: 6}},
 		{id: 'range', find: {re: /\d+(?= *$)/, area: 'F', row: 6}},
 		{id: 'course-line', find: {map: 'F', draw: /^plain /, many: true}},
-		{id: 'active-waypoint', find: {map: 'F', draw: /^icon % /}},
-		{id: 'waypoints', find: [{map: 'F', draw: /^icon @ /, many: true}, {map: 'F', draw: /^label /, many: true}]},
+		{id: 'active-waypoint', find: [{map: 'F', draw: /^icon % /}, {map: 'F', draw: /^label KBFI /}]},
+		{id: 'waypoints', find: [{map: 'F', draw: /^icon @ /, many: true}, {map: 'F', draw: /^label (?!KBFI )/, many: true}]},
 		{id: 'aircraft', find: {map: 'F', draw: /^icon \$ /}},
 	],
 });

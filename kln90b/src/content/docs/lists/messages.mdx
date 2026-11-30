@@ -28,7 +28,7 @@ The unit asks you to turn the external indicator to the desired track `nnn`, as 
 ```
 AIRSPACE ALERT:
  SEATTLE CLASS B   CL B
- BELOW 7000FT
+ BELOW 10000FT
 ```
 
 Your track ahead meets an area of special use airspace, or passes close to one, and you are within the area's altitude limits, with the vertical buffer, but not yet inside it laterally. The lines below the first are an example. The second names the area with its type at the right end, the third gives its limits above mean sea level and is missing where the area has none. The message stays while the unit still warns of the area, also after you have read it; it is replaced by `INSIDE SPC USE AIRSPACE` when you enter the area. Check your actual track and your altitude against the area. [`AIRSPACE ALERT:`](/kln90b/operation/alerts/#airspace-alert) explains the types and the limits and how you turn the alert on.
@@ -129,7 +129,7 @@ The active waypoint is the fix of a holding pattern or a procedure turn of a <Te
 ```
 INSIDE SPC USE AIRSPACE
  SEATTLE CLASS B   CL B
- BELOW 7000FT
+ BELOW 10000FT
 ```
 
 You are inside an area of special use airspace, laterally and, within the vertical buffer, vertically. The lines below the first are those of `AIRSPACE ALERT:`, here an example. The message stays while you are inside, also after you have read it, and it goes when you leave the area; leaving sideways makes `AIRSPACE ALERT:` for the same area follow. [`INSIDE SPC USE AIRSPACE`](/kln90b/operation/alerts/#inside-spc-use-airspace) explains it.
@@ -172,17 +172,14 @@ More than ten waypoints of one load were deleted: the unit posts a `WAYPOINT xxx
 
 ```
 POSITION DIFFERS FROM
- LAST POSITION BY >2NM
+ LAST POSITION BY > 2NM
 ```
 
-{/* kln90b#532: describes the current behavior; the fix adds a space between > and 2NM */}
 The first position after a power-on is more than 2 NM from the position stored at power-off, for example because the aircraft was loaded at another airport. A position regained in flight never posts it, and neither does the first position after a loss of the unit's memory. It goes once you have read it; there is nothing to do if you know why the position differs. See [Messages of the receiver](/kln90b/operation/gps-receiver/#messages-of-the-receiver).
 
 ## `PRESS ALT TO SET BARO`
 
-The unit has changed to an approach arm mode, and you have not shown the ALT page since. Press <kbd>ALT</kbd>, check the [baro setting](/kln90b/operation/alerts/#the-baro-setting), and press <kbd>ALT</kbd> again; the message goes once the ALT page has been shown. It does not appear where an air data system supplies the baro setting. [`PRESS ALT TO SET BARO`](/kln90b/operation/approaches/#press-alt-to-set-baro) explains it.
-
-{/* kln90b#513: describes the current behavior; the fix makes the message come only on the change from an en route mode into an arm mode */}
+The approach has armed, and you have not shown the ALT page since. Press <kbd>ALT</kbd>, check the [baro setting](/kln90b/operation/alerts/#the-baro-setting), and press <kbd>ALT</kbd> again; the message goes once the ALT page has been shown. It does not appear where an air data system supplies the baro setting. [`PRESS ALT TO SET BARO`](/kln90b/operation/approaches/#press-alt-to-set-baro) explains it.
 
 ## `PRESS GPS APR FOR NAV`
 
@@ -285,7 +282,7 @@ The unit could not restore the user data that it keeps while it is off, or its m
 
 ## `VNV ALERT`
 
-VNAV is armed and the descent point is about 90 seconds ahead. Turn to NAV 4 to watch the countdown. The unit gives the message only while neither side shows NAV 4, and it goes as soon as a side shows NAV 4 and when VNAV becomes active or inactive. [`VNV ALERT`](/kln90b/operation/vnav/#vnv-alert) explains it.
+VNAV is armed and the descent point is about 90 seconds ahead. Turn to NAV 4 to watch the countdown. The unit gives the message once, and only if neither side shows NAV 4 at that moment. It goes once you have read it. [`VNV ALERT`](/kln90b/operation/vnav/#vnv-alert) explains it.
 
 ## `WAYPOINT xxxxx DELETED`
 

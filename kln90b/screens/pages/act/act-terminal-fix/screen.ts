@@ -2,9 +2,9 @@ import {adjustCourseIndicator, defineScreen, place, pointFrom, wait} from '../..
 import {COURSE_MESSAGE_DELAY} from '../../../../../vendor/kln90b/kln90b/data/PersistentMessages';
 
 defineScreen(import.meta.url, {
-	title: 'ACT page of a terminal waypoint',
+	title: 'ACT page of an intersection',
 	show: 'right',
-	// 25 NM west of KBKE, with a Direct To CAKPU, a terminal waypoint of KBKE
+	// 25 NM west of KBKE, with a Direct To CAKPU, a named waypoint of KBKE's procedures, which shows as an intersection
 	boot: {position: pointFrom(place('KBKE'), 270, 25)},
 	steps: async u => {
 		await u.panel.directTo('CAKPU');

@@ -8,8 +8,8 @@ export const KSEA = place('KSEA');
 export const ALERTING = panelXml({'Output.AltitudeAlertEnabled': true});
 
 /**
- * An area of the extract that stands alone: a shelf of the Class B area of Seattle with its ceiling at 7,000 ft, which
- * no other class B or C area of the extract touches within 5 NM. INSIDE is a point in it.
+ * A point in a shelf of the Class B area of Seattle that no other class B or C area of the extract touches within 5 NM.
+ * The unit alerts the whole Class B as one area, so the message gives the ceiling of its highest sector.
  */
 export const INSIDE = {lat: 47.15134, lon: -122.61756};
 

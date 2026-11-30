@@ -1,6 +1,6 @@
 ---
 title: Known limitations
-description: What the KLN 90B simulation does not do that you might expect, such as searching an airport by name, listing flight service stations or installing on Xbox.
+description: What the KLN 90B simulation does not do that you might expect, such as searching an airport by name or installing on Xbox.
 ---
 
 These are the things you might expect of the unit that it does not do.
@@ -8,10 +8,6 @@ These are the things you might expect of the unit that it does not do.
 ## No search of an airport by name or city
 
 You find an airport only by its identifier. The unit cannot search by the name of the airport or of its city. [Entering an identifier](/kln90b/operation/waypoints/#entering-an-identifier) explains the entry.
-
-## No flight service stations on OTH 1
-
-OTH 1 shows `NO NEAREST` for the nearest flight service station, because the simulator has no flight service stations.
 
 ## No fuel, oxygen, customs or fee data on APT 6
 

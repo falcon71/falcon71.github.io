@@ -3,15 +3,15 @@
 </Field>
 
 <Field id="ref" title="Reference waypoint">
-	The waypoint that `RAD` and `DIS` are measured from: the VOR nearest to the intersection, which the unit finds after a search ([The reference waypoint](/kln90b/pages/int/#the-reference-waypoint)), or the waypoint of any type that you entered. A user VOR counts as a VOR. A new reference moves nothing: the page then shows radial and distance from it. <kbd>CLR</kbd> on `REF` empties the reference, which then shows underscores, but leaves `RAD` and `DIS` as they were, and a radial or a distance you enter afterwards then moves nothing. {/* kln90b#490: describes the current behavior; the fix keeps RAD and DIS in step with the position */} The reference is not stored with the intersection.
+	The waypoint that `RAD` and `DIS` are measured from: the VOR nearest to the intersection, which the unit finds after a search ([The reference waypoint](/kln90b/pages/int/#the-reference-waypoint)), or the waypoint of any type that you entered. A user VOR counts as a VOR. A new reference moves nothing: the page then shows radial and distance from it. A reference you entered is replaced by the nearest VOR when you change the latitude or the longitude: `REF`, `RAD` and `DIS` then show underscores for a few seconds. The reference is not stored with the intersection.
 </Field>
 
 <Field id="rad" title="Radial from the reference waypoint">
-	The magnetic course from the reference waypoint to the intersection, in degrees and tenths, with the variation of the reference. North shows as `000.0`; a radial of 360.0 or more gives `INVALID ENT`. A new radial moves the intersection onto the new radial at the same distance from the reference. As long as there is no reference, a radial you enter is shown but moves nothing. After you change the latitude or the longitude, the radial and the distance follow only when the page is shown again. {/* kln90b#490: describes the current behavior; the fix keeps RAD and DIS in step with the position */}
+	The magnetic course from the reference waypoint to the intersection, in degrees and tenths, with the variation of the reference. North shows as `000.0`; a radial of 360.0 or more gives `INVALID ENT`. A new radial moves the intersection onto the new radial at the same distance from the reference. As long as there is no reference, a radial you enter is shown but moves nothing.
 </Field>
 
 <Field id="dis" title="Distance from the reference waypoint">
-	The distance from the reference waypoint to the intersection in NM, to a tenth, up to 999.9. A new distance moves the intersection along the same radial. As long as there is no reference, a distance you enter is shown but moves nothing. After you change the latitude or the longitude, the radial and the distance follow only when the page is shown again. {/* kln90b#490: describes the current behavior; the fix keeps RAD and DIS in step with the position */}
+	The distance from the reference waypoint to the intersection in NM, to a tenth, up to 999.9. A new distance moves the intersection along the same radial. As long as there is no reference, a distance you enter is shown but moves nothing.
 </Field>
 
 <Field id="lat" title="Latitude of the intersection">

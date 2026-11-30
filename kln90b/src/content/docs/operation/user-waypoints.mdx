@@ -63,7 +63,7 @@ To create a user waypoint from a reference waypoint:
 
 <KlnScreen screen="pages/sup/sup-create-by-radial" />
 
-Enter the reference first: a radial and a distance entered before it leave the waypoint uncreated. {/* kln90b#488: describes the current behavior; the fix creates the waypoint when the reference is entered last */} The reference is not stored with the waypoint ([The reference waypoint](/kln90b/pages/int/#the-reference-waypoint)). A duplicate identifier of the reference brings up the [Duplicate Waypoint page](/kln90b/operation/waypoints/#duplicate-identifiers).
+A reference that you approve after a radial or a distance blanks them; enter them again as in steps 4 and 5. The reference is not stored with the waypoint ([The reference waypoint](/kln90b/pages/int/#the-reference-waypoint)). A duplicate identifier of the reference brings up the [Duplicate Waypoint page](/kln90b/operation/waypoints/#duplicate-identifiers).
 
 ### Creating a waypoint from the Direct To page or a flight plan
 
@@ -126,15 +126,14 @@ The unit refuses to delete two kinds of waypoint, with a message on the status l
 
 <KlnScreen screen="pages/oth/oth-3-used-in-fpl" rows="5-7" />
 
-OTH 3 checks only the active waypoint and the flight plans. A waypoint page that showed the deleted waypoint keeps showing it, and the SUP page adds `NO SUP WPTS` while it does, when the deleted waypoint was the last supplemental waypoint. The Direct To page can still pick the deleted waypoint up from there. Selecting another waypoint on the page ends it. {/* kln90b#487: describes the current behavior; the fix moves the page on to another waypoint after the deletion */}
+OTH 3 checks only the active waypoint and the flight plans. A waypoint page that showed the deleted waypoint goes to its empty state, as do the TRI and CAL fields that held it.
 
 ## Waypoints the unit creates by itself
 
-Some tasks need a point that no database holds, and the unit makes it for itself as a supplemental waypoint, deleting it again when it is no longer needed. These waypoints are listed on OTH 3 with the type `S`, they show on the SUP page, you can change them like any user waypoint, and they count against the limit. A DME arc waypoint differs: changing its distance or position takes it off its arc, and one that does not fit into a full user database or that you moved with `MOVE ?` stays out of the user database and off OTH 3 ([The DME arc waypoint as a waypoint](/kln90b/operation/dme-arcs/#the-dme-arc-waypoint-as-a-waypoint)). {/* kln90b#512: describes the current behavior; the fix stores a moved waypoint, and a full database raises its message */} The unit makes them for:
+Some tasks need a point that no database holds, and the unit makes it for itself as a supplemental waypoint, deleting it again when it is no longer needed. These waypoints are listed on OTH 3 with the type `S`, they show on the SUP page, you can change them like any user waypoint, and they count against the limit. The unit makes them for:
 
 - a reference waypoint on a leg of a flight plan ([Reference waypoints](/kln90b/operation/flight-plans/#reference-waypoints));
 - a center waypoint of the CTR pages, where the route crosses the boundary of a Center ([Center waypoints](/kln90b/operation/flight-plans/#center-waypoints));
-- a DME arc waypoint ([The name of a DME arc waypoint](/kln90b/operation/dme-arcs/#the-name-of-a-dme-arc-waypoint));
 - a route that you send from the EFB, for each latitude and longitude fix and each point-bearing-distance leg ([Loading a route from the EFB](/kln90b/operation/flight-plans/#loading-a-route-from-the-efb)).
 
 When the unit is turned off and again when it is turned on, it deletes every one of these waypoints that no flight plan holds and that is not the active waypoint. A direct-to that the unit keeps over a short power-off keeps its waypoint ([What the unit keeps while it is off](/kln90b/unit/power-on/#what-the-unit-keeps-while-it-is-off)); after a longer one the direct-to is dropped first, and its waypoint with it. OTH 3 deletes these waypoints like any other, with the same two refusals.

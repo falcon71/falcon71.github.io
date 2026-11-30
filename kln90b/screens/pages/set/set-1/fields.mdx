@@ -1,5 +1,5 @@
 <Field id="title" title="Page title">
-	`INIT POSN` heads the page for the initial position: where the unit believes the aircraft is.
+	`INIT POSN` heads the page for the initial position: where the unit believes the aircraft is, kept up to date until you enter a value.
 </Field>
 
 <Field id="wpt" title="Waypoint of the position">
@@ -15,11 +15,11 @@
 </Field>
 
 <Field id="speed" title="Groundspeed and heading">
-	The groundspeed in kt, 0 to 999, and the magnetic heading in degrees, 0° to 359°. Each is an entry that takes effect with <kbd>ENT</kbd>, like the latitude. They have no effect on the search for satellites.
+	The groundspeed in kt, 0 to 999, and the magnetic heading in degrees, 0° to 359°. Each is an entry that takes effect with <kbd>ENT</kbd>, like the latitude. After every power-on they show 0 kt and true north as a magnetic heading; they keep what you enter until the unit is turned off, and the unit uses neither.
 </Field>
 
 <Field id="confirm" title="Confirm the position">
-	`CONFIRM?` is a button, always shown. <kbd>ENT</kbd> with the cursor on it gives the unit the values of the page and turns the cursor off.
+	`CONFIRM?` is a button. It is on the page while the unit is not NAV ready, and once it is, only after you have entered a value. <kbd>ENT</kbd> with the cursor on it gives the unit the values of the page and turns the cursor off.
 </Field>
 
 <Field id="page" title="Page identification">

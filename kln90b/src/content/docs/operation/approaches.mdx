@@ -139,8 +139,7 @@ Approach arm mode lasts as long as the approach is in FPL 0, wherever you fly. T
 
 <KlnScreen screen="approaches/press-alt" />
 
-{/* kln90b#513: describes the current behavior; the fix makes the message come only on the change from an en route mode into an arm mode */}
-The message comes at every change into Approach Arm-Leg or Approach Arm-OBS mode, not only when the approach arms near the airport: when you change to OBS mode in approach arm mode for a course reversal and back to leg mode, and when a direct-to or the GPS APR switch returns the unit from approach active mode, as at the start of the missed approach. Answer it the same way each time.
+The message comes each time the approach arms from en route, by itself near the airport or by the GPS APR switch.
 
 ### `NO APPROACH` in the status line
 
@@ -254,7 +253,7 @@ To join the final approach on vectors:
 6. Fly the vectors and intercept the final approach course.
 7. Once established, and before you are within 2 NM of the FAF, change back to leg mode. With the FAF ahead, the unit flies to it along the selected course, the final approach course, and the approach becomes active as you near the FAF.
 
-The changes to OBS mode and back each raise `PRESS ALT TO SET BARO` again. When the vector already points at the FAF, steps 5 to 7 are not needed: the direct-to of step 4 lets the approach become active as the leg to the FAF would. A direct-to to the intermediate fix works as well: the approach becomes active once the unit has sequenced to the FAF.
+When the vector already points at the FAF, steps 5 to 7 are not needed: the direct-to of step 4 lets the approach become active as the leg to the FAF would. A direct-to to the intermediate fix works as well: the approach becomes active once the unit has sequenced to the FAF.
 
 ### Course reversals and holds in an approach
 
@@ -279,12 +278,10 @@ You start the missed approach with a direct-to. Once you have passed the MAP, th
 To fly the missed approach:
 
 1. Press <DirectToKey />. The Direct To page offers the first waypoint after the MAP, here `CORER`, with its waypoint page on the right side. Before you reach the MAP it offers the MAP itself. If it offers another waypoint, because the right side showed a waypoint page, enter the identifier.
-2. Press <kbd>ENT</kbd>. The unit flies direct to the waypoint and returns to Approach Arm-Leg mode. Answer `PRESS ALT TO SET BARO` with <kbd>ALT</kbd> when you have time.
+2. Press <kbd>ENT</kbd>. The unit flies direct to the waypoint and returns to Approach Arm-Leg mode.
 3. Fly the missed approach as the chart says. The unit sequences through the waypoints of the missed approach to the MAHP.
 
 As you near the MAHP, the unit raises `IF REQUIRED SELECT OBS` for the holding pattern, which you fly in OBS mode ([Course reversals and holds in an approach](#course-reversals-and-holds-in-an-approach)). If you fly on in leg mode, the unit sequences from the MAHP to the airport, the next waypoint of FPL 0. A missed approach without a waypoint after the MAP leaves the Direct To page blank; enter the waypoint you are cleared to.
-
-The default waypoint goes to the first place where FPL 0 holds that waypoint. Where the first waypoint of the missed approach is also an earlier waypoint of the approach, such as an IAF with a holding pattern in lieu of a procedure turn that is also the MAHP, the direct-to goes to that earlier waypoint, and FPL 0 resumes from there into the approach once more. In such an approach, put the left cursor on the waypoint after the fence in FPL 0 before you press <DirectToKey />: the direct-to then goes to that row ([Flying direct to a waypoint of the flight plan](/kln90b/operation/direct-to/#flying-direct-to-a-waypoint-of-the-flight-plan)). {/* kln90b#493: describes the current behavior; the fix makes the default waypoint after the MAP go to the waypoint after the fence */}
 
 The approach stays armed after the missed approach. To fly it again, make a direct-to to the IAF or the FAF you want; to leave for another airport, load the next approach or delete this one.
 

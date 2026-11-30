@@ -12,8 +12,6 @@ The Active Waypoint pages, the ACT pages, show the waypoint page of the [active 
 
 ## ACT pages: the waypoint pages of the active waypoint
 
-Approving the waypoint page of a waypoint that you enter in a field, such as the reference of the INT page, works as on every waypoint page ([Approving the waypoint page](/kln90b/operation/waypoints/#approving-the-waypoint-page)).
-
 The ACT pages are the waypoint pages of the active waypoint, with a top line of their own. Everything below the top line is the page of the waypoint's type, and the other chapters explain its fields: [APT pages](/kln90b/pages/apt/), [VOR page](/kln90b/pages/vor/), [NDB page](/kln90b/pages/ndb/), [INT page](/kln90b/pages/int/) and [SUP page](/kln90b/pages/sup/).
 
 The top line reads from the left as follows.
@@ -24,9 +22,9 @@ The top line reads from the left as follows.
 - The number of the waypoint in FPL 0, the number that FPL 0 shows in front of it. It is blank for a waypoint outside FPL 0 ([below](#a-direct-to-waypoint-outside-the-flight-plan)). A direct-to to a waypoint that FPL 0 holds shows its number.
 - The identifier. It is read-only, on every ACT page.
 - For a VOR, a `D` when the station has DME, as on the VOR page.
-- The waypoint type, the letter at the right end: `A` for an airport, `V` for a VOR, `N` for an NDB, `I` for an intersection, `T` for a terminal waypoint and `S` for a supplemental waypoint. `T` marks a waypoint that the database files under an airport: the fixes of approaches, many fixes of SIDs and STARs, and runway fixes. A fix of a procedure that is also an en route intersection shows `I`.
+- The waypoint type, the letter at the right end: `A` for an airport, `V` for a VOR, `N` for an NDB, `I` for an intersection, `T` for a terminal waypoint and `S` for a supplemental waypoint. `T` marks a terminal waypoint, a point of a procedure with a coded identifier that contains a digit, such as CF12. A named fix of a procedure is an intersection and shows `I`.
 
-What the cursor can change depends on the page. The right <kbd>CRSR</kbd> does nothing on the VOR and NDB pages of a database waypoint. On the INT page it reaches the reference (`REF`), and on ACT 7 and ACT 8 it selects from the lists of procedures, as on APT 7 and APT 8. A user-defined waypoint can be edited on its ACT page as on its own page ([Editing a user waypoint](/kln90b/operation/user-waypoints/#editing-a-user-waypoint)).
+No field of the waypoint can be changed on the ACT pages, a user-defined waypoint's included. The right <kbd>CRSR</kbd> does nothing on them except on ACT 5, ACT 7 and ACT 8, whose airport remarks and lists of procedures take the cursor as on APT 5, APT 7 and APT 8. A user-defined waypoint is edited on its own page ([Editing a user waypoint](/kln90b/operation/user-waypoints/#editing-a-user-waypoint)).
 
 ### Which pages the active waypoint has
 
@@ -38,7 +36,7 @@ An airport has the pages APT 1 to APT 7 as ACT 1 to ACT 7, and the right inner k
 ACT 8, the approaches of the active airport, is available only if the unit is installed for non-precision approaches. Not every aircraft has such an installation. Without it, the ACT pages of an airport end at ACT 7.
 </Callout>
 
-The ACT pages of every other type have one page each, and the status line reads `ACT`. A terminal waypoint, such as CAKPU of KBKE, shows the INT page:
+The ACT pages of every other type have one page each, and the status line reads `ACT`. A fix of a procedure, such as CAKPU of KBKE, shows the INT page:
 
 <KlnScreen screen="pages/act/act-terminal-fix" />
 
@@ -49,8 +47,6 @@ With the right inner knob pulled out and the cursor off, the scan steps through 
 The scan never leaves FPL 0, and it does not use the nearest lists. A waypoint you scan to is not the active waypoint, so the arrow is gone from its page. On a direct-to waypoint outside FPL 0 the scan does nothing, because the waypoint has no place in FPL 0. A direct-to to a waypoint that FPL 0 holds shows its number, and the scan works from it.
 
 When the unit sequences to the next waypoint of FPL 0, or you fly a direct-to to another waypoint of FPL 0 while the ACT page stays on the right side, the page stays on the waypoint it showed, without the arrow. One step of the scan brings the page to the new active waypoint.
-
-{/* kln90b#491: describes the current behavior; the fix makes the ACT page follow the active waypoint */}
 
 ### A direct-to waypoint outside the flight plan
 
@@ -64,12 +60,10 @@ A [direct-to](/kln90b/operation/direct-to/) to a waypoint that FPL 0 does not ho
 
 <KlnScreen screen="pages/act/act-no-active" />
 
-To have an active waypoint, fly a [direct-to](/kln90b/operation/direct-to/), enter a second waypoint into FPL 0 or activate a numbered flight plan of at least two waypoints ([Activating a flight plan](/kln90b/operation/flight-plans/#activating-a-flight-plan)). The page shows the waypoint by itself as soon as one is active. The right <kbd>CRSR</kbd> turns the `CRSR` annunciation and the `ENT` prompt on, but there is no field to change; press <kbd>CRSR</kbd> or <kbd>ENT</kbd> to turn the cursor off.
-
-{/* kln90b#492: describes the current behavior; the fix makes CRSR do nothing on this page */}
+To have an active waypoint, fly a [direct-to](/kln90b/operation/direct-to/), enter a second waypoint into FPL 0 or activate a numbered flight plan of at least two waypoints ([Activating a flight plan](/kln90b/operation/flight-plans/#activating-a-flight-plan)). The page shows the waypoint by itself as soon as one is active.
 
 ## Where the ACT pages are used
 
-- [Waypoints and the database](/kln90b/operation/waypoints/): the ACT pages as a concept and approving the waypoint page.
+- [Waypoints and the database](/kln90b/operation/waypoints/): the ACT pages as a concept.
 - [Direct-to](/kln90b/operation/direct-to/): the waypoint you fly to.
 - [The flight plans of the unit](/kln90b/operation/flight-plans/#the-flight-plans-of-the-unit): the waypoints that the scan steps through.

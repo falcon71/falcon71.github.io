@@ -93,8 +93,6 @@ The airport is the first entry of the nearest airport list, so the nearest airpo
 
 When no airport meets the criteria within the range of the list, <kbd>MSG</kbd> and <kbd>ENT</kbd> show no airport: the blank MSG page stays on the screen, and the unit gives no message. Press <kbd>MSG</kbd> to close it ([Reading the messages](/kln90b/operation/messages/#reading-the-messages)).
 
-{/* kln90b#494: describes the current behavior; the fix makes ENT remove the MSG page and leave both sides as they were */}
-
 <KlnScreen screen="nearest/no-nearest-apt" />
 
 An empty list has three causes: a position far from any airport, criteria on SET 3 that no airport nearby meets, and an aircraft loaded with the unit already running. The same holds for the VOR and NDB lists. With an empty list, the scan counterclockwise from the first waypoint of the complete list does nothing, and the page keeps showing the waypoint it shows. No message announces that nothing is within range: `NO APT WPTS`, `NO VOR WPTS` and `NO NDB WPTS` mean that the complete list of the page is empty ([`NO SUP WPTS` and the other empty lists](/kln90b/operation/waypoints/#no-sup-wpts-and-the-other-empty-lists)).
