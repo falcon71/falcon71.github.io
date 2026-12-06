@@ -77,7 +77,8 @@ A name typed from memory is wrong sooner or later, and the developer who copies 
 - **What cannot be generated is read from the code**, never from the wiki alone: units, ranges, sign conventions,
   what a key switches on or off, which keys depend on each other. The writer gives the coordinator the file and
   function behind each such fact, and the reviewer checks it there.
-- **Deprecated names** stay in the generated lists, marked deprecated with the replacement, and appear nowhere else.
+- **Deprecated names** stay in the generated lists, marked deprecated with the replacement. Outside those lists
+  they appear only in a version history (section 6).
 
 The scripts and the check are built by the package that writes the section and are described in
 `kln90b/generator/README.md`. After a pin move they are rerun (pilot guide, section 19): a changed generated file
@@ -92,9 +93,9 @@ out.**
 
 - **The test for every sentence:** would a developer integrate the unit wrongly, or lose time, without it? If not,
   cut it. That a fact is true, interesting, or cost effort to find is no reason to keep it.
-- **The wiki page is the upper bound.** A page is no longer than the wiki page it replaces, code and generated
-  tables aside. The wiki page "RMI" is two sentences, and that is the right length for it. A writer who needs more
-  tells the coordinator which fact the wiki page lacks and why a developer needs it.
+- **Length follows from the test, not from a limit.** A page may be longer than the wiki page it replaces where
+  that makes the integration clearer. It may also be two sentences, as the wiki page "RMI" is, and that is then the
+  right length.
 - **Start with the answer.** At most one sentence stands before the first code block, table or binding, and it says
   what the page is for only if the title does not. No "This page describes", no overview, no motivation.
 - **Name, type, unit, range, direction.** That is what a developer copies, and it must be exact: "`L:KLN90B_XTK`,
@@ -112,8 +113,11 @@ out.**
 - **Nothing about the inside.** How the unit computes a value, how its classes are built and why it was designed
   that way are the contributor's concern. The exception is behavior of an output that the developer must
   compensate for ("the values can jump; smooth them in the autopilot").
-- **No history.** The section describes the current release. No "since version", no "was removed in", no changelog.
-  A deprecated name is handled in section 4.
+- **No history in the text.** The text describes the current release. "Since version", "was removed in" and what
+  the unit used to do belong in the page's version history (section 6) and nowhere else.
+- **What few developers will ever notice stays out of the text.** A behavior that touches a rare integration does
+  not pass the test above. If it changed in a release, the version history is its place; if it never changed, it
+  is left out.
 - **No promises and no requests.** No "more will follow", no "drop me a message if you miss a variable". The
   Contact page of the manual exists; link it once, on the overview.
 - **American English.**
@@ -141,6 +145,7 @@ that says in prose what the code block beside it already says.
   developer sees it, then the cause and the fix. "MOD 1 ignores ENT: `LegObsSwitchInstalled` is true; bind the
   external switch." Only symptoms that follow from a condition in the code. This is where the detail goes that
   section 5 keeps out of the main text, and it stays as terse.
+- **Version history**, where a page has one, comes after everything else ("Version history" below).
 
 ### Forms
 
@@ -154,6 +159,37 @@ that says in prose what the code block beside it already says.
 - **Screens** of the unit are rare here. Show one only where the developer must recognize a state to test the
   integration (the Self Test page drives every output). It is generated and shown by id like any other.
 - **No drawings** unless a signal's sign or geometry cannot be said in a line.
+
+### Version history
+
+A developer skims it for two reasons: something behaves differently than it did, or they want to know what a new
+release lets them add. It also keeps the main text short, because a change that few developers notice is recorded
+here instead of there.
+
+- **Only on a page whose topic changed.** A page gets the section when a release changed something on its topic,
+  and not before. No empty section, and no entry that says nothing changed.
+- **The last section of the page**, headed "Version history", newest release first. Each release that changed the
+  topic is a list item that starts with the version in bold (**2.3.0**), followed by one fragment per change, each
+  beginning with Added, Changed, Removed, Deprecated or Fixed.
+- **Releases only, from 2.0.0 on.** The versions are the release tags of the kln90b repository (`v2.1.0`,
+  `v2.2.0`); pre-release tags (`v2.3-b1`) get no entry, and a change that first appeared in a pre-release is listed
+  under the release that shipped it. Version 2.0.0 is the baseline: the first possible entry is the release after
+  it, and the 1.x line is not covered. The history is written retroactively for the releases that already exist.
+- **What gets an entry:** anything that an aircraft integrated against the earlier release would meet. A new,
+  renamed, removed or deprecated key, variable or event; a changed default, unit, range or sign; an output that
+  behaves differently; a new capability the developer can use; a fixed bug that an aircraft may have worked around.
+  Not an internal change with no effect at the interface, and not a change the pilot sees but the aircraft does not.
+- **The test of section 5 is relaxed here, the form is not.** An entry may record what only a few integrations
+  meet. It is still one fragment with the exact name: "Changed: `GPS APPROACH MODE` is 3 on the Self Test page."
+  A change that needs more than a line gets its explanation in the main text and a fragment here.
+- **Derived from the tags, never from memory.** The source is the difference between two release tags in
+  `vendor/kln90b` (`git diff v2.1.0 v2.2.0 -- <files>` and the log between them) for the files the page was written
+  from. For the reference pages, the difference between the generated lists at the two tags is the history. A
+  version note on the wiki ("beginning version 2.3") is a pointer to check, not a source.
+- **The pin may be ahead of the last release.** The text describes the pin. A change that no release tag contains
+  yet gets its entry when the pin moves to the release that ships it.
+- **A release adds entries as part of following it** (pilot guide, section 19): for each page, the session reads
+  the difference to the previous release tag and adds an entry where the topic changed.
 
 ### Notation
 
@@ -235,9 +271,11 @@ wiki page its page replaces, and where in the code to look.
 Review has two separate passes, by separate reviewers:
 
 1. **Facts.** Every name, type, unit, range, default and dependency against the pinned code; every snippet's names
-   against the code. A fact the reviewer cannot find in the code is a finding.
-2. **Cuts.** A reviewer who has read section 5 and the wiki page marks every sentence a developer would not miss.
-   The writer removes each one or says which integration error it prevents. This pass never proposes additions.
+   against the code; every entry of a version history against the difference between its release tag and the one
+   before. A fact the reviewer cannot find in the code is a finding.
+2. **Cuts.** A reviewer who has read section 5 marks every sentence a developer would not miss. The writer removes
+   each one, moves it to the version history where it records a change, or says which integration error it
+   prevents. This pass never proposes additions.
 
 Where the code and the wiki disagree, or the code contradicts itself, the finding is a kln90b bug and goes the way of
 the pilot guide's section 5: filed by the coordinator once the maintainer approves, without a word about this site.
@@ -249,12 +287,12 @@ Before a writer hands in a page:
 
 - [ ] No real manual read; no page number, pin, label or "Real unit" note taken from a code comment.
 - [ ] The page starts with the code, table or binding; at most one sentence before it.
-- [ ] Not longer than the wiki page it replaces, generated material aside; every extra fact justified to the
-      coordinator.
 - [ ] Every sentence passes the test of section 5; nothing from "What a page does not contain".
 - [ ] Every variable with type, unit, range and direction; every key with values, default and requirement.
 - [ ] Lists generated, `cfg/panel.xml` shown as committed, no name typed from memory.
 - [ ] Every hand-written fact traced to a file and function, reported to the coordinator.
 - [ ] Snippets from the wiki, the README or `cfg/panel.xml`; a new one marked for the maintainer's test.
-- [ ] Nothing about the KLN 89, no history, no promise, no request.
+- [ ] Nothing about the KLN 89, no promise, no request; no history outside the version history.
+- [ ] A version history only if a release changed the topic: releases from 2.0.0 on, no pre-releases, every entry
+      read from the difference between two release tags.
 - [ ] `npm run build` in `kln90b/` passes, the name check included.
