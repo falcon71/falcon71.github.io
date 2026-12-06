@@ -47,8 +47,9 @@ is wrong, and so is deeper than a pilot needs (section 3).
 
 The manual is not for software developers. It shows no code and no truth tables, and it leaves out everything a pilot
 cannot see or use: class names, settings keys, H event names, how the simulation computes something. The exceptions are
-the External hardware page and the optional page Inside the GPS simulation (section 17). Aircraft developers are not readers either; integration details stay on the
-GitHub wiki of the kln90b project.
+the External hardware page and the optional page Inside the GPS simulation (section 17). Aircraft developers are not
+readers of the manual either; the site has a section of its own for them, with its own guide,
+[developer-style-guide.md](developer-style-guide.md), and this guide's rules of voice and content do not apply there.
 
 ## 3. Scope
 
@@ -1056,8 +1057,9 @@ place.
 
 ### What stays on the wiki
 
-The wiki page "Aircraft using the KLN 90B" stays on the wiki, because its list changes at any time. All integration
-details for aircraft developers stay there too.
+The wiki page "Aircraft using the KLN 90B" stays on the wiki, because its list changes at any time. So do the pages
+for contributors. The integration details for aircraft developers move to the site's aircraft developer section
+([developer-style-guide.md](developer-style-guide.md)).
 
 ## 18. Site requirements
 

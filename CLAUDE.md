@@ -5,7 +5,8 @@ Microsoft Flight Simulator 2024, an Astro/Starlight site in `kln90b/`, served at
 `README.md` says how to build it and how a page shows a screen. (`kln90b/AGENTS.md` is Astro's generic advice.)
 
 **Read [docs/style-guide.md](docs/style-guide.md) before you write, coordinate or review anything.** It is the
-specification of the manual and its style guide in one.
+specification of the manual and its style guide in one. The aircraft developer section of the site has its own guide,
+[docs/developer-style-guide.md](docs/developer-style-guide.md); read it as well before you work on that section.
 
 ## Roles
 
