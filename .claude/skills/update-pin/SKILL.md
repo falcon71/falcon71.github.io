@@ -31,7 +31,9 @@ screen descriptions, and commit. You write no manual text: writers and reviewers
    ahead of the newest tag: the maintainer wants the manual to follow kln90b's main, not only its releases.
 4. `git -C vendor/kln90b checkout <new>`, then `git add vendor/kln90b` and commit "Move the kln90b pin to <tag>
    (<short sha>)" when a tag points at it (`git -C vendor/kln90b describe --tags origin/main` prints the bare tag),
-   "Move the kln90b pin to <short sha>" otherwise.
+   "Move the kln90b pin to <short sha>" otherwise. Releases of the KLN 90B for 2024 are tagged `kln90b_v2.3.0`
+   (older ones `v2.2.0`); the repository is going to hold the KLN 89 too, and a tag of the KLN 89 is no tag of this
+   pin.
 5. `npm ci --prefix vendor/kln90b` (the dependencies change between pins).
 6. `git -C vendor/kln90b diff <OLD> <new> -- test/harness/navdata/builders.ts`. If it is not empty, follow
    `kln90b/generator/harness-lgpl/README.md` ("Moving the pin").
@@ -80,6 +82,13 @@ the mutation goes; `vendor/kln90b` is never mutated.
 Then run `npm run hardware-files` in `kln90b/`: it rewrites the SPAD.neXt and FSUIPC files that External hardware
 offers for download (`kln90b/public/downloads/`) from the new `HEvents.ts`. A changed file means the H events
 changed; External hardware is then part of the text work below.
+
+**The STA 3 page always shows the version of the KLN 90B the manual is written against**, the `version` of
+`vendor/kln90b/package.json` at the new pin. The screen `pages/sta/sta-3` reads it from there through a mock in its
+`screen.ts`, because the source tree holds only a template that kln90b's build fills in. After the full run, compare
+the second row of `screens/pages/sta/sta-3/screen.txt` with that `version`. If they differ (the mock no longer takes
+hold, the template or `Version.ts` moved), fix the mock in `screen.ts`; never write the version into the screen or
+the screen description by hand.
 
 Commit the screens, the download files and the generator changes before the text work starts, so that writers see the committed screens.
 

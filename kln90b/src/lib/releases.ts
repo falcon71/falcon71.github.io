@@ -2,9 +2,12 @@
  * The current releases of kln90b, read from the GitHub API when the site is built, for the download buttons of the
  * home page. Only full releases count: drafts and pre-releases (betas) never get a button.
  *
- * A release counts when its tag is a plain version (v2.2.0, v1.4) and it carries the package zip
- * (falcon71-kln90b-*.zip). The zip check keeps a button from ever pointing at the source code, and it keeps releases
- * of other products from the same repository (the KLN 89, once the repository holds both) away from these buttons.
+ * A release counts when its tag is a plain version of the KLN 90B and it carries the package zip
+ * (falcon71-kln90b-*.zip). The repository is going to hold the KLN 89 as well, so the tags of the KLN 90B carry the
+ * prefix kln90b_ (kln90b_v2.3.0). For Microsoft Flight Simulator 2024 only those count, since a plain tag (v2.2.0)
+ * could belong to either unit. For 2020 the tags are still plain (v1.5.2) until it gets the same naming scheme; then
+ * TAG_PREFIX changes. The zip check keeps a button from ever pointing at the source
+ * code.
  */
 
 export const REPOSITORY = 'falcon71/kln90b';
@@ -40,20 +43,24 @@ export interface CurrentReleases {
 	msfs2020: Release;
 }
 
-const VERSION_TAG = /^v(\d+)\.(\d+)(?:\.(\d+))?$/;
+/** The text before the v of a counted tag, per major version. */
+const TAG_PREFIX: Record<number, string> = {2: 'kln90b_', 1: ''};
+const VERSION_TAG = /^(.*)v((\d+)\.(\d+)(?:\.(\d+))?)$/;
 const PACKAGE_ZIP = /^falcon71-kln90b-.*\.zip$/;
 
 function parse(release: ApiRelease): {key: number[]; release: Release} | null {
 	if (release.draft || release.prerelease) return null;
 	const match = VERSION_TAG.exec(release.tag_name);
 	if (!match) return null;
+	const [, prefix, version, major, minor, patch] = match;
+	if (TAG_PREFIX[Number(major)] !== prefix) return null;
 	const zips = release.assets.filter(asset => PACKAGE_ZIP.test(asset.name));
 	if (zips.length !== 1) return null;
 	const [zip] = zips;
 	return {
-		key: [Number(match[1]), Number(match[2]), Number(match[3] ?? 0)],
+		key: [Number(major), Number(minor), Number(patch ?? 0)],
 		release: {
-			version: release.tag_name.slice(1),
+			version,
 			notesUrl: release.html_url,
 			downloadUrl: zip.browser_download_url,
 			fileName: zip.name,
@@ -83,7 +90,7 @@ export function selectCurrentReleases(releases: ApiRelease[]): CurrentReleases {
 	const msfs2024 = newestRelease(releases, 2);
 	const msfs2020 = newestRelease(releases, 1);
 	if (!msfs2024 || !msfs2020) {
-		const missing = [!msfs2024 && 'v2', !msfs2020 && 'v1'].filter(Boolean).join(' and ');
+		const missing = [!msfs2024 && `${TAG_PREFIX[2]}v2`, !msfs2020 && `${TAG_PREFIX[1]}v1`].filter(Boolean).join(' and ');
 		throw new Error(`No full release of ${missing} with a falcon71-kln90b-*.zip found in ${RELEASES_PAGE}`);
 	}
 	return {msfs2024, msfs2020};
