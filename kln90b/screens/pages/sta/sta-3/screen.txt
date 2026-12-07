@@ -5,7 +5,7 @@ layout split
 status yes
 text
 |HOST SW    | 0         |
-|      2.3B2|           |
+|      2.3.0|           |
 |RCVR SW    |CREATE NEW |
 |         02|WPT AT:    |
 |           |USER POS?  |
