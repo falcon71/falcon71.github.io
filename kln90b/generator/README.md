@@ -177,7 +177,7 @@ the pin moves and commit the files if they changed.
 
 The aircraft developer section (`src/content/docs/developers/`) shows lists that are generated from kln90b's source, never
 typed: the H events, the LVars, the SimVars and K events the unit writes, the SimVars it reads, and the panel.xml keys with
-their values and defaults (a list for the check of the panel.xml page, which writes its keys by hand). The site build reads only the committed files below, not the submodule.
+their values and defaults. The panel.xml keys, the H events and the LVars are written by hand as sections and held to their lists by the build (below); the SimVars and K events are shown as plain lists of names or as tables. The site build reads only the committed files below, not the submodule.
 
 ### Commands
 
@@ -242,11 +242,9 @@ extend the module and its test, or ask the maintainer whether the new form is wa
 
 ### Annotations
 
-`src/data/developers/annotations.json` is hand-written: what the code does not say by itself. Sections `hEvents` (names
-without `H:`), `lvars`, `simVars` (written and read SimVars share one entry) and `kEvents`, each keyed
-by name. The panel.xml keys have no annotations: their page is written by hand and checked (below).
-An entry has the text fields `meaning`, `unit`, `values` (range or the meaning of each value), `sign`, `requires`,
-`notes` and, for a deprecated LVar, `replacement`; other fields are errors. The text of a field is read from the code by the
+`src/data/developers/annotations.json` is hand-written: what the code does not say by itself. Sections `simVars` (written and read SimVars
+share one entry) and `kEvents`, each keyed by name. The panel.xml keys, the H events and the LVars have no annotations: their
+pages are written by hand and checked (below). An entry has the text fields `meaning`, `unit`, `values` (range or the meaning of each value), `sign`, `requires` and `notes`; other fields are errors. The text of a field is read from the code by the
 annotator, never from a comment that cites the real unit.
 
 The script checks the file against the generated names **both ways**: a generated name without an entry fails, and an entry
@@ -277,6 +275,21 @@ fixed form, a blank line and the meaning as prose. The first line ends in `<br /
 The prose is not checked here; the name check below reads it like any other text. A new, removed, renamed or reordered key, or a
 changed value or default, after a pin move fails the build at the page and says what to write.
 
+### The H event and LVar sections
+
+The H events and LVars are hand-written `###` sections too, held to `h-events.json` and `lvars.json` by
+`lib/developerSections.mjs` (tests in `test/developerSections.test.ts`). The heading is the name as plain text with its prefix
+(`### H:KLN90B_ENT_Push`, `### L:KLN90B_XTK`); headings inside code blocks are ignored. A page that does not exist yet is skipped,
+with a note in the output. The messages give file and line.
+
+- `developers/variables.mdx`: every LVar has exactly one section, in the order of the list, and no heading starting with
+  `L:KLN90B_` is missing from the list. After one blank line come `**Unit:** <the generated unit><br />` and `**Written by:**
+  the unit` (written), `your aircraft` (read) or `the unit and your aircraft` (both). The unit is the one `valueTypes` entry
+  as generated; an LVar with more than one stops the check. A deprecated LVar has a third line starting `**Deprecated:**` (the
+  `<br />` then moves to the second line); any other has none.
+- `developers/controls.mdx`: every H event has exactly one section headed `H:` plus its name, in the order of the list, with no
+  fixed lines. LVar sections are optional there: each must be an LVar of the list, at most once, in list order, in the form above.
+
 ### The name check
 
 `check-developer-names.mjs` (`lib/nameCheck.mjs`) reads every page below `src/content/docs/developers/` and fails the build when
@@ -303,9 +316,17 @@ writes and the unit never does. An entry can also be a key path or an element pa
 
 ### Components and pages
 
-`DeveloperList` (`src/components/`) shows a generated list merged with the annotations as a table:
-`<DeveloperList list="lvars" direction="written" />`, `<DeveloperList list="hEvents" group="MENU" />`,
-`<DeveloperList list="simVarsWritten" names={['GPS WP CROSS TRK']} />`. `list` is `hEvents`, `lvars`, `simVarsWritten`,
+`DeveloperNames` (`src/components/`) shows a generated list as a plain bulleted list of names in code formatting, in the order of
+the file: `<DeveloperNames list="simVarsWritten" gated={true} />`, `<DeveloperNames list="kEvents" />`,
+`<DeveloperNames list="simVarsRead" source="interface" />`. `gated` narrows a written list by `Output.WriteGPSSimVars`: gated
+means every port the name is written through is gated, and a name with no port is not. A name written through both kinds of
+port stops the build unless `PARTLY_GATED` in `src/lib/developerNames.ts` decides it with the reason (`GPS OVERRIDDEN` counts as
+gated: its only `true` write is gated, the ungated write only releases it). An entry that is no longer partly gated stops the build too. An entry that is the place of a SimVar named by a panel.xml key
+(`<Input.HeadingInput>`) reads "the SimVar named in" and the key, linked to its section on the panel.xml page; a key the list
+lacks stops the build. The logic is `src/lib/developerNames.ts`.
+
+`DeveloperList` shows a generated list merged with the annotations as a table:
+`<DeveloperList list="simVarsWritten" names={['GPS WP CROSS TRK']} />`. `list` is `simVarsWritten`,
 `kEvents`, `simVarsRead` or `panelKeys`; `names` narrows to those names in that order and stops the build for a name the list
 lacks. The logic is `src/lib/developerTable.ts`. `PanelXml` shows the copied `cfg/panel.xml` whole.
 

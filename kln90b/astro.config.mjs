@@ -77,6 +77,8 @@ export default defineConfig({
 					items: [
 						{ label: 'Adding the unit to an aircraft', slug: 'developers/adding-the-unit' },
 						{ label: 'panel.xml', slug: 'developers/panel-xml' },
+						{ label: 'Controls', slug: 'developers/controls' },
+						{ label: 'Variables', slug: 'developers/variables' },
 					],
 				},
 			],

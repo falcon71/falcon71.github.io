@@ -1,0 +1,126 @@
+---
+title: Controls
+description: The H events that operate the KLN 90B.
+---
+
+import DirectToKey from '../../../components/DirectToKey.astro';
+
+## Power and brightness
+
+### H:KLN90B_Brt_Inc
+
+Raises the brightness one step: [`L:KLN90B_Brightness`](/kln90b/developers/variables/#lkln90b_brightness) up by 0.05, at most 1.
+
+### H:KLN90B_Brt_Dec
+
+Lowers the brightness one step: [`L:KLN90B_Brightness`](/kln90b/developers/variables/#lkln90b_brightness) down by 0.05, at least 0.
+
+### H:KLN90B_Power_Toggle
+
+Pushes the power/brightness knob in or pulls it out. Position in [`L:KLN90B_Power`](/kln90b/developers/variables/#lkln90b_power).
+
+### H:KLN90B_Power_On
+
+Pushes the power/brightness knob in; nothing changes if it is in already. Position in [`L:KLN90B_Power`](/kln90b/developers/variables/#lkln90b_power).
+
+### H:KLN90B_Power_Off
+
+Pulls the power/brightness knob out; nothing changes if it is out already. Position in [`L:KLN90B_Power`](/kln90b/developers/variables/#lkln90b_power).
+
+## Buttons
+
+### H:KLN90B_MSG_Push
+
+Presses <kbd>MSG</kbd> ([Messages](/kln90b/operation/messages/#reading-the-messages)).
+
+### H:KLN90B_DCT_Push
+
+Presses the <DirectToKey /> button ([Direct-to](/kln90b/operation/direct-to/)).
+
+### H:KLN90B_CLR_Push
+
+Presses <kbd>CLR</kbd>.
+
+### H:KLN90B_ENT_Push
+
+Presses <kbd>ENT</kbd>.
+
+### H:KLN90B_ALT_Push
+
+Presses <kbd>ALT</kbd> ([The ALT page](/kln90b/operation/alerts/#the-alt-page)).
+
+## Left knobs
+
+### H:KLN90B_LeftCursor_Toggle
+
+Presses the left <kbd>CRSR</kbd> button.
+
+### H:KLN90B_LeftLargeKnob_Left
+
+Turns the left outer knob one step counterclockwise.
+
+### H:KLN90B_LeftLargeKnob_Right
+
+Turns the left outer knob one step clockwise.
+
+### H:KLN90B_LeftSmallKnob_Left
+
+Turns the left inner knob one step counterclockwise.
+
+### H:KLN90B_LeftSmallKnob_Right
+
+Turns the left inner knob one step clockwise.
+
+## Right knobs
+
+### H:KLN90B_RightCursor_Toggle
+
+Presses the right <kbd>CRSR</kbd> button.
+
+### H:KLN90B_RightLargeKnob_Left
+
+Turns the right outer knob one step counterclockwise.
+
+### H:KLN90B_RightLargeKnob_Right
+
+Turns the right outer knob one step clockwise.
+
+### H:KLN90B_RightSmallKnob_Left
+
+Turns the right inner knob one step counterclockwise.
+
+### H:KLN90B_RightSmallKnob_Right
+
+Turns the right inner knob one step clockwise.
+
+### H:KLN90B_RightScan_Toggle
+
+Pulls the right inner knob out for the [scan](/kln90b/unit/controls-and-display/#scanning) or pushes it in ([`L:KLN90B_RightScan`](/kln90b/developers/variables/#lkln90b_rightscan)). While it is out, `H:KLN90B_RightSmallKnob_Left` and `H:KLN90B_RightSmallKnob_Right` operate the scan.
+
+## Keyboard mode
+
+### H:KLN90B_LeftKeyboard_Toggle
+
+Switches [keyboard mode](/kln90b/unit/keyboard-mode/#switching-keyboard-mode-on-and-off-with-hardware) on or off on the left side.
+
+### H:KLN90B_RightKeyboard_Toggle
+
+The same on the right side.
+
+## GPS APR switch
+
+### H:KLN90B_ApprArm_Push
+
+Presses the GPS APR switch ([Arming the approach](/kln90b/operation/approaches/#arming-the-approach)); without [`Input.ExternalSwitches.AppArmSwitchInstalled`](/kln90b/developers/panel-xml/#inputexternalswitchesapparmswitchinstalled) `true` there is no approach to arm. The lamps are on [External annunciators](/kln90b/developers/external-annunciators/).
+
+---
+
+Source: [HEvents.ts](https://github.com/falcon71/kln90b/blob/kln90b_v2.3.0/kln90b/HEvents.ts).
+
+## Version history
+
+- **2.3.0**<br />
+  Added: `H:KLN90B_LeftKeyboard_Toggle`, `H:KLN90B_RightKeyboard_Toggle`.<br />
+  Changed: the unit ignores every H event while `L:KLN90B_Disabled` is 1; before, it took them.
+- **2.0.2**<br />
+  Added: `H:KLN90B_Power_On`, `H:KLN90B_Power_Off`.

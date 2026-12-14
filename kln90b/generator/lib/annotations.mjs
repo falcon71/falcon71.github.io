@@ -5,29 +5,26 @@
 // Layout: { "<section>": { "<name>": { "meaning": "...", ... } } } with the sections of SECTIONS and the fields of FIELDS.
 // An entry whose "meaning" is empty is allowed and counted as not annotated yet.
 
-export const SECTIONS = ["hEvents", "lvars", "simVars", "kEvents"];
+export const SECTIONS = ["simVars", "kEvents"];
 
-/** The text fields of an entry. `replacement` is for a deprecated name. */
-export const FIELDS = ["meaning", "unit", "values", "sign", "requires", "notes", "replacement"];
+/** The text fields of an entry. */
+export const FIELDS = ["meaning", "unit", "values", "sign", "requires", "notes"];
 
 const SKELETON_FIELDS = {
-    hEvents: ["meaning"],
-    lvars: ["meaning", "unit", "values", "sign"],
     simVars: ["meaning", "unit", "values", "sign"],
     kEvents: ["meaning", "unit", "values", "sign"],
 };
 
 /**
- * The names of each section: H events without prefix, LVars and K events as written, SimVars the unit writes or reads
- * (one entry whichever way). The panel.xml keys have none: their page is written by hand and checked (lib/panelKeySections.mjs).
+ * The names of each section: K events as written, SimVars the unit writes or reads (one entry whichever way).
+ * The H events, LVars and panel.xml keys have none: their pages are written by hand and checked (lib/developerSections.mjs,
+ * lib/panelKeySections.mjs).
  * @param {ReturnType<typeof import("./developerLists.mjs").buildLists>["lists"]} lists
  * @returns {Record<string, string[]>}
  */
 export function generatedNames(lists) {
     const simVars = [...new Set([...lists.simVarsWritten, ...lists.simVarsRead].map(e => e.name))].sort();
     return {
-        hEvents: lists.hEvents.map(e => e.name),
-        lvars: lists.lvars.map(e => e.name),
         simVars,
         kEvents: lists.kEvents.map(e => e.name),
     };
@@ -81,12 +78,10 @@ export function checkAnnotations(names, annotations) {
 /**
  * The annotations with an empty entry for every generated name that has none. Existing entries are kept as they are, each
  * section in the order of the generated names; entries of no generated name stay at the end, for the check to report.
- * A deprecated LVar's entry gets the field `replacement`.
  * @param {ReturnType<typeof generatedNames>} names
  * @param {any} annotations
- * @param {string[]} deprecated The deprecated LVars
  */
-export function addMissingEntries(names, annotations, deprecated) {
+export function addMissingEntries(names, annotations) {
     const result = {};
     for (const section of SECTIONS) {
         const existing = annotations?.[section] ?? {};
@@ -95,8 +90,7 @@ export function addMissingEntries(names, annotations, deprecated) {
             if (name in existing) {
                 section_[name] = existing[name];
             } else {
-                const fields = [...SKELETON_FIELDS[section], ...(section === "lvars" && deprecated.includes(name) ? ["replacement"] : [])];
-                section_[name] = Object.fromEntries(fields.map(f => [f, ""]));
+                section_[name] = Object.fromEntries(SKELETON_FIELDS[section].map(f => [f, ""]));
             }
         }
         for (const name of Object.keys(existing)) {
@@ -105,7 +99,7 @@ export function addMissingEntries(names, annotations, deprecated) {
         result[section] = section_;
     }
     for (const section of Object.keys(annotations ?? {})) {
-        if (!SECTIONS.includes(section)) result[section] = annotations[section];
+        if (!SECTIONS.includes(section)) result[section] = annotations[section]; // unknown: kept as it is, for the check to report
     }
     return result;
 }

@@ -11,17 +11,13 @@ const LISTS = {
 };
 
 const FULL = () => ({
-	hEvents: {KLN90B_ENT_Push: {meaning: 'Presses ENT'}},
-	lvars: {'L:KLN90B_XTK': {meaning: 'Cross track'}, 'L:KLN90B_AnnunTest': {meaning: 'Self-test', replacement: 'x'}},
 	simVars: {'GPS WP CROSS TRK': {meaning: 'm'}, 'PLANE X': {meaning: 'p'}, 'AIRSPEED TRUE': {meaning: 'a'}},
 	kEvents: {'K:GPS_OBS_ON': {meaning: 'k'}},
 });
 
 describe('generatedNames', () => {
-	it('lists H events without prefix, and a SimVar once whether written, read or both', () => {
+	it('lists a SimVar once whether written, read or both, and has no H events or LVars, whose pages are written by hand', () => {
 		expect(generatedNames(LISTS)).toEqual({
-			hEvents: ['KLN90B_ENT_Push'],
-			lvars: ['L:KLN90B_XTK', 'L:KLN90B_AnnunTest'],
 			simVars: ['AIRSPEED TRUE', 'GPS WP CROSS TRK', 'PLANE X'],
 			kEvents: ['K:GPS_OBS_ON'],
 		});
@@ -37,18 +33,18 @@ describe('checkAnnotations', () => {
 
 	it('fails for a generated name without an entry, naming section and name', () => {
 		const annotations = FULL();
-		delete (annotations.lvars as any)['L:KLN90B_XTK'];
+		delete (annotations.simVars as any)['PLANE X'];
 		expect(checkAnnotations(names, annotations).errors).toEqual([
-			expect.stringContaining('annotations.lvars: no entry for the generated name "L:KLN90B_XTK"'),
+			expect.stringContaining('annotations.simVars: no entry for the generated name "PLANE X"'),
 		]);
 	});
 
 	it('fails for an entry that names nothing generated, and for an entry in the wrong section', () => {
 		const annotations = FULL();
-		(annotations.hEvents as any)['KLN90B_Gone_Push'] = {meaning: 'x'};
+		(annotations.simVars as any)['GONE'] = {meaning: 'x'};
 		(annotations.kEvents as any)['GPS WP CROSS TRK'] = {meaning: 'x'};
 		expect(checkAnnotations(names, annotations).errors).toEqual([
-			expect.stringContaining('annotations.hEvents: the entry "KLN90B_Gone_Push" names nothing generated'),
+			expect.stringContaining('annotations.simVars: the entry "GONE" names nothing generated'),
 			expect.stringContaining('annotations.kEvents: the entry "GPS WP CROSS TRK" names nothing generated'),
 		]);
 	});
@@ -65,23 +61,31 @@ describe('checkAnnotations', () => {
 		expect(checkAnnotations(names, annotations).errors).toEqual([expect.stringContaining('annotations: "panelKeys" is no section')]);
 	});
 
+	it('takes no section for the H events and LVars either', () => {
+		const annotations: any = {...FULL(), hEvents: {}, lvars: {}};
+		expect(checkAnnotations(names, annotations).errors).toEqual([
+			expect.stringContaining('"hEvents" is no section'),
+			expect.stringContaining('"lvars" is no section'),
+		]);
+	});
+
 	it('allows an empty meaning and counts it', () => {
 		const annotations: any = FULL();
 		annotations.simVars['PLANE X'] = {meaning: '  ', unit: 'ft'};
-		annotations.hEvents.KLN90B_ENT_Push = {};
+		annotations.kEvents['K:GPS_OBS_ON'] = {};
 		const {errors, unannotated} = checkAnnotations(names, annotations);
 		expect(errors).toEqual([]);
-		expect(unannotated).toEqual([{section: 'hEvents', name: 'KLN90B_ENT_Push'}, {section: 'simVars', name: 'PLANE X'}]);
+		expect(unannotated).toEqual([{section: 'simVars', name: 'PLANE X'}, {section: 'kEvents', name: 'K:GPS_OBS_ON'}]);
 	});
 
 	it('fails for an unknown field, a field that is no string and an unknown section', () => {
 		const annotations: any = FULL();
-		annotations.lvars['L:KLN90B_XTK'] = {meaning: 'x', mening: 'typo', unit: 3};
+		annotations.simVars['PLANE X'] = {meaning: 'x', mening: 'typo', unit: 3};
 		annotations.extra = {};
 		expect(checkAnnotations(names, annotations).errors).toEqual([
 			expect.stringContaining('"extra" is no section'),
 			expect.stringContaining('"mening" is no field'),
-			expect.stringContaining('annotations.lvars.L:KLN90B_XTK.unit: not a string'),
+			expect.stringContaining('annotations.simVars.PLANE X.unit: not a string'),
 		]);
 	});
 });
@@ -89,24 +93,22 @@ describe('checkAnnotations', () => {
 describe('addMissingEntries', () => {
 	const names = generatedNames(LISTS);
 
-	it('adds an empty entry for each missing name, with the fields of its section, and a replacement for a deprecated LVar', () => {
-		const added: any = addMissingEntries(names, {}, ['L:KLN90B_AnnunTest']);
-		expect(added.hEvents).toEqual({KLN90B_ENT_Push: {meaning: ''}});
-		expect(added.lvars).toEqual({
-			'L:KLN90B_XTK': {meaning: '', unit: '', values: '', sign: ''},
-			'L:KLN90B_AnnunTest': {meaning: '', unit: '', values: '', sign: '', replacement: ''},
-		});
+	it('adds an empty entry for each missing name, with the fields of its section, and none for the H events and LVars', () => {
+		const added: any = addMissingEntries(names, {});
+		expect(Object.keys(added)).toEqual(['simVars', 'kEvents']);
+		expect(added.kEvents).toEqual({'K:GPS_OBS_ON': {meaning: '', unit: '', values: '', sign: ''}});
+		expect(added.simVars['PLANE X']).toEqual({meaning: '', unit: '', values: '', sign: ''});
 		expect(checkAnnotations(names, added).errors).toEqual([]);
 	});
 
 	it('keeps what is written, adds only what is missing and leaves an entry of no name for the check to report', () => {
 		const written: any = FULL();
 		delete written.kEvents['K:GPS_OBS_ON'];
-		written.hEvents.KLN90B_Gone_Push = {meaning: 'old'};
-		const added: any = addMissingEntries(names, written, []);
-		expect(added.lvars).toEqual(written.lvars);
+		written.simVars.GONE = {meaning: 'old'};
+		const added: any = addMissingEntries(names, written);
+		expect(added.simVars).toEqual({...written.simVars});
 		expect(added.kEvents).toEqual({'K:GPS_OBS_ON': {meaning: '', unit: '', values: '', sign: ''}});
-		expect(added.hEvents).toEqual({KLN90B_ENT_Push: {meaning: 'Presses ENT'}, KLN90B_Gone_Push: {meaning: 'old'}});
-		expect(checkAnnotations(names, added).errors).toEqual([expect.stringContaining('KLN90B_Gone_Push')]);
+		expect(checkAnnotations(names, added).errors).toEqual([expect.stringContaining('GONE')]);
 	});
+
 });

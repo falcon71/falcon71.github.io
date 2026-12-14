@@ -4,6 +4,7 @@ import {existsSync, readFileSync} from "node:fs";
 import {join, relative} from "node:path";
 import {ALLOWLIST_FILE, ANNOTATIONS_FILE, PAGES, readGenerated, SITE} from "./lib/developerFiles.mjs";
 import {checkAnnotationText, checkPages, knownNames} from "./lib/nameCheck.mjs";
+import {checkSectionPages} from "./lib/developerSections.mjs";
 import {checkPanelKeySections} from "./lib/panelKeySections.mjs";
 
 try {
@@ -19,11 +20,16 @@ try {
     if (existsSync(panelXmlPage)) {
         errors.push(...checkPanelKeySections(relative(SITE, panelXmlPage).split("\\").join("/"), readFileSync(panelXmlPage, "utf8"), lists.panelKeys));
     }
+    // The H event and LVar sections of the Controls and Variables pages are written by hand too; a page not yet written is skipped
+    const sections = checkSectionPages(PAGES, SITE, lists, existsSync, path => readFileSync(path, "utf8"));
+    errors.push(...sections.errors);
+    const notes = sections.notes;
+    for (const note of notes) console.log(`Name check: ${note}`);
     if (errors.length > 0) {
         console.error(`${errors.join("\n")}\nThe name check found ${errors.length} problem(s) in the aircraft developer pages.`);
         process.exit(1);
     }
-    console.log(`Name check: ${pages} aircraft developer page(s), every name known, annotations included, panel.xml key sections as generated`);
+    console.log(`Name check: ${pages} aircraft developer page(s), every name known, annotations included, panel.xml key sections and the H event and LVar sections as generated`);
 } catch (e) {
     console.error(`check-developer-names: ${e.message}`);
     process.exit(1);

@@ -187,14 +187,14 @@ describe('checkAnnotationText', () => {
 
 	it('passes names of the pinned code in any text field, also key paths in plain text', () => {
 		expect(checkAnnotationText(entry('meaning', 'Needs Input.ObsSource. Use L:KLN90B_XTK with H:KLN90B_ENT_Push.'), known)).toEqual([]);
-		expect(checkAnnotationText(entry('replacement', 'L:KLN90B_XTK and GPS APPROACH MODE 3'), known)).toEqual([]);
+		expect(checkAnnotationText(entry('notes', 'L:KLN90B_XTK and GPS APPROACH MODE 3'), known)).toEqual([]);
 	});
 
 	it('fails an unknown name or path with the entry and the field', () => {
 		expect(checkAnnotationText(entry('requires', 'Output.WriteGpsSimVars'), known)).toEqual([
 			expect.stringContaining('annotations.json lvars.L:KLN90B_XTK.requires: "Output.WriteGpsSimVars" is no panel.xml key'),
 		]);
-		expect(checkAnnotationText(entry('replacement', 'L:KLN90B_Typo'), known)).toEqual([expect.stringContaining('"L:KLN90B_Typo"')]);
+		expect(checkAnnotationText(entry('notes', 'L:KLN90B_Typo'), known)).toEqual([expect.stringContaining('"L:KLN90B_Typo"')]);
 		expect(checkAnnotationText(entry('notes', 'Bind KLN90B_ENT_Pussh'), known)).toEqual([expect.stringContaining('"KLN90B_ENT_Pussh"')]);
 	});
 

@@ -2,15 +2,6 @@ import {describe, expect, it} from 'vitest';
 import {buildTable, type Annotations, type Lists} from '../../src/lib/developerTable.ts';
 
 const LISTS: Lists = {
-	hEvents: [
-		{name: 'KLN90B_ENT_Push', group: 'MENU'},
-		{name: 'KLN90B_Brt_Inc', group: 'POWER'},
-	],
-	lvars: [
-		{name: 'L:KLN90B_XTK', direction: 'written', valueTypes: ['NM'], writeVia: [{port: 'arinc429Tx', gated: false}], readVia: [], deprecated: false},
-		{name: 'L:KLN90B_AnnunTest', direction: 'written', valueTypes: ['Bool'], writeVia: [{port: 'sim', gated: false}], readVia: [], deprecated: true},
-		{name: 'L:KLN90B_ObsSource', direction: 'both', valueTypes: ['Number'], writeVia: [], readVia: ['direct'], deprecated: false},
-	],
 	simVarsWritten: [
 		{name: 'GPS WP CROSS TRK', valueTypes: ['Meters'], writeVia: [{port: 'analogNav', gated: true}]},
 		{name: 'GPS OVERRIDDEN', valueTypes: ['Bool'], writeVia: [{port: 'sim', gated: false}, {port: 'sim', gated: true}]},
@@ -32,50 +23,12 @@ const LISTS: Lists = {
 };
 
 const ANNOTATIONS: Annotations = {
-	hEvents: {KLN90B_ENT_Push: {meaning: 'Presses ENT.', notes: 'Latches.'}},
-	lvars: {
-		'L:KLN90B_XTK': {meaning: 'Cross track.', unit: 'nautical miles', values: '-99.9 to 99.9', sign: 'Positive: fly left.'},
-		'L:KLN90B_AnnunTest': {meaning: 'Self-test lit.', replacement: 'L:KLN90B_MsgLight'},
-	},
 	simVars: {'GPS WP CROSS TRK': {meaning: 'Deviation.', unit: 'meters'}},
 };
 
 const texts = (rows: {text: string}[][]) => rows.map(row => row.map(cell => cell.text));
 
 describe('buildTable', () => {
-	it('shows the H events of a group without the group column, with the prefix and the meaning', () => {
-		const table = buildTable('hEvents', LISTS, ANNOTATIONS, {group: 'MENU'});
-		expect(table.columns).toEqual(['Event', 'Meaning']);
-		expect(texts(table.rows)).toEqual([['H:KLN90B_ENT_Push', 'Presses ENT. Latches.']]);
-		expect(table.rows[0][0].code).toBe(true);
-	});
-
-	it('shows all H events with their group, annotated or not', () => {
-		const table = buildTable('hEvents', LISTS, ANNOTATIONS);
-		expect(table.columns).toEqual(['Event', 'Group', 'Meaning']);
-		expect(texts(table.rows)).toEqual([['H:KLN90B_ENT_Push', 'MENU', 'Presses ENT. Latches.'], ['H:KLN90B_Brt_Inc', 'POWER', '']]);
-	});
-
-	it('takes an H event name with or without its prefix, in the order given', () => {
-		const table = buildTable('hEvents', LISTS, ANNOTATIONS, {names: ['H:KLN90B_Brt_Inc', 'KLN90B_ENT_Push']});
-		expect(texts(table.rows).map(r => r[0])).toEqual(['H:KLN90B_Brt_Inc', 'H:KLN90B_ENT_Push']);
-	});
-
-	it('merges type, unit, values, sign, direction and a deprecation with its replacement into an LVar row', () => {
-		const table = buildTable('lvars', LISTS, ANNOTATIONS, {names: ['L:KLN90B_AnnunTest', 'L:KLN90B_XTK']});
-		expect(table.columns).toEqual(['LVar', 'Type and unit', 'Values', 'Direction', 'Meaning']);
-		expect(texts(table.rows)).toEqual([
-			['L:KLN90B_AnnunTest', 'Bool', '', 'Unit writes', 'Deprecated. Use L:KLN90B_MsgLight. Self-test lit.'],
-			['L:KLN90B_XTK', 'NM, nautical miles', '-99.9 to 99.9 Positive: fly left.', 'Unit writes', 'Cross track.'],
-		]);
-	});
-
-	it('filters LVars by direction', () => {
-		expect(texts(buildTable('lvars', LISTS, ANNOTATIONS, {direction: 'both'}).rows).map(r => r[0])).toEqual(['L:KLN90B_ObsSource']);
-		expect(texts(buildTable('lvars', LISTS, ANNOTATIONS, {direction: 'read'}).rows)).toEqual([]);
-		expect(texts(buildTable('lvars', LISTS, ANNOTATIONS, {direction: 'both'}).rows)[0][3]).toBe('Both');
-	});
-
 	it('says whether Output.WriteGPSSimVars gates a SimVar: yes, no or partly', () => {
 		const table = buildTable('simVarsWritten', LISTS, ANNOTATIONS);
 		expect(table.columns).toEqual(['SimVar', 'Type and unit', 'Values', 'Gated by Output.WriteGPSSimVars', 'Meaning']);
@@ -113,7 +66,7 @@ describe('buildTable', () => {
 	});
 
 	it('stops at a name the list does not have under the filter, so that a page cannot show less than it says', () => {
-		expect(() => buildTable('lvars', LISTS, ANNOTATIONS, {names: ['L:KLN90B_Nope']})).toThrow(/no entry "L:KLN90B_Nope"/);
-		expect(() => buildTable('lvars', LISTS, ANNOTATIONS, {names: ['L:KLN90B_XTK'], direction: 'both'})).toThrow(/no entry "L:KLN90B_XTK"/);
+		expect(() => buildTable('simVarsWritten', LISTS, ANNOTATIONS, {names: ['GPS NOPE']})).toThrow(/no entry "GPS NOPE"/);
+		expect(() => buildTable('simVarsRead', LISTS, ANNOTATIONS, {names: ['AIRSPEED TRUE'], source: 'receiver'})).toThrow(/no entry "AIRSPEED TRUE"/);
 	});
 });

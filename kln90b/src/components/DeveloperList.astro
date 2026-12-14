@@ -3,17 +3,12 @@
  * A generated list of the aircraft developer section as a table, with the hand-written annotations merged in.
  * `list` picks the list, the other props narrow it (see `Filter` in src/lib/developerTable.ts):
  *
- *   <DeveloperList list="hEvents" />
- *   <DeveloperList list="hEvents" group="MENU" />
- *   <DeveloperList list="lvars" names={['L:KLN90B_XTK', 'L:KLN90B_HSI_TF_FLAGS']} />
  *   <DeveloperList list="simVarsWritten" names={['GPS WP CROSS TRK']} />
  *
  * `names` also sets the order of the rows. A name the list does not have stops the build.
  */
 import annotations from '../data/developers/annotations.json';
-import hEvents from '../data/developers/generated/h-events.json';
 import kEvents from '../data/developers/generated/k-events.json';
-import lvars from '../data/developers/generated/lvars.json';
 import panelKeys from '../data/developers/generated/panel-keys.json';
 import simVarsRead from '../data/developers/generated/simvars-read.json';
 import simVarsWritten from '../data/developers/generated/simvars-written.json';
@@ -26,7 +21,7 @@ interface Props extends Filter {
 const { list, ...filter } = Astro.props;
 const { columns, rows } = buildTable(
 	list,
-	{ hEvents, lvars, simVarsWritten, kEvents, simVarsRead, panelKeys } as Lists,
+	{ simVarsWritten, kEvents, simVarsRead, panelKeys } as Lists,
 	annotations as Annotations,
 	filter,
 );

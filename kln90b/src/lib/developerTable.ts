@@ -1,9 +1,9 @@
 /**
- * The tables of the aircraft developer pages: a generated list (src/data/developers/generated/) merged with the hand-written
+ * The tables of the aircraft developer pages (the SimVars and K events; the H events and LVars are hand-written sections): a generated list (src/data/developers/generated/) merged with the hand-written
  * annotations (src/data/developers/annotations.json). The component DeveloperList.astro renders what this builds.
  */
 
-export type ListName = 'hEvents' | 'lvars' | 'simVarsWritten' | 'kEvents' | 'simVarsRead' | 'panelKeys';
+export type ListName = 'simVarsWritten' | 'kEvents' | 'simVarsRead' | 'panelKeys';
 
 export interface Annotation {
 	meaning?: string;
@@ -12,12 +12,9 @@ export interface Annotation {
 	sign?: string;
 	requires?: string;
 	notes?: string;
-	replacement?: string;
 }
 
 export interface Annotations {
-	hEvents?: Record<string, Annotation>;
-	lvars?: Record<string, Annotation>;
 	simVars?: Record<string, Annotation>;
 	kEvents?: Record<string, Annotation>;
 }
@@ -29,8 +26,6 @@ interface Written {
 }
 
 export interface Lists {
-	hEvents: { name: string; group: string }[];
-	lvars: (Written & { direction: 'written' | 'read' | 'both'; readVia: string[]; deprecated: boolean })[];
 	simVarsWritten: Written[];
 	kEvents: Written[];
 	simVarsRead: { name: string; valueTypes: string[]; readVia: string[]; source: 'interface' | 'direct' | 'receiver' }[];
@@ -39,12 +34,8 @@ export interface Lists {
 
 /** What narrows a table. The rows keep the order of `names` when it is given, else that of the generated list. */
 export interface Filter {
-	/** Only these names. For H events, with or without the `H:` prefix. A name the list does not have is an error. */
+	/** Only these names. A name the list does not have is an error. */
 	names?: string[];
-	/** H events: only this group (`MENU`). */
-	group?: string;
-	/** LVars: only the ones the unit writes, reads or both. */
-	direction?: 'written' | 'read' | 'both';
 	/** SimVars the unit reads: through a port (`interface`), by a plain call (`direct`) or only in its receiver model. */
 	source?: 'interface' | 'direct' | 'receiver';
 }
@@ -80,8 +71,6 @@ function gatedText(via: { gated: boolean }[]): string {
 	return 'Partly';
 }
 
-const DIRECTION_TEXT = { written: 'Unit writes', read: 'Unit reads', both: 'Both' };
-
 /**
  * @throws when a filter names something the list does not have, so that a page cannot silently show less than it says
  */
@@ -89,45 +78,6 @@ export function buildTable(list: ListName, lists: Lists, annotations: Annotation
 	const simVarNote = (name: string): Annotation => annotations.simVars?.[name] ?? {};
 
 	switch (list) {
-		case 'hEvents': {
-			const rows = select(
-				lists.hEvents.filter((e) => filter.group === undefined || e.group === filter.group),
-				(e) => e.name,
-				filter.names?.map((n) => n.replace(/^H:/, '')),
-				list,
-			);
-			const showGroup = filter.group === undefined;
-			return {
-				columns: ['Event', ...(showGroup ? ['Group'] : []), 'Meaning'],
-				rows: rows.map((e) => [
-					code(`H:${e.name}`),
-					...(showGroup ? [plain(e.group)] : []),
-					plain(sentence(annotations.hEvents?.[e.name]?.meaning, annotations.hEvents?.[e.name]?.requires, annotations.hEvents?.[e.name]?.notes)),
-				]),
-			};
-		}
-		case 'lvars': {
-			const rows = select(
-				lists.lvars.filter((e) => filter.direction === undefined || e.direction === filter.direction),
-				(e) => e.name,
-				filter.names,
-				list,
-			);
-			return {
-				columns: ['LVar', 'Type and unit', 'Values', 'Direction', 'Meaning'],
-				rows: rows.map((e) => {
-					const note = annotations.lvars?.[e.name] ?? {};
-					const deprecated = e.deprecated ? sentence('Deprecated.', note.replacement && `Use ${note.replacement}.`) : undefined;
-					return [
-						code(e.name),
-						plain(typeAndUnit(e.valueTypes, note.unit)),
-						plain(valuesAndSign(note)),
-						plain(DIRECTION_TEXT[e.direction]),
-						plain(sentence(deprecated, note.meaning, note.requires, note.notes)),
-					];
-				}),
-			};
-		}
 		case 'simVarsWritten':
 		case 'kEvents': {
 			const rows = select(lists[list], (e) => e.name, filter.names, list);

@@ -69,3 +69,12 @@ The pages follow the code; nothing is filed for the wiki, which this section sup
   changed `WTFlightplanSync.ts` (`git diff v2.0.2 v2.0.3 -- kln90b/services/WTFlightplanSync.ts`), to be read.
 - With `Output.WriteGPSSimVars` false the unit still loads a route the EFB sends; only its answer to the EFB's request
   for FPL 0 and its writes to the `kln90b` flight planner stop. panel.xml says so at `#outputwritegpssimvars`.
+
+## Notes from dev-lists (2026-12-14)
+
+- **Failures:** which `L:KLN90B_*` outputs go to their null state when their port fails is in `FailureOutputs.ts`;
+  the Variables page leaves it out except for the two transmitted LVars. The port of each write is generated
+  (`writeVia[].port`).
+- **Flight plan:** the Variables page lists `GPS ETA` and `GPS WP ETA` by name only, so the `kln90b#599` comment has
+  no text there; put it beside the text that explains these SimVars, if a page of this package does.
+- The LVars are hand-written sections on the Variables page; `DeveloperList` offers only SimVar and K event tables now.

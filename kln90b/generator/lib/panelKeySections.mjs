@@ -35,7 +35,9 @@ export function expectedLines(key) {
     ];
 }
 
-const FENCE = /^\s*(`{3,}|~{3,})/;
+export const FENCE = /^\s*(`{3,}|~{3,})/;
+/** Whether `line`, which `opening` matched as a fence, closes the fence opened with `fence`. */
+export const FENCE_CLOSE = (opening, fence, line) => opening !== null && opening[1][0] === fence[0] && opening[1].length >= fence.length && line.trim() === opening[1];
 const KEYS_HEADING = /^##\s+Keys\s*$/;
 const H2 = /^##\s/;
 const H3 = /^###\s+(.*?)\s*$/;
@@ -58,7 +60,7 @@ export function checkPanelKeySections(file, text, keys) {
     lines.forEach((line, index) => {
         const opening = FENCE.exec(line);
         if (fence !== null) {
-            if (opening !== null && opening[1][0] === fence[0] && opening[1].length >= fence.length && line.trim() === opening[1]) fence = null;
+            if (FENCE_CLOSE(opening, fence, line)) fence = null;
             return;
         }
         if (opening !== null) {

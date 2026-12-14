@@ -1,0 +1,196 @@
+---
+title: Variables
+description: Every L:KLN90B variable of the KLN 90B with its unit, values and direction, and the SimVars and K events the unit writes and the SimVars it reads.
+---
+
+import DeveloperNames from '../../../components/DeveloperNames.astro';
+
+## LVars
+
+The unit writes its navigation outputs once a second and reads the variables your aircraft writes every 100 ms; every LVar written only by the unit is 0 or `false` while the unit is off, except `L:KLN90B_Power`, `L:KLN90B_RightScan` and `L:KLN90B_AlertVolume`.
+
+### L:KLN90B_Power
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+Position of the power/brightness knob: `true` = pushed in, `false` = pulled out; `false` at load, `true` at a start with the engine running. `true` does not mean the unit runs: it needs electricity as well ([`Input.ElectricitySimVar`](/kln90b/developers/panel-xml/#inputelectricitysimvar)).
+
+### L:KLN90B_RightScan
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+Position of the right inner knob: `true` = pulled out (scan), `false` = pushed in; `false` at load.
+
+### L:KLN90B_GPS_WP_BEARING
+
+**Unit:** Radians<br />
+**Written by:** the unit
+
+Magnetic bearing to the active waypoint, for an [RMI](/kln90b/developers/rmi/); use it, not `GPS WP BEARING`, to drive one. 0 without an active waypoint and without a valid fix.
+
+### L:KLN90B_HSI_TF_FLAGS
+
+**Unit:** Enum<br />
+**Written by:** the unit
+
+TO/FROM flag of an HSI ([CDI/HSI](/kln90b/developers/cdi-hsi/)): `0` = flagged, `1` = TO, `2` = FROM. `0` without an active waypoint and without a valid fix.
+
+### L:KLN90B_RollCommand
+
+**Unit:** Degree<br />
+**Written by:** the unit
+
+Roll steering command for an [autopilot](/kln90b/developers/autopilot/): positive = bank left, negative = bank right, at most 25 either way. 0 without a heading input ([`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) or `L:KLN90B_HeadingInput`), without an active waypoint, without a valid fix and below 5 kt groundspeed. Written once a second and not smoothed; smooth it in the autopilot.
+
+### L:KLN90B_IntegrityWarn
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+Position integrity warning for an EFIS: `true` without a valid fix, while RAIM is unavailable at the alert limit of the current mode, or when a range error is detected.
+
+### L:KLN90B_XTK
+
+**Unit:** NM<br />
+**Written by:** the unit
+
+Cross track error for an EFIS: positive = fly left, negative = fly right ([CDI/HSI](/kln90b/developers/cdi-hsi/)). 0 without an active waypoint and without a valid fix. Digital: it changes once a second and is not smoothed; for a mechanical CDI or HSI use `GPS WP CROSS TRK`.
+
+### L:KLN90B_MsgLight
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+The message annunciator, remote mounted ([External annunciators](/kln90b/developers/external-annunciators/)): `true` = lit. The unit writes the flashing itself, so add none of your own.
+
+### L:KLN90B_WptLight
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+The waypoint alert annunciator, remote mounted ([External annunciators](/kln90b/developers/external-annunciators/)): `true` = lit. The unit writes the flashing itself, so add none of your own.
+
+### L:KLN90B_AnnunTest
+
+**Unit:** Bool<br />
+**Written by:** the unit<br />
+**Deprecated:** use `L:KLN90B_MsgLight`, `L:KLN90B_WptLight` and `GPS APPROACH MODE` `3` (written with `Output.WriteGPSSimVars` `true`), which the unit sets on the Self Test page.
+
+`true` while the Self Test page shows.
+
+### L:KLN90B_AlertVolume
+
+**Unit:** Number<br />
+**Written by:** the unit
+
+The altitude alert volume of SET 9, a whole number from 0 to 99 ([Altitude alert sound](/kln90b/developers/altitude-alert-sound/)).
+
+### L:KLN90B_Arinc429OutputTransmitted
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+For an EFIS that reads the navigation data and the message annunciation over the ARINC 429 bus: `true` while the unit transmits. Independent of [`Output.DataInterface`](/kln90b/developers/panel-xml/#outputdatainterface).
+
+### L:KLN90B_Rs232OutputTransmitted
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+As `L:KLN90B_Arinc429OutputTransmitted`, for the RS-232 output. Needs [`Output.DataInterface`](/kln90b/developers/panel-xml/#outputdatainterface) `RS232`; otherwise it is always `false`.
+
+### L:KLN90B_Brightness
+
+**Unit:** Number<br />
+**Written by:** the unit and your aircraft
+
+Brightness of the screen, 0 to 1. The unit reads it every 100 ms, so an axis can drive it. A value you write right after the unit wrote its own is ignored, so an axis and the events together can lose a movement. The unit sets it to 1 at load if it is 0.
+
+### L:KLN90B_Disabled
+
+**Unit:** Bool<br />
+**Written by:** your aircraft
+
+`1` takes the unit out of the aircraft, `0` puts it back ([Hot swapping](/kln90b/developers/hot-swapping/)).
+
+### L:KLN90B_ObsSource
+
+**Unit:** Number<br />
+**Written by:** the unit and your aircraft
+
+[`Input.ObsSource`](/kln90b/developers/panel-xml/#inputobssource) at runtime, `0`, `1` or `2` as the key ([Changing keys at runtime](/kln90b/developers/panel-xml/#changing-keys-at-runtime)).
+
+### L:KLN90B_ElectricitySimVarIndex
+
+**Unit:** Number<br />
+**Written by:** the unit and your aircraft
+
+The index of [`Input.ElectricitySimVar`](/kln90b/developers/panel-xml/#inputelectricitysimvar) at runtime, a whole number (`CIRCUIT ON:1` has the index 1).
+
+### L:KLN90B_ObsTarget
+
+**Unit:** Number<br />
+**Written by:** the unit and your aircraft
+
+[`Output.ObsTarget`](/kln90b/developers/panel-xml/#outputobstarget) at runtime, `0`, `1` or `2` as the key.
+
+### L:KLN90B_HeadingInput
+
+**Unit:** Bool<br />
+**Written by:** the unit and your aircraft
+
+[`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) at runtime: `true` = heading input on, `false` = off.
+
+### L:KLN90B_WriteGpsSimvars
+
+**Unit:** Bool<br />
+**Written by:** the unit and your aircraft
+
+[`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#outputwritegpssimvars) at runtime: `true` = the unit writes the GPS SimVars.
+
+## GPS SimVars
+
+[`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) `false` silences all of them, and `GPS WP CROSS TRK` is written 16 times a second.
+
+<DeveloperNames list="simVarsWritten" gated={true} />
+
+## K events
+
+<DeveloperNames list="kEvents" />
+
+## SimVars the unit reads
+
+<DeveloperNames list="simVarsRead" />
+
+---
+
+Source: [LVars.ts](https://github.com/falcon71/kln90b/blob/kln90b_v2.3.0/kln90b/LVars.ts) and [Sensors.ts](https://github.com/falcon71/kln90b/blob/kln90b_v2.3.0/kln90b/Sensors.ts).
+
+## Version history
+
+- **2.3.0**<br />
+  Added: `L:KLN90B_XTK`, `L:KLN90B_AlertVolume`, `L:KLN90B_HeadingInput`, `L:KLN90B_Arinc429OutputTransmitted`, `L:KLN90B_Rs232OutputTransmitted`.<br />
+  Deprecated: `L:KLN90B_AnnunTest`; it is still written.<br />
+  Added: the unit reads `PLANE ALT ABOVE GROUND`, `PLANE BANK DEGREES`, `PLANE HEADING DEGREES TRUE`, `PLANE PITCH DEGREES`, `SIM ON GROUND`, `VELOCITY WORLD X` and `VELOCITY WORLD Z`.<br />
+  Changed: `L:KLN90B_IntegrityWarn` is also `true` while RAIM is unavailable at the alert limit of the current mode or a range error is detected; before, only without a valid fix.<br />
+  Changed: `L:KLN90B_WptLight` flashes during the alert before a turn and is steady during the turn; before, it was steady.<br />
+  Changed: `L:KLN90B_MsgLight` also flashes while a status line message shows.<br />
+  Changed: `L:KLN90B_RollCommand` and `GPS COURSE TO STEER` are 0 without a heading input.<br />
+  Changed: in OBS mode `GPS WP DESIRED TRACK` keeps the variation at the aircraft and can differ from `GPS OBS VALUE`.<br />
+  Changed: `GPS FLIGHT PLAN WP INDEX` is never above `GPS FLIGHT PLAN WP COUNT`.<br />
+  Changed: `GPS WP CROSS TRK` stops at two full scales of `GPS CDI SCALING`.<br />
+  Changed: with `Output.WriteGPSSimVars` false the unit writes `L:KLN90B_GPS_WP_BEARING` and `L:KLN90B_IntegrityWarn`.<br />
+  Changed: with `Output.WriteGPSSimVars` false the unit no longer writes `GPS WP CROSS TRK` and `GPS COURSE TO STEER`.<br />
+  Changed: `GPS POSITION LAT`, `GPS POSITION LON`, `GPS GROUND SPEED`, `GPS GROUND TRUE TRACK` and `GPS GROUND MAGNETIC TRACK` come from the unit's simulated receiver and carry a small error.<br />
+  Fixed: a unit that lost power kept the last values of its `L:KLN90B_` outputs and of the GPS SimVars; they go to 0 now.
+- **2.2.0**<br />
+  Added: `L:KLN90B_IntegrityWarn`.
+- **2.1.0**<br />
+  Fixed: `GPS WP DESIRED TRACK` carried a wrong value.
+- **2.0.3**<br />
+  Changed: the unit reads `FUEL TOTAL QUANTITY WEIGHT EX1`; before, `FUEL TOTAL QUANTITY WEIGHT`.
+- **2.0.2**<br />
+  Changed: `L:KLN90B_Brightness` has the value type Number; before, Percent.<br />
+  Changed: the unit reads `L:KLN90B_Brightness` every 100 ms.

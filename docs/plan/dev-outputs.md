@@ -80,3 +80,15 @@ The pages follow the code; nothing is filed for the wiki, which this section sup
 - `L:KLN90B_ObsTarget` is copied without a check (`SimVarSync.ts:62`): a value outside 0 to 2 sends no course while
   the mode logic treats the indicator as driven (`ModeController.ts:350`, `:531`). Not worth filing
   (maintainer, 2026-12-14); CDI/HSI states only the values 0 to 2.
+
+## Notes from dev-lists (2026-12-14)
+
+- **RMI:** the caution "do not drive an RMI with `GPS WP BEARING`" (the comment at `L:KLN90B_GPS_WP_BEARING` in
+  `LVars.ts`) belongs here; the Variables page does not carry it. `L:KLN90B_GPS_WP_BEARING` is written whatever
+  `Output.RmiInstalled` says (`Interconnect.rmi`).
+- **CDI/HSI:** the sign relation of `L:KLN90B_XTK` (positive = fly left) and `GPS WP CROSS TRK`: the code feeds
+  `-xtk` to the signal filter (`SensorsOut.setFilteredOutputs`); the SDK sign of `GPS WP CROSS TRK` was not verified.
+  Since 2.3.0 `GPS WP CROSS TRK` stops at two full scales and lags (the Variables page's version history).
+- The LVars of the section are hand-written sections on the Variables page (`/kln90b/developers/variables/#lkln90b_xtk`
+  and so on); `DeveloperList` no longer offers LVar or H event tables. A topic page writes its LVars by hand (the name
+  check covers them) and may use `DeveloperList` for SimVars and K events, whose annotations stay.

@@ -53,3 +53,12 @@ The pages follow the code; nothing is filed for the wiki, which this section sup
 
 - Hot swapping: in 2.3.0 `SimVarSync.setDisabled` also re-syncs the flight planner and the failed ports on resume
   (`SimVarSync.ts:95-103`); compare with v2.2.0 for the version history.
+
+## Notes from dev-lists (2026-12-14)
+
+- **Hot swapping, `L:KLN90B_Disabled`:** while it is 1 the unit takes no H events (power and brightness included),
+  writes no GPS SimVars and runs no calculations, so its `L:KLN90B_*` outputs keep their last values until the unit
+  loses power, when they go to 0 (`KLN90BCore.onInteractionEvent`, first lines; `TickController.setupLoops`;
+  `SimVarSync.setDisabled`; the comment in `Hardware.ts`). `SimVarSync` keeps polling every 100 ms. The Variables page
+  carries the LVar's section but leaves this behavior to Hot swapping; link `/kln90b/developers/variables/#lkln90b_disabled`.
+- `TransmitterStatus.ts` (its doc comment): the transmitted LVars keep their values while disabled.

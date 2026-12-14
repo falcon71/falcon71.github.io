@@ -60,8 +60,7 @@ function run() {
     const names = generatedNames(lists);
     let annotations = existsSync(ANNOTATIONS_FILE) ? JSON.parse(readFileSync(ANNOTATIONS_FILE, "utf8")) : {};
     if (flags.addAnnotations) {
-        const deprecated = lists.lvars.filter(l => l.deprecated).map(l => l.name);
-        annotations = addMissingEntries(names, annotations, deprecated);
+        annotations = addMissingEntries(names, annotations);
         writeFileSync(ANNOTATIONS_FILE, `${JSON.stringify(annotations, null, 2)}\n`);
         console.log("Added the missing entries to annotations.json");
     }

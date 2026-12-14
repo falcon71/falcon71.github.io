@@ -168,6 +168,10 @@ that says in prose what the code block beside it already says.
   in the page's table of contents; then the values and the default, each on a line of its own in a fixed form, the
   same for every entry; then the meaning in prose. A table of such entries needed scrolling sideways to read and was
   unusable (maintainer, 2026-12-14).
+- **The unit's own names, the simulator's names.** Every name with the unit's prefix (`H:KLN90B_…`,
+  `L:KLN90B_…`) is unfamiliar and gets such a section on its reference page, with links. The simulator's own
+  SimVars and K events need no explanation, because the SDK documents them: the reference page lists them by name,
+  generated, with no other column (maintainer, 2026-12-14). A topic page still says what its task needs of them.
 - **Code blocks** are complete enough to paste and no longer: the element with its parents for XML, the lines that
   matter for JavaScript. Every block has its language, and a block that goes into a file has the file's name as its
   title (`panel.cfg`, `panel.xml`), for the developer who skims the page and reads no prose (maintainer, 2026-12-14).

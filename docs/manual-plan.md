@@ -251,8 +251,8 @@ settles is which page *explains* a behavior; the others state the dependency in 
 | Every panel.xml key: values, default, effect, requirement; the value rules and the error page at load (`#invalid-values`) | panel.xml | a topic page names its keys with value and default |
 | What `Output.WriteGPSSimVars` false silences and what keeps being written (`#switching-the-gps-simvars-off`; the key's own entry is `#outputwritegpssimvars`, and every key has such an anchor, its path in lower case without dots) | panel.xml | a topic page says whether its variables depend on it |
 | Changing a key at run time through the override LVars (`#changing-keys-at-run-time`) | panel.xml | Hot swapping and Variables: the names and the link |
-| The H events; the LVars for hardware and animation | Controls | External hardware (pilot manual) is generated from the same source |
-| Every LVar, every SimVar and K event the unit writes, every SimVar it reads, with type, unit, range and direction | Variables | topic pages repeat the names their task uses |
+| The H events (`#hkln90b_…`, a section per event) | Controls | External hardware (pilot manual) is generated from the same source |
+| Every LVar (a section each, `#lkln90b_xtk`), the names of every SimVar and K event the unit writes and every SimVar it reads | Variables | topic pages repeat the names their task uses |
 | The course input (`GPS DRIVES NAV1`, `Nav OBS`), the course output (`Output.ObsTarget`), the deviation and flag outputs | CDI/HSI | Autopilot: the needle, one line |
 | The heading input and roll steering | Autopilot | panel.xml: the key row |
 | The GPS APR and GPS CRS switches and the lamps | External annunciators | panel.xml: the key rows |
@@ -279,7 +279,7 @@ follow the code and nothing is filed.
 | --- | --- | --- | --- |
 | D1 | dev-tooling | no page: the generators of the lists, the name check, the empty chapter | done (2026-12-14) |
 | D2 | dev-setup | Adding the unit to an aircraft; panel.xml | done (2026-12-14) |
-| D3 | dev-lists | Controls; Variables | not started |
+| D3 | dev-lists | Controls; Variables | in review (2026-12-14) |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
 | D5 | dev-features | Flight plan; Altitude alert sound; Failures | not started |
 | D6 | dev-packaging | Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; the seam check of the section | not started |
