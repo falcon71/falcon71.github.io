@@ -177,7 +177,7 @@ the pin moves and commit the files if they changed.
 
 The aircraft developer section (`src/content/docs/developers/`) shows lists that are generated from kln90b's source, never
 typed: the H events, the LVars, the SimVars and K events the unit writes, the SimVars it reads, and the panel.xml keys with
-their values and defaults. The site build reads only the committed files below, not the submodule.
+their values and defaults (a list for the check of the panel.xml page, which writes its keys by hand). The site build reads only the committed files below, not the submodule.
 
 ### Commands
 
@@ -243,14 +243,39 @@ extend the module and its test, or ask the maintainer whether the new form is wa
 ### Annotations
 
 `src/data/developers/annotations.json` is hand-written: what the code does not say by itself. Sections `hEvents` (names
-without `H:`), `lvars`, `simVars` (written and read SimVars share one entry), `kEvents` and `panelKeys` (by path), each keyed
-by name. An entry has the text fields `meaning`, `unit`, `values` (range or the meaning of each value), `sign`, `requires`,
+without `H:`), `lvars`, `simVars` (written and read SimVars share one entry) and `kEvents`, each keyed
+by name. The panel.xml keys have no annotations: their page is written by hand and checked (below).
+An entry has the text fields `meaning`, `unit`, `values` (range or the meaning of each value), `sign`, `requires`,
 `notes` and, for a deprecated LVar, `replacement`; other fields are errors. The text of a field is read from the code by the
 annotator, never from a comment that cites the real unit.
 
 The script checks the file against the generated names **both ways**: a generated name without an entry fails, and an entry
 that names nothing generated fails. That is how a new, renamed or removed name is noticed after a pin move. An entry with an
 empty `meaning` is allowed and counted as not annotated yet; `--list-unannotated` names them.
+
+### The key sections of panel.xml
+
+The keys of `src/content/docs/developers/panel-xml.mdx` are written by hand, one `###` section for each key under `## Keys`,
+so that every key is a heading of the table of contents and its prose can carry code formatting and links. A section is the key
+path as plain text (`### Input.HeadingInput`; the anchor is Starlight's, `#inputheadinginput`), a blank line, two lines in a
+fixed form, a blank line and the meaning as prose. The first line ends in `<br />`, so that they render as two lines.
+
+    **Values:** `true`, `false`<br />
+    **Default:** `false`
+
+`check-developer-names.mjs` holds the page to `panel-keys.json` (`lib/panelKeySections.mjs`, tests in
+`test/panelKeySections.test.ts`) and fails with the file, the line and the expected text when:
+
+- a key has no section, has a second one, or a section names anything that is no key (also a path in code formatting);
+- the sections are not in the order of the list;
+- a Values or Default line is not exactly what the list implies. The fixed form by kind: `boolean` and `choice` list each value
+  in code formatting, separated by `, `. `boolean-or-simvar` is the same with `a SimVar name` in plain text and, for a key with a
+  `trueSimVar`, ends in `; true means <SimVar>` with both in code formatting (`**Values:** `true`, `false`, a SimVar name; `true`
+  means `PLANE HEADING DEGREES GYRO`<br />`). `string` is `Text`. Default is the default in code formatting, or `empty` when it
+  is empty. A kind not in this list stops the check.
+
+The prose is not checked here; the name check below reads it like any other text. A new, removed, renamed or reordered key, or a
+changed value or default, after a pin move fails the build at the page and says what to write.
 
 ### The name check
 
@@ -266,6 +291,7 @@ it finds a name the generated files and the allow list do not have:
   fragment without `<Instrument>` is matched at the end of a key path, at an element boundary). A block whose `title` names
   another file and not panel.xml (`title="sound.xml"`) is not panel.xml and is skipped; give any other XML a title of its file;
 - the text fields of `annotations.json`, which the tables show on the pages: the same names, and key paths anywhere in the text.
+  The panel.xml keys have none (above); their prose is page text and is checked as such.
 
 **Not checked:** the name of a key alone in prose (`AppArmSwitchInstalled`), because one word in code formatting may as well be
 a variable or a SimVar; and the `PanelXml` component, which is not text of the page. K events and SimVars are also not

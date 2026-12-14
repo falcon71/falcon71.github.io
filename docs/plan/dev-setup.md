@@ -21,10 +21,12 @@ the wiki page "panel.xml customization".
 
 The first reference page of the section and the example of its kind once approved.
 
-- The sample (`<PanelXml />`, titled `panel.xml`, long lines wrapped), then Keys (`#keys`): `<DeveloperKeys />`, a
-  heading per key with its path as anchor (`#inputheadinginput`), the values and default in one fixed line, the
-  annotation as prose (maintainer, 2026-12-14: the table needed sideways scrolling). The key headings do not reach
-  the page's table of contents, because a component renders them.
+- The sample (`<PanelXml />`, titled `panel.xml`, long lines wrapped), then Keys (`#keys`): a hand-written `###`
+  section per key, its plain path as heading (anchor `#inputheadinginput`), `**Values:**` and `**Default:**` on two
+  lines, then the meaning as prose with code formatting and links (maintainer, 2026-12-14: the table needed sideways
+  scrolling, and headings a component draws reach no table of contents). `generator/lib/panelKeySections.mjs`, run by
+  the name check, holds the sections to `panel-keys.json`: one per key, in its order, the two lines exactly. The
+  `panelKeys` annotations were moved into the page and removed.
 - Invalid values (`#invalid-values`): the rules, the default for a rejected value, the page at load.
 - Switching the GPS SimVars off (`#switching-the-gps-simvars-off`): what `Output.WriteGPSSimVars` false stops and
   what is written regardless.

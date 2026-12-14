@@ -4,7 +4,6 @@ description: The sample panel.xml of the KLN 90B and every key with its values, 
 ---
 
 import PanelXml from '../../../components/PanelXml.astro';
-import DeveloperKeys from '../../../components/DeveloperKeys.astro';
 
 <PanelXml />
 
@@ -12,7 +11,201 @@ import DeveloperKeys from '../../../components/DeveloperKeys.astro';
 
 Paths start at `<Instrument>`.
 
-<DeveloperKeys />
+### Input.HeadingInput
+
+**Values:** `true`, `false`, a SimVar name; `true` means `PLANE HEADING DEGREES GYRO`<br />
+**Default:** `false`
+
+The heading source. A SimVar name reads that SimVar (degrees, magnetic heading, such as `L:MY_GYRO_HEADING`). Needed for [roll steering](/kln90b/developers/autopilot/), the heading up map and the wind pages. Switchable at runtime with `L:KLN90B_HeadingInput` ([Changing keys at runtime](#changing-keys-at-runtime)).
+
+### BasePath
+
+**Values:** Text<br />
+**Default:** `html_ui/Pages/VCockpit/Instruments/NavSystems/GPS/KLN90B`
+
+Folder of the unit's package, a path without a trailing slash. Needed only when you bundle the unit with your aircraft ([Bundling the unit](/kln90b/developers/bundling/)).
+
+### VFROnly
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = the unit is not rated for IFR. Not together with [`Input.ExternalSwitches.AppArmSwitchInstalled`](#inputexternalswitchesapparmswitchinstalled) or [`Output.ExternalAnnunciators.ActvInstalled`](#outputexternalannunciatorsactvinstalled); the unit resets them to `false`.
+
+### Input.AltimeterInterfaced
+
+**Values:** `true`, `false`<br />
+**Default:** `true`
+
+`true` = pressure altitude comes from `PRESSURE ALTITUDE`. Ignored with [`Input.Airdata.IsInterfaced`](#inputairdataisinterfaced) `true`.
+
+### Input.ObsSource
+
+**Values:** `0`, `1`, `2`<br />
+**Default:** `1`
+
+`0` = the unit reads no selected course. `1` or `2` = it reads `Nav OBS:1` or `Nav OBS:2` while `GPS DRIVES NAV1` is `true` ([CDI/HSI](/kln90b/developers/cdi-hsi/)). Switchable at runtime with `L:KLN90B_ObsSource`.
+
+### Input.ElectricitySimVar
+
+**Values:** Text<br />
+**Default:** empty
+
+The name of a boolean SimVar that says whether the unit has electricity; empty = always. An index after a colon (`CIRCUIT ON:1`) is switchable at runtime with `L:KLN90B_ElectricitySimVarIndex`.
+
+### Input.Airdata.IsInterfaced
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = an air data system provides pressure altitude, true airspeed, Mach and air temperatures, and the air data pages become available.
+
+### Input.Airdata.BaroSource
+
+**Values:** `0`, `1`, `2`<br />
+**Default:** `0`
+
+`0` = the pilot enters the baro setting. `1` or `2` = it reads `KOHLSMAN SETTING HG:1` or `KOHLSMAN SETTING HG:2`. Needs [`Input.Airdata.IsInterfaced`](#inputairdataisinterfaced) `true`; ignored without it.
+
+### Input.Airdata.Interface
+
+**Values:** `RS232`, `ARINC429`<br />
+**Default:** `RS232`
+
+The bus of the air data system. Only the [failure simulation](/kln90b/developers/failures/) uses it. Needs [`Input.Airdata.IsInterfaced`](#inputairdataisinterfaced).
+
+### Input.ObsInterface
+
+**Values:** `Analog`, `ARINC429`<br />
+**Default:** `Analog`
+
+The bus of the selected course: `Analog` is the indicator's OBS resolver, `ARINC429` an EFIS. Only the [failure simulation](/kln90b/developers/failures/) uses it. Needs [`Input.ObsSource`](#inputobssource) `1` or `2`.
+
+### Input.HeadingInterface
+
+**Values:** `ARINC429`, `RS232`<br />
+**Default:** `ARINC429`
+
+The bus of the heading input. Only the [failure simulation](/kln90b/developers/failures/) uses it. Needs [`Input.HeadingInput`](#inputheadinginput).
+
+### Input.FuelComputer.IsInterfaced
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = a fuel management system provides fuel flow, fuel on board and fuel used, and the fuel management pages (OTH 5 to OTH 8) become available. The other `Input.FuelComputer` keys are ignored without it.
+
+### Input.FuelComputer.Unit
+
+**Values:** `GAL`, `IMP`, `L`, `KG`, `LB`<br />
+**Default:** `GAL`
+
+The fuel unit of the fuel management system.
+
+### Input.FuelComputer.Type
+
+**Values:** `Avgas`, `JetA1`, `JetB`<br />
+**Default:** `Avgas`
+
+The fuel type; used only with `GAL`, `IMP` and `L`.
+
+### Input.FuelComputer.FOBTransmitted
+
+**Values:** `true`, `false`<br />
+**Default:** `true`
+
+`false` = the fuel management system sends no fuel on board; `FUEL TOTAL QUANTITY WEIGHT EX1` is not read. Needs [`Input.FuelComputer.IsInterfaced`](#inputfuelcomputerisinterfaced). Not `false` together with [`Input.FuelComputer.FuelUsedTransmitted`](#inputfuelcomputerfuelusedtransmitted).
+
+### Input.FuelComputer.FuelUsedTransmitted
+
+**Values:** `true`, `false`<br />
+**Default:** `true`
+
+`false` = the fuel management system sends no fuel used; `GENERAL ENG FUEL USED SINCE START` is not read. Needs [`Input.FuelComputer.IsInterfaced`](#inputfuelcomputerisinterfaced). Not `false` together with [`Input.FuelComputer.FOBTransmitted`](#inputfuelcomputerfobtransmitted).
+
+### Input.ExternalSwitches.LegObsSwitchInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = an external GPS CRS switch (often labeled LEG/OBS) sets the course mode: the unit reads `GPS OBS ACTIVE` and sends no `K:GPS_OBS_ON` or `K:GPS_OBS_OFF` ([External annunciators](/kln90b/developers/external-annunciators/)).
+
+### Input.ExternalSwitches.AppArmSwitchInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = a GPS APR switch is installed (bind it to `H:KLN90B_ApprArm_Push`). Required for APT 8 and approaches. Not with [`VFROnly`](#vfronly): the unit resets it to `false`.
+
+### Output.ObsTarget
+
+**Values:** `0`, `1`, `2`<br />
+**Default:** `0`
+
+`0` = the unit does not set a selected course on your aircraft. `1` or `2` = it sends its selected course to NAV 1 or NAV 2 with `K:VOR1_SET` or `K:VOR2_SET`, while `GPS DRIVES NAV1` is `true` ([CDI/HSI](/kln90b/developers/cdi-hsi/)). Switchable at runtime with `L:KLN90B_ObsTarget`.
+
+### Output.AltitudeAlertEnabled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`false` = no altitude alert. `true` needs an `AvionicSounds` entry for `kln_short_beep` and `kln_long_beep` in your sound.xml; the volume is in `L:KLN90B_AlertVolume` ([Altitude alert sound](/kln90b/developers/altitude-alert-sound/)).
+
+### Output.WriteGPSSimVars
+
+**Values:** `true`, `false`<br />
+**Default:** `true`
+
+`true` = the unit writes the gated GPS SimVars and the `kln90b` flight planner ([Switching the GPS SimVars off](#switching-the-gps-simvars-off)). Switchable at runtime with `L:KLN90B_WriteGpsSimvars`.
+
+### Output.RmiInterface
+
+**Values:** `OBI`, `ARINC429`<br />
+**Default:** `OBI`
+
+The bus of the RMI bearing, `L:KLN90B_GPS_WP_BEARING`. Only the [failure simulation](/kln90b/developers/failures/) uses it.
+
+### Output.RmiInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = an RMI is wired to `L:KLN90B_GPS_WP_BEARING`. Only an installed RMI can fail in the [failure simulation](/kln90b/developers/failures/); the LVar is written either way ([RMI](/kln90b/developers/rmi/)).
+
+### Output.DataInterface
+
+**Values:** `ARINC429`, `RS232`<br />
+**Default:** `ARINC429`
+
+The bus of the navigation data (position, distance, waypoints, flight plan).
+
+### Output.ExternalAnnunciators.MsgInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = a remote mounted message annunciator is wired to `L:KLN90B_MsgLight`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/); the LVar is written either way ([External annunciators](/kln90b/developers/external-annunciators/)).
+
+### Output.ExternalAnnunciators.WptInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = a remote mounted waypoint alert annunciator is wired to `L:KLN90B_WptLight`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/); the LVar is written either way.
+
+### Output.ExternalAnnunciators.ArmInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = the ARM annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` value `1`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/); the SimVar is written either way. Needs [`Input.ExternalSwitches.AppArmSwitchInstalled`](#inputexternalswitchesapparmswitchinstalled), except with [`VFROnly`](#vfronly); otherwise the unit resets it to `false`.
+
+### Output.ExternalAnnunciators.ActvInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = the ACTV annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` value `2`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/); the SimVar is written either way. Not with [`VFROnly`](#vfronly): the unit resets it to `false`.
 
 ## Invalid values
 
@@ -22,7 +215,7 @@ When the aircraft loads, the unit shows a page that lists each rejected value, e
 
 ## Switching the GPS SimVars off
 
-Set it to false when another GPS is the primary one in your aircraft. The unit then stops:
+Set `Output.WriteGPSSimVars` to `false` when another GPS is the primary one in your aircraft. The unit then stops:
 
 - the SimVars that the [Variables](/kln90b/developers/variables/) page marks as gated
 - `K:GPS_OBS_ON` and `K:GPS_OBS_OFF`

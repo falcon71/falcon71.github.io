@@ -8,7 +8,6 @@ const LISTS = {
 	simVarsWritten: [{name: 'GPS WP CROSS TRK'}, {name: 'PLANE X'}],
 	kEvents: [{name: 'K:GPS_OBS_ON'}],
 	simVarsRead: [{name: 'PLANE X'}, {name: 'AIRSPEED TRUE'}],
-	panelKeys: [{path: 'Input.ObsSource'}],
 };
 
 const FULL = () => ({
@@ -16,7 +15,6 @@ const FULL = () => ({
 	lvars: {'L:KLN90B_XTK': {meaning: 'Cross track'}, 'L:KLN90B_AnnunTest': {meaning: 'Self-test', replacement: 'x'}},
 	simVars: {'GPS WP CROSS TRK': {meaning: 'm'}, 'PLANE X': {meaning: 'p'}, 'AIRSPEED TRUE': {meaning: 'a'}},
 	kEvents: {'K:GPS_OBS_ON': {meaning: 'k'}},
-	panelKeys: {'Input.ObsSource': {meaning: 'o'}},
 });
 
 describe('generatedNames', () => {
@@ -26,7 +24,6 @@ describe('generatedNames', () => {
 			lvars: ['L:KLN90B_XTK', 'L:KLN90B_AnnunTest'],
 			simVars: ['AIRSPEED TRUE', 'GPS WP CROSS TRK', 'PLANE X'],
 			kEvents: ['K:GPS_OBS_ON'],
-			panelKeys: ['Input.ObsSource'],
 		});
 	});
 });
@@ -58,8 +55,14 @@ describe('checkAnnotations', () => {
 
 	it('fails for a missing section as for each of its names', () => {
 		const annotations: any = FULL();
-		delete annotations.panelKeys;
-		expect(checkAnnotations(names, annotations).errors).toEqual([expect.stringContaining('annotations.panelKeys: no entry for the generated name "Input.ObsSource"')]);
+		delete annotations.kEvents;
+		expect(checkAnnotations(names, annotations).errors).toEqual([expect.stringContaining('annotations.kEvents: no entry for the generated name "K:GPS_OBS_ON"')]);
+	});
+
+	it('takes no section for the panel.xml keys, whose page is written by hand', () => {
+		const annotations: any = FULL();
+		annotations.panelKeys = {'Input.ObsSource': {meaning: 'o'}};
+		expect(checkAnnotations(names, annotations).errors).toEqual([expect.stringContaining('annotations: "panelKeys" is no section')]);
 	});
 
 	it('allows an empty meaning and counts it', () => {
@@ -93,7 +96,6 @@ describe('addMissingEntries', () => {
 			'L:KLN90B_XTK': {meaning: '', unit: '', values: '', sign: ''},
 			'L:KLN90B_AnnunTest': {meaning: '', unit: '', values: '', sign: '', replacement: ''},
 		});
-		expect(added.panelKeys).toEqual({'Input.ObsSource': {meaning: '', values: '', requires: ''}});
 		expect(checkAnnotations(names, added).errors).toEqual([]);
 	});
 

@@ -38,11 +38,6 @@ const ANNOTATIONS: Annotations = {
 		'L:KLN90B_AnnunTest': {meaning: 'Self-test lit.', replacement: 'L:KLN90B_MsgLight'},
 	},
 	simVars: {'GPS WP CROSS TRK': {meaning: 'Deviation.', unit: 'meters'}},
-	panelKeys: {
-		'Input.ObsSource': {meaning: 'Source.', requires: 'Input.HeadingInput'},
-		'Input.ElectricitySimVar': {values: '  '},
-		'Input.Name': {values: 'A name'},
-	},
 };
 
 const texts = (rows: {text: string}[][]) => rows.map(row => row.map(cell => cell.text));
@@ -105,15 +100,15 @@ describe('buildTable', () => {
 		expect(texts(buildTable('simVarsWritten', noPorts, ANNOTATIONS).rows)[0][3]).toBe('');
 	});
 
-	it('shows panel.xml keys with values, default and what they require', () => {
+	it('shows panel.xml keys with values and default, and no annotations', () => {
 		const table = buildTable('panelKeys', LISTS, ANNOTATIONS);
-		expect(table.columns).toEqual(['Key', 'Values', 'Default', 'Meaning']);
+		expect(table.columns).toEqual(['Key', 'Values', 'Default']);
 		expect(texts(table.rows)).toEqual([
-			['Input.ObsSource', '0, 1, 2', '1', 'Source. Input.HeadingInput'],
-			['Input.ElectricitySimVar', 'Text', '(empty)', ''],
-			['Input.HeadingInput', 'true, false, a SimVar name true = PLANE HEADING DEGREES GYRO.', 'false', ''],
-			['Input.Name', 'A name', 'x', ''],
-			['VFROnly', 'true, false', 'false', ''],
+			['Input.ObsSource', '0, 1, 2', '1'],
+			['Input.ElectricitySimVar', 'Text', '(empty)'],
+			['Input.HeadingInput', 'true, false, a SimVar name true = PLANE HEADING DEGREES GYRO.', 'false'],
+			['Input.Name', 'Text', 'x'],
+			['VFROnly', 'true, false', 'false'],
 		]);
 	});
 

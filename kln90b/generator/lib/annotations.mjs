@@ -5,7 +5,7 @@
 // Layout: { "<section>": { "<name>": { "meaning": "...", ... } } } with the sections of SECTIONS and the fields of FIELDS.
 // An entry whose "meaning" is empty is allowed and counted as not annotated yet.
 
-export const SECTIONS = ["hEvents", "lvars", "simVars", "kEvents", "panelKeys"];
+export const SECTIONS = ["hEvents", "lvars", "simVars", "kEvents"];
 
 /** The text fields of an entry. `replacement` is for a deprecated name. */
 export const FIELDS = ["meaning", "unit", "values", "sign", "requires", "notes", "replacement"];
@@ -15,12 +15,11 @@ const SKELETON_FIELDS = {
     lvars: ["meaning", "unit", "values", "sign"],
     simVars: ["meaning", "unit", "values", "sign"],
     kEvents: ["meaning", "unit", "values", "sign"],
-    panelKeys: ["meaning", "values", "requires"],
 };
 
 /**
  * The names of each section: H events without prefix, LVars and K events as written, SimVars the unit writes or reads
- * (one entry whichever way), panel.xml keys by path.
+ * (one entry whichever way). The panel.xml keys have none: their page is written by hand and checked (lib/panelKeySections.mjs).
  * @param {ReturnType<typeof import("./developerLists.mjs").buildLists>["lists"]} lists
  * @returns {Record<string, string[]>}
  */
@@ -31,7 +30,6 @@ export function generatedNames(lists) {
         lvars: lists.lvars.map(e => e.name),
         simVars,
         kEvents: lists.kEvents.map(e => e.name),
-        panelKeys: lists.panelKeys.map(e => e.path),
     };
 }
 

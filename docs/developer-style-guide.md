@@ -69,6 +69,12 @@ A name typed from memory is wrong sooner or later, and the developer who copies 
   with their allowed values and defaults are extracted from the pinned code by a script into committed files, and the
   pages show those files. `kln90b/generator/hardware-files.mjs` is the precedent. The site build reads only the
   committed files, as it does for the screens.
+- **Or written by hand and checked against the generated list.** Where a list's entries are sections with prose
+  (a heading per entry, section 6), the sections are written in the page like any other text, because a heading a
+  component draws reaches no table of contents, and prose in a data file can carry neither code formatting nor
+  links. The build then checks the page against the generated list: one section per name, none extra, in the
+  list's order, and the generated facts of each entry (values, default) exactly as generated. The panel.xml keys are
+  written this way (maintainer, 2026-12-14).
 - **`cfg/panel.xml` is shown as committed**, whole and unedited, comments included. It is the one place where
   comments from the code reach a page.
 - **A generator fails rather than drops.** When the code declares a name in a form the script does not foresee, the
@@ -158,9 +164,10 @@ that says in prose what the code block beside it already says.
   (control, event). A table cell holds a fragment, not a paragraph, and a table is used only while its rows fit the
   page without horizontal scrolling.
 - **A heading per entry** where the entries of a reference list carry more than a table can hold readably, as the
-  panel.xml keys do: the name as the heading, so that each entry can be linked; then the values and the default in
-  one line of a fixed form, the same for every entry; then the meaning in prose. A table of such entries needed
-  scrolling sideways to read and was unusable (maintainer, 2026-12-14).
+  panel.xml keys do: the name as a plain heading (not in code formatting), so that each entry is linked and listed
+  in the page's table of contents; then the values and the default, each on a line of its own in a fixed form, the
+  same for every entry; then the meaning in prose. A table of such entries needed scrolling sideways to read and was
+  unusable (maintainer, 2026-12-14).
 - **Code blocks** are complete enough to paste and no longer: the element with its parents for XML, the lines that
   matter for JavaScript. Every block has its language, and a block that goes into a file has the file's name as its
   title (`panel.cfg`, `panel.xml`), for the developer who skims the page and reads no prose (maintainer, 2026-12-14).
