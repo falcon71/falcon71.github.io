@@ -279,7 +279,7 @@ follow the code and nothing is filed.
 | --- | --- | --- | --- |
 | D1 | dev-tooling | no page: the generators of the lists, the name check, the empty chapter | done (2026-12-14) |
 | D2 | dev-setup | Adding the unit to an aircraft; panel.xml | done (2026-12-14) |
-| D3 | dev-lists | Controls; Variables | in review (2026-12-14) |
+| D3 | dev-lists | Controls; Variables | done (2026-12-14) |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
 | D5 | dev-features | Flight plan; Altitude alert sound; Failures | not started |
 | D6 | dev-packaging | Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; the seam check of the section | not started |
