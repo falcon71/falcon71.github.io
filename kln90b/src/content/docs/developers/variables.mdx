@@ -78,6 +78,7 @@ The waypoint alert annunciator, remote mounted ([External annunciators](/kln90b/
 **Written by:** the unit<br />
 **Deprecated:** use `L:KLN90B_MsgLight`, `L:KLN90B_WptLight` and `GPS APPROACH MODE` `3` (written with `Output.WriteGPSSimVars` `true`), which the unit sets on the Self Test page.
 
+{/* kln90b#601: describes the current behavior; the fix gives the approach annunciators a signal with Output.WriteGPSSimVars false, or keeps this LVar */}
 `true` while the Self Test page shows.
 
 ### L:KLN90B_AlertVolume
@@ -106,6 +107,7 @@ As `L:KLN90B_Arinc429OutputTransmitted`, for the RS-232 output. Needs [`Output.D
 **Unit:** Number<br />
 **Written by:** the unit and your aircraft
 
+{/* kln90b#600: describes the current behavior; the fix makes the unit take an aircraft write made during the boot, and every later one */}
 Brightness of the screen, 0 to 1. The unit reads it every 100 ms, so an axis can drive it. A value you write right after the unit wrote its own is ignored, so an axis and the events together can lose a movement. The unit sets it to 1 at load if it is 0.
 
 ### L:KLN90B_Disabled
