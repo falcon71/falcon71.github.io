@@ -1,0 +1,6 @@
+[
+  {
+    "name": "L:KLN90B_Installed",
+    "reason": "Written by the aircraft's package detection snippet to tell its other scripts that the unit is in the package; the unit never writes or reads it."
+  }
+]

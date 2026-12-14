@@ -1,0 +1,807 @@
+{
+  "hEvents": {
+    "KLN90B_Brt_Inc": {
+      "meaning": "Turns the power/brightness knob one step clockwise: brightness up by 0.05, at most 1."
+    },
+    "KLN90B_Brt_Dec": {
+      "meaning": "Turns the power/brightness knob one step counterclockwise: brightness down by 0.05, at least 0."
+    },
+    "KLN90B_Power_Toggle": {
+      "meaning": "Switches the power/brightness knob on or off."
+    },
+    "KLN90B_Power_On": {
+      "meaning": "Switches the power/brightness knob on. For hardware."
+    },
+    "KLN90B_Power_Off": {
+      "meaning": "Switches the power/brightness knob off. For hardware."
+    },
+    "KLN90B_MSG_Push": {
+      "meaning": "Presses the MSG button."
+    },
+    "KLN90B_DCT_Push": {
+      "meaning": "Presses the Direct To button."
+    },
+    "KLN90B_CLR_Push": {
+      "meaning": "Presses the CLR button."
+    },
+    "KLN90B_ENT_Push": {
+      "meaning": "Presses the ENT button."
+    },
+    "KLN90B_ALT_Push": {
+      "meaning": "Presses the ALT button."
+    },
+    "KLN90B_LeftCursor_Toggle": {
+      "meaning": "Presses the left CRSR button."
+    },
+    "KLN90B_LeftLargeKnob_Left": {
+      "meaning": "Turns the left outer knob one step counterclockwise."
+    },
+    "KLN90B_LeftLargeKnob_Right": {
+      "meaning": "Turns the left outer knob one step clockwise."
+    },
+    "KLN90B_LeftSmallKnob_Left": {
+      "meaning": "Turns the left inner knob one step counterclockwise."
+    },
+    "KLN90B_LeftSmallKnob_Right": {
+      "meaning": "Turns the left inner knob one step clockwise."
+    },
+    "KLN90B_RightCursor_Toggle": {
+      "meaning": "Presses the right CRSR button."
+    },
+    "KLN90B_RightLargeKnob_Left": {
+      "meaning": "Turns the right outer knob one step counterclockwise."
+    },
+    "KLN90B_RightLargeKnob_Right": {
+      "meaning": "Turns the right outer knob one step clockwise."
+    },
+    "KLN90B_RightSmallKnob_Left": {
+      "meaning": "Turns the right inner knob one step counterclockwise."
+    },
+    "KLN90B_RightSmallKnob_Right": {
+      "meaning": "Turns the right inner knob one step clockwise."
+    },
+    "KLN90B_RightScan_Toggle": {
+      "meaning": "Pulls the right inner knob out (scan) or pushes it in. L:KLN90B_RightScan shows the position."
+    },
+    "KLN90B_LeftKeyboard_Toggle": {
+      "meaning": "Enters or leaves keyboard mode on the left side."
+    },
+    "KLN90B_RightKeyboard_Toggle": {
+      "meaning": "Enters or leaves keyboard mode on the right side."
+    },
+    "KLN90B_ApprArm_Push": {
+      "meaning": "Presses the GPS APR switch. Needs Input.ExternalSwitches.AppArmSwitchInstalled."
+    }
+  },
+  "lvars": {
+    "L:KLN90B_Power": {
+      "meaning": "Position of the power/brightness knob. Set it with H:KLN90B_Power_Toggle, H:KLN90B_Power_On or H:KLN90B_Power_Off.",
+      "unit": "",
+      "values": "true = knob on.",
+      "sign": ""
+    },
+    "L:KLN90B_RightScan": {
+      "meaning": "Position of the right inner knob. Set it with H:KLN90B_RightScan_Toggle.",
+      "unit": "",
+      "values": "true = pulled out (scan), false = pushed in.",
+      "sign": ""
+    },
+    "L:KLN90B_GPS_WP_BEARING": {
+      "meaning": "Magnetic bearing to the active waypoint, for an RMI.",
+      "unit": "",
+      "values": "0 without an active waypoint.",
+      "sign": ""
+    },
+    "L:KLN90B_HSI_TF_FLAGS": {
+      "meaning": "TO/FROM indicator of an HSI.",
+      "unit": "",
+      "values": "0 = flagged, 1 = TO, 2 = FROM. 2 on the Self Test page.",
+      "sign": ""
+    },
+    "L:KLN90B_RollCommand": {
+      "meaning": "Roll steering command for an autopilot. Updated once a second, not smoothed; smooth it in the autopilot. Needs a heading input (Input.HeadingInput or L:KLN90B_HeadingInput).",
+      "unit": "",
+      "values": "-25 to 25. 0 without an active waypoint and below 5 kt groundspeed. Self Test page: 0 to -5.",
+      "sign": "Positive = bank left, negative = bank right."
+    },
+    "L:KLN90B_IntegrityWarn": {
+      "meaning": "Position integrity warning for an EFIS.",
+      "unit": "",
+      "values": "true = no valid fix, RAIM not available, or a range error detected.",
+      "sign": ""
+    },
+    "L:KLN90B_XTK": {
+      "meaning": "Cross-track error for an EFIS. Digital: updated once a second, not smoothed. For a mechanical CDI/HSI use GPS WP CROSS TRK.",
+      "unit": "",
+      "values": "0 without an active waypoint. -2.5 on the Self Test page.",
+      "sign": "Positive = fly left, negative = fly right."
+    },
+    "L:KLN90B_MsgLight": {
+      "meaning": "The message annunciator, remote mounted. The unit writes the flashing itself; add no flash of your own.",
+      "unit": "",
+      "values": "true = lit. Steady on the Self Test page.",
+      "sign": ""
+    },
+    "L:KLN90B_WptLight": {
+      "meaning": "The waypoint alert annunciator, remote mounted. The unit writes the flashing itself; add no flash of your own.",
+      "unit": "",
+      "values": "true = lit. Steady on the Self Test page.",
+      "sign": ""
+    },
+    "L:KLN90B_AnnunTest": {
+      "meaning": "true while the Self Test page is shown.",
+      "unit": "",
+      "values": "",
+      "sign": "",
+      "replacement": "L:KLN90B_MsgLight, L:KLN90B_WptLight and GPS APPROACH MODE 3"
+    },
+    "L:KLN90B_AlertVolume": {
+      "meaning": "Altitude alert volume selected on SET 9. Map it to an RTPC on kln_short_beep and kln_long_beep in your sound.xml. Only of use with Output.AltitudeAlertEnabled true.",
+      "unit": "",
+      "values": "0 to 99, whole numbers.",
+      "sign": ""
+    },
+    "L:KLN90B_Arinc429OutputTransmitted": {
+      "meaning": "For an EFIS on the ARINC 429 bus.",
+      "unit": "",
+      "values": "true = transmitting; false while off, booting or failed.",
+      "sign": ""
+    },
+    "L:KLN90B_Rs232OutputTransmitted": {
+      "meaning": "RS-232 navigation data output. Needs Output.DataInterface RS232.",
+      "unit": "",
+      "values": "true = transmitting; false while off, booting or failed.",
+      "sign": ""
+    },
+    "L:KLN90B_Brightness": {
+      "meaning": "Brightness of the power/brightness knob. Writable for hardware (an axis).",
+      "unit": "",
+      "values": "0 (dark) to 1 (full).",
+      "sign": ""
+    },
+    "L:KLN90B_Disabled": {
+      "meaning": "Takes the unit out of the aircraft for hot-swapping: it takes no H events and writes no GPS SimVars.",
+      "unit": "",
+      "values": "1 = disabled, 0 = in use.",
+      "sign": ""
+    },
+    "L:KLN90B_ObsSource": {
+      "meaning": "Input.ObsSource at runtime. Starts at the key's value.",
+      "unit": "",
+      "values": "As Input.ObsSource.",
+      "sign": ""
+    },
+    "L:KLN90B_ElectricitySimVarIndex": {
+      "meaning": "The index of Input.ElectricitySimVar at runtime. Written only when the key has an index (CIRCUIT ON:1).",
+      "unit": "index",
+      "values": "",
+      "sign": ""
+    },
+    "L:KLN90B_ObsTarget": {
+      "meaning": "Output.ObsTarget at runtime. Starts at the key's value.",
+      "unit": "",
+      "values": "As Output.ObsTarget.",
+      "sign": ""
+    },
+    "L:KLN90B_HeadingInput": {
+      "meaning": "Input.HeadingInput at runtime: switches the heading input on and off; the SimVar named in the key is kept.",
+      "unit": "",
+      "values": "true = heading input on.",
+      "sign": ""
+    },
+    "L:KLN90B_WriteGpsSimvars": {
+      "meaning": "Output.WriteGPSSimVars at runtime. Starts at the key's value.",
+      "unit": "",
+      "values": "true = the unit writes the GPS SimVars.",
+      "sign": ""
+    }
+  },
+  "simVars": {
+    "<Input.ElectricitySimVar>": {
+      "meaning": "The unit is powered while it is true and the power/brightness knob is on.",
+      "unit": "",
+      "values": "true = electricity available.",
+      "sign": ""
+    },
+    "<Input.HeadingInput>": {
+      "meaning": "Magnetic heading (PLANE HEADING DEGREES GYRO for true).",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "AIRSPEED MACH": {
+      "meaning": "Mach number of the air data system. Read only with Input.Airdata.IsInterfaced.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "AIRSPEED TRUE": {
+      "meaning": "True airspeed of the air data system. Read only with Input.Airdata.IsInterfaced.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "AMBIENT TEMPERATURE": {
+      "meaning": "Static air temperature of the air data system. Read only with Input.Airdata.IsInterfaced.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "ATC MODEL": {
+      "meaning": "Read once at load. The unit stores its user data (waypoints, flight plans, settings) per value; aircraft with the same value share it.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "E:ABSOLUTE TIME": {
+      "meaning": "Simulator time that runs the unit's clock.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "ENG COMBUSTION:1": {
+      "meaning": "Read once at load: true starts the unit on and ready, without the Self Test page.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "ENG FUEL FLOW PPH:1": {
+      "meaning": "Fuel flow of engine 1. Read only with Input.FuelComputer.IsInterfaced and NUMBER OF ENGINES 2.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "ENG FUEL FLOW PPH:2": {
+      "meaning": "Fuel flow of engine 2. Read only with Input.FuelComputer.IsInterfaced and NUMBER OF ENGINES 2.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "ENG FUEL FLOW PPH:<i>": {
+      "meaning": "Fuel flow of engine i, for i = 1 to NUMBER OF ENGINES. Summed when NUMBER OF ENGINES is not 2. Read only with Input.FuelComputer.IsInterfaced.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "FUEL TOTAL QUANTITY WEIGHT EX1": {
+      "meaning": "Total fuel on board. Read only with Input.FuelComputer.IsInterfaced and Input.FuelComputer.FOBTransmitted true.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "GENERAL ENG FUEL USED SINCE START:1": {
+      "meaning": "Fuel used by engine 1. Read only with Input.FuelComputer.IsInterfaced, Input.FuelComputer.FuelUsedTransmitted true and NUMBER OF ENGINES 2.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "GENERAL ENG FUEL USED SINCE START:2": {
+      "meaning": "Fuel used by engine 2. Read only with Input.FuelComputer.IsInterfaced, Input.FuelComputer.FuelUsedTransmitted true and NUMBER OF ENGINES 2.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "GENERAL ENG FUEL USED SINCE START:<i>": {
+      "meaning": "Fuel used by engine i, for i = 1 to NUMBER OF ENGINES. Summed when NUMBER OF ENGINES is not 2. Read only with Input.FuelComputer.IsInterfaced and Input.FuelComputer.FuelUsedTransmitted true.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "GPS APPROACH MODE": {
+      "meaning": "Drives the ARM annunciator (value 1) and the ACTV annunciator (value 2) of the GPS APR switch; 3 lights both. The unit's own meaning, not the SDK's enum.",
+      "unit": "",
+      "values": "0 = en route, 1 = approach arm mode, 2 = approach active mode, 3 = Self Test page.",
+      "sign": ""
+    },
+    "GPS CDI SCALING": {
+      "meaning": "Full-scale deflection of the D-bar.",
+      "unit": "",
+      "values": "5 NM at power-on and on the Self Test page; 0.3, 1 or 5 NM en route as the pilot sets it; in approach arm mode 5 NM beyond 30 NM of the airport, ramping down to 1 NM within it; 0.3 NM in approach active mode.",
+      "sign": ""
+    },
+    "GPS COURSE TO STEER": {
+      "meaning": "Course to steer of the roll steering.",
+      "unit": "radians",
+      "values": "0 without a heading input, without an active waypoint, below 5 kt groundspeed and on the Self Test page.",
+      "sign": ""
+    },
+    "GPS DRIVES NAV1": {
+      "meaning": "The unit reads the course of Input.ObsSource and writes K:VOR1_SET or K:VOR2_SET only while it is true.",
+      "unit": "",
+      "values": "true = the KLN 90B is the displayed navigation source.",
+      "sign": ""
+    },
+    "GPS ETA": {
+      "meaning": "Estimated time of arrival at the destination.",
+      "unit": "",
+      "values": "Seconds after midnight UTC, not wrapped at midnight. 0 without a destination, at 2 kt groundspeed or less, while navigation is flagged and on the Self Test page.",
+      "sign": ""
+    },
+    "GPS ETE": {
+      "meaning": "Estimated time en route to the destination.",
+      "unit": "",
+      "values": "0 without a destination, at 2 kt groundspeed or less, while navigation is flagged and on the Self Test page.",
+      "sign": ""
+    },
+    "GPS FLIGHT PLAN WP COUNT": {
+      "meaning": "Number of legs of the active flight plan (FPL 0).",
+      "unit": "legs",
+      "values": "0 without a flight plan.",
+      "sign": ""
+    },
+    "GPS FLIGHT PLAN WP INDEX": {
+      "meaning": "Index of the active waypoint in FPL 0.",
+      "unit": "",
+      "values": "1-based; 0 without an active waypoint; never above GPS FLIGHT PLAN WP COUNT.",
+      "sign": ""
+    },
+    "GPS GROUND MAGNETIC TRACK": {
+      "meaning": "Ground track, magnetic, with the variation at the aircraft.",
+      "unit": "",
+      "values": "0 while the unit has no track.",
+      "sign": ""
+    },
+    "GPS GROUND SPEED": {
+      "meaning": "Groundspeed.",
+      "unit": "",
+      "values": "0 while the unit has no groundspeed.",
+      "sign": ""
+    },
+    "GPS GROUND TRUE TRACK": {
+      "meaning": "Ground track, true.",
+      "unit": "",
+      "values": "0 while the unit has no track.",
+      "sign": ""
+    },
+    "GPS GSI SCALING": {
+      "meaning": "Unused.",
+      "unit": "",
+      "values": "Constant 0.",
+      "sign": ""
+    },
+    "GPS HAS GLIDEPATH": {
+      "meaning": "Unused.",
+      "unit": "",
+      "values": "Constant false.",
+      "sign": ""
+    },
+    "GPS IS ACTIVE FLIGHT PLAN": {
+      "meaning": "Always equal to GPS IS ACTIVE WAY POINT.",
+      "unit": "",
+      "values": "true = navigating to an active waypoint; false without one and while navigation is flagged (no fix).",
+      "sign": ""
+    },
+    "GPS IS ACTIVE WAY POINT": {
+      "meaning": "Always equal to GPS IS ACTIVE FLIGHT PLAN.",
+      "unit": "",
+      "values": "true = navigating to an active waypoint; false without one and while navigation is flagged (no fix).",
+      "sign": ""
+    },
+    "GPS IS APPROACH ACTIVE": {
+      "meaning": "Approach arm mode or approach active mode.",
+      "unit": "",
+      "values": "false = en route.",
+      "sign": ""
+    },
+    "GPS MAGVAR": {
+      "meaning": "Magnetic variation at the aircraft.",
+      "unit": "",
+      "values": "",
+      "sign": "Positive = east."
+    },
+    "GPS OBS ACTIVE": {
+      "meaning": "Position of the GPS CRS switch (often labeled LEG/OBS). The unit reads it, and does not write it, only with Input.ExternalSwitches.LegObsSwitchInstalled.",
+      "unit": "",
+      "values": "true = OBS mode, false = leg mode.",
+      "sign": ""
+    },
+    "GPS OBS VALUE": {
+      "meaning": "Selected course in OBS mode, desired track in leg mode, magnetic.",
+      "unit": "",
+      "values": "In OBS mode always the selected course; 0 in leg mode without a desired track.",
+      "sign": ""
+    },
+    "GPS OVERRIDDEN": {
+      "meaning": "Claims the GPS SimVars for the unit.",
+      "unit": "",
+      "values": "true while Output.WriteGPSSimVars is true and the unit is not disabled (L:KLN90B_Disabled).",
+      "sign": ""
+    },
+    "GPS POSITION LAT": {
+      "meaning": "Latitude of the unit's position.",
+      "unit": "",
+      "values": "0 without a position.",
+      "sign": "Positive = north."
+    },
+    "GPS POSITION LON": {
+      "meaning": "Longitude of the unit's position.",
+      "unit": "",
+      "values": "0 without a position.",
+      "sign": "Positive = east."
+    },
+    "GPS VERTICAL ANGLE": {
+      "meaning": "Unused.",
+      "unit": "",
+      "values": "Constant 0.",
+      "sign": ""
+    },
+    "GPS VERTICAL ANGLE ERROR": {
+      "meaning": "Unused.",
+      "unit": "",
+      "values": "Constant 0.",
+      "sign": ""
+    },
+    "GPS VERTICAL ERROR": {
+      "meaning": "Unused.",
+      "unit": "",
+      "values": "Constant 0.",
+      "sign": ""
+    },
+    "GPS WP BEARING": {
+      "meaning": "Magnetic bearing to the active waypoint, tuned for the default autopilot: on a DME arc it is the desired track. Not for an RMI; use L:KLN90B_GPS_WP_BEARING.",
+      "unit": "",
+      "values": "0 without an active waypoint.",
+      "sign": ""
+    },
+    "GPS WP CROSS TRK": {
+      "meaning": "Cross-track error for a mechanical CDI/HSI. Filtered: lags and moves smoothly. For a digital display use L:KLN90B_XTK.",
+      "unit": "",
+      "values": "Limited to 2 full scales (twice GPS CDI SCALING). 0 without an active waypoint.",
+      "sign": "Positive = fly right, negative = fly left (the opposite of L:KLN90B_XTK)."
+    },
+    "GPS WP DESIRED TRACK": {
+      "meaning": "Desired track, or the selected course in OBS mode, magnetic with the variation at the aircraft.",
+      "unit": "",
+      "values": "0 in leg mode without a desired track.",
+      "sign": ""
+    },
+    "GPS WP DISTANCE": {
+      "meaning": "Distance to the active waypoint.",
+      "unit": "",
+      "values": "0 without an active waypoint.",
+      "sign": ""
+    },
+    "GPS WP ETA": {
+      "meaning": "Estimated time of arrival at the active waypoint.",
+      "unit": "",
+      "values": "Seconds after midnight UTC, not wrapped at midnight. 0 without an active waypoint, at 2 kt groundspeed or less, while navigation is flagged and on the Self Test page.",
+      "sign": ""
+    },
+    "GPS WP ETE": {
+      "meaning": "Estimated time en route to the active waypoint.",
+      "unit": "",
+      "values": "0 without an active waypoint, at 2 kt groundspeed or less, while navigation is flagged and on the Self Test page.",
+      "sign": ""
+    },
+    "GPS WP NEXT ID": {
+      "meaning": "Identifier of the active waypoint, not of the one after it.",
+      "unit": "",
+      "values": "Empty without an active waypoint.",
+      "sign": ""
+    },
+    "GPS WP NEXT LAT": {
+      "meaning": "Latitude of the active waypoint.",
+      "unit": "",
+      "values": "0 without an active waypoint.",
+      "sign": "Positive = north."
+    },
+    "GPS WP NEXT LON": {
+      "meaning": "Longitude of the active waypoint.",
+      "unit": "",
+      "values": "0 without an active waypoint.",
+      "sign": "Positive = east."
+    },
+    "GPS WP PREV ID": {
+      "meaning": "Identifier of the FROM waypoint.",
+      "unit": "",
+      "values": "Empty without a FROM waypoint.",
+      "sign": ""
+    },
+    "GPS WP PREV LAT": {
+      "meaning": "Latitude of the FROM waypoint.",
+      "unit": "",
+      "values": "0 without a FROM waypoint.",
+      "sign": "Positive = north."
+    },
+    "GPS WP PREV LON": {
+      "meaning": "Longitude of the FROM waypoint.",
+      "unit": "",
+      "values": "0 without a FROM waypoint.",
+      "sign": "Positive = east."
+    },
+    "GPS WP PREV VALID": {
+      "meaning": "Whether the unit has a FROM waypoint.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "GPS WP TRACK ANGLE ERROR": {
+      "meaning": "Desired track (or selected course) less ground track.",
+      "unit": "",
+      "values": "-π to π. 0 without a track, and in leg mode without an active waypoint.",
+      "sign": "Positive = ground track is left of the desired track."
+    },
+    "GPS WP TRUE BEARING": {
+      "meaning": "True bearing to the active waypoint; on a DME arc it is the desired track.",
+      "unit": "",
+      "values": "0 without an active waypoint.",
+      "sign": ""
+    },
+    "GROUND VELOCITY": {
+      "meaning": "Groundspeed of the aircraft.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "KOHLSMAN SETTING HG:1": {
+      "meaning": "Baro setting of altimeter 1. Read only with Input.Airdata.IsInterfaced and Input.Airdata.BaroSource 1.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "KOHLSMAN SETTING HG:2": {
+      "meaning": "Baro setting of altimeter 2. Read only with Input.Airdata.IsInterfaced and Input.Airdata.BaroSource 2.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "NUMBER OF ENGINES": {
+      "meaning": "Read once at load, only with Input.FuelComputer.IsInterfaced.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "Nav OBS:1": {
+      "meaning": "Selected course set on NAV 1, magnetic. Read only while GPS DRIVES NAV1 is true and Input.ObsSource is 1.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "Nav OBS:2": {
+      "meaning": "Selected course set on NAV 2, magnetic. Read only while GPS DRIVES NAV1 is true and Input.ObsSource is 2.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "PLANE ALT ABOVE GROUND": {
+      "meaning": "Height above ground.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "PLANE ALTITUDE": {
+      "meaning": "True altitude.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "PLANE BANK DEGREES": {
+      "meaning": "Bank angle.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "PLANE HEADING DEGREES TRUE": {
+      "meaning": "True heading.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "PLANE LATITUDE": {
+      "meaning": "Latitude of the aircraft.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "PLANE LONGITUDE": {
+      "meaning": "Longitude of the aircraft.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "PLANE PITCH DEGREES": {
+      "meaning": "Pitch angle.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "PRESSURE ALTITUDE": {
+      "meaning": "Pressure altitude. Read from the air data system with Input.Airdata.IsInterfaced, otherwise from the altimeter with Input.AltimeterInterfaced.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "SIM ON GROUND": {
+      "meaning": "Whether the aircraft is on the ground.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "TOTAL AIR TEMPERATURE": {
+      "meaning": "Total air temperature of the air data system. Read only with Input.Airdata.IsInterfaced.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "VELOCITY WORLD X": {
+      "meaning": "East component of the velocity.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
+    "VELOCITY WORLD Z": {
+      "meaning": "North component of the velocity.",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    }
+  },
+  "kEvents": {
+    "K:GPS_OBS_OFF": {
+      "meaning": "Puts the simulator's GPS into leg mode. Sent every second while the unit is in a leg mode; not sent with Input.ExternalSwitches.LegObsSwitchInstalled.",
+      "unit": "",
+      "values": "Always true.",
+      "sign": ""
+    },
+    "K:GPS_OBS_ON": {
+      "meaning": "Puts the simulator's GPS into OBS mode. Sent every second while the unit is in an OBS mode; not sent with Input.ExternalSwitches.LegObsSwitchInstalled.",
+      "unit": "",
+      "values": "Always true.",
+      "sign": ""
+    },
+    "K:VOR1_SET": {
+      "meaning": "Sets the selected course of NAV 1 to the unit's magnetic selected course (the desired track in leg mode). Sent every second and at once when the course changes; only with Output.ObsTarget 1 and while GPS DRIVES NAV1 is true.",
+      "unit": "degrees",
+      "values": "0 to 360.",
+      "sign": ""
+    },
+    "K:VOR2_SET": {
+      "meaning": "Sets the selected course of NAV 2 to the unit's magnetic selected course (the desired track in leg mode). Sent every second and at once when the course changes; only with Output.ObsTarget 2 and while GPS DRIVES NAV1 is true.",
+      "unit": "degrees",
+      "values": "0 to 360.",
+      "sign": ""
+    }
+  },
+  "panelKeys": {
+    "Input.HeadingInput": {
+      "meaning": "The heading source: true reads PLANE HEADING DEGREES GYRO, a SimVar name (degrees, magnetic heading, such as L:MY_GYRO_HEADING) reads that one. Needed for roll steering, the heading up map and the wind pages. Switchable at runtime with L:KLN90B_HeadingInput.",
+      "values": "",
+      "requires": ""
+    },
+    "BasePath": {
+      "meaning": "Folder of the unit's package. Only needed when you bundle the unit with your aircraft.",
+      "values": "A path without a trailing slash.",
+      "requires": ""
+    },
+    "VFROnly": {
+      "meaning": "true = the unit is not rated for IFR.",
+      "values": "",
+      "requires": "Not together with Input.ExternalSwitches.AppArmSwitchInstalled or Output.ExternalAnnunciators.ActvInstalled; the unit resets them to false."
+    },
+    "Input.AltimeterInterfaced": {
+      "meaning": "true = pressure altitude comes from PRESSURE ALTITUDE.",
+      "values": "",
+      "requires": "Ignored with Input.Airdata.IsInterfaced true."
+    },
+    "Input.ObsSource": {
+      "meaning": "0 = the unit reads no selected course. 1 or 2 = it reads Nav OBS:1 or Nav OBS:2 while GPS DRIVES NAV1 is true. Switchable at runtime with L:KLN90B_ObsSource.",
+      "values": "",
+      "requires": ""
+    },
+    "Input.ElectricitySimVar": {
+      "meaning": "Says whether the unit has electricity; empty = always. An index after a colon (CIRCUIT ON:1) is switchable at runtime with L:KLN90B_ElectricitySimVarIndex.",
+      "values": "The name of a boolean SimVar.",
+      "requires": ""
+    },
+    "Input.Airdata.IsInterfaced": {
+      "meaning": "true = an air data system (Airdata) provides pressure altitude, true airspeed, Mach and air temperatures, and the air data pages become available.",
+      "values": "",
+      "requires": ""
+    },
+    "Input.Airdata.BaroSource": {
+      "meaning": "0 = the pilot enters the baro setting. 1 or 2 = it reads KOHLSMAN SETTING HG:1 or HG:2.",
+      "values": "",
+      "requires": "Input.Airdata.IsInterfaced true; ignored without it."
+    },
+    "Input.Airdata.Interface": {
+      "meaning": "The bus of the air data system. Only the failure simulation uses it.",
+      "values": "",
+      "requires": "Input.Airdata.IsInterfaced."
+    },
+    "Input.ObsInterface": {
+      "meaning": "The bus of the selected course: Analog is the indicator's OBS resolver, ARINC429 an EFIS. Only the failure simulation uses it.",
+      "values": "",
+      "requires": "Input.ObsSource 1 or 2."
+    },
+    "Input.HeadingInterface": {
+      "meaning": "The bus of the heading input. Only the failure simulation uses it.",
+      "values": "",
+      "requires": "Input.HeadingInput."
+    },
+    "Input.FuelComputer.IsInterfaced": {
+      "meaning": "true = a fuel management system provides fuel flow, fuel on board and fuel used, and the fuel management pages (OTH 5 to OTH 8) become available. The other FuelComputer keys are ignored without it.",
+      "values": "",
+      "requires": ""
+    },
+    "Input.FuelComputer.Unit": {
+      "meaning": "The fuel unit of the fuel management system.",
+      "values": "",
+      "requires": ""
+    },
+    "Input.FuelComputer.Type": {
+      "meaning": "The fuel type; used only with GAL, IMP and L.",
+      "values": "",
+      "requires": ""
+    },
+    "Input.FuelComputer.FOBTransmitted": {
+      "meaning": "false = the fuel management system sends no fuel on board; FUEL TOTAL QUANTITY WEIGHT EX1 is not read.",
+      "values": "",
+      "requires": "Input.FuelComputer.IsInterfaced. Not false together with Input.FuelComputer.FuelUsedTransmitted."
+    },
+    "Input.FuelComputer.FuelUsedTransmitted": {
+      "meaning": "false = the fuel management system sends no fuel used; GENERAL ENG FUEL USED SINCE START is not read.",
+      "values": "",
+      "requires": "Input.FuelComputer.IsInterfaced. Not false together with Input.FuelComputer.FOBTransmitted."
+    },
+    "Input.ExternalSwitches.LegObsSwitchInstalled": {
+      "meaning": "true = an external GPS CRS switch (often labeled LEG/OBS) sets the course mode: the unit reads GPS OBS ACTIVE and sends no K:GPS_OBS_ON or K:GPS_OBS_OFF.",
+      "values": "",
+      "requires": ""
+    },
+    "Input.ExternalSwitches.AppArmSwitchInstalled": {
+      "meaning": "true = a GPS APR switch is installed (bind it to H:KLN90B_ApprArm_Push). Required for APT 8 and approaches.",
+      "values": "",
+      "requires": "Not with VFROnly: the unit resets it to false."
+    },
+    "Output.ObsTarget": {
+      "meaning": "0 = the unit does not set a selected course on your aircraft. 1 or 2 = it sends its selected course to NAV 1 or NAV 2 with K:VOR1_SET or K:VOR2_SET, while GPS DRIVES NAV1 is true. Switchable at runtime with L:KLN90B_ObsTarget.",
+      "values": "",
+      "requires": ""
+    },
+    "Output.AltitudeAlertEnabled": {
+      "meaning": "false = no altitude alert. true needs an AvionicSounds entry for kln_short_beep and kln_long_beep in your sound.xml; the volume is in L:KLN90B_AlertVolume.",
+      "values": "",
+      "requires": ""
+    },
+    "Output.WriteGPSSimVars": {
+      "meaning": "true = the unit writes the GPS SimVars the list marks as gated, claims them with GPS OVERRIDDEN and keeps the simulator's flight plan in step with FPL 0. Switchable at runtime with L:KLN90B_WriteGpsSimvars.",
+      "values": "",
+      "requires": ""
+    },
+    "Output.RmiInterface": {
+      "meaning": "The bus of the RMI bearing, L:KLN90B_GPS_WP_BEARING. Only the failure simulation uses it.",
+      "values": "",
+      "requires": ""
+    },
+    "Output.RmiInstalled": {
+      "meaning": "true = an RMI is wired to L:KLN90B_GPS_WP_BEARING. Only an installed RMI can fail in the failure simulation; the LVar is written either way.",
+      "values": "",
+      "requires": ""
+    },
+    "Output.DataInterface": {
+      "meaning": "The bus of the navigation data (position, distance, waypoints, flight plan).",
+      "values": "",
+      "requires": ""
+    },
+    "Output.ExternalAnnunciators.MsgInstalled": {
+      "meaning": "true = a remote mounted message annunciator is wired to L:KLN90B_MsgLight. Only an installed annunciator can fail in the failure simulation; the LVar is written either way.",
+      "values": "",
+      "requires": ""
+    },
+    "Output.ExternalAnnunciators.WptInstalled": {
+      "meaning": "true = a remote mounted waypoint alert annunciator is wired to L:KLN90B_WptLight. Only an installed annunciator can fail in the failure simulation; the LVar is written either way.",
+      "values": "",
+      "requires": ""
+    },
+    "Output.ExternalAnnunciators.ArmInstalled": {
+      "meaning": "true = the ARM annunciator of the GPS APR switch is wired to GPS APPROACH MODE value 1. Only an installed annunciator can fail in the failure simulation; the SimVar is written either way.",
+      "values": "",
+      "requires": "Input.ExternalSwitches.AppArmSwitchInstalled, except with VFROnly; otherwise the unit resets it to false."
+    },
+    "Output.ExternalAnnunciators.ActvInstalled": {
+      "meaning": "true = the ACTV annunciator of the GPS APR switch is wired to GPS APPROACH MODE value 2. Only an installed annunciator can fail in the failure simulation; the SimVar is written either way.",
+      "values": "",
+      "requires": "Not with VFROnly: the unit resets it to false."
+    }
+  }
+}

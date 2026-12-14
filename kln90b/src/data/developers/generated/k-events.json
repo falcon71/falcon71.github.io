@@ -1,0 +1,6 @@
+[
+  {"name":"K:GPS_OBS_OFF","valueTypes":["Bool"],"writeVia":[{"port":"navData","gated":true}]},
+  {"name":"K:GPS_OBS_ON","valueTypes":["Bool"],"writeVia":[{"port":"navData","gated":true}]},
+  {"name":"K:VOR1_SET","valueTypes":["Number"],"writeVia":[{"port":"arinc429Tx","gated":false}]},
+  {"name":"K:VOR2_SET","valueTypes":["Number"],"writeVia":[{"port":"arinc429Tx","gated":false}]}
+]

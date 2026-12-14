@@ -70,6 +70,12 @@ export default defineConfig({
 						{ label: 'Contact', slug: 'help/contact' },
 					],
 				},
+				{
+					// The pages of this group are added here one by one, in the order of the overview page
+					// (developers/index.mdx lists them in sidebar order)
+					label: 'Aircraft developers',
+					items: [],
+				},
 			],
 		}),
 	],

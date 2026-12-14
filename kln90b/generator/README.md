@@ -172,3 +172,143 @@ that was not answered with `adjustCourseIndicator`.
 `public/downloads/KLN90B-SPADneXt-Events.xml` and `public/downloads/myevents.txt`, the two files that the External
 hardware page offers as downloads. The site build reads only those files, not the submodule. Rerun the script whenever
 the pin moves and commit the files if they changed.
+
+## Developer lists
+
+The aircraft developer section (`src/content/docs/developers/`) shows lists that are generated from kln90b's source, never
+typed: the H events, the LVars, the SimVars and K events the unit writes, the SimVars it reads, and the panel.xml keys with
+their values and defaults. The site build reads only the committed files below, not the submodule.
+
+### Commands
+
+Run them from `kln90b/`:
+
+- `npm run developer-lists` reads the pinned submodule (the checks of `run.mjs` apply: checked out, dependencies installed, at
+  the pin, no local changes), writes `src/data/developers/generated/` and checks the annotations (below). The submodule's
+  TypeScript (`npm ci --prefix vendor/kln90b`) is what reads the source.
+- `npm run developer-lists -- --add-annotations` first adds an empty entry to `annotations.json` for each generated name that
+  has none (existing entries stay as they are).
+- `npm run developer-lists -- --list-unannotated` names the entries whose `meaning` is still empty. The plain run prints how
+  many there are.
+- `npm run -s developer-lists -- --tag v2.2.0` prints the lists as they are at a release tag and writes nothing; add
+  `--no-ports` to leave ports and gating out. See "Release tags" below.
+- `npm run check-developer-names` runs the name check on its own. `npm run build` runs it first (`prebuild`).
+- `npm run hardware-files` is unchanged. It reads the H events through the same module (`lib/hevents.mjs`) as the lists, so
+  that the downloads of the External hardware page and the Controls page cannot disagree.
+
+### Files
+
+`src/data/developers/generated/` holds one file for each list (`h-events.json`, `lvars.json`, `simvars-written.json`,
+`k-events.json`, `simvars-read.json`, `panel-keys.json`) and `panel.xml`, the copy of kln90b's `cfg/panel.xml`, byte for byte.
+Never edit them; rerun the script. An entry is one line, so that a changed entry is one changed line of the diff.
+
+- **H events**: name and group (the first comment line of the block above it in `HEvents.ts`). The internal events
+  (`KLN90B_Internal_*`, which includes the `EVT_KEY` prefix) are left out.
+- **LVars**: name; `direction` (`written` by the unit, `read` by the unit, or `both`, decided from the read and write sites, not
+  from the section comment of `LVars.ts`); `valueTypes`; `writeVia` and `readVia` (see below); `deprecated`, which is set
+  when the comment of the declaration says "deprecated". Nothing else of a comment is read, and its replacement is
+  written in the annotations.
+- **SimVars written** and **K events written** (`K:` names): name, `valueTypes` (the `SimVarValueType` at the write site) and
+  `writeVia`: the ports of the Interconnect it is written through, each with `gated`, which is true for a GPS SimVar that
+  `Output.WriteGPSSimVars` switches off (`this.interconnect.gps(port)`). One name written at several sites is one entry.
+- **SimVars read**: the same with `readVia`, and `source`: `interface` for what the unit reads through a port of the
+  Interconnect, `direct` for what it reads with a plain `SimVar` call outside its receiver model (`ATC MODEL`,
+  `E:ABSOLUTE TIME`, `ENG COMBUSTION:1`: the simulator's state, no interface an aircraft provides), `receiver` for what only its
+  GPS receiver model reads (the files `RECEIVER_MODEL_FILES` of `lib/sites.mjs`: `Gps.ts`, `AntennaAttitude.ts`,
+  `GpsMeasurement.ts`). A name read in several places gets `interface` if any read goes through a port, else `direct`. Without ports (a release before 2.3.0, or `--no-ports`) the two cannot be told apart and the value is `other`. A page
+  can filter on it. The SimVars named by a
+  panel.xml key (`Input.HeadingInput`, `Input.ElectricitySimVar`) are entries in angle brackets with `dynamic: true`; a name
+  with a placeholder (`ENG FUEL FLOW PPH:<i>`) shows the identifier of the template.
+- **panel.xml keys**: path, `kind` (`boolean`, `choice`, `string`, `boolean-or-simvar`, and `number` before 2.3.0), `values`,
+  `default`, and `inSample`, whether the sample shows it. `TakeHomeMode` and `DebugMode` are on the exclusion list
+  `EXCLUDED_PANEL_KEYS` (`lib/panelKeys.mjs`) and appear nowhere. An entry the parser does not read stops the script (a stale
+  exclusion), except `DebugMode`, which is no key at the pin (`FUTURE_EXCLUDED_PANEL_KEYS`). Dependencies between keys are plain `if` blocks in the
+  parser and are not generated. The default of `getHeadingSimVar` is fixed in the script (without the key the parser reports
+  no heading input).
+
+The port is the field of kln90b's `Interconnect` (`navData`, `analogNav`, `arinc429Tx`, ...), or `direct` for a plain
+`SimVar` call. `navData` and `rmi` are getters that pick a bus from `Output.DataInterface` and `Output.RmiInterface`.
+
+### What the extraction stops at
+
+A generator fails rather than drops. The extraction knows a small set of declaration forms (the header comments of each
+module say which) and stops with the file and line when it meets another: an event or LVar declared differently, a key read
+by a getter it does not know, with a path that is no literal, or any `getText`, `getElementsByTagName` or getter call that is not
+`this.<getter>(instrumentsTag, "Path", ...)`, a `write` or `read` on a receiver it cannot resolve to a port,
+an `LVAR_` constant, an `"L:KLN90B_"` string or template, or a `"K:"` string used in any other way than as the name of a call,
+any other `...VarValue` method or `triggerKey` call, `TRIGGER_KEY_EVENT`, a type that is no `SimVarValueType` member, an LVar the
+unit never writes or reads, or a sample key the parser does not read. Commented-out code is never seen. After such a stop,
+extend the module and its test, or ask the maintainer whether the new form is wanted.
+
+### Annotations
+
+`src/data/developers/annotations.json` is hand-written: what the code does not say by itself. Sections `hEvents` (names
+without `H:`), `lvars`, `simVars` (written and read SimVars share one entry), `kEvents` and `panelKeys` (by path), each keyed
+by name. An entry has the text fields `meaning`, `unit`, `values` (range or the meaning of each value), `sign`, `requires`,
+`notes` and, for a deprecated LVar, `replacement`; other fields are errors. The text of a field is read from the code by the
+annotator, never from a comment that cites the real unit.
+
+The script checks the file against the generated names **both ways**: a generated name without an entry fails, and an entry
+that names nothing generated fails. That is how a new, renamed or removed name is noticed after a pin move. An entry with an
+empty `meaning` is allowed and counted as not annotated yet; `--list-unannotated` names them.
+
+### The name check
+
+`check-developer-names.mjs` (`lib/nameCheck.mjs`) reads every page below `src/content/docs/developers/` and fails the build when
+it finds a name the generated files and the allow list do not have:
+
+- every `L:KLN90B_...` and `H:KLN90B_...` name, anywhere in the text, code blocks and front matter included, and every bare
+  `KLN90B_...` event name (as in `myevents.txt`), which must be an H event;
+- a dotted key path (`Input.ExternalSwitches.AppArmSwitchInstalled`) in code formatting or in a code block that is not XML:
+  a token of capitalized elements whose first element is the first element of a key path in any case (`Input`, `input`) or
+  whose last element is the last element of a key (`Ouput.WriteGPSSimVars`). It must be a key or a parent of one;
+- the elements of an XML code block (language `xml`, `html` or none, with an element in it), as a path from `<Instrument>` (a
+  fragment without `<Instrument>` is matched at the end of a key path, at an element boundary). A block whose `title` names
+  another file and not panel.xml (`title="sound.xml"`) is not panel.xml and is skipped; give any other XML a title of its file;
+- the text fields of `annotations.json`, which the tables show on the pages: the same names, and key paths anywhere in the text.
+
+**Not checked:** the name of a key alone in prose (`AppArmSwitchInstalled`), because one word in code formatting may as well be
+a variable or a SimVar; and the `PanelXml` component, which is not text of the page. K events and SimVars are also not
+checked.
+
+`src/data/developers/name-allowlist.json` lists names the pages may use that the code does not have, each with a `reason`
+(an entry without one stops the check). It starts with `L:KLN90B_Installed`, which the aircraft's package detection snippet
+writes and the unit never does. An entry can also be a key path or an element path.
+
+### Components and pages
+
+`DeveloperList` (`src/components/`) shows a generated list merged with the annotations as a table:
+`<DeveloperList list="lvars" direction="written" />`, `<DeveloperList list="hEvents" group="MENU" />`,
+`<DeveloperList list="simVarsWritten" names={['GPS WP CROSS TRK']} />`. `list` is `hEvents`, `lvars`, `simVarsWritten`,
+`kEvents`, `simVarsRead` or `panelKeys`; `names` narrows to those names in that order and stops the build for a name the list
+lacks. The logic is `src/lib/developerTable.ts`. `PanelXml` shows the copied `cfg/panel.xml` whole.
+
+**Adding a page to the chapter.** Create `src/content/docs/developers/<slug>.mdx` and add `{ label: '...', slug:
+'developers/<slug>' }` to the `items` of the group "Aircraft developers" in `astro.config.mjs`, in the order of the section's
+index. `ChapterContents` on the overview page then lists it. The group stays empty until then: `ChapterContents` finds the
+folder of an empty group from the overview page whose title is the label of the group, and the home page leaves the chapter
+out of its list of the manual's chapters (`HOME_EXCLUDED`), because it has its own heading there.
+
+### Release tags
+
+`npm run -s developer-lists -- --tag <tag>` reads the files at the tag with `git rev-parse`, `ls-tree` and `cat-file` (never a
+checkout) and prints the lists as JSON, a list entry per line, so that two tags can be compared:
+
+```bash
+npm run -s developer-lists -- --tag v2.2.0 --no-ports > /tmp/v2.2.0.json
+npm run -s developer-lists -- --tag kln90b_v2.3.0 --no-ports > /tmp/v2.3.0.json
+diff /tmp/v2.2.0.json /tmp/v2.3.0.json
+```
+
+The release tags are `v2.0.0`, `v2.1.0`, `v2.2.0` and `kln90b_v2.3.0`. Fetch the tags first (`git -C vendor/kln90b fetch
+origin --tags`). Releases before 2.3.0 are read too: their parser calls `getOption(tag, "Path", default)`, so a key's kind comes
+from the default (`number`, no list of values), and they have no `Interconnect`. **Ports and gating are not derived before 2.3.0:** a release without the `Interconnect`
+lists `writeVia` and `readVia` as empty (the writes before it are gated by `if (!writeGPSSimVars)` blocks, which the script does
+not read), and a diff against 2.3.0 would otherwise show a gating change that never happened. Use `--no-ports` on both tags to
+diff names, types and directions; whether `Output.WriteGPSSimVars` gated a write before 2.3.0 is read from the code by hand.
+The annotation checks do not apply to a tag, and nothing is written.
+
+### After a pin move
+
+Run `npm run developer-lists` after `npm run hardware-files`. A stop of the script, or a changed generated file, says which
+pages of the section to look at; the update-pin skill lists the steps. Commit the generated files, and the annotations file when it changed.

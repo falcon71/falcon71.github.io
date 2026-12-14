@@ -90,7 +90,23 @@ the second row of `screens/pages/sta/sta-3/screen.txt` with that `version`. If t
 hold, the template or `Version.ts` moved), fix the mock in `screen.ts`; never write the version into the screen or
 the screen description by hand.
 
-Commit the screens, the download files and the generator changes before the text work starts, so that writers see the committed screens.
+Then run `npm run developer-lists` in `kln90b/`: it rereads the H events, LVars, SimVars, K events and panel.xml keys of
+the aircraft developer section and checks `src/data/developers/annotations.json` against them both ways
+(`kln90b/generator/README.md`, "Developer lists").
+
+- **It stops with "no entry for the generated name"**: kln90b added or renamed a name. Run
+  `npm run developer-lists -- --add-annotations`, then have the new entry annotated from the code (an annotator, not a
+  writer of the pilot's manual). A rename also leaves an entry that "names nothing generated"; move its text to the new entry
+  and remove the old one.
+- **It stops with "names nothing generated"**: a name was removed or renamed. Remove or rename the entry.
+- **It stops in the extraction** (a declaration or call in a form it does not know, an LVar it cannot place): the code has a
+  new form. Extend the extraction in `kln90b/generator/lib/` and its test; do not weaken the check. Ask the maintainer when
+  the new form looks unintended.
+- **A generated file under `src/data/developers/generated/` changed**: that is the signal for the text work. Every page of the
+  section that shows or names the changed list, and its version history, needs a look; the name check of `npm run build`
+  fails on a name a page still uses that the code no longer has.
+
+Commit the screens, the download files, the developer lists and the generator changes before the text work starts, so that writers see the committed screens.
 
 ## 3. Update the manual
 

@@ -5,12 +5,15 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
+    "prebuild": "node generator/check-developer-names.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "screens": "node generator/run.mjs --project screens",
     "screens:test": "node generator/run.mjs --project unit --project capture",
-    "hardware-files": "node generator/hardware-files.mjs"
+    "hardware-files": "node generator/hardware-files.mjs",
+    "developer-lists": "node generator/developer-lists.mjs",
+    "check-developer-names": "node generator/check-developer-names.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.3",

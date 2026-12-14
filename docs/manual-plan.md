@@ -275,7 +275,7 @@ dev-outputs) become the examples of their kinds.
 
 | # | Package | Pages | Status |
 | --- | --- | --- | --- |
-| D1 | dev-tooling | no page: the generators of the lists, the name check, the empty chapter | not started |
+| D1 | dev-tooling | no page: the generators of the lists, the name check, the empty chapter | in review (2026-12-14) |
 | D2 | dev-setup | Adding the unit to an aircraft; panel.xml | not started |
 | D3 | dev-lists | Controls; Variables | not started |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |

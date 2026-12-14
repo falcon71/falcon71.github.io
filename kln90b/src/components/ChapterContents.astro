@@ -9,6 +9,12 @@
  *
  * A chapter is a sidebar group whose pages all live in one folder; the folder names the chapter. The overview pages
  * are hidden from the sidebar (`sidebar.hidden`), so they never list themselves.
+ *
+ * A group with no pages yet (the aircraft developer chapter while its pages are being written) has no folder to derive
+ * from its links. Its folder is then that of the overview page whose title is the label of the group. A group whose pages
+ * span several folders, or that has neither pages nor such an overview page, is an error.
+ *
+ * The home page leaves out the chapters of HOME_EXCLUDED: they have a heading of their own there.
  */
 import { getCollection } from 'astro:content';
 
@@ -17,6 +23,10 @@ interface Props {
 }
 
 const { chapter } = Astro.props;
+
+// The folders of the chapters that the home page does not list among the manual's chapters: the aircraft developer
+// section is not part of the pilot's manual and has its own heading on the home page
+const HOME_EXCLUDED = new Set(['developers']);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const docs = new Map((await getCollection('docs')).map((entry) => [entry.id, entry]));
@@ -49,17 +59,29 @@ const chapters: Chapter[] = Astro.locals.starlightRoute.sidebar.flatMap((entry) 
 	if (entry.type !== 'group') return [];
 	const links = linksOf(entry.entries);
 	const folders = new Set(links.map((link) => idOf(link.href).split('/')[0]));
-	if (folders.size !== 1) throw new Error(`ChapterContents: the sidebar group "${entry.label}" spans several folders`);
+	if (folders.size > 1) throw new Error(`ChapterContents: the sidebar group "${entry.label}" spans several folders`);
+	if (folders.size === 0) {
+		const overview = [...docs.values()].find(
+			(doc) => doc.id !== 'index' && !doc.id.includes('/') && doc.data.title === entry.label,
+		);
+		if (!overview) {
+			throw new Error(`ChapterContents: the sidebar group "${entry.label}" has no pages and no overview page titled "${entry.label}"`);
+		}
+		return [{ folder: overview.id, label: entry.label, links }];
+	}
 	return [{ folder: [...folders][0], label: entry.label, links }];
 });
 
 let items: Link[];
 if (chapter === undefined) {
-	items = chapters.map(({ folder, label }) => {
-		const overview = docs.get(folder);
-		if (!overview) throw new Error(`ChapterContents: the chapter "${label}" has no overview page ${folder}/index.mdx`);
-		return { href: `${base}/${folder}/`, label, description: overview.data.description };
-	});
+	// Every chapter must have its overview page, also the ones the home page leaves out
+	items = chapters
+		.map(({ folder, label }) => {
+			const overview = docs.get(folder);
+			if (!overview) throw new Error(`ChapterContents: the chapter "${label}" has no overview page ${folder}/index.mdx`);
+			return { folder, href: `${base}/${folder}/`, label, description: overview.data.description };
+		})
+		.filter(({ folder }) => !HOME_EXCLUDED.has(folder));
 } else {
 	const found = chapters.find(({ folder }) => folder === chapter);
 	if (!found) throw new Error(`ChapterContents: no sidebar group holds the pages of "${chapter}"`);

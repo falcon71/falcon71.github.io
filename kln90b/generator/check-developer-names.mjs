@@ -1,0 +1,22 @@
+// The name check of the aircraft developer pages, run before every `astro build` (npm run build) and on its own
+// (npm run check-developer-names). See lib/nameCheck.mjs for what it checks and README.md for the allow list.
+import {existsSync, readFileSync} from "node:fs";
+import {ALLOWLIST_FILE, ANNOTATIONS_FILE, PAGES, readGenerated, SITE} from "./lib/developerFiles.mjs";
+import {checkAnnotationText, checkPages, knownNames} from "./lib/nameCheck.mjs";
+
+try {
+    const known = knownNames(readGenerated(), existsSync(ALLOWLIST_FILE) ? JSON.parse(readFileSync(ALLOWLIST_FILE, "utf8")) : []);
+    const {pages, errors} = existsSync(PAGES) ? checkPages(PAGES, SITE, known) : {pages: 0, errors: []};
+    // The tables show the text of the annotations on the pages, so it is hand-written text of the section too
+    if (existsSync(ANNOTATIONS_FILE)) {
+        errors.push(...checkAnnotationText(JSON.parse(readFileSync(ANNOTATIONS_FILE, "utf8")), known));
+    }
+    if (errors.length > 0) {
+        console.error(`${errors.join("\n")}\nThe name check found ${errors.length} problem(s) in the aircraft developer pages.`);
+        process.exit(1);
+    }
+    console.log(`Name check: ${pages} aircraft developer page(s), every name known, annotations included`);
+} catch (e) {
+    console.error(`check-developer-names: ${e.message}`);
+    process.exit(1);
+}
