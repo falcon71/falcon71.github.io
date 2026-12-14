@@ -79,9 +79,9 @@ A name typed from memory is wrong sooner or later, and the developer who copies 
 - **What cannot be generated is read from the code**, never from the wiki alone: units, ranges, sign conventions,
   what a key switches on or off, which keys depend on each other. The writer gives the coordinator the file and
   function behind each such fact, and the reviewer checks it there.
-- **Undocumented keys stay out.** `TakeHomeMode` and the debug mode the parser reads are unsupported and appear on
-  no page and in no generated list; the generator leaves them out by name, so that a new key still stops it
-  (maintainer, 2026-12-14).
+- **Undocumented keys stay out.** `TakeHomeMode`, which the parser reads, and the debug mode, a constant in the
+  parser at the pin, are unsupported and appear on no page and in no generated list; the generator leaves them out by
+  name, so that a new key still stops it (maintainer, 2026-12-14).
 - **Deprecated names** stay in the generated lists, marked deprecated with the replacement. Outside those lists
   they appear only in a version history (section 6).
 

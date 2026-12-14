@@ -60,3 +60,12 @@ The pages follow the code; nothing is filed for the wiki, which this section sup
 
 - Wiki Flight plan: no word that the planner needs `Output.WriteGPSSimVars` and a working output; wiki incomplete.
 - `cfg/panel.xml:36` and the wiki: only an installed RMI can fail; the code also needs `Output.RmiInterface` `OBI`.
+
+## Notes from dev-setup (2026-12-14)
+
+- Flight plan, version history pointers (facts reviewer of dev-setup; check against the tags): 2.3.0 Added: an EFB
+  route loads its SID, STAR and approach (e5270c9b), the approach only with
+  `Input.ExternalSwitches.AppArmSwitchInstalled` (efeb860d); point-bearing-distance legs and airways (c8b20a6b). v2.0.3
+  changed `WTFlightplanSync.ts` (`git diff v2.0.2 v2.0.3 -- kln90b/services/WTFlightplanSync.ts`), to be read.
+- With `Output.WriteGPSSimVars` false the unit still loads a route the EFB sends; only its answer to the EFB's request
+  for FPL 0 and its writes to the `kln90b` flight planner stop. panel.xml says so at `#outputwritegpssimvars`.

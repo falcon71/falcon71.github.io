@@ -1,0 +1,69 @@
+---
+title: panel.xml
+description: The sample panel.xml of the KLN 90B and every key with its values, default and effect.
+---
+
+import PanelXml from '../../../components/PanelXml.astro';
+import DeveloperList from '../../../components/DeveloperList.astro';
+
+<PanelXml />
+
+## Keys
+
+Paths start at `<Instrument>`.
+
+<DeveloperList list="panelKeys" />
+
+## Invalid values
+
+A boolean key takes `true` or `false` in lower case. A choice key takes exactly one of its listed values, in the case listed: `gal` and `01` are rejected. A SimVar name for `Input.HeadingInput` must start with a letter, contain a space or a colon and not end with a colon: `HEADING INDICATOR` and `L:MY_GYRO_HEADING` pass, `GYRO_HEADING` is rejected. A rejected value takes the default of its key.
+
+When the aircraft loads, the unit shows a page that lists each rejected value, each reset and each conflicting combination.
+
+## `Output.WriteGPSSimVars`
+
+Set it to false when another GPS is the primary one in your aircraft. The unit then stops:
+
+- the SimVars that the [Variables](/kln90b/developers/variables/) page marks as gated
+- `K:GPS_OBS_ON` and `K:GPS_OBS_OFF`
+- the `GPS OVERRIDDEN` claim
+- keeping the `kln90b` flight planner (plans 0 and 1) in step with the unit
+- answering the EFB's request for the unit's route; a route the EFB sends is still loaded
+
+It keeps writing all `L:KLN90B_…` outputs, and `K:VOR1_SET` or `K:VOR2_SET` for `Output.ObsTarget`.
+
+<h2 id="changing-keys-at-run-time">Changing keys at runtime</h2>
+
+Only `Input.ObsSource`, `Output.ObsTarget`, `Input.HeadingInput`, `Output.WriteGPSSimVars` and the index of `Input.ElectricitySimVar` have an LVar; every other key is read once at load. When the aircraft loads, the unit writes the key's value into the LVar, replacing what your aircraft wrote earlier, and reads it back. `L:KLN90B_HeadingInput` switches the heading input on and off and keeps the SimVar the key names.
+
+## Troubleshooting
+
+- Keys have no effect and no error page shows: `<Name>` is not exactly `KLN90B`.
+- The unit never powers on: `Input.ElectricitySimVar` names a SimVar that does not exist or reads 0.
+- `ALTITUDE FAIL` message: `VFROnly`, `Input.AltimeterInterfaced` and `Input.Airdata.IsInterfaced` are all false; set one of the last two to true.
+- MOD 1 ignores ENT: `Input.ExternalSwitches.LegObsSwitchInstalled` is true; set `GPS OBS ACTIVE` from your external switch.
+- `Input.ObsSource` or `Output.ObsTarget` has no effect: `GPS DRIVES NAV1` is false. The unit never sets it.
+- Odd OBS behavior after writing an LVar of a key: the unit does not check LVar values; write only the values of the key.
+
+## Version history
+
+- **2.3.0**<br />
+  Added: `Input.Airdata.Interface`, `Input.ObsInterface`, `Input.HeadingInterface`, `Output.RmiInterface`, `Output.DataInterface`.<br />
+  Added: `Output.RmiInstalled`, `Output.ExternalAnnunciators.MsgInstalled`, `Output.ExternalAnnunciators.WptInstalled`, `Output.ExternalAnnunciators.ArmInstalled`, `Output.ExternalAnnunciators.ActvInstalled`.<br />
+  Added: `Input.HeadingInput` takes the name of a SimVar in degrees.<br />
+  Added: `L:KLN90B_HeadingInput`.<br />
+  Added: the error page that lists rejected values.<br />
+  Changed: a boolean key accepts only `true` or `false` and a choice key only its listed values; before, any other boolean text read as `false` and any value of a choice key was taken.<br />
+  Changed: `VFROnly` true resets `Input.ExternalSwitches.AppArmSwitchInstalled` and `Output.ExternalAnnunciators.ActvInstalled`; an IFR unit without `Input.ExternalSwitches.AppArmSwitchInstalled` resets `Output.ExternalAnnunciators.ArmInstalled`.<br />
+  Changed: `Output.AltitudeAlertEnabled` defaults to `false`; it was `true`.<br />
+  Changed: the APT 8 page exists only with `Input.ExternalSwitches.AppArmSwitchInstalled` true.<br />
+  Changed: `Input.Airdata.BaroSource` is ignored without `Input.Airdata.IsInterfaced`; before, a nonzero value froze the baro setting.<br />
+  Changed: only a trailing colon and digits of `Input.ElectricitySimVar` is the index, and the value is trimmed; before, any colon split the name.<br />
+  Changed: a power loss shorter than 1.5 s does not switch the unit off.<br />
+  Changed: with `Output.WriteGPSSimVars` false the unit writes `L:KLN90B_GPS_WP_BEARING` and `L:KLN90B_IntegrityWarn`, and no longer writes `GPS WP CROSS TRK`, `GPS COURSE TO STEER` and the `kln90b` flight planner, the active waypoint included.<br />
+  Changed: setting `Output.WriteGPSSimVars` to true at runtime syncs the `kln90b` flight planner.<br />
+  Changed: with `Input.FuelComputer.FOBTransmitted` false the unit counts the entered fuel on board down by the fuel used and keeps it over a power cycle.<br />
+  Fixed: switching `L:KLN90B_ObsSource` to 0 at runtime kept the last course read.<br />
+  Fixed: `Input.FuelComputer.Unit` `IMP` ignored `Input.FuelComputer.Type` and used the generic imperial gallon.
+- **2.0.3**<br />
+  Changed: with `Input.FuelComputer.FOBTransmitted` true the fuel on board is read from `FUEL TOTAL QUANTITY WEIGHT EX1`; before, from `FUEL TOTAL QUANTITY WEIGHT`.

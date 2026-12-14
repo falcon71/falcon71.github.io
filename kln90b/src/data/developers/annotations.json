@@ -664,7 +664,7 @@
   },
   "panelKeys": {
     "Input.HeadingInput": {
-      "meaning": "The heading source: true reads PLANE HEADING DEGREES GYRO, a SimVar name (degrees, magnetic heading, such as L:MY_GYRO_HEADING) reads that one. Needed for roll steering, the heading up map and the wind pages. Switchable at runtime with L:KLN90B_HeadingInput.",
+      "meaning": "The heading source: a SimVar name (degrees, magnetic heading, such as L:MY_GYRO_HEADING) reads that one. Needed for roll steering, the heading up map and the wind pages. Switchable at runtime with L:KLN90B_HeadingInput.",
       "values": "",
       "requires": ""
     },
@@ -694,7 +694,7 @@
       "requires": ""
     },
     "Input.Airdata.IsInterfaced": {
-      "meaning": "true = an air data system (Airdata) provides pressure altitude, true airspeed, Mach and air temperatures, and the air data pages become available.",
+      "meaning": "true = an air data system provides pressure altitude, true airspeed, Mach and air temperatures, and the air data pages become available.",
       "values": "",
       "requires": ""
     },
@@ -764,7 +764,7 @@
       "requires": ""
     },
     "Output.WriteGPSSimVars": {
-      "meaning": "true = the unit writes the GPS SimVars the list marks as gated, claims them with GPS OVERRIDDEN and keeps the simulator's flight plan in step with FPL 0. Switchable at runtime with L:KLN90B_WriteGpsSimvars.",
+      "meaning": "true = the unit writes the gated GPS SimVars and the kln90b flight planner. Switchable at runtime with L:KLN90B_WriteGpsSimvars.",
       "values": "",
       "requires": ""
     },
@@ -779,7 +779,7 @@
       "requires": ""
     },
     "Output.DataInterface": {
-      "meaning": "The bus of the navigation data (position, distance, waypoints, flight plan).",
+      "meaning": "The bus of the navigation data (position, distance, waypoints, flight plan). L:KLN90B_Rs232OutputTransmitted is true while the unit transmits only with RS232; with ARINC429 it stays false.",
       "values": "",
       "requires": ""
     },

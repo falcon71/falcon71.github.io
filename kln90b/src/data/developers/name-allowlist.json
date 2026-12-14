@@ -2,5 +2,9 @@
   {
     "name": "L:KLN90B_Installed",
     "reason": "Written by the aircraft's package detection snippet to tell its other scripts that the unit is in the package; the unit never writes or reads it."
+  },
+  {
+    "name": "KLN90B_Screen",
+    "reason": "The texture name of the unit's screen in the panel.cfg entry ($KLN90B_Screen), which the model's screen material uses; no event."
   }
 ]

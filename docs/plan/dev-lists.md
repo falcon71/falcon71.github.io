@@ -63,3 +63,18 @@ Added `L:KLN90B_IntegrityWarn` (8a16a339). 2.1.0 Fixed `GPS WP DESIRED TRACK` (0
 
 `L:KLN90B_IntegrityWarn`, `L:KLN90B_Power`, `L:KLN90B_RightScan`, the K events the unit sends and every SimVar it
 reads are on no wiki page; the pages add them.
+
+## Notes from dev-setup (2026-12-14)
+
+Version history pointers the facts reviewer of dev-setup found; check each against the tags before use.
+
+- Controls: 2.0.2 Added `H:KLN90B_Power_On`, `H:KLN90B_Power_Off`; `L:KLN90B_Brightness` read every 100 ms and
+  writable from 2.0.2 (`SimVarSync.ts`, `git diff v2.0.1 v2.0.2`). 2.3.0 Added `H:KLN90B_LeftKeyboard_Toggle`,
+  `H:KLN90B_RightKeyboard_Toggle`.
+- Variables: 2.2.0 Added `L:KLN90B_IntegrityWarn`. 2.3.0 Added `L:KLN90B_XTK`, `L:KLN90B_AlertVolume`,
+  `L:KLN90B_Arinc429OutputTransmitted`, `L:KLN90B_Rs232OutputTransmitted`, `L:KLN90B_HeadingInput`; Deprecated
+  `L:KLN90B_AnnunTest`; `L:KLN90B_HSI_TF_FLAGS` now an enum 0/1/2 (`LVars.ts`, `git diff v2.2.0 kln90b_v2.3.0`).
+- `L:KLN90B_Arinc429OutputTransmitted` is true whenever the unit runs and the ARINC 429 output has not failed,
+  whatever `Output.DataInterface` says; only `L:KLN90B_Rs232OutputTransmitted` depends on it
+  (`services/TransmitterStatus.ts`, `write`). The annotation of the ARINC 429 LVar ("For an EFIS on the ARINC 429
+  bus") may need that.

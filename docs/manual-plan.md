@@ -247,10 +247,10 @@ settles is which page *explains* a behavior; the others state the dependency in 
 
 | Topic | Owner | What other pages say |
 | --- | --- | --- |
-| The panel.cfg entry; the smallest working setup; testing the integration on the Self Test page (planned `#testing-the-integration`) | Adding the unit | topic pages give their own Self Test values and link here once |
-| Every panel.xml key: values, default, effect, requirement; the value rules and the error page at start-up (planned `#invalid-values`) | panel.xml | a topic page names its keys with value and default |
-| What `Output.WriteGPSSimVars` false silences and what keeps being written (planned `#outputwritegpssimvars`) | panel.xml | a topic page says whether its variables depend on it |
-| Changing a key at run time through the override LVars (planned `#changing-keys-at-run-time`) | panel.xml | Hot swapping and Variables: the names and the link |
+| The panel.cfg entry; the smallest working setup; testing the integration on the Self Test page (`#testing-the-integration`) | Adding the unit | topic pages give their own Self Test values and link here once |
+| Every panel.xml key: values, default, effect, requirement; the value rules and the error page at load (`#invalid-values`) | panel.xml | a topic page names its keys with value and default |
+| What `Output.WriteGPSSimVars` false silences and what keeps being written (`#outputwritegpssimvars`) | panel.xml | a topic page says whether its variables depend on it |
+| Changing a key at run time through the override LVars (`#changing-keys-at-run-time`) | panel.xml | Hot swapping and Variables: the names and the link |
 | The H events; the LVars for hardware and animation | Controls | External hardware (pilot manual) is generated from the same source |
 | Every LVar, every SimVar and K event the unit writes, every SimVar it reads, with type, unit, range and direction | Variables | topic pages repeat the names their task uses |
 | The course input (`GPS DRIVES NAV1`, `Nav OBS`), the course output (`Output.ObsTarget`), the deviation and flag outputs | CDI/HSI | Autopilot: the needle, one line |
@@ -276,7 +276,7 @@ dev-outputs) become the examples of their kinds.
 | # | Package | Pages | Status |
 | --- | --- | --- | --- |
 | D1 | dev-tooling | no page: the generators of the lists, the name check, the empty chapter | done (2026-12-14) |
-| D2 | dev-setup | Adding the unit to an aircraft; panel.xml | not started |
+| D2 | dev-setup | Adding the unit to an aircraft; panel.xml | in review (2026-12-14) |
 | D3 | dev-lists | Controls; Variables | not started |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
 | D5 | dev-features | Flight plan; Altitude alert sound; Failures | not started |

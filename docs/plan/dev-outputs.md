@@ -69,3 +69,14 @@ The pages follow the code; nothing is filed for the wiki, which this section sup
 - Wiki RMI: no unit given; the code writes radians.
 - Wiki External annunciators: the ARM lamp needs `AppArmSwitchInstalled`; it also needs `Output.WriteGPSSimVars`
   (`FailureCatalog.ts` :75-77).
+
+## Notes from dev-setup (2026-12-14)
+
+- Autopilot, version history: 2.3.0 Changed: `GPS COURSE TO STEER` and `L:KLN90B_RollCommand` are 0 without a heading
+  input (moved off the panel.xml page, which had it under `Input.HeadingInput`; check against the tags).
+- On the Self Test page the roll command sweeps between 0 and 5 degrees, and only with a heading input; position,
+  groundspeed and ETE are no test values (facts reviewer of dev-setup). The topic pages give the Self Test values per
+  output; Adding the unit links them from `#testing-the-integration`.
+- `L:KLN90B_ObsTarget` is copied without a check (`SimVarSync.ts:62`): a value outside 0 to 2 sends no course while
+  the mode logic treats the indicator as driven (`ModeController.ts:350`, `:531`). Shown to the maintainer as a bug
+  candidate at the end of dev-setup; CDI/HSI states only the values 0 to 2.

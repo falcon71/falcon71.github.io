@@ -1,0 +1,54 @@
+---
+title: Adding the unit to an aircraft
+description: The panel.cfg entry, the smallest panel.xml and how to test that the KLN 90B works in your aircraft.
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+
+Add this entry to your panel.cfg:
+
+```ini
+[VcockpitXX]
+size_mm = 860,388
+pixel_size = 860,388
+texture=$KLN90B_Screen
+htmlgauge00=NavSystems/GPS/KLN90B/KLN90B.html, 0, 0, 860,388
+```
+
+`XX` is the number of the instrument in your panel.cfg. `$KLN90B_Screen` is the texture of the screen in your model.
+
+Bind the aircraft's power knob to `H:KLN90B_Power_Toggle`. The other events are on [Controls](/kln90b/developers/controls/).
+
+:::caution
+The unit stores its data under `ATC MODEL`. Changing the value in a released aircraft hands the pilot an empty unit, and aircraft with the same value share one set.
+:::
+
+## The smallest panel.xml
+
+Save this as panel.xml next to panel.cfg:
+
+```xml
+<PlaneHTMLConfig>
+    <Instrument>
+        <Name>KLN90B</Name>
+    </Instrument>
+</PlaneHTMLConfig>
+```
+
+Every key you leave out takes its default. Without keys the unit has power whenever its knob is on. [panel.xml](/kln90b/developers/panel-xml/) has every key.
+
+:::caution
+`<Name>` must read exactly `KLN90B`. Any other spelling, or a space or line break around `KLN90B`, gives the defaults for every key, and no error shows.
+:::
+
+## Testing the integration
+
+The Self Test page drives the navigation outputs with test values.
+
+1. Load the aircraft cold and dark. With `ENG COMBUSTION:1` true at load the unit is already on and skips the Self Test page: switch it off with `H:KLN90B_Power_Toggle` instead.
+2. Switch the unit on with `H:KLN90B_Power_Toggle`.
+3. Wait for the Self Test page.
+4. Compare your instruments with the values on the pages for [CDI/HSI](/kln90b/developers/cdi-hsi/), [Autopilot](/kln90b/developers/autopilot/) and [External annunciators](/kln90b/developers/external-annunciators/).
+5. Approve the page ([The Self Test page](/kln90b/unit/power-on/#the-self-test-page)).
+
+<KlnScreen screen="power-on/self-test" />

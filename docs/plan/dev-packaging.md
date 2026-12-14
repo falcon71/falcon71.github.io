@@ -48,3 +48,8 @@ The pages follow the code; nothing is filed for the wiki, which this section sup
 - Wiki Bundling: flight plan import is disabled on the SET 10 page and the `flightplan` folder must not be copied;
   the code has neither (`Set10Page.tsx`; the route import is `KlnEfbLoader.ts`). Do not repeat it.
 - Wiki Hot swapping: "suspend all internal loops"; the code does more (above). Incomplete, not wrong.
+
+## Notes from dev-setup (2026-12-14)
+
+- Hot swapping: in 2.3.0 `SimVarSync.setDisabled` also re-syncs the flight planner and the failed ports on resume
+  (`SimVarSync.ts:95-103`); compare with v2.2.0 for the version history.

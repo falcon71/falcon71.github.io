@@ -74,7 +74,10 @@ export default defineConfig({
 					// The pages of this group are added here one by one, in the order of the overview page
 					// (developers/index.mdx lists them in sidebar order)
 					label: 'Aircraft developers',
-					items: [],
+					items: [
+						{ label: 'Adding the unit to an aircraft', slug: 'developers/adding-the-unit' },
+						{ label: 'panel.xml', slug: 'developers/panel-xml' },
+					],
 				},
 			],
 		}),
