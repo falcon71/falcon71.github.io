@@ -268,15 +268,17 @@ follow the code and nothing is filed.
 
 ### Example pages
 
-The first approved reference page (panel.xml, package dev-setup) and the first approved topic page (CDI/HSI, package
-dev-outputs) become the examples of their kinds.
+| Kind (developer guide, section 9) | Example |
+| --- | --- |
+| Reference page | panel.xml, `developers/panel-xml.mdx` (approved 2026-12-14) |
+| Topic page | CDI/HSI (package dev-outputs), once approved |
 
 ### Packages
 
 | # | Package | Pages | Status |
 | --- | --- | --- | --- |
 | D1 | dev-tooling | no page: the generators of the lists, the name check, the empty chapter | done (2026-12-14) |
-| D2 | dev-setup | Adding the unit to an aircraft; panel.xml | in review (2026-12-14) |
+| D2 | dev-setup | Adding the unit to an aircraft; panel.xml | done (2026-12-14) |
 | D3 | dev-lists | Controls; Variables | not started |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
 | D5 | dev-features | Flight plan; Altitude alert sound; Failures | not started |
