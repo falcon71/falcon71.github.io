@@ -46,7 +46,9 @@ pilot's guide nor the installation manual. A reviewer checks a page against the 
    change corrects these paths here.
 2. **The kln90b wiki**, cloned at `E:\msfs\kln90b.wiki`: the pages under "Aircraft developers" in `_Sidebar.md`.
    They are the model for structure and tone (section 5) and the source of the aircraft-side snippets (section 7).
-   The wiki can lag the code. Where the two disagree, the code is right.
+   The wiki can lag the code. Where the two disagree, the code is right. This section supersedes the wiki's
+   developer pages, which are no longer updated (maintainer, 2026-12-14); a wiki statement the code does not bear
+   out is simply left out, never filed.
 3. **The public SDK and Avionics Framework documentation**, for the names and units of the simulator's own SimVars
    and events.
 
@@ -77,6 +79,9 @@ A name typed from memory is wrong sooner or later, and the developer who copies 
 - **What cannot be generated is read from the code**, never from the wiki alone: units, ranges, sign conventions,
   what a key switches on or off, which keys depend on each other. The writer gives the coordinator the file and
   function behind each such fact, and the reviewer checks it there.
+- **Undocumented keys stay out.** `TakeHomeMode` and the debug mode the parser reads are unsupported and appear on
+  no page and in no generated list; the generator leaves them out by name, so that a new key still stops it
+  (maintainer, 2026-12-14).
 - **Deprecated names** stay in the generated lists, marked deprecated with the replacement. Outside those lists
   they appear only in a version history (section 6).
 
@@ -213,6 +218,9 @@ script that reads the flight plan.
 - **A writer invents no snippet.** An agent cannot run code in the simulator. Where a page needs a snippet that
   exists nowhere, the writer drafts it, marks it for the coordinator, and the maintainer tries it in the simulator
   before it is published.
+- **No snippet the maintainer cannot try either.** Where a snippet would need assets or a source package of the
+  aircraft (a sound.xml entry needs sound files and the aircraft's sound project), the page gives the names the unit
+  uses and links the SDK documentation for the rest (maintainer, 2026-12-14).
 - Comments inside a snippet follow section 5: only what the developer must change or must not change.
 
 ## 8. Words
@@ -277,7 +285,7 @@ Review has two separate passes, by separate reviewers:
    each one, moves it to the version history where it records a change, or says which integration error it
    prevents. This pass never proposes additions.
 
-Where the code and the wiki disagree, or the code contradicts itself, the finding is a kln90b bug and goes the way of
+Where the code contradicts itself, the finding is a kln90b bug and goes the way of
 the pilot guide's section 5: filed by the coordinator once the maintainer approves, without a word about this site.
 The page describes the code as it is, with the hidden `kln90b#NN` comment.
 

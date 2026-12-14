@@ -279,6 +279,21 @@ hold all of it:
    reference in both directions, and the corrections the maintainer made late that earlier packages never received.
 4. Fixes go to writers per page, with a review of the changes only.
 
+## The aircraft developer section
+
+The packages `dev-*` of the plan write the section of `docs/developer-style-guide.md` by this same procedure, with
+these differences:
+
+- Read that guide in full as well, and give it to every agent in place of the pilot guide's sections 2, 3 and 7 to 17
+  (its own first lines say which sections of the pilot guide still hold).
+- **No role reads a real manual**, the coordinator and the reviewers included; a reviewer's prompt names no reference
+  library. Official terms come from the pilot guide's word list.
+- **Two reviewers per page**, facts and cuts (guide, section 10), each with a findings file; the cuts reviewer never
+  proposes additions.
+- A snippet that exists nowhere is marked for the maintainer, who tries it in the simulator before the page is
+  published; list it in the report.
+- The version history of a page is derived from the release tags by the writer and checked by the facts reviewer.
+
 ## Talking to the maintainer
 
 Ask when the code and the style guide leave a decision open, when a feature's behavior is unclear and no test settles

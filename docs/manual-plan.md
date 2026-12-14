@@ -208,6 +208,83 @@ The SET chapter comes late on purpose: nearly every SET page is the setting of a
 it is written when those owners exist. A package that proves too large in its research is split by its session
 (`docs/coordinator-prompt.md`, "A package session"); the likely splits are named in the package files.
 
+## Aircraft developer section
+
+The section of `docs/developer-style-guide.md`, planned in the planning session of 2026-12-14 from a survey of the code
+at `kln90b_v2.3.0` and of the wiki's developer pages. **Status: approved by the maintainer the same day.** It is written in
+packages like the manual, by the procedure of `docs/coordinator-prompt.md` with the differences that guide's section
+10 names (no role reads a real manual; review in two passes, facts and cuts). Its pages are in
+`kln90b/src/content/docs/developers/`, a sidebar group "Aircraft developers" after Help, with the hidden overview
+`developers/index.mdx`.
+
+### Outline
+
+| Page | Slug | Package |
+| --- | --- | --- |
+| Adding the unit to an aircraft | `developers/adding-the-unit` | dev-setup |
+| panel.xml | `developers/panel-xml` | dev-setup |
+| Controls | `developers/controls` | dev-lists |
+| Variables | `developers/variables` | dev-lists |
+| CDI/HSI | `developers/cdi-hsi` | dev-outputs |
+| RMI | `developers/rmi` | dev-outputs |
+| Autopilot | `developers/autopilot` | dev-outputs |
+| External annunciators | `developers/external-annunciators` | dev-outputs |
+| Flight plan | `developers/flight-plan` | dev-features |
+| Altitude alert sound | `developers/altitude-alert-sound` | dev-features |
+| Failures | `developers/failures` | dev-features |
+| Hot swapping | `developers/hot-swapping` | dev-packaging |
+| Package detection | `developers/package-detection` | dev-packaging |
+| Bundling the unit with your aircraft | `developers/bundling` | dev-packaging |
+| 3D models | `developers/3d-models` | dev-packaging |
+
+The sidebar keeps this order: the setup first, then the reference pages, then the topic pages.
+
+### Topic ownership
+
+The reference pages are complete and the topic pages self-sufficient (developer guide, sections 5 and 9): a topic
+page repeats every name its task needs, with type and values, and the name check keeps it right. What the table
+settles is which page *explains* a behavior; the others state the dependency in a fragment and link.
+
+| Topic | Owner | What other pages say |
+| --- | --- | --- |
+| The panel.cfg entry; the smallest working setup; testing the integration on the Self Test page (planned `#testing-the-integration`) | Adding the unit | topic pages give their own Self Test values and link here once |
+| Every panel.xml key: values, default, effect, requirement; the value rules and the error page at start-up (planned `#invalid-values`) | panel.xml | a topic page names its keys with value and default |
+| What `Output.WriteGPSSimVars` false silences and what keeps being written (planned `#outputwritegpssimvars`) | panel.xml | a topic page says whether its variables depend on it |
+| Changing a key at run time through the override LVars (planned `#changing-keys-at-run-time`) | panel.xml | Hot swapping and Variables: the names and the link |
+| The H events; the LVars for hardware and animation | Controls | External hardware (pilot manual) is generated from the same source |
+| Every LVar, every SimVar and K event the unit writes, every SimVar it reads, with type, unit, range and direction | Variables | topic pages repeat the names their task uses |
+| The course input (`GPS DRIVES NAV1`, `Nav OBS`), the course output (`Output.ObsTarget`), the deviation and flag outputs | CDI/HSI | Autopilot: the needle, one line |
+| The heading input and roll steering | Autopilot | panel.xml: the key row |
+| The GPS APR and GPS CRS switches and the lamps | External annunciators | panel.xml: the key rows |
+| The `kln90b` flight planner, the flight plan SimVars, the EFB route exchange | Flight plan | Hot swapping: one fragment |
+| The beep sounds, their sound.xml entries and the volume | Altitude alert sound | panel.xml: `Output.AltitudeAlertEnabled` row |
+| What the aircraft declares so that a part can fail; the transmitted LVars | Failures | the pilot manual's Simulated failures owns what a failure does |
+| `L:KLN90B_Disabled` and what the unit stops while disabled | Hot swapping | |
+| `BasePath` and the files to copy | Bundling | panel.xml: the key row |
+
+`TakeHomeMode` and the debug mode are unsupported and documented nowhere (maintainer, 2026-12-14). The wiki's
+developer pages are superseded by this section and no longer updated: where they and the code disagree, the pages
+follow the code and nothing is filed.
+
+### Example pages
+
+The first approved reference page (panel.xml, package dev-setup) and the first approved topic page (CDI/HSI, package
+dev-outputs) become the examples of their kinds.
+
+### Packages
+
+| # | Package | Pages | Status |
+| --- | --- | --- | --- |
+| D1 | dev-tooling | no page: the generators of the lists, the name check, the empty chapter | not started |
+| D2 | dev-setup | Adding the unit to an aircraft; panel.xml | not started |
+| D3 | dev-lists | Controls; Variables | not started |
+| D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
+| D5 | dev-features | Flight plan; Altitude alert sound; Failures | not started |
+| D6 | dev-packaging | Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; the seam check of the section | not started |
+
+The package files are `docs/plan/dev-*.md`. Each page package derives its pages' version histories from the release
+tags (developer guide, section 6); its file lists what the survey found as pointers to check.
+
 ## Open questions for the maintainer
 
 - **The FAA extract** carries no state and only public airports, so APT 2's state abbreviation and the private and

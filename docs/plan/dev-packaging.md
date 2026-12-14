@@ -1,0 +1,50 @@
+# Package dev-packaging (D6)
+
+Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; then the seam check of the whole
+section (`docs/coordinator-prompt.md`, "The seam check", for the section: links and anchors, the name check, the
+planned anchors of the index, numbers said twice). Writers: Sonnet. Reviewers: facts (Opus), cuts. Example: CDI/HSI.
+The wiki's combined page "Hot Swapping and Package Detection" is split, because the two tasks have different readers.
+
+## Hot swapping (`developers/hot-swapping`)
+
+Short. `L:KLN90B_Disabled` 1 or 0, polled every 100 ms (`SimVarSync.ts:47`). While disabled (`Hardware.ts` :6-24)
+the unit processes no H event (power and brightness included), writes no GPS SimVar, releases `GPS OVERRIDDEN`
+(with `WriteGPSSimVars`), writes nothing to the planner, answers no EFB request and runs no calculation; it still
+zeroes its LVars on a power loss and follows the electricity SimVar; on resume it claims `GPS OVERRIDDEN` and mirrors
+FPL 0 once (`SimVarSync.ts` :95-103). The override LVars for other run-time switches: link panel.xml
+`#changing-keys-at-run-time`. The wiki's "drop me a message" goes (guide, section 5).
+
+## Package detection (`developers/package-detection`)
+
+Medium, mostly the wiki's snippet as it stands, credits included (pms50.com). Check every name against the code:
+template id `KLN90B`, `registerInstrument('kln-90b', …)` (`KLN90B.tsx` :35, :70), element ids, `KLN90B.js` and
+`KLN90B.css`, the probe file `Assets/gps_ephemeris.json`, which only the release contains (the build generates it,
+`tools/ephemeris/layout.mts:5`; it is not in `resources/`). `L:KLN90B_Installed` is written by the snippet and read by
+nothing in the unit (the name check's allow list).
+
+## Bundling the unit with your aircraft (`developers/bundling`)
+
+Short. Copy `html_ui/Pages/VCockpit/Instruments/NavSystems/GPS/KLN90B` of the release with `Assets/` into the
+aircraft's package, list the files in its `layout.json`, set `BasePath` (default
+`html_ui/Pages/VCockpit/Instruments/NavSystems/GPS/KLN90B`, `KLN90BPlaneSettings.ts:137`; used for the `Assets`
+JSON files, `Gps.ts` :505-506, `MSA.ts:136`). Describe the release zip, not `resources/`. The license: one link.
+
+## 3D models (`developers/3d-models`)
+
+Two sentences: the links of the wiki page "3D Model", named as the wiki names them (guide, section 8).
+
+## Version history (pointers; derive from the tags)
+
+Hot swapping 2.3.0: Changed H events ignored, planner and EFB silent, `GPS OVERRIDDEN` released while disabled
+(e221d7c9, 49983d9b, ff9cc1ad, 7bd2829d, b711a0d7, e6e1e5d6); Fixed the index above the count that crashed the
+simulator at a hot swap (2ef3e04c); Added `L:KLN90B_HeadingInput` as an override (c2c63af5). Package detection,
+Bundling, 3D models: no change found (2.3.0 generates `gps_ephemeris.json` at build, same path, d3b8b4a8: no entry
+unless the page lists files).
+
+## Where the wiki and the code disagree
+
+The pages follow the code; nothing is filed for the wiki, which this section supersedes (maintainer, 2026-12-14).
+
+- Wiki Bundling: flight plan import is disabled on the SET 10 page and the `flightplan` folder must not be copied;
+  the code has neither (`Set10Page.tsx`; the route import is `KlnEfbLoader.ts`). Do not repeat it.
+- Wiki Hot swapping: "suspend all internal loops"; the code does more (above). Incomplete, not wrong.
