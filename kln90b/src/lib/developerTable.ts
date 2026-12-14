@@ -198,3 +198,68 @@ function select<T>(entries: T[], nameOf: (entry: T) => string, names: string[] |
 		return entry;
 	});
 }
+
+/** A piece of annotation text: `code` when it is a generated name (an `L:`, `H:` or `K:` name or a panel.xml key path). */
+export interface Segment {
+	text: string;
+	code: boolean;
+}
+
+/** One panel.xml key as the page shows it under its own heading (DeveloperKeys.astro). */
+export interface KeyEntry {
+	path: string;
+	/** The id of the heading: the path in lower case without the dots, as the heading slugger of the site writes it. */
+	id: string;
+	/** The values as written in the file, to be shown in code formatting. Empty for a free text key. */
+	values: string[];
+	/** The SimVar `true` stands for (`Input.HeadingInput`), shown in code formatting. */
+	trueSimVar?: string;
+	/** What follows the values: the description of a free text value or the annotation's note on the values. */
+	valuesNote: Segment[];
+	default: string;
+	/** The meaning and what the key requires, from the annotations. */
+	text: Segment[];
+}
+
+/** Splits `text` at every generated name, so that a page can show those in code formatting. Other text stays as it is. */
+export function markNames(text: string, names: string[]): Segment[] {
+	if (text === '') return [];
+	const escaped = [...new Set(names)].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+	const pattern = new RegExp(`(?<![A-Za-z0-9_.:])(?:${escaped.join('|')})(?![A-Za-z0-9_])`, 'g');
+	const segments: Segment[] = [];
+	let last = 0;
+	for (const match of text.matchAll(pattern)) {
+		if (match.index > last) segments.push({ text: text.slice(last, match.index), code: false });
+		segments.push({ text: match[0], code: true });
+		last = match.index + match[0].length;
+	}
+	if (last < text.length) segments.push({ text: text.slice(last), code: false });
+	return segments;
+}
+
+/**
+ * The panel.xml keys for a page that gives each its own heading. Same data and annotations as the table of `panelKeys`;
+ * the names of the generated lists in the annotation text are marked for code formatting.
+ * @throws when `names` names a key the list does not have
+ */
+export function buildKeyEntries(lists: Lists, annotations: Annotations, names?: string[]): KeyEntry[] {
+	const known = [
+		...lists.lvars.map((e) => e.name),
+		...lists.hEvents.map((e) => `H:${e.name}`),
+		...lists.kEvents.map((e) => e.name),
+		...lists.panelKeys.map((e) => e.path),
+	];
+	return select(lists.panelKeys, (e) => e.path, names, 'panelKeys').map((e) => {
+		const note = annotations.panelKeys?.[e.path] ?? {};
+		const free = e.kind === 'string';
+		return {
+			path: e.path,
+			id: e.path.toLowerCase().replace(/[^a-z0-9]/g, ''),
+			values: free ? [] : e.values,
+			trueSimVar: free ? undefined : e.trueSimVar,
+			valuesNote: markNames(free ? note.values?.trim() || 'Text' : (note.values?.trim() ?? ''), known),
+			default: e.default === '' ? '(empty)' : e.default,
+			text: markNames(sentence(note.meaning, note.requires, note.notes), known),
+		};
+	});
+}

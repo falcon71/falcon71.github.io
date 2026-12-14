@@ -78,5 +78,5 @@ The pages follow the code; nothing is filed for the wiki, which this section sup
   groundspeed and ETE are no test values (facts reviewer of dev-setup). The topic pages give the Self Test values per
   output; Adding the unit links them from `#testing-the-integration`.
 - `L:KLN90B_ObsTarget` is copied without a check (`SimVarSync.ts:62`): a value outside 0 to 2 sends no course while
-  the mode logic treats the indicator as driven (`ModeController.ts:350`, `:531`). Shown to the maintainer as a bug
-  candidate at the end of dev-setup; CDI/HSI states only the values 0 to 2.
+  the mode logic treats the indicator as driven (`ModeController.ts:350`, `:531`). Not worth filing
+  (maintainer, 2026-12-14); CDI/HSI states only the values 0 to 2.

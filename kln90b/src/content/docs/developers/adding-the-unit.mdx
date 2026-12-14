@@ -1,13 +1,14 @@
 ---
 title: Adding the unit to an aircraft
-description: The panel.cfg entry, the smallest panel.xml and how to test that the KLN 90B works in your aircraft.
+description: The panel.cfg entry, the panel.xml to adapt and how to test that the KLN 90B works in your aircraft.
 ---
 
+import PanelXml from '../../../components/PanelXml.astro';
 import KlnScreen from '../../../components/KlnScreen.astro';
 
 Add this entry to your panel.cfg:
 
-```ini
+```ini title="panel.cfg"
 [VcockpitXX]
 size_mm = 860,388
 pixel_size = 860,388
@@ -23,19 +24,11 @@ Bind the aircraft's power knob to `H:KLN90B_Power_Toggle`. The other events are 
 The unit stores its data under `ATC MODEL`. Changing the value in a released aircraft hands the pilot an empty unit, and aircraft with the same value share one set.
 :::
 
-## The smallest panel.xml
+## panel.xml
 
-Save this as panel.xml next to panel.cfg:
+Copy the sample into your aircraft and adapt it. [panel.xml](/kln90b/developers/panel-xml/) describes every key.
 
-```xml
-<PlaneHTMLConfig>
-    <Instrument>
-        <Name>KLN90B</Name>
-    </Instrument>
-</PlaneHTMLConfig>
-```
-
-Every key you leave out takes its default. Without keys the unit has power whenever its knob is on. [panel.xml](/kln90b/developers/panel-xml/) has every key.
+<PanelXml />
 
 :::caution
 `<Name>` must read exactly `KLN90B`. Any other spelling, or a space or line break around `KLN90B`, gives the defaults for every key, and no error shows.

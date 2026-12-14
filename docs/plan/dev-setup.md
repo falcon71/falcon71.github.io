@@ -7,10 +7,11 @@ the wiki page "panel.xml customization".
 
 ## Adding the unit to an aircraft (`developers/adding-the-unit`), as written
 
-- Before the first heading: the panel.cfg entry (the README's snippet; `XX` and `$KLN90B_Screen` named under it), the
+- Before the first heading: the panel.cfg entry (titled `panel.cfg`; `XX` and `$KLN90B_Screen` named under it), the
   power knob binding with the link to Controls, and a caution: the stored data is keyed by `ATC MODEL`.
-- The smallest panel.xml: the element with `<Name>KLN90B</Name>` alone; a caution that the name is exact, no trim,
-  and gives the defaults silently otherwise. Marked for the maintainer's test (a snippet that exists nowhere else).
+- panel.xml: the whole sample (`<PanelXml />`), to be adapted, with the link to the keys and the caution that
+  `<Name>` is exact. No cut-down panel.xml (maintainer, 2026-12-14: developers start from the whole sample; the unit
+  runs on the defaults without a panel.xml, but no page offers that).
 - Testing the integration (`#testing-the-integration`): steps from cold and dark (or switching off first after a load
   with `ENG COMBUSTION:1`) to the Self Test page, the topic pages for the values per output, the pilot manual's
   `/kln90b/unit/power-on/#the-self-test-page`, and the screen `power-on/self-test`.
@@ -20,14 +21,18 @@ the wiki page "panel.xml customization".
 
 The first reference page of the section and the example of its kind once approved.
 
-- The sample (`<PanelXml />`), then Keys (`#keys`, `<DeveloperList list="panelKeys" />`).
+- The sample (`<PanelXml />`, titled `panel.xml`, long lines wrapped), then Keys (`#keys`): `<DeveloperKeys />`, a
+  heading per key with its path as anchor (`#inputheadinginput`), the values and default in one fixed line, the
+  annotation as prose (maintainer, 2026-12-14: the table needed sideways scrolling). The key headings do not reach
+  the page's table of contents, because a component renders them.
 - Invalid values (`#invalid-values`): the rules, the default for a rejected value, the page at load.
-- `Output.WriteGPSSimVars` (`#outputwritegpssimvars`): what false stops and what is written regardless.
-- Changing keys at runtime (`#changing-keys-at-run-time`, the planned anchor kept with an explicit id): the five keys
-  with an override LVar.
+- Switching the GPS SimVars off (`#switching-the-gps-simvars-off`): what `Output.WriteGPSSimVars` false stops and
+  what is written regardless.
+- Changing keys at runtime (`#changing-keys-at-run-time`, the planned anchor kept): the five keys with an override
+  LVar.
 - Troubleshooting (`#troubleshooting`), Version history (`#version-history`, 2.3.0 and 2.0.3).
 - The planned section on dependencies between keys was cut in the cuts review: each dependency is stated in its
-  key's row, in troubleshooting or in the version history.
+  key's entry, in troubleshooting or in the version history.
 
 ## Version history
 

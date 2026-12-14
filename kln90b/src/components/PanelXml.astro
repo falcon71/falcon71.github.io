@@ -1,10 +1,10 @@
 ---
 /**
- * The sample configuration cfg/panel.xml of kln90b, whole and unedited, comments included. The generator
+ * The sample configuration cfg/panel.xml of kln90b, titled panel.xml as it sits in the aircraft, whole and unedited, comments included. The generator
  * (npm run developer-lists) copies it to src/data/developers/generated/panel.xml. The name check does not read it.
  */
 import { Code } from '@astrojs/starlight/components';
 import panelXml from '../data/developers/generated/panel.xml?raw';
 ---
 
-<Code code={panelXml} lang="xml" title="cfg/panel.xml" />
+<Code code={panelXml} lang="xml" title="panel.xml" wrap preserveIndent />

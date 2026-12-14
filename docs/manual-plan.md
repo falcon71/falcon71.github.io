@@ -249,7 +249,7 @@ settles is which page *explains* a behavior; the others state the dependency in 
 | --- | --- | --- |
 | The panel.cfg entry; the smallest working setup; testing the integration on the Self Test page (`#testing-the-integration`) | Adding the unit | topic pages give their own Self Test values and link here once |
 | Every panel.xml key: values, default, effect, requirement; the value rules and the error page at load (`#invalid-values`) | panel.xml | a topic page names its keys with value and default |
-| What `Output.WriteGPSSimVars` false silences and what keeps being written (`#outputwritegpssimvars`) | panel.xml | a topic page says whether its variables depend on it |
+| What `Output.WriteGPSSimVars` false silences and what keeps being written (`#switching-the-gps-simvars-off`; the key's own entry is `#outputwritegpssimvars`, and every key has such an anchor, its path in lower case without dots) | panel.xml | a topic page says whether its variables depend on it |
 | Changing a key at run time through the override LVars (`#changing-keys-at-run-time`) | panel.xml | Hot swapping and Variables: the names and the link |
 | The H events; the LVars for hardware and animation | Controls | External hardware (pilot manual) is generated from the same source |
 | Every LVar, every SimVar and K event the unit writes, every SimVar it reads, with type, unit, range and direction | Variables | topic pages repeat the names their task uses |

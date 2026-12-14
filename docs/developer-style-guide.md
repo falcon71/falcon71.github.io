@@ -154,10 +154,18 @@ that says in prose what the code block beside it already says.
 
 ### Forms
 
-- **Tables** for anything with a name and properties: variables (name, type and unit, values, meaning), keys (key,
-  values, default, effect), bindings (control, event). A table cell holds a fragment, not a paragraph.
+- **Tables** for anything with a name and properties: variables (name, type and unit, values, meaning), bindings
+  (control, event). A table cell holds a fragment, not a paragraph, and a table is used only while its rows fit the
+  page without horizontal scrolling.
+- **A heading per entry** where the entries of a reference list carry more than a table can hold readably, as the
+  panel.xml keys do: the name as the heading, so that each entry can be linked; then the values and the default in
+  one line of a fixed form, the same for every entry; then the meaning in prose. A table of such entries needed
+  scrolling sideways to read and was unusable (maintainer, 2026-12-14).
 - **Code blocks** are complete enough to paste and no longer: the element with its parents for XML, the lines that
-  matter for JavaScript. Every block has its language. A placeholder the developer must replace is written in
+  matter for JavaScript. Every block has its language, and a block that goes into a file has the file's name as its
+  title (`panel.cfg`, `panel.xml`), for the developer who skims the page and reads no prose (maintainer, 2026-12-14).
+  The name is the one the file has in the aircraft: `panel.xml`, not `cfg/panel.xml`. Long lines wrap with their
+  indent kept (`wrap` and `preserveIndent`), so that the developer does not scroll sideways. A placeholder the developer must replace is written in
   capitals and named once under the block (`YOUR-UNIQUE-PACKAGE`).
 - **Lists** for steps (numbered, one action each) and for conditions. No nested lists.
 - **Prose** only for what the forms above cannot carry, in paragraphs of one to three sentences.
@@ -211,7 +219,12 @@ here instead of there.
 A snippet is code the developer puts into the aircraft: a panel.cfg entry, a panel.xml fragment, a model behavior, a
 script that reads the flight plan.
 
-- **A panel.xml fragment is cut from `cfg/panel.xml`**, with its parent elements, not written anew.
+- **No cut-down panel.xml.** The developer starts from the whole sample and adapts it to the aircraft. A page that
+  needs the developer to write a panel.xml shows the whole sample (`<PanelXml />`), also when another page shows it
+  too: it is generated and cannot go stale (maintainer, 2026-12-14). The unit runs without a panel.xml, on the
+  defaults, but no page offers that as a setup.
+- **A panel.xml fragment is cut from `cfg/panel.xml`**, with its parent elements, not written anew. Only a topic page
+  shows one, for the keys of its task.
 - **Aircraft-side code comes from the wiki or the kln90b README**, where the maintainer has written and tried it. A
   writer checks every name in it against the code and otherwise leaves it as it is, credits included ("code kindly
   provided by…").

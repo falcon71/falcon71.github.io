@@ -4,7 +4,7 @@ description: The sample panel.xml of the KLN 90B and every key with its values, 
 ---
 
 import PanelXml from '../../../components/PanelXml.astro';
-import DeveloperList from '../../../components/DeveloperList.astro';
+import DeveloperKeys from '../../../components/DeveloperKeys.astro';
 
 <PanelXml />
 
@@ -12,7 +12,7 @@ import DeveloperList from '../../../components/DeveloperList.astro';
 
 Paths start at `<Instrument>`.
 
-<DeveloperList list="panelKeys" />
+<DeveloperKeys />
 
 ## Invalid values
 
@@ -20,7 +20,7 @@ A boolean key takes `true` or `false` in lower case. A choice key takes exactly 
 
 When the aircraft loads, the unit shows a page that lists each rejected value, each reset and each conflicting combination.
 
-## `Output.WriteGPSSimVars`
+## Switching the GPS SimVars off
 
 Set it to false when another GPS is the primary one in your aircraft. The unit then stops:
 
@@ -32,7 +32,9 @@ Set it to false when another GPS is the primary one in your aircraft. The unit t
 
 It keeps writing all `L:KLN90B_…` outputs, and `K:VOR1_SET` or `K:VOR2_SET` for `Output.ObsTarget`.
 
-<h2 id="changing-keys-at-run-time">Changing keys at runtime</h2>
+<a id="changing-keys-at-run-time"></a>
+
+## Changing keys at runtime
 
 Only `Input.ObsSource`, `Output.ObsTarget`, `Input.HeadingInput`, `Output.WriteGPSSimVars` and the index of `Input.ElectricitySimVar` have an LVar; every other key is read once at load. When the aircraft loads, the unit writes the key's value into the LVar, replacing what your aircraft wrote earlier, and reads it back. `L:KLN90B_HeadingInput` switches the heading input on and off and keeps the SimVar the key names.
 
