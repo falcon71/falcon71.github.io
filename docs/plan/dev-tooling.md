@@ -55,8 +55,9 @@ later packages.
   lights only on the Self Test page.
 - **dev-lists (Variables):** the wiki lists `GPS OBS ACTIVE` as written by the unit; the code only reads it and sends
   `K:GPS_OBS_ON` and `K:GPS_OBS_OFF`. `GPS ETA` and `GPS WP ETA` are seconds since midnight UTC plus the ETE, not
-  wrapped at 86,400 (`data/navdata/NavCalculator.ts`, `eteToEta`); the annotation says so. The SDK defines no epoch
-  for them; whether that is a kln90b bug is with the maintainer (report of 2026-12-14).
+  wrapped at 86,400 (`data/navdata/NavCalculator.ts`, `eteToEta`); the annotation says so. Filed as kln90b#599
+  (2026-12-14). JSON holds no comment, so the Variables page carries `{/* kln90b#599: … */}` beside the table that
+  shows these rows, and the annotation is rewritten when the fix lands.
 - **dev-features (Failures):** the port of each write (`writeVia[].port`) says which failure silences it; it is
   generated but not shown in the table. Show it there, or add a column option to `DeveloperList`, rather than typing it.
 - **dev-packaging (Hot swapping):** the wiki says the unit suspends all internal loops while disabled; in the code
