@@ -16,7 +16,9 @@ description: How to bind the remote mounted annunciators and the GPS APR, GPS CR
 | MSG | [`L:KLN90B_MsgLight`](/kln90b/developers/variables/#lkln90b_msglight) = 1 |
 | WPT | [`L:KLN90B_WptLight`](/kln90b/developers/variables/#lkln90b_wptlight) = 1 |
 
-ARM, ACTV, OBS and LEG need `Output.WriteGPSSimVars` `true`, the default (OBS and LEG not with `LegObsSwitchInstalled`); MSG and WPT do not. `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` (Bool) flash by themselves; add no flashing of your own.
+The unit drives ARM and ACTV only while [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#outputwritegpssimvars) is `true`. The same applies to OBS and LEG when the course mode is changed on the unit. When your aircraft has an external switch for the course mode, the switch drives OBS and LEG instead.
+
+`L:KLN90B_MsgLight` and `L:KLN90B_WptLight` are always written, regardless of `Output.WriteGPSSimVars`. The unit makes both flash where needed, so add no flashing of your own.
 
 ## Switches
 
@@ -26,7 +28,7 @@ ARM, ACTV, OBS and LEG need `Output.WriteGPSSimVars` `true`, the default (OBS an
 | GPS CRS (LEG/OBS) | `K:GPS_OBS` | [`LegObsSwitchInstalled`](/kln90b/developers/panel-xml/#inputexternalswitcheslegobsswitchinstalled) |
 | NAV/GPS | `K:TOGGLE_GPS_DRIVES_NAV1` | None |
 
-Set the key of each switch and of each annunciator your aircraft has (MSG, WPT, ARM, ACTV) to `true` in panel.xml, so that the unit knows the switch and the annunciator can fail in the [failure simulation](/kln90b/developers/failures/).
+Set the key of each switch your aircraft has to `true` in panel.xml. Do the same for the annunciators MSG, WPT, ARM and ACTV, so that they can fail in the [failure simulation](/kln90b/developers/failures/).
 
 ```xml title="panel.xml" wrap preserveIndent
 <PlaneHTMLConfig>
@@ -51,7 +53,7 @@ Set the key of each switch and of each annunciator your aircraft has (MSG, WPT, 
 ```
 
 :::caution
-With `LegObsSwitchInstalled` `true` and no binding for `K:GPS_OBS`, the course mode never changes, and MOD 1 and MOD 2 ignore ENT. With the binding and the key `false`, the unit sets the mode back within a second.
+The GPS CRS switch needs both its key and its binding. If `LegObsSwitchInstalled` is `true` but nothing sends `K:GPS_OBS`, the course mode never changes, and MOD 1 and MOD 2 ignore ENT. If the switch sends `K:GPS_OBS` but the key is `false`, the unit sets the mode back within a second.
 :::
 
 ## Self Test
@@ -60,7 +62,8 @@ Values on the [Self Test page](/kln90b/developers/adding-the-unit/#testing-the-i
 
 - `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` are `true` (steady).
 - `GPS APPROACH MODE` is 3.
-- LEG is lit, unless `LegObsSwitchInstalled` is `true`: then OBS and LEG follow your switch. NAV and GPS are not tested.
+- LEG is lit. If `LegObsSwitchInstalled` is `true`, OBS and LEG follow your switch instead.
+- NAV and GPS are not tested.
 
 ## Version history
 

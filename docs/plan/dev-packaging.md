@@ -62,3 +62,9 @@ The pages follow the code; nothing is filed for the wiki, which this section sup
   `SimVarSync.setDisabled`; the comment in `Hardware.ts`). `SimVarSync` keeps polling every 100 ms. The Variables page
   carries the LVar's section but leaves this behavior to Hot swapping; link `/kln90b/developers/variables/#lkln90b_disabled`.
 - `TransmitterStatus.ts` (its doc comment): the transmitted LVars keep their values while disabled.
+
+## Notes from dev-outputs (2026-12-15)
+
+- The seam check of the section also reads the pages written before the rule "Understandable before short" (developer
+  guide, section 5; Adding the unit, panel.xml, Controls, Variables) for crammed sentences, and for sentences that end
+  in "do not" without saying what happens instead. Example: the opening sentence of LVars on Variables.

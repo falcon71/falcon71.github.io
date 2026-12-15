@@ -21,8 +21,11 @@ section: the cuts review found that every line repeated the body.
   (`#switches`, with the `panel.xml` fragment and the caution that key and binding of the GPS CRS switch belong
   together), Self Test, Version history.
 
-**Wording used on every page of the section:** an output is 0 "while navigation is flagged (no active waypoint, no
-valid fix, or integrity lost on an active approach)".
+**Wording:** an output is 0 "while navigation is flagged: without an active waypoint, without a valid fix, or when
+integrity is lost on an active approach". An output that the key does not gate is "always written, regardless of
+`Output.WriteGPSSimVars`".
+
+Filed: kln90b#604 (the Self Test course in OBS mode), commented on CDI/HSI.
 
 ## Decisions
 

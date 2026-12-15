@@ -3,24 +3,28 @@ title: Autopilot
 description: The outputs an autopilot follows from the KLN 90B (the needle and the roll steering command) and the heading input it needs.
 ---
 
+There are different ways to implement an autopilot. Your own autopilot can follow the needle or the roll steering commands of the unit, or you can use the simulator's default autopilot.
+
 ## Follow the needle
 
-Fly toward `GPS WP CROSS TRK`: meters, positive = fly right ([CDI/HSI](/kln90b/developers/cdi-hsi/)). Needs `Output.WriteGPSSimVars` `true`, the default.
+Fly toward the needle with `GPS WP CROSS TRK`: meters, positive = fly right ([CDI/HSI](/kln90b/developers/cdi-hsi/)). The unit writes it only while [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#outputwritegpssimvars) is `true`.
 
 ## Roll steering
 
-Needs a heading: set [`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) to `true` (`PLANE HEADING DEGREES GYRO`) or to the name of a SimVar (degrees); default `false`. At runtime `L:KLN90B_HeadingInput`, `true` = on.
+Roll steering needs a heading: set [`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) to `true` to use `PLANE HEADING DEGREES GYRO`, or to the name of another SimVar that gives the magnetic heading in degrees.
+
+Your aircraft can also switch the heading input on and off while the unit runs, for example when the pilot selects another heading source. Set `L:KLN90B_HeadingInput` to `true` to switch it on and to `false` to switch it off. The unit keeps reading the SimVar named in `Input.HeadingInput`; the LVar cannot select another one.
 
 | Name | Type, unit | Values |
 | --- | --- | --- |
 | [`L:KLN90B_RollCommand`](/kln90b/developers/variables/#lkln90b_rollcommand) | Degree | -25 to 25, positive = bank left. Changes once a second; smooth it. |
-| `GPS COURSE TO STEER` | Radians | True course to steer. Needs `Output.WriteGPSSimVars` `true`. |
+| `GPS COURSE TO STEER` | Radians | True course to steer. Written only while `Output.WriteGPSSimVars` is `true`. |
 
-Both are 0 without a heading input, below 5 kt groundspeed, and while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach). `L:KLN90B_HSI_TF_FLAGS` is `0` while navigation is flagged: disengage on it.
+Both are 0 without a heading input and below 5 kt groundspeed. They are also 0 while navigation is flagged: without an active waypoint, without a valid fix, or when integrity is lost on an active approach. Disengage the autopilot then; `L:KLN90B_HSI_TF_FLAGS` is `0` while navigation is flagged.
 
 ## Default autopilot
 
-The simulator's autopilot follows the GPS SimVars the unit writes; needs `Output.WriteGPSSimVars` `true`, the default.
+The simulator's autopilot follows the GPS SimVars that the unit writes while `Output.WriteGPSSimVars` is `true`.
 
 ## Self Test
 

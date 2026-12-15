@@ -5,7 +5,7 @@ description: The SimVars and LVars that move the CDI or HSI of an aircraft, and 
 
 ## Deviation and flags
 
-The SimVars need [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) `true`, the default; the `L:KLN90B_` outputs do not.
+The unit writes the SimVars only while [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) is `true`. The `L:KLN90B_` outputs are always written, regardless of `Output.WriteGPSSimVars`.
 
 | Name | Type, unit | Values |
 | --- | --- | --- |
@@ -25,11 +25,12 @@ The SimVars need [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switch
 
 ## Course input and output
 
-- [`Input.ObsSource`](/kln90b/developers/panel-xml/#inputobssource) `1` or `2` (default `1`; `0` = none): the unit reads the selected course from `Nav OBS:1` or `Nav OBS:2`, degrees, magnetic. At runtime `L:KLN90B_ObsSource`.
-- [`Output.ObsTarget`](/kln90b/developers/panel-xml/#outputobstarget) `1` or `2` (default `0` = none): the unit sends its course to NAV 1 or NAV 2 with `K:VOR1_SET` or `K:VOR2_SET`, degrees, magnetic. At runtime `L:KLN90B_ObsTarget`.
-- Both work only while `GPS DRIVES NAV1` is `true`; toggle it with `K:TOGGLE_GPS_DRIVES_NAV1`, the unit never sets it.
+- [`Input.ObsSource`](/kln90b/developers/panel-xml/#inputobssource) `1` or `2`: the unit reads the selected course from `Nav OBS:1` or `Nav OBS:2`, in degrees, magnetic. `0`: it reads none. `L:KLN90B_ObsSource` takes the same values and changes the source while the unit runs.
+- [`Output.ObsTarget`](/kln90b/developers/panel-xml/#outputobstarget) `1` or `2`: the unit sends its course to NAV 1 or NAV 2 with `K:VOR1_SET` or `K:VOR2_SET`, in degrees, magnetic. `0`: it sends none. `L:KLN90B_ObsTarget` takes the same values and changes the target while the unit runs.
 
-Set both to the same NAV radio.
+Both work only while `GPS DRIVES NAV1` is `true`. The unit never sets it; toggle it in your aircraft with `K:TOGGLE_GPS_DRIVES_NAV1`.
+
+Set `Input.ObsSource` and `Output.ObsTarget` to the same NAV radio.
 
 ## Self Test
 
@@ -37,6 +38,7 @@ Values on the [Self Test page](/kln90b/developers/adding-the-unit/#testing-the-i
 
 - `L:KLN90B_XTK` -2.5 (fly right), `GPS WP CROSS TRK` 4,630 m, `GPS CDI SCALING` 9,260 m.
 - `L:KLN90B_HSI_TF_FLAGS` 2 (FROM), `GPS IS ACTIVE WAY POINT` `true`.
+{/* kln90b#604: describes the current behavior; the fix makes the unit send 315 in OBS mode too */}
 - In leg mode: `GPS WP DESIRED TRACK` 5.498 rad (315°), `GPS OBS VALUE` 315, `K:VOR1_SET` or `K:VOR2_SET` 315.
 - `OBS IN` on the page shows the course the unit reads.
 

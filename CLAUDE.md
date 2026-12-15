@@ -30,5 +30,5 @@ ask.
 - **Never change `vendor/kln90b`.** It is the pinned kln90b submodule; the pin moves only by a deliberate commit
   (`kln90b/generator/README.md`, "Moving the pin"). The kln90b project must not learn about this manual.
 - Bugs in the simulation go to https://github.com/falcon71/kln90b/issues, errors in the manual to this repository's
-  issues, both with the `bug` label after a search for duplicates. Never close an issue. Details: style guide, section 5.
+  issues, both with the `bug` label after a search for duplicates; a kln90b issue also gets the `KLN 90B` label. Never close an issue. Details: style guide, section 5.
 - Commit messages are plain sentences in American English.

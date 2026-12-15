@@ -107,8 +107,10 @@ out.**
 - **Length follows from the test, not from a limit.** A page may be longer than the wiki page it replaces where
   that makes the integration clearer. It may also be two sentences, as the wiki page "RMI" is, and that is then the
   right length.
-- **Start with the answer.** At most one sentence stands before the first code block, table or binding, and it says
-  what the page is for only if the title does not. No "This page describes", no overview, no motivation.
+- **Start with the answer.** At most one short paragraph stands before the first code block, table or binding, and it says
+  what the page is for only if the title does not. No "This page describes", no overview, no motivation. The one
+  exception is a page whose sections are alternatives: it opens with one sentence that says so and names them, so that
+  the developer picks one and does not implement all (Autopilot; maintainer, 2026-12-15).
 - **Name, type, unit, range, direction.** That is what a developer copies, and it must be exact: "`L:KLN90B_XTK`,
   NM, positive = fly left." Enum values are listed with their meaning. A boolean says what `true` means.
 - **Imperative, second person, present tense.** "Bind the switch to `H:KLN90B_ApprArm_Push`." No "please", no
@@ -119,8 +121,19 @@ out.**
   welcome; depending on them is not.
 - **State the dependency, not the feature.** "`AppArmSwitchInstalled`: required for APT 8." The page name links
   itself to the pilot's manual; do not say what the page is for.
-- **Defaults and requirements are always stated**: what a key is when absent, and what it needs ("needs
-  `Input.HeadingInput`").
+- **Understandable before short.** Brevity means leaving out what the developer does not need, never squeezing what
+  they do need into one sentence. A sentence carries one statement about one thing. "ARM, ACTV, OBS and LEG need
+  `Output.WriteGPSSimVars` `true`, the default (OBS and LEG not with `LegObsSwitchInstalled`); MSG and WPT do not" had
+  to be read several times; it is three sentences. Split a sentence that joins two subjects with a semicolon, that
+  puts an exception in parentheses, or that ends in "do not" and leaves the reader to work out what. If a shorter wording must
+  be read twice, the longer one is right. Tables stay as terse as they are (maintainer, 2026-12-15).
+- **Say what is, in full.** "The `L:KLN90B_` outputs are always written, regardless of `Output.WriteGPSSimVars`", not
+  "the `L:KLN90B_` outputs do not" (maintainer, 2026-12-15).
+- **An LVar that changes a key at runtime gets a sentence**: what the aircraft can do with it and what each value
+  does, not "At runtime `L:KLN90B_HeadingInput`, `true` = on" (maintainer, 2026-12-15).
+- **Requirements are always stated** ("needs `Input.HeadingInput`"). **Defaults are stated on the panel.xml page only**:
+  in the sentences of a topic page they are one more thing to read past, and the key links to its entry there
+  (maintainer, 2026-12-15).
 - **Nothing about the inside.** How the unit computes a value, how its classes are built and why it was designed
   that way are the contributor's concern. The exception is behavior of an output that the developer must
   compensate for ("the values can jump; smooth them in the autopilot").
@@ -307,7 +320,10 @@ Review has two separate passes, by separate reviewers:
    before. A fact the reviewer cannot find in the code is a finding.
 2. **Cuts.** A reviewer who has read section 5 marks every sentence a developer would not miss. The writer removes
    each one, moves it to the version history where it records a change, or says which integration error it
-   prevents. This pass never proposes additions.
+   prevents. This pass never proposes additions, and it never
+   shortens a sentence by joining it with another or by dropping the words that make it clear: it cuts statements, not
+   readability, and it also marks every sentence that had to be read twice, with the split that mends it (maintainer,
+   2026-12-15).
 
 Where the code contradicts itself, the finding is a kln90b bug and goes the way of
 the pilot guide's section 5: filed by the coordinator once the maintainer approves, without a word about this site.
@@ -318,9 +334,11 @@ The page describes the code as it is, with the hidden `kln90b#NN` comment.
 Before a writer hands in a page:
 
 - [ ] No real manual read; no page number, pin, label or "Real unit" note taken from a code comment.
-- [ ] The page starts with the code, table or binding; at most one sentence before it.
+- [ ] The page starts with the code, table or binding; at most one short paragraph before it.
 - [ ] Every sentence passes the test of section 5; nothing from "What a page does not contain".
-- [ ] Every variable with type, unit, range and direction; every key with values, default and requirement.
+- [ ] Every variable with type, unit, range and direction; every key with values and requirement, its default on
+      the panel.xml page only.
+- [ ] Every sentence understood on the first reading; one statement each.
 - [ ] Lists generated, `cfg/panel.xml` shown as committed, no name typed from memory.
 - [ ] Every hand-written fact traced to a file and function, reported to the coordinator.
 - [ ] Snippets from the wiki, the README or `cfg/panel.xml`; a new one marked for the maintainer's test.

@@ -243,7 +243,7 @@ mechanical part and reports only what is wrong:
 - Add the reported glossary entries and word forms yourself; you alone edit the shared files.
 - File the reported bugs (style guide, section 5): search open and closed issues first. Then **show the maintainer a
   summary of the bugs you want to file** (for each: the title, what is wrong and the reproduction, in a line or two)
-  and ask for permission; file only the approved ones, with the `bug` label, and add the `kln90b#NN` comment to the
+  and ask for permission; file only the approved ones, with the labels `bug` and `KLN 90B`, and add the `kln90b#NN` comment to the
   paragraph. An issue states the expected behavior in its own terms and cites no manual page number (the permission check refused an issue with one, 2026-11-21); it never
   says what a manual describes, not even paraphrased (the permission check refused such an issue, 2026-11-20). Do the same before any comment on an issue. Filing without that approval is refused by the permission
   check of the maintainer's session (maintainer, 2026-11-18).
@@ -289,7 +289,8 @@ these differences:
 - **No role reads a real manual**, the coordinator and the reviewers included; a reviewer's prompt names no reference
   library. Official terms come from the pilot guide's word list.
 - **Two reviewers per page**, facts and cuts (guide, section 10), each with a findings file; the cuts reviewer never
-  proposes additions.
+  proposes additions, and the coordinator takes no cut that makes a sentence harder to read (guide, section 5,
+  "Understandable before short").
 - A snippet that exists nowhere is marked for the maintainer, who tries it in the simulator before the page is
   published; list it in the report.
 - The version history of a page is derived from the release tags by the writer and checked by the facts reviewer.
