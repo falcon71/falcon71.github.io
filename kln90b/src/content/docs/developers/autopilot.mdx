@@ -13,7 +13,7 @@ Fly toward the needle with `GPS WP CROSS TRK`: meters, positive = fly right ([CD
 
 Roll steering needs a heading: set [`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) to `true` to use `PLANE HEADING DEGREES GYRO`, or to the name of another SimVar that gives the magnetic heading in degrees.
 
-Your aircraft can also switch the heading input on and off while the unit runs, for example when the pilot selects another heading source. Set `L:KLN90B_HeadingInput` to `true` to switch it on and to `false` to switch it off. The unit keeps reading the SimVar named in `Input.HeadingInput`; the LVar cannot select another one.
+Your aircraft can also switch the heading input on and off while the unit runs. This is for an aircraft whose panels can be swapped on the fly: an EFIS panel may send a heading to the unit, while a mechanical one may not. Set `L:KLN90B_HeadingInput` to `true` to switch it on and to `false` to switch it off. The unit keeps reading the SimVar named in `Input.HeadingInput`; the LVar cannot select another one.
 
 | Name | Type, unit | Values |
 | --- | --- | --- |

@@ -1,7 +1,7 @@
 # Package dev-outputs (D4)
 
-CDI/HSI; RMI; Autopilot; External annunciators. Topic pages, each self-sufficient; CDI/HSI becomes the example of
-its kind once approved. Written by one writer (Sonnet) from the survey, without a separate researcher; reviewed in two
+CDI/HSI; RMI; Autopilot; External annunciators. Topic pages, each self-sufficient; CDI/HSI is the example of
+its kind. Written by one writer (Sonnet) from the survey, without a separate researcher; reviewed in two
 passes, facts (Opus) and cuts (Opus).
 
 ## As written (2026-12-15)
