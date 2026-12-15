@@ -1,0 +1,45 @@
+---
+title: Autopilot
+description: The outputs an autopilot follows from the KLN 90B (the needle and the roll steering command) and the heading input it needs.
+---
+
+## Follow the needle
+
+Fly toward `GPS WP CROSS TRK`: meters, positive = fly right ([CDI/HSI](/kln90b/developers/cdi-hsi/)). Needs `Output.WriteGPSSimVars` `true`, the default.
+
+## Roll steering
+
+Needs a heading: set [`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) to `true` (`PLANE HEADING DEGREES GYRO`) or to the name of a SimVar (degrees); default `false`. At runtime `L:KLN90B_HeadingInput`, `true` = on.
+
+| Name | Type, unit | Values |
+| --- | --- | --- |
+| [`L:KLN90B_RollCommand`](/kln90b/developers/variables/#lkln90b_rollcommand) | Degree | -25 to 25, positive = bank left. Changes once a second; smooth it. |
+| `GPS COURSE TO STEER` | Radians | True course to steer. Needs `Output.WriteGPSSimVars` `true`. |
+
+Both are 0 without a heading input, below 5 kt groundspeed, and while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach). `L:KLN90B_HSI_TF_FLAGS` is `0` while navigation is flagged: disengage on it.
+
+## Default autopilot
+
+The simulator's autopilot follows the GPS SimVars the unit writes; needs `Output.WriteGPSSimVars` `true`, the default.
+
+## Self Test
+
+Values on the [Self Test page](/kln90b/developers/adding-the-unit/#testing-the-integration):
+
+- `L:KLN90B_RollCommand` moves from 0 to -5 (bank right) and back, 1° a second, with a heading input.
+- `GPS COURSE TO STEER` is 0.
+
+## Version history
+
+- **2.3.0**<br />
+  Added: `L:KLN90B_HeadingInput`.<br />
+  Added: `Input.HeadingInput` takes the name of a SimVar in degrees.<br />
+  Changed: the roll steering law is new; in OBS mode it steers on the selected course.<br />
+  Changed: `L:KLN90B_RollCommand` stays within 25°; before, it could reach 30°.<br />
+  Changed: `L:KLN90B_RollCommand` and `GPS COURSE TO STEER` are 0 without a heading input.<br />
+  Changed: with `Output.WriteGPSSimVars` false the unit no longer writes `GPS COURSE TO STEER`.<br />
+  Changed: `GPS WP CROSS TRK` no longer overshoots and stops at twice `GPS CDI SCALING`.<br />
+  Fixed: `L:KLN90B_RollCommand` and `GPS COURSE TO STEER` are 0 without a valid fix; before, the unit went on commanding a bank.<br />
+  Fixed: the outputs go to 0 when the unit loses power; before, they kept the last values.
+- **2.2.0**<br />
+  Fixed: `GPS WP CROSS TRK` moved back and forth in a turn of almost 180°; an autopilot that followed it did too.

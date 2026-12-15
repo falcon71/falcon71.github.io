@@ -250,12 +250,12 @@ settles is which page *explains* a behavior; the others state the dependency in 
 | The panel.cfg entry; the smallest working setup; testing the integration on the Self Test page (`#testing-the-integration`) | Adding the unit | topic pages give their own Self Test values and link here once |
 | Every panel.xml key: values, default, effect, requirement; the value rules and the error page at load (`#invalid-values`) | panel.xml | a topic page names its keys with value and default |
 | What `Output.WriteGPSSimVars` false silences and what keeps being written (`#switching-the-gps-simvars-off`; the key's own entry is `#outputwritegpssimvars`, and every key has such an anchor, its path in lower case without dots) | panel.xml | a topic page says whether its variables depend on it |
-| Changing a key at run time through the override LVars (`#changing-keys-at-run-time`) | panel.xml | Hot swapping and Variables: the names and the link |
+| Changing a key at run time through the override LVars (`#changing-keys-at-runtime`) | panel.xml | Hot swapping and Variables: the names and the link |
 | The H events (`#hkln90b_…`, a section per event) | Controls | External hardware (pilot manual) is generated from the same source |
 | Every LVar (a section each, `#lkln90b_xtk`), the names of every SimVar and K event the unit writes and every SimVar it reads | Variables | topic pages repeat the names their task uses |
-| The course input (`GPS DRIVES NAV1`, `Nav OBS`), the course output (`Output.ObsTarget`), the deviation and flag outputs | CDI/HSI | Autopilot: the needle, one line |
-| The heading input and roll steering | Autopilot | panel.xml: the key row |
-| The GPS APR and GPS CRS switches and the lamps | External annunciators | panel.xml: the key rows |
+| The course input (`GPS DRIVES NAV1`, `Nav OBS`), the course output (`Output.ObsTarget`), the deviation and flag outputs | CDI/HSI (`#course-input-and-output`, `#deviation-and-flags`) | Autopilot: the needle, one line |
+| The heading input and roll steering | Autopilot (`#roll-steering`) | panel.xml: the key row |
+| The GPS APR and GPS CRS switches and the lamps | External annunciators (`#switches`, `#annunciators`) | panel.xml: the key rows |
 | The `kln90b` flight planner, the flight plan SimVars, the EFB route exchange | Flight plan | Hot swapping: one fragment |
 | The beep sounds, their sound.xml entries and the volume | Altitude alert sound | panel.xml: `Output.AltitudeAlertEnabled` row |
 | What the aircraft declares so that a part can fail; the transmitted LVars | Failures | the pilot manual's Simulated failures owns what a failure does |
@@ -271,7 +271,7 @@ follow the code and nothing is filed.
 | Kind (developer guide, section 9) | Example |
 | --- | --- |
 | Reference page | panel.xml, `developers/panel-xml.mdx` (approved 2026-12-14) |
-| Topic page | CDI/HSI (package dev-outputs), once approved |
+| Topic page | CDI/HSI, `developers/cdi-hsi.mdx`, once approved |
 
 ### Packages
 
@@ -280,7 +280,7 @@ follow the code and nothing is filed.
 | D1 | dev-tooling | no page: the generators of the lists, the name check, the empty chapter | done (2026-12-14) |
 | D2 | dev-setup | Adding the unit to an aircraft; panel.xml | done (2026-12-14) |
 | D3 | dev-lists | Controls; Variables | done (2026-12-14) |
-| D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
+| D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | in review (2026-12-15) |
 | D5 | dev-features | Flight plan; Altitude alert sound; Failures | not started |
 | D6 | dev-packaging | Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; the seam check of the section | not started |
 

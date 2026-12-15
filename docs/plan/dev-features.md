@@ -78,3 +78,15 @@ The pages follow the code; nothing is filed for the wiki, which this section sup
 - **Flight plan:** the Variables page lists `GPS ETA` and `GPS WP ETA` by name only, so the `kln90b#599` comment has
   no text there; put it beside the text that explains these SimVars, if a page of this package does.
 - The LVars are hand-written sections on the Variables page; `DeveloperList` offers only SimVar and K event tables now.
+
+## Notes from dev-outputs (2026-12-15)
+
+- **Failures:** ARM and ACTV can fail only with `Output.WriteGPSSimVars` true (`failures/FailureCatalog.ts` :65-77). A
+  stuck ARM or ACTV annunciator can give `GPS APPROACH MODE` 3 in flight, not only on the Self Test page
+  (`Interconnect.ts` :234-258).
+- **Failures:** the wiki's panel.xml page has a tip to hide the MSG annunciation of an EFIS while
+  `L:KLN90B_Arinc429OutputTransmitted` is 0. External annunciators leaves it out; decide here.
+- A `panel.xml` fragment needs the `<Name>KLN90B</Name>` line of the sample. The cuts review removed every
+  troubleshooting section of dev-outputs as a repetition of the body, and measured tables wider than the column: at most
+  three narrow columns.
+- The wording for a 0 output is in `docs/plan/dev-outputs.md`, "As written".

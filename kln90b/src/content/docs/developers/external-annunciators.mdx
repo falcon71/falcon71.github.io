@@ -1,0 +1,75 @@
+---
+title: External annunciators
+description: How to bind the remote mounted annunciators and the GPS APR, GPS CRS and NAV/GPS switches of an aircraft to the KLN 90B.
+---
+
+## Annunciators
+
+| Annunciator | Lit when |
+| --- | --- |
+| NAV | `GPS DRIVES NAV1` = 0 |
+| GPS | `GPS DRIVES NAV1` = 1 |
+| ARM | `GPS APPROACH MODE` = 1 or 3 |
+| ACTV | `GPS APPROACH MODE` = 2 or 3 |
+| OBS | `GPS OBS ACTIVE` = 1 |
+| LEG | `GPS OBS ACTIVE` = 0 |
+| MSG | [`L:KLN90B_MsgLight`](/kln90b/developers/variables/#lkln90b_msglight) = 1 |
+| WPT | [`L:KLN90B_WptLight`](/kln90b/developers/variables/#lkln90b_wptlight) = 1 |
+
+ARM, ACTV, OBS and LEG need `Output.WriteGPSSimVars` `true`, the default (OBS and LEG not with `LegObsSwitchInstalled`); MSG and WPT do not. `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` (Bool) flash by themselves; add no flashing of your own.
+
+## Switches
+
+| Switch | Bind to | Key |
+| --- | --- | --- |
+| GPS APR | `H:KLN90B_ApprArm_Push` | [`AppArmSwitchInstalled`](/kln90b/developers/panel-xml/#inputexternalswitchesapparmswitchinstalled) |
+| GPS CRS (LEG/OBS) | `K:GPS_OBS` | [`LegObsSwitchInstalled`](/kln90b/developers/panel-xml/#inputexternalswitcheslegobsswitchinstalled) |
+| NAV/GPS | `K:TOGGLE_GPS_DRIVES_NAV1` | None |
+
+Set the key of each switch and of each annunciator your aircraft has (MSG, WPT, ARM, ACTV) to `true` in panel.xml, so that the unit knows the switch and the annunciator can fail in the [failure simulation](/kln90b/developers/failures/).
+
+```xml title="panel.xml" wrap preserveIndent
+<PlaneHTMLConfig>
+    <Instrument>
+        <Name>KLN90B</Name>
+        <Input>
+            <ExternalSwitches>
+                <LegObsSwitchInstalled>false</LegObsSwitchInstalled> <!-- true, when an external switch is installed, that toggles between LEG/OBS mode. Recommended for approaches. -->
+                <AppArmSwitchInstalled>false</AppArmSwitchInstalled> <!-- true, when an external switch is installed, that arms approach mode. Required for approach approval. Without it, the unit has no APT 8 page and cannot load approaches. -->
+            </ExternalSwitches>
+        </Input>
+        <Output>
+            <ExternalAnnunciators> <!-- true for each remote lamp the aircraft has. Only an installed lamp can fail in the failure simulation; the outputs are written either way -->
+                <MsgInstalled>false</MsgInstalled> <!-- L:KLN90B_MsgLight -->
+                <WptInstalled>false</WptInstalled> <!-- L:KLN90B_WptLight -->
+                <ArmInstalled>false</ArmInstalled> <!-- GPS APPROACH MODE 1. Requires Input.ExternalSwitches.AppArmSwitchInstalled -->
+                <ActvInstalled>false</ActvInstalled> <!-- GPS APPROACH MODE 2. Not with VFROnly -->
+            </ExternalAnnunciators>
+        </Output>
+    </Instrument>
+</PlaneHTMLConfig>
+```
+
+:::caution
+With `LegObsSwitchInstalled` `true` and no binding for `K:GPS_OBS`, the course mode never changes, and MOD 1 and MOD 2 ignore ENT. With the binding and the key `false`, the unit sets the mode back within a second.
+:::
+
+## Self Test
+
+Values on the [Self Test page](/kln90b/developers/adding-the-unit/#testing-the-integration):
+
+- `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` are `true` (steady).
+- `GPS APPROACH MODE` is 3.
+- LEG is lit, unless `LegObsSwitchInstalled` is `true`: then OBS and LEG follow your switch. NAV and GPS are not tested.
+
+## Version history
+
+- **2.3.0**<br />
+  Added: `Output.ExternalAnnunciators.MsgInstalled`, `WptInstalled`, `ArmInstalled`, `ActvInstalled`.<br />
+  Deprecated: `L:KLN90B_AnnunTest`; it is still written.<br />
+  Changed: `L:KLN90B_WptLight` flashes during the alert before a turn or a waypoint and is steady during a turn; before, it was steady.<br />
+  Changed: `L:KLN90B_WptLight` also alerts in OBS mode; before, it stayed dark there.<br />
+  Changed: `L:KLN90B_MsgLight` also flashes while a status line message shows.<br />
+  Changed: the APT 8 page exists only with `Input.ExternalSwitches.AppArmSwitchInstalled` true.<br />
+  Fixed: `H:KLN90B_ApprArm_Push` disarms inside 30 NM; before, the unit armed again within a second.<br />
+  Fixed: `L:KLN90B_MsgLight`, `L:KLN90B_WptLight` and `GPS APPROACH MODE` go to 0 when the unit loses power; before, they kept the last values.

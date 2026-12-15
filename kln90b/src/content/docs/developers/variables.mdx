@@ -28,21 +28,21 @@ Position of the right inner knob: `true` = pulled out (scan), `false` = pushed i
 **Unit:** Radians<br />
 **Written by:** the unit
 
-Magnetic bearing to the active waypoint, for an [RMI](/kln90b/developers/rmi/); use it, not `GPS WP BEARING`, to drive one. 0 without an active waypoint and without a valid fix.
+Magnetic bearing to the active waypoint, for an [RMI](/kln90b/developers/rmi/); use it, not `GPS WP BEARING`, to drive one. 0 while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach).
 
 ### L:KLN90B_HSI_TF_FLAGS
 
 **Unit:** Enum<br />
 **Written by:** the unit
 
-TO/FROM flag of an HSI ([CDI/HSI](/kln90b/developers/cdi-hsi/)): `0` = flagged, `1` = TO, `2` = FROM. `0` without an active waypoint and without a valid fix.
+TO/FROM flag of an HSI ([CDI/HSI](/kln90b/developers/cdi-hsi/)): `0` = flagged, `1` = TO, `2` = FROM. `0` while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach).
 
 ### L:KLN90B_RollCommand
 
 **Unit:** Degree<br />
 **Written by:** the unit
 
-Roll steering command for an [autopilot](/kln90b/developers/autopilot/): positive = bank left, negative = bank right, at most 25 either way. 0 without a heading input ([`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) or `L:KLN90B_HeadingInput`), without an active waypoint, without a valid fix and below 5 kt groundspeed. Written once a second and not smoothed; smooth it in the autopilot.
+Roll steering command for an [autopilot](/kln90b/developers/autopilot/): positive = bank left, negative = bank right, at most 25 either way. 0 without a heading input ([`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) or `L:KLN90B_HeadingInput`), while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach) and below 5 kt groundspeed. Written once a second and not smoothed; smooth it in the autopilot.
 
 ### L:KLN90B_IntegrityWarn
 
@@ -56,7 +56,7 @@ Position integrity warning for an EFIS: `true` without a valid fix, while RAIM i
 **Unit:** NM<br />
 **Written by:** the unit
 
-Cross track error for an EFIS: positive = fly left, negative = fly right ([CDI/HSI](/kln90b/developers/cdi-hsi/)). 0 without an active waypoint and without a valid fix. Digital: it changes once a second and is not smoothed; for a mechanical CDI or HSI use `GPS WP CROSS TRK`.
+Cross track error for an EFIS: positive = fly left, negative = fly right ([CDI/HSI](/kln90b/developers/cdi-hsi/)). 0 while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach). Digital: it changes once a second and is not smoothed; for a mechanical CDI or HSI use `GPS WP CROSS TRK`.
 
 ### L:KLN90B_MsgLight
 
@@ -177,16 +177,16 @@ Source: [LVars.ts](https://github.com/falcon71/kln90b/blob/kln90b_v2.3.0/kln90b/
   Deprecated: `L:KLN90B_AnnunTest`; it is still written.<br />
   Added: the unit reads `PLANE ALT ABOVE GROUND`, `PLANE BANK DEGREES`, `PLANE HEADING DEGREES TRUE`, `PLANE PITCH DEGREES`, `SIM ON GROUND`, `VELOCITY WORLD X` and `VELOCITY WORLD Z`.<br />
   Changed: `L:KLN90B_IntegrityWarn` is also `true` while RAIM is unavailable at the alert limit of the current mode or a range error is detected; before, only without a valid fix.<br />
-  Changed: `L:KLN90B_WptLight` flashes during the alert before a turn and is steady during the turn; before, it was steady.<br />
+  Changed: `L:KLN90B_WptLight` flashes during the alert before a turn or a waypoint and is steady during a turn, and also alerts in OBS mode; before, it was steady and stayed dark in OBS mode.<br />
   Changed: `L:KLN90B_MsgLight` also flashes while a status line message shows.<br />
-  Changed: `L:KLN90B_RollCommand` and `GPS COURSE TO STEER` are 0 without a heading input.<br />
+  Changed: `L:KLN90B_RollCommand` and `GPS COURSE TO STEER` are 0 without a heading input and without a valid fix; `L:KLN90B_RollCommand` stays within 25°, before it could reach 30°.<br />
   Changed: in OBS mode `GPS WP DESIRED TRACK` keeps the variation at the aircraft and can differ from `GPS OBS VALUE`.<br />
   Changed: `GPS FLIGHT PLAN WP INDEX` is never above `GPS FLIGHT PLAN WP COUNT`.<br />
-  Changed: `GPS WP CROSS TRK` stops at two full scales of `GPS CDI SCALING`.<br />
+  Changed: `GPS WP CROSS TRK` no longer overshoots and stops at two full scales of `GPS CDI SCALING`.<br />
   Changed: with `Output.WriteGPSSimVars` false the unit writes `L:KLN90B_GPS_WP_BEARING` and `L:KLN90B_IntegrityWarn`.<br />
   Changed: with `Output.WriteGPSSimVars` false the unit no longer writes `GPS WP CROSS TRK` and `GPS COURSE TO STEER`.<br />
   Changed: `GPS POSITION LAT`, `GPS POSITION LON`, `GPS GROUND SPEED`, `GPS GROUND TRUE TRACK` and `GPS GROUND MAGNETIC TRACK` come from the unit's simulated receiver and carry a small error.<br />
-  Fixed: a unit that lost power kept the last values of its `L:KLN90B_` outputs and of the GPS SimVars; they go to 0 now.
+  Fixed: a unit that lost power kept the last values of its `L:KLN90B_` outputs and of the GPS SimVars; they go to 0 now, `GPS CDI SCALING` to 9,260 m.
 - **2.2.0**<br />
   Added: `L:KLN90B_IntegrityWarn`.
 - **2.1.0**<br />

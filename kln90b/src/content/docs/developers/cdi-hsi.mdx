@@ -1,0 +1,61 @@
+---
+title: CDI/HSI
+description: The SimVars and LVars that move the CDI or HSI of an aircraft, and how the KLN 90B reads and sets the selected course.
+---
+
+## Deviation and flags
+
+The SimVars need [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) `true`, the default; the `L:KLN90B_` outputs do not.
+
+| Name | Type, unit | Values |
+| --- | --- | --- |
+| `GPS WP CROSS TRK` | Meters | For a mechanical CDI or HSI: positive = fly right. Smoothed, written 16 times a second, at most twice `GPS CDI SCALING`. |
+| `GPS CDI SCALING` | Meters | Full-scale deflection, 556 to 9,260 m (0.3 to 5 NM); changes in flight. |
+| [`L:KLN90B_XTK`](/kln90b/developers/variables/#lkln90b_xtk) | NM | For a digital display: positive = fly left. Not smoothed, changes once a second. |
+| `GPS IS ACTIVE WAY POINT` | Bool | `false` = navigation is flagged: no active waypoint, no valid fix, or integrity lost on an active approach. The deviation is 0 then. |
+| [`L:KLN90B_HSI_TF_FLAGS`](/kln90b/developers/variables/#lkln90b_hsi_tf_flags) | Enum | `0` = flagged, `1` = TO, `2` = FROM. |
+| [`L:KLN90B_IntegrityWarn`](/kln90b/developers/variables/#lkln90b_integritywarn) | Bool | `true` = show the integrity warning of an EFIS. |
+
+## Course
+
+| Name | Type, unit | Values |
+| --- | --- | --- |
+| `GPS WP DESIRED TRACK` | Radians | Magnetic. The desired track in leg mode, the selected course in OBS mode; 0 without one. |
+| `GPS OBS VALUE` | Degree | As `GPS WP DESIRED TRACK`; in OBS mode exactly the selected course. |
+
+## Course input and output
+
+- [`Input.ObsSource`](/kln90b/developers/panel-xml/#inputobssource) `1` or `2` (default `1`; `0` = none): the unit reads the selected course from `Nav OBS:1` or `Nav OBS:2`, degrees, magnetic. At runtime `L:KLN90B_ObsSource`.
+- [`Output.ObsTarget`](/kln90b/developers/panel-xml/#outputobstarget) `1` or `2` (default `0` = none): the unit sends its course to NAV 1 or NAV 2 with `K:VOR1_SET` or `K:VOR2_SET`, degrees, magnetic. At runtime `L:KLN90B_ObsTarget`.
+- Both work only while `GPS DRIVES NAV1` is `true`; toggle it with `K:TOGGLE_GPS_DRIVES_NAV1`, the unit never sets it.
+
+Set both to the same NAV radio.
+
+## Self Test
+
+Values on the [Self Test page](/kln90b/developers/adding-the-unit/#testing-the-integration):
+
+- `L:KLN90B_XTK` -2.5 (fly right), `GPS WP CROSS TRK` 4,630 m, `GPS CDI SCALING` 9,260 m.
+- `L:KLN90B_HSI_TF_FLAGS` 2 (FROM), `GPS IS ACTIVE WAY POINT` `true`.
+- In leg mode: `GPS WP DESIRED TRACK` 5.498 rad (315°), `GPS OBS VALUE` 315, `K:VOR1_SET` or `K:VOR2_SET` 315.
+- `OBS IN` on the page shows the course the unit reads.
+
+## Version history
+
+- **2.3.0**<br />
+  Added: `L:KLN90B_XTK`.<br />
+  Changed: `GPS WP CROSS TRK` no longer overshoots and stops at twice `GPS CDI SCALING`.<br />
+  Changed: `GPS CDI SCALING` keeps its value while navigation is flagged; before, it was 5 NM.<br />
+  Changed: in OBS mode `GPS WP DESIRED TRACK` keeps the variation at the aircraft and can differ from `GPS OBS VALUE`.<br />
+  Changed: in OBS mode the selected course uses the variation at the active waypoint; before, the one at the aircraft, except for a VOR.<br />
+  Changed: with `Output.ObsTarget` `1` or `2` a course set on the unit is sent at once; before, within a second.<br />
+  Changed: with `Output.WriteGPSSimVars` false the unit writes `L:KLN90B_IntegrityWarn` and no longer `GPS WP CROSS TRK`.<br />
+  Changed: `L:KLN90B_IntegrityWarn` is also `true` while RAIM is unavailable or a range error is detected.<br />
+  Fixed: with `Output.ObsTarget` the unit took its own course, echoed by the simulator, as a turn of the indicator.<br />
+  Fixed: switching `L:KLN90B_ObsSource` to 0 at runtime kept the last course read.<br />
+  Fixed: the outputs kept their last values when the unit lost power; they go to 0 now, `GPS CDI SCALING` to 9,260 m.
+- **2.2.0**<br />
+  Added: `L:KLN90B_IntegrityWarn`.<br />
+  Fixed: the deviation moved back and forth in a turn of almost 180°.
+- **2.1.0**<br />
+  Fixed: `GPS WP DESIRED TRACK` carried a wrong value.

@@ -236,7 +236,7 @@ Only `Input.ObsSource`, `Output.ObsTarget`, `Input.HeadingInput`, `Output.WriteG
 - Keys have no effect and no error page shows: `<Name>` is not exactly `KLN90B`.
 - The unit never powers on: `Input.ElectricitySimVar` names a SimVar that does not exist or reads 0.
 - `ALTITUDE FAIL` message: `VFROnly`, `Input.AltimeterInterfaced` and `Input.Airdata.IsInterfaced` are all false; set one of the last two to true.
-- MOD 1 ignores ENT: `Input.ExternalSwitches.LegObsSwitchInstalled` is true; set `GPS OBS ACTIVE` from your external switch.
+- MOD 1 and MOD 2 ignore ENT: `Input.ExternalSwitches.LegObsSwitchInstalled` is true; bind the external switch to `K:GPS_OBS`.
 - `Input.ObsSource` or `Output.ObsTarget` has no effect: `GPS DRIVES NAV1` is false. The unit never sets it.
 - Odd OBS behavior after writing an LVar of a key: the unit does not check LVar values; write only the values of the key.
 
