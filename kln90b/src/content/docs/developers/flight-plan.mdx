@@ -5,8 +5,8 @@ description: How to read the flight plan of the KLN 90B from the kln90b flight p
 
 The unit mirrors its flight plan into the flight planner `kln90b` of the MSFS Avionics Framework. It writes the planner only while [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) is `true`.
 
-{/* snippet: to be tried by the maintainer in the simulator before it is published */}
 ```js wrap preserveIndent
+const calculator = new FlightPathCalculator(facilityLoader, { id: "kln90b", initSyncRole: "replica" }, bus);
 const flightplanner = FlightPlanner.getPlanner("kln90b", bus, { calculator: calculator });
 //Asks the unit for its plans. Repeat it once a second while hasFlightPlan(0) is false
 flightplanner.requestSync();
@@ -25,9 +25,15 @@ if (flightplanner.hasFlightPlan(0)) {
 Keep no reference to a plan, because the unit replaces the object.
 
 - `bus`: the `EventBus` of your instrument.
-- `calculator`: a `FlightPathCalculator` of your instrument. Await `plan.calculate(0)` before you use `leg.calculated`.
+- `facilityLoader`: the `FacilityLoader` of your instrument.
+- `calculator`: takes the speed and the bank angles of the unit. Await `plan.calculate(0)` after every change before you use `leg.calculated`.
 
-The [API documentation of the planner](https://microsoft.github.io/msfs-avionics-mirror/docs/api/framework/classes/FlightPlanner) lists the rest.
+The [API documentation of the planner](https://microsoft.github.io/msfs-avionics-mirror/2024/docs/api/@microsoft/msfs-sdk/classes/FlightPlanner) lists the rest.
+
+{/* The version is checked at every pin move: the installed @microsoft/msfs-sdk of vendor/kln90b */}
+:::caution
+Build your instrument with the version of `@microsoft/msfs-sdk` that the unit uses, 2.3.3. With another version the SDK can fail to read the answer of the unit, and `hasFlightPlan(0)` stays `false`.
+:::
 
 :::caution
 Only read the planner. A change you make reaches the other instruments and stays until the unit writes the planner again.
@@ -45,36 +51,33 @@ Plan 0 holds FPL 0 as one en route segment. While the unit is off, plan 0 is emp
 
 ## Direct-to
 
-Plan 1 exists only during a direct-to. `getFlightPlan(1)` throws otherwise. `flightplanner.activePlanIndex` is 1 then, and plan 0 stays as described above.
+Plan 1 exists only during a direct-to and in OBS mode. `getFlightPlan(1)` throws otherwise. `flightplanner.activePlanIndex` is 1 then, and plan 0 stays as described above.
 
 Plan 1 has one segment of the type `RandomDirectTo` with two legs:
 
 1. An `IF` leg at the position where the direct-to started. It has only `lat` and `lon`.
 2. A `DF` leg to the waypoint, with `fixIcao`, `fixIcaoStruct`, `lat` and `lon`. It is the active leg, index 1.
 
-{/* kln90b#OBS: describes the current behavior */}
-OBS mode is a direct-to as well. Plan 1 exists then, and its `IF` leg is a point 1,000 NM before the waypoint on the selected course. After a change from OBS mode to leg mode with the TO flag, plan 1 and this point stay until the direct-to ends.
+In OBS mode the `IF` leg is a point 1,000 NM before the waypoint on the selected course, so that the leg to the waypoint draws the course line. After a change from OBS mode to leg mode with the TO flag, plan 1 and this point stay until the direct-to ends.
 
 ## SimVars
 
 The unit writes these SimVars only while `Output.WriteGPSSimVars` is `true`.
 
+{/* GPS WP NEXT ID and GPS WP PREV ID are left out: the unit writes them, but both read empty in the simulator on a normal leg (2026-12-16) */}
 | Name | Type, unit | Values |
 | --- | --- | --- |
 | `GPS FLIGHT PLAN WP COUNT` | Number | Waypoints in FPL 0, also those that plan 0 leaves out. |
 | `GPS FLIGHT PLAN WP INDEX` | Number | 1 = the first waypoint of FPL 0. 0 = no active waypoint, or a direct-to to a waypoint outside FPL 0. |
-| `GPS WP NEXT ID` | String | Identifier of the active waypoint. |
 | `GPS WP NEXT LAT`, `GPS WP NEXT LON` | Degree | Position of the active waypoint. |
 | `GPS WP PREV VALID` | Bool | `true` = the PREV values are valid. |
-| `GPS WP PREV ID` | String | Identifier of the waypoint the active leg starts at. |
-| `GPS WP PREV LAT`, `GPS WP PREV LON` | Degree | Position of that waypoint. |
+| `GPS WP PREV LAT`, `GPS WP PREV LON` | Degree | Position of the waypoint the active leg starts at. |
 
-Without an active waypoint the NEXT and PREV SimVars are 0, `false` or empty.
+Without an active waypoint the NEXT and PREV SimVars are 0 or `false`.
 
-In a direct-to, `GPS WP PREV LAT` and `GPS WP PREV LON` are the position where the direct-to started. `GPS WP PREV ID` is `d` or empty then, and no identifier.
+In a direct-to, `GPS WP PREV LAT` and `GPS WP PREV LON` are the position where the direct-to started.
 
-{/* kln90b#OBS: describes the current behavior */}
-In OBS mode, `GPS WP PREV LAT` and `GPS WP PREV LON` are a point 1,000 NM before the active waypoint on the selected course. They stay there after a change to leg mode with the TO flag, until the direct-to ends. `GPS WP PREV ID` is empty.
+In OBS mode, `GPS WP PREV LAT` and `GPS WP PREV LON` are a point 1,000 NM before the active waypoint on the selected course. They stay there after a change to leg mode with the TO flag, until the direct-to ends.
 
 ## EFB
 

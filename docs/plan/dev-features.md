@@ -16,17 +16,23 @@ No page shows a screen and none has a troubleshooting section.
   Detecting a silent output (`#detecting-a-silent-output`, the transmitted LVars and the MSG annunciation of an EFIS),
   Version history.
 
-## Open
+## The snippet in the simulator (2026-12-16)
 
-- **The flight plan snippet is to be tried by the maintainer in the simulator before the page is published**; a hidden
-  comment stands before it. The wiki's snippet fails when it runs as printed: `getFlightPlan(0)` throws while the
-  planner has no plan 0, and a reader created after the unit never gets one without `requestSync()`. The facts reviewer
-  ran the new one in node against the SDK's `EventBus` and `FlightPlanner`, not in the simulator.
-- **`kln90b#OBS`** stands twice on Flight plan in place of an issue number: in OBS mode plan 1 and the PREV SimVars
-  carry a point 1,000 NM before the active waypoint. The maintainer decides whether it is filed.
+Tried through the debugger in the page of a GNS 430, with the unit's own SDK 2.3.3: plan 0 is missing without
+`requestSync()`, arrives about 120 ms after it, and then follows an inserted waypoint, a direct-to, its cancellation and
+OBS mode on and off. Three things the review had not found:
+
+- **The SDK version matters.** With the SDK the GNS page itself loads, `copyFrom` throws on the unit's answer: the private
+  names of `FlightPlan` differ, and the answer carries them as JSON. The page names the version; **it is checked at every
+  pin move**.
+- The calculator needs options. With none, `calculate` fails in the console only. As a replica it takes the unit's.
+- `GPS WP NEXT ID` and `GPS WP PREV ID` read empty on a normal leg although the unit writes them. The page leaves them
+  out; Variables lists them by name (generated). Open with the maintainer.
 
 ## Decisions
 
+- **The point 1,000 NM away in OBS mode is a feature** (maintainer, 2026-12-16): an EFIS draws the course line with it. It
+  is not filed.
 - The table of what each failed port silences, the list of the navigation data SimVars and the bits of
   `GPS APPROACH MODE` at a failed annunciator were written and cut: a developer builds nothing from them.
 - The EFB section does not name `AppArmSwitchInstalled`: without it the unit loads no approach at all, from no source.

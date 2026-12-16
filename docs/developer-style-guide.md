@@ -50,7 +50,8 @@ pilot's guide nor the installation manual. A reviewer checks a page against the 
    developer pages, which are no longer updated (maintainer, 2026-12-14); a wiki statement the code does not bear
    out is simply left out, never filed.
 3. **The public SDK and Avionics Framework documentation**, for the names and units of the simulator's own SimVars
-   and events.
+   and events. A page links the documentation of the 2024 simulator: for the Avionics Framework the addresses with
+   `/2024/` in the path, because the ones without it are the outdated documentation of 2020 (maintainer, 2026-12-16).
 
 **What a writer must not carry over from the code.** Many comments in the code describe the real unit and cite
 the real manuals: page numbers ("3-29"), connector pins, ARINC labels, "Real unit:" notes, "appendix A of the
@@ -254,7 +255,9 @@ script that reads the flight plan.
   provided by…").
 - **A writer invents no snippet.** An agent cannot run code in the simulator. Where a page needs a snippet that
   exists nowhere, the writer drafts it, marks it for the coordinator, and the maintainer tries it in the simulator
-  before it is published.
+  before it is published. A script of an instrument can also be tried by the coordinator, in the running simulator through
+  its debugger, once the maintainer has started the simulator and agreed. It is tried in another instrument than
+  the unit: in the unit's own page it finds the unit's own objects and works whatever is missing (2026-12-16).
 - **No snippet the maintainer cannot try either.** Where a snippet would need assets or a source package of the
   aircraft (a sound.xml entry needs sound files and the aircraft's sound project), the page gives the names the unit
   uses and links the SDK documentation for the rest (maintainer, 2026-12-14).
