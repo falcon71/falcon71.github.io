@@ -3,6 +3,24 @@
 Flight plan; Altitude alert sound; Failures. Topic pages. Writers: Sonnet. Reviewers: facts (Opus), cuts. Example:
 CDI/HSI.
 
+## Package plan (2026-12-16)
+
+Written by one writer (Sonnet) from the survey below, without a separate researcher, as in dev-outputs. No page shows a
+screen. The sections settle what the survey leaves open:
+
+- **Flight plan:** the wiki's snippet first, with its two undefined names explained in one sentence each, not
+  completed by new code; plan 0 and what it leaves out; the direct-to (`#direct-to`); the SimVars for an aircraft
+  without JavaScript (`#simvars`); the EFB (`#efb`), at most three sentences: only what depends on a key. Version history.
+- **Altitude alert sound:** the key, the two sound ids, the volume LVar, the caution, the Self Test as the way to try it
+  (`#self-test`). Version history.
+- **Failures:** one table, what can fail and the keys it needs (`#parts-that-can-fail`), with only the failures that
+  depend on a key; then the two transmitted LVars and what the outputs do while their port is failed
+  (`#failed-outputs`), with the tip for the MSG annunciation of an EFIS if the code bears it out. What a failure does for the
+  pilot is one link.
+
+Candidates for changes to earlier pages: RMI and the `Output.RmiInstalled` entry of panel.xml say nothing of
+`Output.RmiInterface` `OBI`, which the failure also needs.
+
 ## Flight plan (`developers/flight-plan`)
 
 Short to medium. The wiki's JavaScript snippet for the `kln90b` planner (`FlightPlanner.getPlanner("kln90b", bus,

@@ -281,7 +281,7 @@ follow the code and nothing is filed.
 | D2 | dev-setup | Adding the unit to an aircraft; panel.xml | done (2026-12-14) |
 | D3 | dev-lists | Controls; Variables | done (2026-12-14) |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | done (2026-12-15) |
-| D5 | dev-features | Flight plan; Altitude alert sound; Failures | not started |
+| D5 | dev-features | Flight plan; Altitude alert sound; Failures | researched |
 | D6 | dev-packaging | Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; the seam check of the section | not started |
 
 The package files are `docs/plan/dev-*.md`. Each page package derives its pages' version histories from the release
