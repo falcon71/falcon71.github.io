@@ -198,6 +198,13 @@ that says in prose what the code block beside it already says.
   integration (the Self Test page drives every output). It is generated and shown by id like any other.
 - **No drawings** unless a signal's sign or geometry cannot be said in a line.
 
+### Bugs of the simulator
+
+A bug of the simulator that makes a name on the page useless is marked where the page claims the name works: an
+asterisk behind the name, and right under the table or the list a note with what happens and the link to the report on
+the simulator's developer support forum, so that the developer can see for themselves whether it is fixed. Every page that
+claims it carries the note. It is not filed at kln90b (maintainer, 2026-12-16: `GPS WP NEXT ID`).
+
 ### Version history
 
 A developer skims it for two reasons: something behaves differently than it did, or they want to know what a new

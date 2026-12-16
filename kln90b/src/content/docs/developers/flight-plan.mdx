@@ -64,20 +64,23 @@ In OBS mode the `IF` leg is a point 1,000 NM before the waypoint on the selected
 
 The unit writes these SimVars only while `Output.WriteGPSSimVars` is `true`.
 
-{/* GPS WP NEXT ID and GPS WP PREV ID are left out: the unit writes them, but both read empty in the simulator on a normal leg (2026-12-16) */}
 | Name | Type, unit | Values |
 | --- | --- | --- |
 | `GPS FLIGHT PLAN WP COUNT` | Number | Waypoints in FPL 0, also those that plan 0 leaves out. |
 | `GPS FLIGHT PLAN WP INDEX` | Number | 1 = the first waypoint of FPL 0. 0 = no active waypoint, or a direct-to to a waypoint outside FPL 0. |
+| `GPS WP NEXT ID` \* | String | Identifier of the active waypoint. |
 | `GPS WP NEXT LAT`, `GPS WP NEXT LON` | Degree | Position of the active waypoint. |
 | `GPS WP PREV VALID` | Bool | `true` = the PREV values are valid. |
-| `GPS WP PREV LAT`, `GPS WP PREV LON` | Degree | Position of the waypoint the active leg starts at. |
+| `GPS WP PREV ID` \* | String | Identifier of the waypoint the active leg starts at. |
+| `GPS WP PREV LAT`, `GPS WP PREV LON` | Degree | Position of that waypoint. |
 
-Without an active waypoint the NEXT and PREV SimVars are 0 or `false`.
+\* Microsoft Flight Simulator 2024 cannot set this SimVar from JavaScript, so it stays empty. The [bug report](https://devsupport.flightsimulator.com/t/gps-wp-next-id-variable-cannot-be-set/16759) shows whether that has been fixed.
 
-In a direct-to, `GPS WP PREV LAT` and `GPS WP PREV LON` are the position where the direct-to started.
+Without an active waypoint the NEXT and PREV SimVars are 0, `false` or empty.
 
-In OBS mode, `GPS WP PREV LAT` and `GPS WP PREV LON` are a point 1,000 NM before the active waypoint on the selected course. They stay there after a change to leg mode with the TO flag, until the direct-to ends.
+In a direct-to, `GPS WP PREV LAT` and `GPS WP PREV LON` are the position where the direct-to started. `GPS WP PREV ID` is `d` or empty then, and no identifier.
+
+In OBS mode, `GPS WP PREV LAT` and `GPS WP PREV LON` are a point 1,000 NM before the active waypoint on the selected course. They stay there after a change to leg mode with the TO flag, until the direct-to ends. `GPS WP PREV ID` is empty.
 
 ## EFB
 

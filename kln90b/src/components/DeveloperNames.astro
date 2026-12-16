@@ -11,6 +11,7 @@
  *
  * `gated` narrows a written list by whether Output.WriteGPSSimVars switches the write off. A SimVar written through both a
  * gated and an ungated port stops the build unless `PARTLY_GATED` in src/lib/developerNames.ts decides it (`GPS OVERRIDDEN`: gated).
+ * `marked` puts an asterisk behind the names a note below the list is about; a name the list does not show stops the build.
  * An entry that stands for a SimVar named by a panel.xml key reads "the SimVar named in" and the key, linked.
  */
 import kEvents from '../data/developers/generated/k-events.json';
@@ -22,10 +23,16 @@ import type { Lists } from '../lib/developerTable';
 
 interface Props extends NamesFilter {
 	list: NamesList;
+	marked?: string[];
 }
 
-const { list, ...filter } = Astro.props;
+const { list, marked = [], ...filter } = Astro.props;
 const items = buildNames(list, { simVarsWritten, kEvents, simVarsRead, panelKeys } as Pick<Lists, NamesList | 'panelKeys'>, filter);
+for (const name of marked) {
+	if (!items.some((item) => item.kind === 'name' && item.name === name)) {
+		throw new Error(`DeveloperNames: the list ${list} shows no ${name} to mark`);
+	}
+}
 ---
 
 <ul>
@@ -33,7 +40,10 @@ const items = buildNames(list, { simVarsWritten, kEvents, simVarsRead, panelKeys
 		items.map((item) => (
 			<li>
 				{item.kind === 'name' ? (
-					<code>{item.name}</code>
+					<>
+						<code>{item.name}</code>
+						{marked.includes(item.name) && '*'}
+					</>
 				) : (
 					<>
 						the SimVar named in <a href={item.href}><code>{item.path}</code></a>

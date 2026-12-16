@@ -26,8 +26,9 @@ OBS mode on and off. Three things the review had not found:
   names of `FlightPlan` differ, and the answer carries them as JSON. The page names the version; **it is checked at every
   pin move**.
 - The calculator needs options. With none, `calculate` fails in the console only. As a replica it takes the unit's.
-- `GPS WP NEXT ID` and `GPS WP PREV ID` read empty on a normal leg although the unit writes them. The page leaves them
-  out; Variables lists them by name (generated). Open with the maintainer.
+- `GPS WP NEXT ID` and `GPS WP PREV ID` read empty on a normal leg although the unit writes them: the simulator cannot set
+  string SimVars from JavaScript (reported on its developer support forum, topic 16759). Not filed (maintainer,
+  2026-12-16); Flight plan and Variables mark both names and link the report.
 
 ## Decisions
 

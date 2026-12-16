@@ -156,7 +156,9 @@ The index of [`Input.ElectricitySimVar`](/kln90b/developers/panel-xml/#inputelec
 
 [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) `false` silences all of them, and `GPS WP CROSS TRK` is written 16 times a second.
 
-<DeveloperNames list="simVarsWritten" gated={true} />
+<DeveloperNames list="simVarsWritten" gated={true} marked={['GPS WP NEXT ID', 'GPS WP PREV ID']} />
+
+\* Microsoft Flight Simulator 2024 cannot set this SimVar from JavaScript, so it stays empty. The [bug report](https://devsupport.flightsimulator.com/t/gps-wp-next-id-variable-cannot-be-set/16759) shows whether that has been fixed.
 
 ## K events
 
