@@ -170,7 +170,7 @@ The bus of the RMI bearing, `L:KLN90B_GPS_WP_BEARING`. Only the [failure simulat
 **Values:** `true`, `false`<br />
 **Default:** `false`
 
-`true` = an RMI is wired to `L:KLN90B_GPS_WP_BEARING`. Only an installed RMI can fail in the [failure simulation](/kln90b/developers/failures/); the LVar is written either way ([RMI](/kln90b/developers/rmi/)).
+`true` = an RMI is wired to `L:KLN90B_GPS_WP_BEARING`. The RMI can fail in the [failure simulation](/kln90b/developers/failures/) only with this key `true` and [`Output.RmiInterface`](#outputrmiinterface) `OBI`; the LVar is written either way ([RMI](/kln90b/developers/rmi/)).
 
 ### Output.DataInterface
 
@@ -198,14 +198,14 @@ The bus of the navigation data (position, distance, waypoints, flight plan).
 **Values:** `true`, `false`<br />
 **Default:** `false`
 
-`true` = the ARM annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` value `1`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/); the SimVar is written either way. Needs [`Input.ExternalSwitches.AppArmSwitchInstalled`](#inputexternalswitchesapparmswitchinstalled), except with [`VFROnly`](#vfronly); otherwise the unit resets it to `false`.
+`true` = the ARM annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` value `1`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/), and only while [`Output.WriteGPSSimVars`](#outputwritegpssimvars) is `true`. The SimVar is written only while `Output.WriteGPSSimVars` is `true`. Needs [`Input.ExternalSwitches.AppArmSwitchInstalled`](#inputexternalswitchesapparmswitchinstalled), except with [`VFROnly`](#vfronly); otherwise the unit resets it to `false`.
 
 ### Output.ExternalAnnunciators.ActvInstalled
 
 **Values:** `true`, `false`<br />
 **Default:** `false`
 
-`true` = the ACTV annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` value `2`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/); the SimVar is written either way. Not with [`VFROnly`](#vfronly): the unit resets it to `false`.
+`true` = the ACTV annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` value `2`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/), and only while [`Output.WriteGPSSimVars`](#outputwritegpssimvars) is `true`. The SimVar is written only while `Output.WriteGPSSimVars` is `true`. Not with [`VFROnly`](#vfronly): the unit resets it to `false`.
 
 ## Invalid values
 

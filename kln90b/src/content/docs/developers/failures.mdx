@@ -1,0 +1,66 @@
+---
+title: Failures
+description: What your aircraft declares in panel.xml so that a part of the KLN 90B can fail, and how to detect an output that has gone silent.
+---
+
+Declare in [panel.xml](/kln90b/developers/panel-xml/) which parts your aircraft has. Only those can fail in the [failure simulation](/kln90b/operation/failures/). Your aircraft cannot trigger a failure.
+
+## Parts that can fail
+
+Failures are named as on the FLR pages.
+
+| Failure | Needs |
+| --- | --- |
+| `RS-232 OUT` | `Output.DataInterface` `RS232` |
+| `RMI OUTPUT` | `Output.RmiInstalled` `true` and `Output.RmiInterface` `OBI` |
+| `OBS INPUT` | `Input.ObsInterface` `Analog` and `Input.ObsSource` not `0` |
+| `429 AIRDATA` | `Input.Airdata.IsInterfaced` `true` and `Input.Airdata.Interface` `ARINC429` |
+| `ALTITUDE` | `Input.AltimeterInterfaced` `true` and `Input.Airdata.IsInterfaced` `false` |
+| `MSG BULB`, `WIRING`, `DRIVER` | `Output.ExternalAnnunciators.MsgInstalled` `true` |
+| `WPT BULB`, `WIRING`, `DRIVER` | `Output.ExternalAnnunciators.WptInstalled` `true` |
+| `ARM BULB`, `WIRING`, `DRIVER` | `Output.ExternalAnnunciators.ArmInstalled` `true` |
+| `ACTV BULB`, `WIRING`, `DRIVER` | `Output.ExternalAnnunciators.ActvInstalled` `true` |
+
+The ARM and ACTV failures also need `Output.WriteGPSSimVars` `true`.
+
+The ARM failures also need `Input.ExternalSwitches.AppArmSwitchInstalled` `true`, unless `VFROnly` is `true`.
+
+The ACTV failures do not exist with `VFROnly` `true`.
+
+`RS-232 IN` and `RS-232 DATA` need one of these:
+
+- `Input.FuelComputer.IsInterfaced` `true`.
+- `Input.Airdata.IsInterfaced` `true` and `Input.Airdata.Interface` `RS232`.
+- `Input.Airdata.IsInterfaced` `true` and `Input.Airdata.BaroSource` not `0`.
+- `Input.HeadingInput` on and `Input.HeadingInterface` `RS232`.
+
+All other failures need no key.
+
+`L:KLN90B_ObsSource`, `L:KLN90B_HeadingInput` and `L:KLN90B_WriteGpsSimvars` change what can fail while the unit runs.
+
+## Failed outputs
+
+A failed output goes to 0, `false` or an empty string and stays there until the repair. This holds for the SimVars and LVars of the output. The K events of the output just stop, and what they set keeps its last value.
+
+A failed annunciator changes the value of its output. Add no logic of your own. `GPS APPROACH MODE` can be 3 in flight then.
+
+## Detecting a silent output
+
+In an EFIS, show the data of the unit as missing while the LVar of its data bus is `false`. The LVars are always written, regardless of `Output.WriteGPSSimVars`.
+
+| Name | Type | Values |
+| --- | --- | --- |
+| [`L:KLN90B_Arinc429OutputTransmitted`](/kln90b/developers/variables/#lkln90b_arinc429outputtransmitted) | Bool | `true` = the unit transmits on its ARINC 429 output. |
+| [`L:KLN90B_Rs232OutputTransmitted`](/kln90b/developers/variables/#lkln90b_rs232outputtransmitted) | Bool | `true` = the unit transmits the navigation data on its RS-232 output. Needs `Output.DataInterface` `RS232`. |
+
+Both are `false` while the unit is off and while it starts. Each is also `false` while its output has failed.
+
+If your EFIS shows `L:KLN90B_MsgLight`, hide the annunciation while `L:KLN90B_Arinc429OutputTransmitted` is `false`.
+
+## Version history
+
+- **2.3.0**<br />
+  Added: the failure simulation.<br />
+  Added: `Input.Airdata.Interface`, `Input.ObsInterface`, `Input.HeadingInterface`, `Output.RmiInterface`, `Output.DataInterface`.<br />
+  Added: `Output.RmiInstalled` and `MsgInstalled`, `WptInstalled`, `ArmInstalled`, `ActvInstalled` in `Output.ExternalAnnunciators`.<br />
+  Added: `L:KLN90B_Arinc429OutputTransmitted`, `L:KLN90B_Rs232OutputTransmitted`.

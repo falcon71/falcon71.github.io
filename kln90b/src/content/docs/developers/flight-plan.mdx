@@ -1,0 +1,99 @@
+---
+title: Flight plan
+description: How to read the flight plan of the KLN 90B from the kln90b flight planner of the Avionics Framework or from the GPS flight plan SimVars.
+---
+
+The unit mirrors its flight plan into the flight planner `kln90b` of the MSFS Avionics Framework. It writes the planner only while [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) is `true`.
+
+{/* snippet: to be tried by the maintainer in the simulator before it is published */}
+```js wrap preserveIndent
+const flightplanner = FlightPlanner.getPlanner("kln90b", bus, { calculator: calculator });
+//Asks the unit for its plans. Repeat it once a second while hasFlightPlan(0) is false
+flightplanner.requestSync();
+
+//At every read
+if (flightplanner.hasFlightPlan(0)) {
+    const plan = flightplanner.getFlightPlan(0);
+    //Iterate over the legs
+    for (const leg of plan.legs()) {
+    }
+    //Get the active leg index
+    const activeIdx = plan.activeLateralLeg;
+}
+```
+
+Keep no reference to a plan, because the unit replaces the object.
+
+- `bus`: the `EventBus` of your instrument.
+- `calculator`: a `FlightPathCalculator` of your instrument. Await `plan.calculate(0)` before you use `leg.calculated`.
+
+The [API documentation of the planner](https://microsoft.github.io/msfs-avionics-mirror/docs/api/framework/classes/FlightPlanner) lists the rest.
+
+:::caution
+Only read the planner. A change you make reaches the other instruments and stays until the unit writes the planner again.
+:::
+
+## Plan 0
+
+Plan 0 holds FPL 0 as one en route segment. While the unit is off, plan 0 is empty.
+
+- Every leg is a `DF` leg. The unit fills `fixIcao`, `fixIcaoStruct`, `lat` and `lon` of each leg and no other field.
+- Without an active waypoint, and in a direct-to to a waypoint that is not in FPL 0, `activeLateralLeg` is 0, the same as for the first leg. To tell them apart, read `GPS FLIGHT PLAN WP INDEX`: it is 0 then.
+- The legs of the missed approach are in plan 0 only once the active leg is after the MAP.
+- Plan 0 is cut at a DME arc waypoint. While the active leg is that waypoint or an earlier one, plan 0 ends with it. Once the active leg is after it, plan 0 starts with the next waypoint, and `activeLateralLeg` counts from there.
+- Without an active waypoint, and in a direct-to to a waypoint that is not in FPL 0, plan 0 ends at the first MAP or DME arc waypoint.
+
+## Direct-to
+
+Plan 1 exists only during a direct-to. `getFlightPlan(1)` throws otherwise. `flightplanner.activePlanIndex` is 1 then, and plan 0 stays as described above.
+
+Plan 1 has one segment of the type `RandomDirectTo` with two legs:
+
+1. An `IF` leg at the position where the direct-to started. It has only `lat` and `lon`.
+2. A `DF` leg to the waypoint, with `fixIcao`, `fixIcaoStruct`, `lat` and `lon`. It is the active leg, index 1.
+
+{/* kln90b#OBS: describes the current behavior */}
+OBS mode is a direct-to as well. Plan 1 exists then, and its `IF` leg is a point 1,000 NM before the waypoint on the selected course. After a change from OBS mode to leg mode with the TO flag, plan 1 and this point stay until the direct-to ends.
+
+## SimVars
+
+The unit writes these SimVars only while `Output.WriteGPSSimVars` is `true`.
+
+| Name | Type, unit | Values |
+| --- | --- | --- |
+| `GPS FLIGHT PLAN WP COUNT` | Number | Waypoints in FPL 0, also those that plan 0 leaves out. |
+| `GPS FLIGHT PLAN WP INDEX` | Number | 1 = the first waypoint of FPL 0. 0 = no active waypoint, or a direct-to to a waypoint outside FPL 0. |
+| `GPS WP NEXT ID` | String | Identifier of the active waypoint. |
+| `GPS WP NEXT LAT`, `GPS WP NEXT LON` | Degree | Position of the active waypoint. |
+| `GPS WP PREV VALID` | Bool | `true` = the PREV values are valid. |
+| `GPS WP PREV ID` | String | Identifier of the waypoint the active leg starts at. |
+| `GPS WP PREV LAT`, `GPS WP PREV LON` | Degree | Position of that waypoint. |
+
+Without an active waypoint the NEXT and PREV SimVars are 0, `false` or empty.
+
+In a direct-to, `GPS WP PREV LAT` and `GPS WP PREV LON` are the position where the direct-to started. `GPS WP PREV ID` is `d` or empty then, and no identifier.
+
+{/* kln90b#OBS: describes the current behavior */}
+In OBS mode, `GPS WP PREV LAT` and `GPS WP PREV LON` are a point 1,000 NM before the active waypoint on the selected course. They stay there after a change to leg mode with the TO flag, until the direct-to ends. `GPS WP PREV ID` is empty.
+
+## EFB
+
+The EFB can fetch the flight plan of the unit only while `Output.WriteGPSSimVars` is `true`. The pilot's side is [Loading a route from the EFB](/kln90b/operation/flight-plans/#loading-a-route-from-the-efb).
+
+## Version history
+
+- **2.3.0**<br />
+  Changed: the planner is empty while the unit is off; before, it kept the last plan.<br />
+  Changed: with `Output.WriteGPSSimVars` false the unit does not write the planner; before, it wrote plans 0 and 1 at each change of the active waypoint.<br />
+  Changed: while `L:KLN90B_Disabled` is `true` the unit does not write the planner.<br />
+  Changed: while `L:KLN90B_Disabled` is `true` the unit does not answer the EFB and does not load its route.<br />
+  Changed: setting `L:KLN90B_WriteGpsSimvars` to `true` at runtime mirrors FPL 0 at once; before, at the next change.<br />
+  Changed: `GPS FLIGHT PLAN WP INDEX` is never above `GPS FLIGHT PLAN WP COUNT`.<br />
+  Fixed: the planner did not follow the removal of a procedure or the move of a DME arc waypoint.<br />
+  Fixed: answering the EFB took the departure and destination airports out of FPL 0.<br />
+  Fixed: the flight plan SimVars kept their last values when the unit lost power; now they go to 0 or an empty string.
+- **2.1.0**<br />
+  Fixed: a direct-to to a waypoint of FPL 0 could put the wrong waypoint into plan 1 and leave plan 1 active after it ended.
+- **2.0.3**<br />
+  Added: the direct-to as plan 1, with `activePlanIndex` 1 while it is active.<br />
+  Added: `fixIcaoStruct` on every leg.

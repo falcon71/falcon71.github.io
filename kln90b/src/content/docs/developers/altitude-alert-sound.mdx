@@ -1,0 +1,31 @@
+---
+title: Altitude alert sound
+description: The sounds the KLN 90B plays for its altitude alerts and the variable that carries the volume, for the sound.xml of an aircraft.
+---
+
+The unit plays two sounds by their ID. Add both to the `AvionicSounds` section of your aircraft's sound.xml; the [SDK documentation of sound.xml](https://docs.flightsimulator.com/msfs2024/retail/content-configuration/sounds/sound-xml-properties/) says how.
+
+| Sound ID | Played for |
+| --- | --- |
+| `kln_short_beep` | The [altitude alerts](/kln90b/operation/alerts/#altitude-alerting) and the height above airport alert. |
+| `kln_long_beep` | The height above airport alert, between two short beeps. |
+
+Set [`Output.AltitudeAlertEnabled`](/kln90b/developers/panel-xml/#outputaltitudealertenabled) to `true`.
+
+:::caution
+If a sound is missing from sound.xml, the unit stays silent without an error.
+:::
+
+## Volume
+
+[`L:KLN90B_AlertVolume`](/kln90b/developers/variables/#lkln90b_alertvolume) carries the volume of SET 9, a whole number from 0 to 99. Map it to an RTPC on both sounds in your sound.xml.
+
+## Self Test
+
+Approving the [Self Test page](/kln90b/developers/adding-the-unit/#testing-the-integration) plays five short beeps.
+
+## Version history
+
+- **2.3.0**<br />
+  Added: `L:KLN90B_AlertVolume`.<br />
+  Changed: `Output.AltitudeAlertEnabled` is `false` when the key is missing; before, it was `true`.

@@ -68,3 +68,12 @@ The pages follow the code; nothing is filed for the wiki, which this section sup
 - The seam check of the section also reads the pages written before the rule "Understandable before short" (developer
   guide, section 5; Adding the unit, panel.xml, Controls, Variables) for crammed sentences, and for sentences that end
   in "do not" without saying what happens instead. Example: the opening sentence of LVars on Variables.
+
+## Notes from dev-features (2026-12-16)
+
+- **Hot swapping:** while disabled the unit writes no `kln90b` planner, does not answer the EFB's route request and drops
+  a route the EFB sends, which it does not load on resume (`WTFlightplanSync.ts`, `KlnEfbSaver.ts`, `KlnEfbLoader.ts`; all
+  new in 2.3.0: ff9cc1ad, 7bd2829d, 49983d9b). Flight plan has it in its version history only; link it from there
+  if the page explains it. On resume it mirrors FPL 0 once.
+- The seam check of the links found two dead ones, both to pages of this package: panel.xml links Bundling, Variables
+  links Hot swapping.
