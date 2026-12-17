@@ -31,9 +31,14 @@ No page shows a screen. Only Hot swapping has a version history.
 - **To try in the simulator:** the whole bundle procedure (nobody has tried the edited script line of `KLN90B.html`), and
   the package detection without the package: the snippet takes the HTTP status 0 for "installed", so the stand-in never
   shows if the simulator answers a missing file with 0.
-- **Suspected kln90b bugs, not filed yet:** a unit disabled at load claims the GPS and resets the GPS SimVars before it
-  honors `L:KLN90B_Disabled` (Hot swapping describes it, the paragraph gets the hidden comment); a unit put back while it
-  is off leaves the GPS SimVars of the other unit in place (on no page).
+
+The pages were approved by the maintainer on 2026-12-17.
+
+## Filed
+
+- kln90b#609: a unit disabled at load claims the GPS and resets the GPS SimVars before it honors `L:KLN90B_Disabled`. Hot
+  swapping describes it and carries the hidden comment.
+- kln90b#610: a unit put back while it is off leaves the GPS SimVars of the other unit in place. On no page.
 
 ## The seam check of the section
 

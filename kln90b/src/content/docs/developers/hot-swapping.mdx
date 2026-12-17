@@ -12,6 +12,7 @@ Set [`L:KLN90B_Disabled`](/kln90b/developers/variables/#lkln90b_disabled) to `1`
 - It does not write the `kln90b` flight planner.
 - With [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) `true` it sets `GPS OVERRIDDEN` to `false`, so that another GPS unit can write the GPS SimVars.
 
+{/* kln90b#609: describes the current behavior; the fix makes a unit that is disabled at load claim and write nothing, and the paragraph goes */}
 The unit claims the GPS while it loads, even if `L:KLN90B_Disabled` is already `1`. With `Output.WriteGPSSimVars` `true` it sets `GPS OVERRIDDEN` to `true` and resets the GPS SimVars. Right after, it sets `GPS OVERRIDDEN` to `false`. Let the other unit write its GPS SimVars and `GPS OVERRIDDEN` after that.
 
 :::caution
