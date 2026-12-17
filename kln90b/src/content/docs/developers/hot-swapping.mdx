@@ -1,0 +1,35 @@
+---
+title: Hot swapping
+description: Take the KLN 90B out of an aircraft that has several GPS units and put it back with L:KLN90B_Disabled.
+---
+
+Set [`L:KLN90B_Disabled`](/kln90b/developers/variables/#lkln90b_disabled) to `1` to take the unit out of the aircraft and to `0` to put it back.
+
+## While the unit is disabled
+
+- It ignores every H event, `H:KLN90B_Power_Toggle` included.
+- It does not write the GPS SimVars.
+- It does not write the `kln90b` flight planner.
+- With [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) `true` it sets `GPS OVERRIDDEN` to `false`, so that another GPS unit can write the GPS SimVars.
+
+The unit claims the GPS while it loads, even if `L:KLN90B_Disabled` is already `1`. With `Output.WriteGPSSimVars` `true` it sets `GPS OVERRIDDEN` to `true` and resets the GPS SimVars. Right after, it sets `GPS OVERRIDDEN` to `false`. Let the other unit write its GPS SimVars and `GPS OVERRIDDEN` after that.
+
+:::caution
+A disabled unit does not clear its outputs: a lit `L:KLN90B_MsgLight` stays lit and the last deviation stays on `L:KLN90B_XTK`. Read the `L:KLN90B_` outputs only while `L:KLN90B_Disabled` is `0`.
+:::
+
+## When the unit is put back
+
+It continues where it stopped. With `Output.WriteGPSSimVars` `true` it sets `GPS OVERRIDDEN` to `true`. If the unit is on, the GPS SimVars follow within about a second.
+
+## Version history
+
+- **2.3.0**<br />
+  Changed: while disabled the unit ignores every H event; before, it processed them.<br />
+  Changed: while disabled the unit does not write the `kln90b` flight planner.<br />
+  Changed: while disabled the unit does not answer the EFB.<br />
+  Changed: while disabled the unit does not load a route the EFB sends.<br />
+  Changed: while disabled a power change, or switching `L:KLN90B_WriteGpsSimvars`, no longer sets `GPS OVERRIDDEN` to `true`.<br />
+  Changed: when the unit is put back it writes its flight plan to the `kln90b` planner at once.<br />
+  Changed: `GPS FLIGHT PLAN WP INDEX` is never above `GPS FLIGHT PLAN WP COUNT`.<br />
+  Fixed: a disabled unit that lost power kept the last values of its `L:KLN90B_` outputs; they go to 0 now.

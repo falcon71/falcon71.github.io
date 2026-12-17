@@ -7,14 +7,16 @@ import DeveloperNames from '../../../components/DeveloperNames.astro';
 
 ## LVars
 
-The unit writes its navigation outputs once a second and reads the variables your aircraft writes every 100 ms; every LVar written only by the unit is 0 or `false` while the unit is off, except `L:KLN90B_Power`, `L:KLN90B_RightScan` and `L:KLN90B_AlertVolume`.
+The unit writes its navigation outputs once a second. Every 100 ms it reads the LVars that your aircraft writes.
+
+While the unit is off, the LVars that only the unit writes are 0 or `false`. Three of them keep their meaning: `L:KLN90B_Power` and `L:KLN90B_RightScan` still give the position of their knob, and `L:KLN90B_AlertVolume` the volume.
 
 ### L:KLN90B_Power
 
 **Unit:** Bool<br />
 **Written by:** the unit
 
-Position of the power/brightness knob: `true` = pushed in, `false` = pulled out; `false` at load, `true` at a start with the engine running. `true` does not mean the unit runs: it needs electricity as well ([`Input.ElectricitySimVar`](/kln90b/developers/panel-xml/#inputelectricitysimvar)).
+Position of the power/brightness knob: `true` = pushed in, `false` = pulled out. At load it is `false`, or `true` at a start with the engine running. The unit runs only when the knob is pushed in and the unit has electricity ([`Input.ElectricitySimVar`](/kln90b/developers/panel-xml/#inputelectricitysimvar)).
 
 ### L:KLN90B_RightScan
 
@@ -28,7 +30,7 @@ Position of the right inner knob: `true` = pulled out (scan), `false` = pushed i
 **Unit:** Radians<br />
 **Written by:** the unit
 
-Magnetic bearing to the active waypoint, for an [RMI](/kln90b/developers/rmi/); use it, not `GPS WP BEARING`, to drive one. 0 while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach).
+Magnetic bearing to the active waypoint, for an [RMI](/kln90b/developers/rmi/). Do not drive an RMI with `GPS WP BEARING`: on a DME arc it is the desired track. 0 while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach).
 
 ### L:KLN90B_HSI_TF_FLAGS
 
@@ -42,7 +44,7 @@ TO/FROM flag of an HSI ([CDI/HSI](/kln90b/developers/cdi-hsi/)): `0` = flagged, 
 **Unit:** Degree<br />
 **Written by:** the unit
 
-Roll steering command for an [autopilot](/kln90b/developers/autopilot/): positive = bank left, negative = bank right, at most 25 either way. 0 without a heading input ([`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) or `L:KLN90B_HeadingInput`), while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach) and below 5 kt groundspeed. Written once a second and not smoothed; smooth it in the autopilot.
+Roll steering command for an [autopilot](/kln90b/developers/autopilot/): positive = bank left, negative = bank right, at most 25 either way. It is 0 without a heading input, which [`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) or `L:KLN90B_HeadingInput` switches on, and below 5 kt groundspeed. It is also 0 while navigation is flagged: without an active waypoint, without a valid fix, or when integrity is lost on an active approach. Written once a second and not smoothed; smooth it in the autopilot.
 
 ### L:KLN90B_IntegrityWarn
 
@@ -56,7 +58,7 @@ Position integrity warning for an EFIS: `true` without a valid fix, while RAIM i
 **Unit:** NM<br />
 **Written by:** the unit
 
-Cross track error for an EFIS: positive = fly left, negative = fly right ([CDI/HSI](/kln90b/developers/cdi-hsi/)). 0 while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach). Digital: it changes once a second and is not smoothed; for a mechanical CDI or HSI use `GPS WP CROSS TRK`.
+Cross track error for an EFIS: positive = fly left, negative = fly right ([CDI/HSI](/kln90b/developers/cdi-hsi/)). 0 while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach). It changes once a second and is not smoothed. For a mechanical CDI or HSI use `GPS WP CROSS TRK`.
 
 ### L:KLN90B_MsgLight
 
@@ -76,7 +78,7 @@ The waypoint alert annunciator, remote mounted ([External annunciators](/kln90b/
 
 **Unit:** Bool<br />
 **Written by:** the unit<br />
-**Deprecated:** use `L:KLN90B_MsgLight`, `L:KLN90B_WptLight` and `GPS APPROACH MODE` `3` (written with `Output.WriteGPSSimVars` `true`), which the unit sets on the Self Test page.
+**Deprecated:** use `L:KLN90B_MsgLight`, `L:KLN90B_WptLight` and `GPS APPROACH MODE` `3`. The unit sets all three on the Self Test page. It writes `GPS APPROACH MODE` only while `Output.WriteGPSSimVars` is `true`.
 
 {/* kln90b#601: describes the current behavior; the fix gives the approach annunciators a signal with Output.WriteGPSSimVars false, or keeps this LVar */}
 `true` while the Self Test page shows.
@@ -100,7 +102,7 @@ For an EFIS that reads the navigation data and the message annunciation over the
 **Unit:** Bool<br />
 **Written by:** the unit
 
-As `L:KLN90B_Arinc429OutputTransmitted`, for the RS-232 output. Needs [`Output.DataInterface`](/kln90b/developers/panel-xml/#outputdatainterface) `RS232`; otherwise it is always `false`.
+For an EFIS that reads the navigation data over RS-232: `true` while the unit transmits them. Needs [`Output.DataInterface`](/kln90b/developers/panel-xml/#outputdatainterface) `RS232`. With `ARINC429` the LVar is always `false`.
 
 ### L:KLN90B_Brightness
 
@@ -108,7 +110,7 @@ As `L:KLN90B_Arinc429OutputTransmitted`, for the RS-232 output. Needs [`Output.D
 **Written by:** the unit and your aircraft
 
 {/* kln90b#600: describes the current behavior; the fix makes the unit take an aircraft write made during the boot, and every later one */}
-Brightness of the screen, 0 to 1. The unit reads it every 100 ms, so an axis can drive it. A value you write right after the unit wrote its own is ignored, so an axis and the events together can lose a movement. The unit sets it to 1 at load if it is 0.
+Brightness of the screen, 0 to 1. The unit reads it every 100 ms, so an axis can drive it. A value you write right after the unit wrote its own is ignored. If your aircraft uses an axis together with `H:KLN90B_Brt_Inc` and `H:KLN90B_Brt_Dec`, a movement can therefore be lost. The unit sets it to 1 at load if it is 0.
 
 ### L:KLN90B_Disabled
 
@@ -122,39 +124,39 @@ Brightness of the screen, 0 to 1. The unit reads it every 100 ms, so an axis can
 **Unit:** Number<br />
 **Written by:** the unit and your aircraft
 
-[`Input.ObsSource`](/kln90b/developers/panel-xml/#inputobssource) at runtime, `0`, `1` or `2` as the key ([Changing keys at runtime](/kln90b/developers/panel-xml/#changing-keys-at-runtime)).
+Changes the source of the selected course while the unit runs. It takes the values of [`Input.ObsSource`](/kln90b/developers/panel-xml/#inputobssource): with `1` or `2` the unit reads the course from `Nav OBS:1` or `Nav OBS:2` while `GPS DRIVES NAV1` is `true`, with `0` it reads none ([Changing keys at runtime](/kln90b/developers/panel-xml/#changing-keys-at-runtime)).
 
 ### L:KLN90B_ElectricitySimVarIndex
 
 **Unit:** Number<br />
 **Written by:** the unit and your aircraft
 
-The index of [`Input.ElectricitySimVar`](/kln90b/developers/panel-xml/#inputelectricitysimvar) at runtime, a whole number (`CIRCUIT ON:1` has the index 1).
+Changes the index of the SimVar in [`Input.ElectricitySimVar`](/kln90b/developers/panel-xml/#inputelectricitysimvar) while the unit runs, for example to another circuit. It is a whole number: `CIRCUIT ON:1` has the index 1. Without an index in the key the LVar has no effect.
 
 ### L:KLN90B_ObsTarget
 
 **Unit:** Number<br />
 **Written by:** the unit and your aircraft
 
-[`Output.ObsTarget`](/kln90b/developers/panel-xml/#outputobstarget) at runtime, `0`, `1` or `2` as the key.
+Changes the target of the selected course while the unit runs. It takes the values of [`Output.ObsTarget`](/kln90b/developers/panel-xml/#outputobstarget): with `1` or `2` the unit sends its course to NAV 1 or NAV 2 while `GPS DRIVES NAV1` is `true`, with `0` it sends none.
 
 ### L:KLN90B_HeadingInput
 
 **Unit:** Bool<br />
 **Written by:** the unit and your aircraft
 
-[`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) at runtime: `true` = heading input on, `false` = off.
+Switches the heading input on (`true`) and off (`false`) while the unit runs, for an aircraft whose panels can be swapped ([Autopilot](/kln90b/developers/autopilot/#roll-steering)). The unit keeps reading the SimVar named in [`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput); the LVar cannot select another one.
 
 ### L:KLN90B_WriteGpsSimvars
 
 **Unit:** Bool<br />
 **Written by:** the unit and your aircraft
 
-[`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#outputwritegpssimvars) at runtime: `true` = the unit writes the GPS SimVars.
+Changes [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#outputwritegpssimvars) while the unit runs, for an aircraft in which another GPS can become the primary one. With `true` the unit writes the GPS SimVars and the `kln90b` flight planner. With `false` it stops writing them ([Switching the GPS SimVars off](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off)).
 
 ## GPS SimVars
 
-[`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) `false` silences all of them, and `GPS WP CROSS TRK` is written 16 times a second.
+The unit writes these SimVars only while [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#switching-the-gps-simvars-off) is `true`. It writes `GPS WP CROSS TRK` 16 times a second.
 
 <DeveloperNames list="simVarsWritten" gated={true} marked={['GPS WP NEXT ID', 'GPS WP PREV ID']} />
 

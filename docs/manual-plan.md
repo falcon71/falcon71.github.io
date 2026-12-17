@@ -250,7 +250,7 @@ settles is which page *explains* a behavior; the others state the dependency in 
 | The panel.cfg entry; the smallest working setup; testing the integration on the Self Test page (`#testing-the-integration`) | Adding the unit | topic pages give their own Self Test values and link here once |
 | Every panel.xml key: values, default, effect, requirement; the value rules and the error page at load (`#invalid-values`) | panel.xml | a topic page names its keys with value and default |
 | What `Output.WriteGPSSimVars` false silences and what keeps being written (`#switching-the-gps-simvars-off`; the key's own entry is `#outputwritegpssimvars`, and every key has such an anchor, its path in lower case without dots) | panel.xml | a topic page says whether its variables depend on it |
-| Changing a key at run time through the override LVars (`#changing-keys-at-runtime`) | panel.xml | Hot swapping and Variables: the names and the link |
+| Changing a key at run time through the override LVars (`#changing-keys-at-runtime`) | panel.xml | Variables: a sentence per LVar and the link |
 | The H events (`#hkln90b_…`, a section per event) | Controls | External hardware (pilot manual) is generated from the same source |
 | Every LVar (a section each, `#lkln90b_xtk`), the names of every SimVar and K event the unit writes and every SimVar it reads | Variables | topic pages repeat the names their task uses |
 | The course input (`GPS DRIVES NAV1`, `Nav OBS`), the course output (`Output.ObsTarget`), the deviation and flag outputs | CDI/HSI (`#course-input-and-output`, `#deviation-and-flags`) | Autopilot: the needle, one line |
@@ -259,8 +259,8 @@ settles is which page *explains* a behavior; the others state the dependency in 
 | The `kln90b` flight planner, the flight plan SimVars, the EFB route exchange | Flight plan (`#plan-0`, `#direct-to`, `#simvars`, `#efb`) | Hot swapping: one fragment |
 | The beep sounds, their sound.xml entries and the volume | Altitude alert sound (`#volume`) | panel.xml: `Output.AltitudeAlertEnabled` row |
 | What the aircraft declares so that a part can fail; the transmitted LVars | Failures (`#parts-that-can-fail`, `#failed-outputs`, `#detecting-a-silent-output`) | the pilot manual's Simulated failures owns what a failure does |
-| `L:KLN90B_Disabled` and what the unit stops while disabled | Hot swapping | |
-| `BasePath` and the files to copy | Bundling | panel.xml: the key row |
+| `L:KLN90B_Disabled` and what the unit stops while disabled | Hot swapping (`#while-the-unit-is-disabled`, `#when-the-unit-is-put-back`) | Variables: one line and the link |
+| `BasePath` and the files to copy | Bundling (no headings) | panel.xml: the key row and a Troubleshooting line |
 
 `TakeHomeMode` and the debug mode are unsupported and documented nowhere (maintainer, 2026-12-14). The wiki's
 developer pages are superseded by this section and no longer updated: where they and the code disagree, the pages
@@ -282,7 +282,7 @@ follow the code and nothing is filed.
 | D3 | dev-lists | Controls; Variables | done (2026-12-14) |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | done (2026-12-15) |
 | D5 | dev-features | Flight plan; Altitude alert sound; Failures | done (2026-12-16) |
-| D6 | dev-packaging | Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; the seam check of the section | researched |
+| D6 | dev-packaging | Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; the seam check of the section | in review (2026-12-17) |
 
 The package files are `docs/plan/dev-*.md`. Each page package derives its pages' version histories from the release
 tags (developer guide, section 6); its file lists what the survey found as pointers to check.

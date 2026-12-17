@@ -1,0 +1,48 @@
+---
+title: Bundling the unit with your aircraft
+description: Copy the KLN 90B package into your aircraft and change the three paths that name its folder.
+---
+
+Bundle the unit only where the pilot cannot install it separately, as on a console. The unit is under the [GNU Lesser General Public License v3.0](https://github.com/falcon71/kln90b/blob/main/LICENSE).
+
+1. Download the [latest release](https://github.com/falcon71/kln90b/releases/latest) and unpack it.
+2. Copy the folder `html_ui/Pages/VCockpit/Instruments/NavSystems/GPS/KLN90B` into your package, to `html_ui/Pages/VCockpit/Instruments/NavSystems/YOUR-UNIQUE-PACKAGE/KLN90B`.
+3. Add every copied file to the `layout.json` of your package.
+4. In the copied `KLN90B.html`, change the path of the last line:
+
+```html title="KLN90B.html"
+<script import-script="/Pages/VCockpit/Instruments/NavSystems/YOUR-UNIQUE-PACKAGE/KLN90B/KLN90B.js" type="text/html"></script>
+```
+
+5. Set [`BasePath`](/kln90b/developers/panel-xml/#basepath) in your panel.xml:
+
+```xml title="panel.xml"
+<PlaneHTMLConfig>
+    <Instrument>
+        <Name>KLN90B</Name>
+        <BasePath>html_ui/Pages/VCockpit/Instruments/NavSystems/YOUR-UNIQUE-PACKAGE/KLN90B</BasePath>
+    </Instrument>
+</PlaneHTMLConfig>
+```
+
+6. Point your panel.cfg at the copy:
+
+```ini title="panel.cfg"
+[VcockpitXX]
+size_mm = 860,388
+pixel_size = 860,388
+texture=$KLN90B_Screen
+htmlgauge00=NavSystems/YOUR-UNIQUE-PACKAGE/KLN90B/KLN90B.html, 0, 0, 860,388
+```
+
+`YOUR-UNIQUE-PACKAGE` is a folder name that only your aircraft uses. `XX` is the number of the instrument in your panel.cfg. `$KLN90B_Screen` is the texture of the screen in your model.
+
+A bundled copy needs no [package detection](/kln90b/developers/package-detection/), so panel.cfg points at the copy directly.
+
+:::caution
+A copy of `KLN90B.html` that keeps the original path runs the script of the separately installed package. Without that package there is no script to load.
+:::
+
+:::caution
+Without `BasePath` the unit reads its data files from the separately installed package. If that package is missing, or the path is wrong, the unit stays on the Turn-On page and shows an error with the text `Could not initialize msa table:` and a status code.
+:::

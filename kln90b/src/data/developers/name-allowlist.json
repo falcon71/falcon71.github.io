@@ -6,5 +6,17 @@
   {
     "name": "KLN90B_Screen",
     "reason": "The texture name of the unit's screen in the panel.cfg entry ($KLN90B_Screen), which the model's screen material uses; no event."
+  },
+  {
+    "name": "KLN90B_NOKLN90B",
+    "reason": "The class of the stand-in instrument in the package detection snippet; no event."
+  },
+  {
+    "name": "KLN90B_int",
+    "reason": "The folder and the file name of the package detection snippet (KLN90B_int.html); no event."
+  },
+  {
+    "name": "KLN90B_GPS_Model",
+    "reason": "The repository name of a community 3D model that the page 3D models links; no event."
   }
 ]

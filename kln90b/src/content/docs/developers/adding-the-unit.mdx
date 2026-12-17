@@ -21,7 +21,7 @@ htmlgauge00=NavSystems/GPS/KLN90B/KLN90B.html, 0, 0, 860,388
 Bind the aircraft's power knob to `H:KLN90B_Power_Toggle`. The other events are on [Controls](/kln90b/developers/controls/).
 
 :::caution
-The unit stores its data under `ATC MODEL`. Changing the value in a released aircraft hands the pilot an empty unit, and aircraft with the same value share one set.
+The unit stores the pilot's data under the `ATC MODEL` of the aircraft. If you change the value in a released aircraft, the pilot gets an empty unit. Aircraft with the same value share one set of data.
 :::
 
 ## panel.xml
@@ -38,7 +38,7 @@ Copy the sample into your aircraft and adapt it. [panel.xml](/kln90b/developers/
 
 The Self Test page drives the navigation outputs with test values.
 
-1. Load the aircraft cold and dark. With `ENG COMBUSTION:1` true at load the unit is already on and skips the Self Test page: switch it off with `H:KLN90B_Power_Toggle` instead.
+1. Load the aircraft cold and dark. If `ENG COMBUSTION:1` is true at load, the unit is already on and has skipped the Self Test page. Switch it off with `H:KLN90B_Power_Toggle` then, and go on with step 2.
 2. Switch the unit on with `H:KLN90B_Power_Toggle`.
 3. Wait for the Self Test page.
 4. Compare your instruments with the values on the pages for [CDI/HSI](/kln90b/developers/cdi-hsi/), [RMI](/kln90b/developers/rmi/), [Autopilot](/kln90b/developers/autopilot/) and [External annunciators](/kln90b/developers/external-annunciators/).

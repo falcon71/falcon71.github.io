@@ -1,0 +1,87 @@
+---
+title: Package detection
+description: Load the KLN 90B only where its package is installed, with a stand-in instrument that says it is missing.
+---
+
+Use this instead of linking `KLN90B.html` when the unit is optional in your aircraft. Save it as `html_ui/Pages/VCockpit/Instruments/NavSystems/YOUR-UNIQUE-PACKAGE/KLN90B_int/KLN90B_int.html` in your aircraft package:
+
+```html title="KLN90B_int.html" wrap preserveIndent
+<script type="text/html" id="KLN90B">
+	<div id="Mainframe" class="dummy">
+		<div id="Electricity" state="off">
+			<div id="InstrumentsContainer">
+			</div>
+		</div>
+	</div>
+</script>
+
+<script type="text/html" import-script="/JS/dataStorage.js"></script>
+<link rel="stylesheet" href="/Pages/VCockpit/Instruments/NavSystems/GPS/KLN90B/KLN90B.css" />
+
+<script type="text/javascript">
+
+    // Code kindly provided by https://pms50.com and adopted for the KLN 90B
+    class KLN90B_NOKLN90B extends BaseInstrument {
+        get templateID() { return "KLN90B"; }  // ID if the instrument in HTML
+        constructor() {
+            super();
+        }
+        connectedCallback() {
+            super.connectedCallback();
+            diffAndSetHTML(this.getChildById("Mainframe"), '<div style="font-size: 12vh">KLN 90B package not found.<br/>Get it from https://github.com/falcon71/kln90b</div>');
+        }
+    }
+    
+    
+    // Check if the KLN 90B instrument is installed 
+    // We try to read a file of the package in the Virtual file system
+    setTimeout(() => {
+        let httpRequest = new XMLHttpRequest();
+        httpRequest.onreadystatechange = function (data) {
+            if (this.readyState === XMLHttpRequest.DONE) {
+                let loaded = this.status === 200 || this.status === 0;
+                if (loaded) {
+					console.log("KLN 90B found");
+                    // KLN 90B is installed
+                    // Register the instrument
+                    Include.addScript("/Pages/VCockpit/Instruments/NavSystems/GPS/KLN90B/KLN90B.js", function () {
+						//registerInstrument('kln-90b', KLN90B);
+                        // Set a global variable telling we are installed
+                        SimVar.SetSimVarValue("L:KLN90B_Installed", "bool", true);
+                    });
+                }
+                else {
+					console.log("KLN 90B not found");
+                    // KLN 90B is NOT installed
+                    // Set a global variable telling we are not installed
+                    SimVar.SetSimVarValue("L:KLN90B_Installed", "bool", false);
+                    // Register the fake instrument
+					registerInstrument('kln-90b', KLN90B_NOKLN90B);
+                }
+            }
+        };
+        var milliseconds = new Date().getTime().toString();
+        httpRequest.open("GET", "coui://html_ui/Pages/VCockpit/Instruments/NavSystems/GPS/KLN90B/Assets/gps_ephemeris.json?id=" + milliseconds);
+        httpRequest.send();
+
+    }, 1000);   
+</script>
+```
+
+Point your panel.cfg at it:
+
+```ini title="panel.cfg"
+[VcockpitXX]
+size_mm = 860,388
+pixel_size = 860,388
+texture=$KLN90B_Screen
+htmlgauge00=NavSystems/YOUR-UNIQUE-PACKAGE/KLN90B_int/KLN90B_int.html, 0, 0, 860,388
+```
+
+`XX` is the number of the instrument in your panel.cfg. `$KLN90B_Screen` is the texture of the screen in your model. `YOUR-UNIQUE-PACKAGE` is a folder name that only your aircraft uses.
+
+`L:KLN90B_Installed`, Bool: `true` = the package is installed. The snippet writes it at the earliest one second after the instrument loads.
+
+:::caution
+On the first load `L:KLN90B_Installed` is `0` until the snippet has written it, as for a missing package. Read it later.
+:::

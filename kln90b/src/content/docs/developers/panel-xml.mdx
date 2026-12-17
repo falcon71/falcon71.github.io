@@ -114,14 +114,14 @@ The fuel type; used only with `GAL`, `IMP` and `L`.
 **Values:** `true`, `false`<br />
 **Default:** `true`
 
-`false` = the fuel management system sends no fuel on board; `FUEL TOTAL QUANTITY WEIGHT EX1` is not read. Needs [`Input.FuelComputer.IsInterfaced`](#inputfuelcomputerisinterfaced). Not `false` together with [`Input.FuelComputer.FuelUsedTransmitted`](#inputfuelcomputerfuelusedtransmitted).
+`false` = the fuel management system sends no fuel on board; `FUEL TOTAL QUANTITY WEIGHT EX1` is not read. Needs [`Input.FuelComputer.IsInterfaced`](#inputfuelcomputerisinterfaced). Set at most one of this key and [`Input.FuelComputer.FuelUsedTransmitted`](#inputfuelcomputerfuelusedtransmitted) to `false`.
 
 ### Input.FuelComputer.FuelUsedTransmitted
 
 **Values:** `true`, `false`<br />
 **Default:** `true`
 
-`false` = the fuel management system sends no fuel used; `GENERAL ENG FUEL USED SINCE START` is not read. Needs [`Input.FuelComputer.IsInterfaced`](#inputfuelcomputerisinterfaced). Not `false` together with [`Input.FuelComputer.FOBTransmitted`](#inputfuelcomputerfobtransmitted).
+`false` = the fuel management system sends no fuel used; `GENERAL ENG FUEL USED SINCE START` is not read. Needs [`Input.FuelComputer.IsInterfaced`](#inputfuelcomputerisinterfaced). Set at most one of this key and [`Input.FuelComputer.FOBTransmitted`](#inputfuelcomputerfobtransmitted) to `false`.
 
 ### Input.ExternalSwitches.LegObsSwitchInstalled
 
@@ -156,7 +156,7 @@ The fuel type; used only with `GAL`, `IMP` and `L`.
 **Values:** `true`, `false`<br />
 **Default:** `true`
 
-`true` = the unit writes the gated GPS SimVars and the `kln90b` flight planner ([Switching the GPS SimVars off](#switching-the-gps-simvars-off)). Switchable at runtime with `L:KLN90B_WriteGpsSimvars`.
+`true` = the unit writes the [GPS SimVars](/kln90b/developers/variables/#gps-simvars) and the `kln90b` flight planner ([Switching the GPS SimVars off](#switching-the-gps-simvars-off)). Switchable at runtime with `L:KLN90B_WriteGpsSimvars`.
 
 ### Output.RmiInterface
 
@@ -177,7 +177,7 @@ The bus of the RMI bearing, `L:KLN90B_GPS_WP_BEARING`. Only the [failure simulat
 **Values:** `ARINC429`, `RS232`<br />
 **Default:** `ARINC429`
 
-The bus of the navigation data (position, distance, waypoints, flight plan).
+The bus of the navigation data (position, distance, waypoints, flight plan). `RS232` is required for [`L:KLN90B_Rs232OutputTransmitted`](/kln90b/developers/variables/#lkln90b_rs232outputtransmitted).
 
 ### Output.ExternalAnnunciators.MsgInstalled
 
@@ -198,14 +198,14 @@ The bus of the navigation data (position, distance, waypoints, flight plan).
 **Values:** `true`, `false`<br />
 **Default:** `false`
 
-`true` = the ARM annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` value `1`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/), and only while [`Output.WriteGPSSimVars`](#outputwritegpssimvars) is `true`. The SimVar is written only while `Output.WriteGPSSimVars` is `true`. Needs [`Input.ExternalSwitches.AppArmSwitchInstalled`](#inputexternalswitchesapparmswitchinstalled), except with [`VFROnly`](#vfronly); otherwise the unit resets it to `false`.
+`true` = the ARM annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` values `1` and `3`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/), and only while [`Output.WriteGPSSimVars`](#outputwritegpssimvars) is `true`. The SimVar is written only while `Output.WriteGPSSimVars` is `true`. Needs [`Input.ExternalSwitches.AppArmSwitchInstalled`](#inputexternalswitchesapparmswitchinstalled) `true`: without it, the unit resets `ArmInstalled` to `false`. With [`VFROnly`](#vfronly) `true` the switch is not needed.
 
 ### Output.ExternalAnnunciators.ActvInstalled
 
 **Values:** `true`, `false`<br />
 **Default:** `false`
 
-`true` = the ACTV annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` value `2`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/), and only while [`Output.WriteGPSSimVars`](#outputwritegpssimvars) is `true`. The SimVar is written only while `Output.WriteGPSSimVars` is `true`. Not with [`VFROnly`](#vfronly): the unit resets it to `false`.
+`true` = the ACTV annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` values `2` and `3`. Only an installed annunciator can fail in the [failure simulation](/kln90b/developers/failures/), and only while [`Output.WriteGPSSimVars`](#outputwritegpssimvars) is `true`. The SimVar is written only while `Output.WriteGPSSimVars` is `true`. Not with [`VFROnly`](#vfronly): the unit resets it to `false`.
 
 ## Invalid values
 
@@ -217,7 +217,7 @@ When the aircraft loads, the unit shows a page that lists each rejected value, e
 
 Set `Output.WriteGPSSimVars` to `false` when another GPS is the primary one in your aircraft. The unit then stops:
 
-- the SimVars that the [Variables](/kln90b/developers/variables/) page marks as gated
+- the SimVars listed under [GPS SimVars](/kln90b/developers/variables/#gps-simvars)
 - `K:GPS_OBS_ON` and `K:GPS_OBS_OFF`
 - the `GPS OVERRIDDEN` claim
 - keeping the `kln90b` flight planner (plans 0 and 1) in step with the unit
@@ -229,11 +229,12 @@ It keeps writing all `L:KLN90B_…` outputs, and `K:VOR1_SET` or `K:VOR2_SET` fo
 
 ## Changing keys at runtime
 
-Only `Input.ObsSource`, `Output.ObsTarget`, `Input.HeadingInput`, `Output.WriteGPSSimVars` and the index of `Input.ElectricitySimVar` have an LVar; every other key is read once at load. When the aircraft loads, the unit writes the key's value into the LVar, replacing what your aircraft wrote earlier, and reads it back. `L:KLN90B_HeadingInput` switches the heading input on and off and keeps the SimVar the key names.
+Only `Input.ObsSource`, `Output.ObsTarget`, `Input.HeadingInput`, `Output.WriteGPSSimVars` and the index of `Input.ElectricitySimVar` have an LVar; every other key is read once at load. When the aircraft loads, the unit writes the key's value into the LVar and replaces what your aircraft wrote earlier. From then on it reads the LVar every 100 ms. `L:KLN90B_HeadingInput` switches the heading input on and off. The unit keeps reading the SimVar named in `Input.HeadingInput`.
 
 ## Troubleshooting
 
 - Keys have no effect and no error page shows: `<Name>` is not exactly `KLN90B`.
+- The unit stays on the Turn-On page and shows `Could not initialize msa table:` with a status code: [`BasePath`](#basepath) is missing in a bundled unit or names the wrong folder.
 - The unit never powers on: `Input.ElectricitySimVar` names a SimVar that does not exist or reads 0.
 - `ALTITUDE FAIL` message: `VFROnly`, `Input.AltimeterInterfaced` and `Input.Airdata.IsInterfaced` are all false; set one of the last two to true.
 - MOD 1 and MOD 2 ignore ENT: `Input.ExternalSwitches.LegObsSwitchInstalled` is true; bind the external switch to `K:GPS_OBS`.
