@@ -33,6 +33,19 @@ JSON files, `Gps.ts` :505-506, `MSA.ts:136`). Describe the release zip, not `res
 
 Two sentences: the links of the wiki page "3D Model", named as the wiki names them (guide, section 8).
 
+## Settled in the package session (2026-12-17)
+
+- No researcher: one writer (Sonnet) for the four pages. No screen, no drawing. Hot swapping has the only version
+  history.
+- **Hot swapping** opens with the LVar and its values, then what the developer must know while the unit is disabled
+  (outputs that keep their last values, events ignored, power), then the resume. Nothing about ticks or the inside.
+- **Bundling: the wiki misses a path.** `resources/.../KLN90B.html` loads `KLN90B.js` by an absolute path
+  (`/Pages/VCockpit/Instruments/NavSystems/GPS/KLN90B/KLN90B.js`), so a copy in another folder loads the script of the
+  separately installed package, or nothing. `KLN90B.css` and its fonts are relative. Three paths then name the folder:
+  that line, `BasePath` and the panel.cfg entry; with package detection, those of `KLN90B_int.html` instead of the
+  first. The wiki's example of `BasePath` shows the default path, which is wrong for a bundle.
+- **Package detection** shows the wiki's snippet as it stands and names what the developer replaces.
+
 ## Version history (pointers; derive from the tags)
 
 Hot swapping 2.3.0: Changed H events ignored, planner and EFB silent, `GPS OVERRIDDEN` released while disabled

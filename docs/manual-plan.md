@@ -282,7 +282,7 @@ follow the code and nothing is filed.
 | D3 | dev-lists | Controls; Variables | done (2026-12-14) |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | done (2026-12-15) |
 | D5 | dev-features | Flight plan; Altitude alert sound; Failures | done (2026-12-16) |
-| D6 | dev-packaging | Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; the seam check of the section | not started |
+| D6 | dev-packaging | Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; the seam check of the section | researched |
 
 The package files are `docs/plan/dev-*.md`. Each page package derives its pages' version histories from the release
 tags (developer guide, section 6); its file lists what the survey found as pointers to check.
