@@ -53,15 +53,6 @@ interface Region {
 	width: number;
 }
 
-/**
- * A regex as an error message shows it. The escapes `\uXXXX` of its source are shown as the characters they stand
- * for, the way the screen shows them.
- */
-function show(re: RegExp): string {
-	const source = re.source.replace(/\\\\|\\u([0-9A-Fa-f]{4})/g, (all, hex?: string) => hex === undefined ? all : String.fromCharCode(parseInt(hex, 16)));
-	return `/${source}/${re.flags}`;
-}
-
 function region(name: Area, screen: Text): Region {
 	switch (name) {
 		case 'S':
@@ -105,22 +96,22 @@ function matches(re: RegExp, reg: Region, row: number, screen: Text): FieldPart[
 	const parts: FieldPart[] = [];
 	let m: RegExpExecArray | null;
 	while ((m = clone.exec(content)) !== null) {
-		if (m[0] === '') throw new Error(`${show(re)} matches an empty string`);
+		if (m[0] === '') throw new Error(`${re} matches an empty string`);
 		parts.push({grid: reg.grid, row, from: reg.offset + m.index, to: reg.offset + m.index + m[0].length});
 	}
 	return parts;
 }
 
 function locateRegex(re: RegExp, areaName: Area | undefined, row: number | undefined, screen: Text): FieldPart[] {
-	if (row !== undefined && areaName === undefined) throw new Error(`${show(re)} names a row but no area`);
+	if (row !== undefined && areaName === undefined) throw new Error(`${re} names a row but no area`);
 	const regions = areaName === undefined ? searchedRegions(screen) : [region(areaName, screen)];
 	const found: FieldPart[] = [];
 	for (const reg of regions) {
 		const rows = row === undefined ? Array.from({length: ROWS}, (_, i) => i) : [checkRow(reg, row)];
 		for (const index of rows) found.push(...matches(re, reg, index, screen));
 	}
-	if (found.length === 0) throw new Error(`${show(re)} matches nothing`);
-	if (found.length > 1) throw new Error(`${show(re)} matches ${found.length} times`);
+	if (found.length === 0) throw new Error(`${re} matches nothing`);
+	if (found.length > 1) throw new Error(`${re} matches ${found.length} times`);
 	return found;
 }
 
@@ -307,10 +298,10 @@ export function locateMapFields(defs: FieldDef[], elements: {draw: string}[] | n
 				// Without the global and sticky flags, so that the caller's lastIndex is neither read nor changed
 				const re = new RegExp(loc.draw.source, loc.draw.flags.replace(/[gy]/g, ''));
 				const found = elements.map((_, i) => i).filter(i => re.test(elements[i].draw));
-				if (found.length === 0) throw new Error(`${show(loc.draw)} matches no element of the map`);
+				if (found.length === 0) throw new Error(`${loc.draw} matches no element of the map`);
 				if (found.length > 1 && !loc.many) {
 					const names = found.map(i => `"${elements[i].draw}"`).join(', ');
-					throw new Error(`${show(loc.draw)} matches ${found.length} elements of the map: ${names}`);
+					throw new Error(`${loc.draw} matches ${found.length} elements of the map: ${names}`);
 				}
 				for (const i of found) {
 					const what = `the element "${elements[i].draw}" of the map`;

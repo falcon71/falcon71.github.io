@@ -24,7 +24,7 @@ describe('locateFields', () => {
 	});
 
 	it('fails on a regex that matches twice or not at all', () => {
-		expect(() => locateFields(screen, [{id: 'deg', find: /\d{3}\u00B0/}])).toThrow('field deg: /\\d{3}\u00B0/ matches 3 times');
+		expect(() => locateFields(screen, [{id: 'deg', find: /\d{3}\u00B0/}])).toThrow('field deg: /\\d{3}\\u00B0/ matches 3 times');
 		expect(() => locateFields(screen, [{id: 'x', find: /XTK/}])).toThrow('field x: /XTK/ matches nothing');
 	});
 
