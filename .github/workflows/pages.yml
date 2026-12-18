@@ -45,7 +45,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site/kln90b _site/kln89
-          cp index.html _site/
+          cp index.html robots.txt googlea4b73bbbd9d3136e.html _site/
           cp -r kln90b/dist/. _site/kln90b/
           cp -r kln89/dist/. _site/kln89/
       - uses: actions/upload-pages-artifact@v4

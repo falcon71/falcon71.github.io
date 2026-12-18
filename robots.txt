@@ -1,0 +1,6 @@
+# The KLN 89B site under /kln89/ is not disallowed: its pages carry noindex, which a crawler only sees if it may fetch
+# them. Its sitemap is deliberately left out until the unit is released.
+User-agent: *
+Allow: /
+
+Sitemap: https://falcon71.github.io/kln90b/sitemap-index.xml

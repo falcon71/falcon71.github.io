@@ -60,6 +60,10 @@ and deploys `index.html` with the sites below it. The KLN 89B site is part of ev
 neither `index.html` nor the KLN 90B site names it, and its pages carry `noindex`. When the unit is released, removing
 that tag and adding a link is a change of its own.
 
+At the root the workflow also deploys `robots.txt`, which names the KLN 90B sitemap for search engines, and
+`googlea4b73bbbd9d3136e.html`, the file by which Google Search Console verifies the ownership of the site; deleting
+it revokes that verification. When the KLN 89B unit is released, its sitemap joins the KLN 90B one in `robots.txt`.
+
 The download buttons of the KLN 90B home page link the newest full release of each major version, which the build
 reads from the GitHub API (`kln90b/src/lib/releases.ts`). For 2024 only tags with the prefix `kln90b_` count
 (`kln90b_v2.3.0`), so that a release of the KLN 89 never gets the button; for 2020 the tags are still plain
