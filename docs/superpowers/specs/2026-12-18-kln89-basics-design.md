@@ -1,6 +1,6 @@
 # The basics of a KLN 89 manual beside the KLN 90B manual: design
 
-Date: 2026-12-18. Status: waiting for the maintainer's approval.
+Date: 2026-12-18. Status: approved by the maintainer on 2026-12-18 and implemented on the branch `kln89-basics`.
 
 ## Intent
 

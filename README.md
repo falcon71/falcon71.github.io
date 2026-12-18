@@ -56,7 +56,7 @@ npm ci --prefix vendor/kln89       # for the KLN 89B generator
 ## Publishing
 
 Pushing to `main` runs the workflow, which builds both manuals, each with `npm ci` and `npm run build` in its folder,
-and deploys `index.html` with the two sites below it. The KLN 89B site is part of every deployment but stays unlinked:
+and deploys `index.html` with the sites below it. The KLN 89B site is part of every deployment but stays unlinked:
 neither `index.html` nor the KLN 90B site names it, and its pages carry `noindex`. When the unit is released, removing
 that tag and adding a link is a change of its own.
 
@@ -93,7 +93,7 @@ submodule's commit of all screens in `<site>/screens/<site>-commit.txt`; a run w
 is missing or names another commit. The build fails, naming the screen and the command to run, when a page names a
 screen that was never generated or when the explanations and the fields of the screen differ. `title="..."` replaces
 the title of the generated file. Pointing at a field shows its explanation, a click or tap keeps it open, and
-`#screen-<id>--<field>` links to it.
+`#screen-<id>--<field>` links to it. On the KLN 90B, a page name in an explanation becomes a link like anywhere else.
 
 `rows="1"` or `rows="1-2"` shows only those consecutive rows of a generated screen, for text about a single line. Only
 the fields on its rows are explained and listed; its figure is `#screen-<id>--rows-1-2` and a field

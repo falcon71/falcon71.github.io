@@ -7,7 +7,7 @@ description: Use when the maintainer asks to update, move or bump a pin of this 
 
 ## Which pin
 
-This repository holds two manuals, each pinned to a commit of the kln90b repository through its own submodule. The
+This repository holds a manual per unit, each pinned to a commit of the kln90b repository through its own submodule. The
 argument of this skill is the unit whose pin moves: `kln90b` or `kln89`. If the maintainer did not say which (an
 "update the pin", a bare `/update-pin`), ask which one and do nothing before the answer: no branch, no fetch, no
 checkout. If you came here because `npm run screens` refused, tell the maintainer which manifest the refusal named
@@ -52,7 +52,7 @@ the KLN 89's placeholder site is no manual text; you write it yourself.
 
 ## 1. Move the pin
 
-1. If an earlier update of the same pin is on a branch that is not merged into main yet, ask the maintainer what to
+1. If an earlier update of either pin is on a branch that is not merged into main yet, ask the maintainer what to
    do with it before you start. Otherwise create a branch from main before the first edit, named as the table says:
    `git switch -c update-kln90b-<tag or short sha>` or `git switch -c update-kln89-<short sha>`. The name needs the
    target, so run the fetch of step 3 first and read the target from it; a fetch inside the submodule changes no file
@@ -95,10 +95,10 @@ The errors of each generator are described in `<site>/generator/README.md`, "Des
 | Failure | Usual cause | Fix |
 | --- | --- | --- |
 | KLN 90B: `cursorTo: no field "..."` | The unit skips or changed a step (a list it no longer shows) | Change the shared steps in `<site>/screens/shared/`; remove the screens of the vanished step (below) |
-| KLN 90B: `a message is pending`; KLN 89: `a message is unread` | A message now comes at another time, often later than the step that answered it | Wait for it before answering (`wait(...)` with the constant exported by kln90b, not a literal); the answering helper (`adjustCourseIndicator` on the KLN 90B, `answerMessages` on the KLN 89) does nothing without the message |
+| KLN 90B: `a message is pending`; KLN 89: `a message is unread` | A message now comes at another time, often later than the step that answered it | Wait for it before answering (`wait(...)` with the constant exported by the unit's code in `<submodule>`, not a literal); the answering helper (`adjustCourseIndicator` on the KLN 90B, `answerMessages` on the KLN 89) does nothing without the message |
 | `... matches no element of map X` (KLN 90B), `... of the map` (KLN 89) | The element is drawn but lights no pixel of its own (another element covers it), or its point is named differently | Drop the locator for a moment: the error `... belongs to no field` lists every element; compare with `git show <BASE>:kln90b/screens/<id>/map-X.svg` or `git show <BASE>:kln89/screens/<id>/map.svg` |
 | `matches ... more than once` / regex finds nothing | Layout or text of the page changed | Rewrite the regex to the new text; the field explanation then needs a writer (KLN 90B) or keeps its placeholder (KLN 89) |
-| KLN 89: `fields.mdx and the screen description disagree` | A field was added to or removed from the description | Give a new field a `<Field>` with Lorem Ipsum in the screen's `fields.mdx`; remove the entry of a field that vanished |
+| `fields.mdx and the screen description disagree` | A field was added to or removed from the description | Give a new field a `<Field>` in the screen's `fields.mdx`, its text by a writer (KLN 90B) or Lorem Ipsum (KLN 89); remove the entry of a field that vanished |
 
 While debugging, too, every run is a full `npm run screens`; the failures you are not looking at only add lines to the
 output. To see what the unit does inside the steps: `KLN_TEST_LOG=1 npm run screens` shows `console.log` (it is
