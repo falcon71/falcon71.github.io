@@ -1,6 +1,6 @@
 kln90b/screens/** text eol=lf
 kln89/screens/** text eol=lf
-kln90b/generator/wmm/** text eol=lf
+shared/wmm/** text eol=lf
 shared/navdata/*.json text eol=lf
 shared/navdata/test/fixtures/nasr/** text eol=lf
 shared/navdata/test/fixtures/cifp/** text eol=lf

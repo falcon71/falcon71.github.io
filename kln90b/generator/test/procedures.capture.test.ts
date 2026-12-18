@@ -8,7 +8,7 @@ import {MemoryFacilityClient} from '../../../vendor/kln90b/test/harness/navdata/
 import {Screen} from '../../../vendor/kln90b/test/harness/render/screen';
 import {DEFAULT_START} from '../../../vendor/kln90b/test/harness/sim/clock';
 import {facilitiesOf, loadExtract, loadProcedures, place, type CifpExtract, type NavdataExtract} from '../lib/navdata.ts';
-import {decimalYear, declination, screenModel, SCREEN_DEGREE} from '../lib/wmm.ts';
+import {decimalYear, declination, screenModel, SCREEN_DEGREE} from '../../../shared/wmm/wmm.ts';
 
 let all: Facility[] | undefined;
 const facilities = () => all ??= facilitiesOf(loadExtract(), loadProcedures());

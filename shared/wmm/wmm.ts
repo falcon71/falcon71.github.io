@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
-import {SITE} from './paths.ts';
+import {fileURLToPath} from 'node:url';
 
 /**
  * The World Magnetic Model (NOAA's WMMHR2025), evaluated as in the WMM2025 technical report: geodetic to geocentric
@@ -208,10 +208,13 @@ export function declination(m: WmmModel, latDeg: number, lonDeg: number, year: n
 	return Math.atan2(y, xGd) / DEG;
 }
 
+/** The folder of the model's data files, which is the folder of this module (`README.md` says where they come from). */
+export const WMM_DIR = path.dirname(fileURLToPath(import.meta.url));
+
 let screenModelCache: WmmModel | undefined;
 
-/** The model of `generator/wmm/WMMHR.COF`, read once. */
+/** The model of `WMMHR.COF`, read once. */
 export function screenModel(): WmmModel {
-	screenModelCache ??= loadWmm(readFileSync(path.join(SITE, 'generator', 'wmm', 'WMMHR.COF'), 'utf8'));
+	screenModelCache ??= loadWmm(readFileSync(path.join(WMM_DIR, 'WMMHR.COF'), 'utf8'));
 	return screenModelCache;
 }

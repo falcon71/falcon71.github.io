@@ -41,7 +41,7 @@ the harness resolves `resources/` from `process.cwd()`.
   project does about it (`planScreensRun`).
 - `lib/paths.ts`: `SITE`, `REPO`, `SHARED`, `VENDOR` and `SCREENS`, and `screenId` below `SCREENS`.
 - `lib/navdata.ts`: turns the newest extract of `shared/navdata/` (`shared/navdata/extract.ts` loads it) into the facilities a screen boots with (`place()`
-  gives the position of an ident for a screen's `boot.position`). `lib/wmm.ts` is the magnetic model.
+  gives the position of an ident for a screen's `boot.position`). `shared/wmm/wmm.ts` is the magnetic model.
 - `lib/mapElements.ts`: records what the maps draw while a screen is captured, one element per drawing call, with the
   bookkeeping of `shared/generator/mapFrame.ts`; `shared/generator/mapSvg.ts` writes a map as SVG, one group per element.
 - `harness-lgpl/`: the copied builders of the harness with the changes made to them, under the LGPL (see its README).

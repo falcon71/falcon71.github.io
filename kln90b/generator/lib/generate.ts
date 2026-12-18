@@ -14,7 +14,7 @@ import {checkCoverage, type MapElement} from '../../../shared/generator/mapFrame
 import {mapToSvg} from '../../../shared/generator/mapSvg.ts';
 import {recordMapElements} from './mapElements.ts';
 import {airspacesOf, facilitiesOf, loadAirspaces, loadExtract, loadProcedures, pointNamesOf} from './navdata.ts';
-import {decimalYear, declination, screenModel, SCREEN_DEGREE} from './wmm.ts';
+import {decimalYear, declination, screenModel, SCREEN_DEGREE} from '../../../shared/wmm/wmm.ts';
 import {isScreenId, screenId} from './paths.ts';
 
 export interface ScreenDescription {

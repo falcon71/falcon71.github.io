@@ -5,5 +5,5 @@
 downloaded from NOAA NCEI (https://www.ncei.noaa.gov/products/world-magnetic-model) and are in the public domain. They
 are stored unchanged.
 
-`generator/lib/wmm.ts` evaluates the model. The screens use degree and order 12 (`SCREEN_DEGREE`); the test checks the
-full degree against the test values.
+`wmm.ts` evaluates the model for both generators. The screens use degree and order 12 (`SCREEN_DEGREE`);
+`wmm.test.ts` checks the full degree against the test values.

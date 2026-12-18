@@ -1,10 +1,8 @@
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {describe, expect, it} from 'vitest';
-import {SITE} from '../lib/paths.ts';
-import {declination, decimalYear, loadWmm, screenModel, SCREEN_DEGREE} from '../lib/wmm.ts';
+import {declination, decimalYear, loadWmm, screenModel, SCREEN_DEGREE, WMM_DIR} from './wmm.ts';
 
-const WMM_DIR = path.join(SITE, 'generator', 'wmm');
 const cof = readFileSync(path.join(WMM_DIR, 'WMMHR.COF'), 'utf8');
 const full = loadWmm(cof);
 
@@ -57,7 +55,7 @@ describe('World Magnetic Model', () => {
 		expect(decimalYear(new Date('2025-07-02T12:00:00Z'))).toBe(2025.5);
 	});
 
-	it('loads the screen model once, from the site', () => {
+	it('loads the screen model once, from its folder', () => {
 		expect(screenModel()).toBe(screenModel());
 		expect(screenModel().maxDegree).toBe(133);
 		expect(SCREEN_DEGREE).toBe(12);
