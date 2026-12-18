@@ -11,7 +11,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'KLN 89B Simulator Manual',
-			description: 'Placeholder for the manual of the KLN 89B simulation.',
+			description: 'Operating manual for the KLN 89B GPS in Microsoft Flight Simulator.',
 			favicon: '/favicon.svg',
 			credits: false,
 			head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }],
@@ -29,9 +29,10 @@ export default defineConfig({
 			],
 			components: {
 				Footer: './src/components/Footer.astro',
+				Hero: './src/components/Hero.astro',
 				SiteTitle: '../shared/site/components/SiteTitle.astro',
 			},
-			sidebar: [{ label: 'Hello world', link: '/' }],
+			sidebar: [{ label: 'Home', link: '/' }],
 		}),
 	],
 	vite: {

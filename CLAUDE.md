@@ -2,7 +2,7 @@
 
 This repository is falcon71's GitHub Pages site. Its content is the pilot's manuals of the KLN simulations for
 Microsoft Flight Simulator 2024, each an Astro/Starlight site of its own: the KLN 90B in `kln90b/`, served at
-https://falcon71.github.io/kln90b/, and the KLN 89B in `kln89/`, a placeholder for a unit that is not released.
+https://falcon71.github.io/kln90b/, and the KLN 89B in `kln89/`, so far only a home page for a unit that is not released.
 `README.md` says how to build them and how a page shows a screen. (`kln90b/AGENTS.md` is Astro's generic advice.)
 Code both sites use lies in `shared/`, which imports nothing from a site or `vendor/` and names no unit
 (`shared/README.md`).

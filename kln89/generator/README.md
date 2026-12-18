@@ -222,7 +222,8 @@ the indicator.
   knob twice (`u.panel.power()`), then `u.advance(ms)`; `START_UP_MS` after the power-on the start-up has run out and
   the Self Test page shows. A capture during the start-up animation fails (see "The display and the capture").
 - The hello world's screens are also the fixtures of the site library's tests (`src/lib/screenHtml.test.ts`,
-  `src/lib/screens.test.ts`): when they go, those tests need fixtures of their own.
+  `src/lib/screens.test.ts`), and `hello/nav-1` is the screen in the drawing of the unit on the home page
+  (`src/components/Hero.astro`): when they go, those tests need fixtures of their own and the drawing another screen.
 
 ## Fonts
 

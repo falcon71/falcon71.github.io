@@ -4,7 +4,8 @@ Code that both manual sites use: the KLN 90B site in `kln90b/` and the KLN 89 si
 own Astro project, lockfile, generator and submodule, and imports what lies here by path.
 
 - `site/` holds the parts of a site that know neither the unit nor its display: the theme without its colors, the help
-  window (popover), `Callout`, `Field`, `SiteTitle`, the frame of the footer, the script and style of the tooltip
+  window (popover), `Callout`, `Field`, `SiteTitle`, the frame of the footer, the hero of the home page around a site's
+  drawing of its unit (`HomeHero`), the script and style of the tooltip
   of `Term`, the script that wires the fields of a `KlnScreen` to the help window (`scripts/screenFields.ts`), the
   excerpt of a screen's field explanations (`lib/fieldDocs.ts`, rendered by `components/FieldDocs.astro`) and the
   ids of the generated screens (`lib/screenIds.ts`). A site imports them through the alias `@shared/…`, which its
@@ -26,8 +27,8 @@ own Astro project, lockfile, generator and submodule, and imports what lies here
 
 - Shared code imports nothing from `kln90b/`, `kln89/` or `vendor/`.
 - It names no unit and knows no size of a screen. What differs between the units comes in as an argument: a site's
-  colors are its own `src/styles/colors.css`, its glossary stays in its `Term.astro`, and the text of its license line
-  in its `Footer.astro`.
+  colors are its own `src/styles/colors.css`, its glossary stays in its `Term.astro`, the text of its license line
+  in its `Footer.astro`, and the drawing of its unit in its `Hero.astro`.
 - Code moves here when both sites use it, not in advance.
 - A copy in the second site, changed there, is a legitimate choice when two modules are only similar.
 

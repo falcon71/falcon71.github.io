@@ -167,8 +167,8 @@ committed screens.
 
 ### KLN 89, while its site is a placeholder
 
-While the KLN 89 site is a placeholder (its home page says so, and its pages and the screens' `fields.mdx` are Lorem
-Ipsum), a KLN 89 pin move has no text work: no writers, no reviewers, no plan files. A new or changed field has a `<Field>` with Lorem Ipsum in its
+While the KLN 89 site is a placeholder (its home page says that the documentation is a work in progress, it has no
+other page, and the screens' `fields.mdx` are Lorem Ipsum), a KLN 89 pin move has no text work: no writers, no reviewers, no plan files. A new or changed field has a `<Field>` with Lorem Ipsum in its
 screen's `fields.mdx`, and a field that vanished has lost its entry (section 2). Collect what changed for the report
 (`git diff --stat <BASE> HEAD -- kln89/screens kln89/src/assets/fonts`) and go on with section 4.
 

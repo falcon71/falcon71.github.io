@@ -2,7 +2,8 @@
 
 GitHub Pages site of falcon71. The KLN 90B manual lives in [`kln90b/`](kln90b/) and is published at
 https://falcon71.github.io/kln90b/. The KLN 89B manual lives in [`kln89/`](kln89/). The KLN 89B is not released yet:
-its site holds placeholder text, is published without a link from anywhere and tells search engines not to index it.
+its site holds only a home page, which says so, is published without a link from anywhere and tells search engines
+not to index it.
 
 ## Structure
 

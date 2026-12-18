@@ -11,6 +11,9 @@
 
 	--kln-affordance: #f59147;
 	--kln-affordance-bg: rgba(245, 145, 71, 0.14);
+
+	/* The line at the title of the home page's hero and the glow behind its drawing, the same in both color schemes */
+	--kln-hero-accent: #ef8433;
 }
 
 :root[data-theme='light'] {

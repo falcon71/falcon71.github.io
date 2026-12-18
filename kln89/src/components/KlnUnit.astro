@@ -1,0 +1,202 @@
+---
+/**
+ * A drawing of the whole KLN 89B, front panel and display, for the hero of the home page. Not interactive: the display
+ * is a generated screen without its fields, and the drawing is one image to screen readers.
+ *
+ *   <KlnUnit screen="hello/nav-1" label="The KLN 89B, showing the NAV 1 page" />
+ *
+ * The panel is drawn in a 912 x 323 box. The display is at 180, 58 and 513 wide, which makes it 153 high (805 x 240
+ * units of kln-screen.css). The names of the page types below it are HTML in the same window, placed by the rule of
+ * kln-screen.css, so that each stands under the place of its page bar at every size.
+ */
+import '../styles/kln-screen.css';
+import { PAGE_TYPES, pageBarColumn } from '../lib/display';
+import { screenHtml } from '../lib/screenHtml';
+import { loadCapture } from '../lib/screens';
+
+interface Props {
+	screen: string;
+	label: string;
+}
+
+const { screen, label } = Astro.props;
+const { capture, map } = loadCapture(screen);
+const stageHtml = screenHtml(capture, new Set<string>(), map);
+
+/** The buttons under the display, left to right; the one without a text is Direct To */
+const keys = ['MSG', 'OBS', 'ALT', 'NRST', '', 'CLR', 'ENT'].map((text, i) => ({ x: 201 + 85 * i, text }));
+---
+
+<div class="kln-unit" role="img" aria-label={label} data-pagefind-ignore>
+	<svg viewBox="0 0 912 323" aria-hidden="true" class="kln-unit-panel">
+		<defs>
+			<linearGradient id="kln-unit-face" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" stop-color="#3a3d41" />
+				<stop offset="1" stop-color="#26282b" />
+			</linearGradient>
+			<linearGradient id="kln-unit-recess" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" stop-color="#1a1c1e" />
+				<stop offset="1" stop-color="#25272a" />
+			</linearGradient>
+			<linearGradient id="kln-unit-key" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" stop-color="#f1f1f1" />
+				<stop offset="1" stop-color="#bdbdbd" />
+			</linearGradient>
+			<radialGradient id="kln-unit-knob" cx="0.4" cy="0.35" r="0.75">
+				<stop offset="0" stop-color="#3b3d40" />
+				<stop offset="0.7" stop-color="#101112" />
+				<stop offset="1" stop-color="#050505" />
+			</radialGradient>
+		</defs>
+
+		<!-- Faceplate: the rim and the face inside it -->
+		<rect x="1" y="1" width="910" height="321" rx="7" fill="url(#kln-unit-face)" stroke="#55595e" stroke-width="2" />
+		<rect x="10" y="10" width="892" height="303" rx="6" fill="url(#kln-unit-recess)" />
+
+		<!-- The window of the display; the display stands left in it -->
+		<rect x="152" y="40" width="608" height="186" rx="9" fill="#0d0e0f" stroke="#4a4e53" stroke-width="2" />
+		<rect x="164" y="50" width="584" height="166" rx="3" fill="#000" />
+
+		<!-- Left side: the door of the data card with its lever, the photocell, and the power knob -->
+		<rect x="9" y="38" width="14" height="30" rx="3" fill="#33363a" stroke="#17191b" stroke-width="1.5" />
+		<rect x="20" y="20" width="40" height="276" rx="5" fill="#101112" stroke="#3d4045" stroke-width="2" />
+		<rect x="27" y="62" width="26" height="226" rx="3" fill="url(#kln-unit-face)" opacity="0.55" />
+		<circle cx="112" cy="62" r="13" fill="#070708" stroke="#4a4e53" stroke-width="2" />
+		<circle cx="112" cy="62" r="7.5" fill="url(#kln-unit-knob)" />
+		<g class="kln-unit-labels">
+			<text x="85" y="221" class="kln-unit-mid kln-unit-small">OFF</text>
+			<text x="124" y="221" class="kln-unit-mid kln-unit-small">ON</text>
+		</g>
+		<!-- The arrow from OFF to ON around the power knob -->
+		<path d="M87.1 231.7A40 40 0 0 1 120.9 231.7" fill="none" stroke="#e8e8e8" stroke-width="2" stroke-linecap="round" />
+		<path d="M125.4 233.8L122.4 228.5L119.4 234.9Z" fill="#e8e8e8" stroke="#e8e8e8" stroke-width="1.5" stroke-linejoin="round" />
+		<g transform="translate(104 268)">
+			<circle r="31" fill="#050505" />
+			<circle r="27.5" fill="url(#kln-unit-knob)" stroke="#34373b" stroke-width="4.5" stroke-dasharray="1.6 2" />
+			<circle r="18" fill="url(#kln-unit-knob)" stroke="#45484c" stroke-width="1" />
+			<path d="M0 -16V-6" stroke="#cfcfcf" stroke-width="2" stroke-linecap="round" />
+		</g>
+
+		<!-- Right side: the name of the unit, CRSR and the pair of knobs; the inner knob pulls for scan -->
+		<g class="kln-unit-labels">
+			<text x="836" y="36" class="kln-unit-mid kln-unit-model">KLN 89B TSO</text>
+			<text x="836" y="61" class="kln-unit-mid kln-unit-big">GPS</text>
+			<g transform="translate(836 100)">
+				<rect x="-36" y="-22" width="72" height="44" rx="5" fill="#0b0c0d" />
+				<rect x="-30" y="-16" width="60" height="32" rx="4" fill="url(#kln-unit-key)" />
+				<text y="7" class="kln-unit-key">CRSR</text>
+			</g>
+			<text x="836" y="300" class="kln-unit-mid">PULL SCAN</text>
+		</g>
+		<g transform="translate(836 204)">
+			<circle r="59" fill="#070708" />
+			<circle r="55" fill="url(#kln-unit-knob)" stroke="#2e3034" stroke-width="6" stroke-dasharray="1.8 2.2" />
+			<circle r="37" fill="#050505" />
+			<circle r="34" fill="url(#kln-unit-knob)" stroke="#33363a" stroke-width="5" stroke-dasharray="1.5 1.9" />
+			<circle r="26" fill="url(#kln-unit-knob)" stroke="#45484c" stroke-width="1" />
+		</g>
+
+		<!-- The buttons under the display, in their strip, and the small opening between NRST and Direct To -->
+		<rect x="152" y="266" width="608" height="48" rx="7" fill="#101112" stroke="#34373b" stroke-width="1.5" />
+		<circle cx="498.5" cy="274" r="3" fill="#000" stroke="#3d4045" stroke-width="1" />
+		{
+			keys.map(({ x, text }) => (
+				<g transform={`translate(${x} 291)`}>
+					<rect x="-31" y="-19" width="62" height="38" rx="5" fill="#0b0c0d" />
+					<rect x="-26" y="-14" width="52" height="28" rx="4" fill="url(#kln-unit-key)" />
+					{text === 'CLR' && (
+						<path d="M-21 -5l5 5-5 5" fill="none" stroke="#151515" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+					)}
+					{text ? (
+						<text x={text === 'CLR' ? 4 : 0} y="7" class="kln-unit-key">{text}</text>
+					) : (
+						<g fill="none" stroke="#151515" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+							<path d="M-12 -7h6a7 7 0 0 1 0 14h-6z" />
+							<path d="M-16 0h30M8 -5l6 5-6 5" />
+						</g>
+					)}
+				</g>
+			))
+		}
+	</svg>
+	<div class="kln-unit-window">
+		<div class="kln-screen">
+			<div class="kln-stage">
+				<div class="kln-lit" set:html={stageHtml} />
+			</div>
+		</div>
+		<div class="kln-page-types">
+			{PAGE_TYPES.map((type) => <span style={`--bar: ${pageBarColumn(type)}`}>{type}</span>)}
+		</div>
+	</div>
+</div>
+
+<style>
+	.kln-unit {
+		/* kln-screen.css sets the color of a lit dot on .kln-figure, which the drawing is not */
+		--kln-lit: #ff972f;
+		position: relative;
+		aspect-ratio: 912 / 323;
+		filter: drop-shadow(0 1.5rem 2.5rem rgba(0, 0, 0, 0.55));
+	}
+
+	.kln-unit-panel {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.kln-unit-labels text {
+		font-family: var(--kln-font-heading);
+		font-weight: 600;
+		fill: #ececec;
+		font-size: 17px;
+		letter-spacing: 0.02em;
+	}
+
+	.kln-unit-mid {
+		text-anchor: middle;
+	}
+
+	/* Sizes other than the labels' 17px; as specific as .kln-unit-labels text, and after it */
+	.kln-unit-labels .kln-unit-model {
+		font-size: 15px;
+	}
+
+	.kln-unit-labels .kln-unit-small {
+		font-size: 14px;
+	}
+
+	.kln-unit-labels .kln-unit-big {
+		font-size: 26px;
+	}
+
+	.kln-unit-labels .kln-unit-key,
+	.kln-unit .kln-unit-key {
+		font-family: var(--kln-font-heading);
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		text-anchor: middle;
+		fill: #151515;
+		font-size: 19px;
+	}
+
+	/* The display and the names of the page types below it, in percent of the 912 x 323 panel */
+	.kln-unit-window {
+		position: absolute;
+		left: calc(180 / 912 * 100%);
+		top: calc(58 / 323 * 100%);
+		width: calc(513 / 912 * 100%);
+		/* Inside a page's text, Starlight puts a top margin on every element after the first; it would push the
+		   display down out of its window */
+		margin: 0;
+		container-type: inline-size;
+	}
+
+	/* On the faceplate the names stand below the window of the display, in the white of its other labels */
+	.kln-unit-window .kln-page-types {
+		margin-top: calc(var(--u) * 33);
+		color: #ececec;
+	}
+</style>
