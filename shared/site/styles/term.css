@@ -1,0 +1,9 @@
+/* A term with an explanation on hover, focus or tap; the script is shared/site/scripts/term.ts */
+
+.kln-term {
+	text-decoration: underline dotted;
+	text-decoration-color: var(--kln-affordance);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+	cursor: help;
+}

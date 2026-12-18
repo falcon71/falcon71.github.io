@@ -7,7 +7,8 @@
  *
  * The explanation comes from src/data/glossary.ts. An unknown term fails the build.
  */
-import TermTip from '@shared/components/TermTip.astro';
+import '@shared/styles/popover.css';
+import '@shared/styles/term.css';
 import { glossary } from '../data/glossary';
 
 interface Props {
@@ -20,4 +21,8 @@ if (!entry) throw new Error(`<Term t="${t}">: no such entry in src/data/glossary
 const tip = entry.expansion ? `${entry.expansion}. ${entry.text}` : entry.text;
 ---
 
-<TermTip tip={tip}>{Astro.slots.has('default') ? <slot /> : t}</TermTip>
+<abbr class="kln-term" tabindex="0" data-tip={tip}>{Astro.slots.has('default') ? <slot /> : t}</abbr>
+
+<script>
+	import '@shared/scripts/term';
+</script>
