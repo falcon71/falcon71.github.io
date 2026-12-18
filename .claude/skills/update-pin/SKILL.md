@@ -1,94 +1,145 @@
 ---
 name: update-pin
-description: Use when the maintainer asks to update, move or bump the kln90b pin or the vendor/kln90b submodule, to follow a new kln90b release or commit, or to regenerate the screens after kln90b changed; also when `npm run screens` refuses because screens/kln90b-commit.txt names another commit than the submodule.
+description: Use when the maintainer asks to update, move or bump a pin of this repository, the kln90b pin (vendor/kln90b, the KLN 90B manual), the kln89 pin (vendor/kln89, the KLN 89 manual), or "the pin" without naming a unit; to follow a new kln90b release or a new commit of kln90b's main or kln89 branch; to regenerate the screens after kln90b changed; or when `npm run screens` refuses because kln90b/screens/kln90b-commit.txt or kln89/screens/kln89-commit.txt names another commit than its submodule.
 ---
 
-# Updating the kln90b pin
+# Updating a pin
+
+## Which pin
+
+This repository holds two manuals, each pinned to a commit of the kln90b repository through its own submodule. The
+argument of this skill is the unit whose pin moves: `kln90b` or `kln89`. If the maintainer did not say which (an
+"update the pin", a bare `/update-pin`), ask which one and do nothing before the answer: no branch, no fetch, no
+checkout. If you came here because `npm run screens` refused, tell the maintainer which manifest the refusal named
+(the manifest belongs to one site, see the table) and ask whether to move that pin.
+
+A pin move touches one site only: the submodule, the site folder and the files of that unit in the table. The other
+site and its submodule stay as they are. Code in `shared/` changes only when a shared test fails after the move
+(section 2).
+
+Everything below that differs between the units reads from this table: `<submodule>` and `<site>` are the first two
+rows, and a step that names one unit is that unit's alone.
+
+| | KLN 90B (`kln90b`) | KLN 89 (`kln89`) |
+| --- | --- | --- |
+| `<submodule>` | `vendor/kln90b` | `vendor/kln89` |
+| `<site>` | `kln90b/` | `kln89/` |
+| Target | newest commit of `origin/main` | newest commit of `origin/kln89` |
+| Tags | `kln90b_v2.3.0` for 2024 (older ones `v2.2.0`) | none yet |
+| Branch here | `update-kln90b-<tag or short sha>` | `update-kln89-<short sha>` |
+| Install | `npm ci --prefix vendor/kln90b` | `npm ci --prefix vendor/kln89` (the workspace root, not `vendor/kln89/kln89`) |
+| Builders to compare, inside the submodule | `test/harness/navdata/builders.ts` | `klncore/testing/navdata/builders.ts` |
+| Manifest | `kln90b/screens/kln90b-commit.txt` | `kln89/screens/kln89-commit.txt` |
+| Type check, in `<site>` | `node ../vendor/kln90b/node_modules/typescript/bin/tsc -p generator --noEmit` | `node ../vendor/kln89/node_modules/typescript/bin/tsc -p generator --noEmit` |
+| Harness | `vendor/kln90b/test/harness/` | `vendor/kln89/kln89/test/harness/`, over `vendor/kln89/klncore/testing/` |
+| Own steps | hardware files, STA 3, developer lists, the footer's version | `npm run fonts` |
+| Text work | section 3, with writers and reviewers | none while the site is a placeholder; a new field gets placeholder text (section 3) |
 
 ## Overview
 
 The manual describes the kln90b commit it is pinned to. Moving the pin is three jobs in one branch: move the
 submodule, make every screen generate again, and check the manual's text against what changed between the old
-and the new pin. The mechanics are in `kln90b/generator/README.md` ("Moving the pin") and the procedure in
-`docs/style-guide.md`, section 19; this skill adds what those leave out.
+and the new pin. The mechanics are in `<site>/generator/README.md` ("Moving the pin") and, for the KLN 90B, the
+procedure in `docs/style-guide.md`, section 19; this skill adds what those leave out.
 
 **The manual's depth does not follow the size of the diff.** The style guide sets the depth (sections 2 and 8), and
 a pin move does not change it. Much of kln90b's work is on details and edge cases that the manual never described
 and should not start to describe. A pin move that changes no sentence of the manual is a valid result.
 
 **You are the coordinator for this work** (`docs/coordinator-prompt.md`). You move the pin, fix the generator and the
-screen descriptions, and commit. You write no manual text: writers and reviewers do, as subagents.
+screen descriptions, and commit. You write no manual text: writers and reviewers do, as subagents. The Lorem Ipsum of
+the KLN 89's placeholder site is no manual text; you write it yourself.
 
 ## 1. Move the pin
 
-1. If an earlier pin update is on a branch that is not merged into main yet, ask the maintainer what to do with it
-   before you start. Otherwise create a branch from main before the first edit:
-   `git switch -c update-kln90b-<tag or short sha>`.
+1. If an earlier update of the same pin is on a branch that is not merged into main yet, ask the maintainer what to
+   do with it before you start. Otherwise create a branch from main before the first edit, named as the table says:
+   `git switch -c update-kln90b-<tag or short sha>` or `git switch -c update-kln89-<short sha>`. The name needs the
+   target, so run the fetch of step 3 first and read the target from it; a fetch inside the submodule changes no file
+   of this repository.
 2. Note where you start: `BASE`, the commit of this repository before the pin moves (`git rev-parse HEAD`), and
-   `OLD`, the old pin (`git -C vendor/kln90b rev-parse HEAD`). Shell variables do not survive between commands; once
-   the pin commit exists, `BASE` is its parent and `OLD` is `git rev-parse <BASE>:vendor/kln90b`.
-3. `git -C vendor/kln90b fetch origin --tags`. **The target is the newest commit, `origin/main`**, even when it is
-   ahead of the newest tag: the maintainer wants the manual to follow kln90b's main, not only its releases.
-4. `git -C vendor/kln90b checkout <new>`, then `git add vendor/kln90b` and commit "Move the kln90b pin to <tag>
-   (<short sha>)" when a tag points at it (`git -C vendor/kln90b describe --tags origin/main` prints the bare tag),
-   "Move the kln90b pin to <short sha>" otherwise. Releases of the KLN 90B for 2024 are tagged `kln90b_v2.3.0`
-   (older ones `v2.2.0`); the repository is going to hold the KLN 89 too, and a tag of the KLN 89 is no tag of this
-   pin.
-5. `npm ci --prefix vendor/kln90b` (the dependencies change between pins).
-6. `git -C vendor/kln90b diff <OLD> <new> -- test/harness/navdata/builders.ts`. If it is not empty, follow
-   `kln90b/generator/harness-lgpl/README.md` ("Moving the pin").
+   `OLD`, the old pin (`git -C <submodule> rev-parse HEAD`). Shell variables do not survive between commands; once
+   the pin commit exists, `BASE` is its parent and `OLD` is `git rev-parse <BASE>:<submodule>`.
+3. `git -C <submodule> fetch origin --tags`. **The target is the newest commit of the table's branch**
+   (`origin/main` for the KLN 90B, `origin/kln89` for the KLN 89), even when it is ahead of the newest tag: the
+   maintainer wants the manual to follow kln90b's development, not only its releases.
+4. `git -C <submodule> checkout <new>`, then `git add <submodule>` and commit:
+   - KLN 90B: "Move the kln90b pin to <tag> (<short sha>)" when a tag points at it
+     (`git -C vendor/kln90b describe --tags origin/main` prints the bare tag), "Move the kln90b pin to <short sha>"
+     otherwise. Releases of the KLN 90B for 2024 are tagged `kln90b_v2.3.0` (older ones `v2.2.0`); the repository
+     holds the KLN 89 too, and a tag of the KLN 89 is no tag of this pin.
+   - KLN 89: "Move the kln89 pin to <short sha>". The KLN 89 has no tags of its own yet, and a tag of the KLN 90B
+     that `describe` may find on the `kln89` branch is no tag of this pin.
+5. The table's install command (the dependencies change between pins).
+6. `git -C <submodule> diff <OLD> <new> -- <builders to compare>`, with the table's path. If it is not empty, follow
+   `<site>/generator/harness-lgpl/README.md` ("Moving the pin").
+7. KLN 89 only: run `npm run fonts` in `kln89/`. It writes the display's fonts to `kln89/src/assets/fonts/` from the
+   new pin. A changed file means the unit's glyphs changed: every screen then looks different on the site even where
+   `screen.txt` stays the same. Commit the fonts with the screens and tell the maintainer in the report.
 
-Never edit anything in `vendor/kln90b`, never push.
+Never edit anything in `vendor/kln90b` or `vendor/kln89`, never push.
 
 ## 2. Regenerate the screens
 
-Run `npm run screens` in `kln90b/` **without filters, every time**. A full run takes seconds. A filtered run refuses
-until a full run has passed and written the new commit to `screens/kln90b-commit.txt`. Do not get around that by
-starting Vitest yourself or by editing the manifest: a manifest that names the new commit over screens of the old one
-is a lie the build cannot catch.
+Run `npm run screens` in `<site>` **without filters, every time**. A full run takes seconds. A filtered run refuses
+until a full run has passed and written the new commit to the site's manifest. Do not get around that by starting
+Vitest yourself or by editing the manifest: a manifest that names the new commit over screens of the old one is a lie
+the build cannot catch.
 
 A screen that fails at a step or a field usually means the unit behaves differently. One that fails to compile or
 import means the harness changed (a helper moved or changed its signature): fix the import or the call in this
 repository, never in the submodule. For a behavior change, find it in the code
-(`git -C vendor/kln90b log -p <OLD>..<new> -- <file>`), then fix the description to stage what a pilot would now do.
+(`git -C <submodule> log -p <OLD>..<new> -- <file>`), then fix the description to stage what a pilot would now do.
+The errors of each generator are described in `<site>/generator/README.md`, "Describing a screen".
 
 | Failure | Usual cause | Fix |
 | --- | --- | --- |
-| `cursorTo: no field "..."` | The unit skips or changed a step (a list it no longer shows) | Change the shared steps in `screens/shared/`; remove the screens of the vanished step (below) |
-| `a message is pending` | A message now comes at another time, often later than the step that answered it | Wait for it before answering (`wait(...)` with the constant exported by kln90b, not a literal); `adjustCourseIndicator` does nothing without the message |
-| `... matches no element of map X` | The element is drawn but lights no pixel of its own (another element covers it), or its point is named differently | Drop the locator for a moment: the error `... belongs to no field` lists every element; compare with `git show <BASE>:kln90b/screens/<id>/map-X.svg` |
-| `matches ... more than once` / regex finds nothing | Layout or text of the page changed | Rewrite the regex to the new text; the field explanation then needs a writer |
+| KLN 90B: `cursorTo: no field "..."` | The unit skips or changed a step (a list it no longer shows) | Change the shared steps in `<site>/screens/shared/`; remove the screens of the vanished step (below) |
+| KLN 90B: `a message is pending`; KLN 89: `a message is unread` | A message now comes at another time, often later than the step that answered it | Wait for it before answering (`wait(...)` with the constant exported by kln90b, not a literal); the answering helper (`adjustCourseIndicator` on the KLN 90B, `answerMessages` on the KLN 89) does nothing without the message |
+| `... matches no element of map X` (KLN 90B), `... of the map` (KLN 89) | The element is drawn but lights no pixel of its own (another element covers it), or its point is named differently | Drop the locator for a moment: the error `... belongs to no field` lists every element; compare with `git show <BASE>:kln90b/screens/<id>/map-X.svg` or `git show <BASE>:kln89/screens/<id>/map.svg` |
+| `matches ... more than once` / regex finds nothing | Layout or text of the page changed | Rewrite the regex to the new text; the field explanation then needs a writer (KLN 90B) or keeps its placeholder (KLN 89) |
+| KLN 89: `fields.mdx and the screen description disagree` | A field was added to or removed from the description | Give a new field a `<Field>` with Lorem Ipsum in the screen's `fields.mdx`; remove the entry of a field that vanished |
 
 While debugging, too, every run is a full `npm run screens`; the failures you are not looking at only add lines to the
 output. To see what the unit does inside the steps: `KLN_TEST_LOG=1 npm run screens` shows `console.log` (it is
 swallowed otherwise; in PowerShell `$env:KLN_TEST_LOG='1'; npm run screens`), or throw an `Error` with what you want
-to see (`await u.panel.readMessages()`, or `Screen.read().dump()`
-with `Screen` from `vendor/kln90b/test/harness/render/screen`). Remove all of it before committing.
+to see. On the KLN 90B that is `await u.panel.readMessages()`, or `Screen.read().dump()` with `Screen` from
+`vendor/kln90b/test/harness/render/screen`; on the KLN 89 a failing field already prints the captured screen, and
+`Screen` of `vendor/kln89/kln89/test/harness/render/screen` reads the display. Remove all of it before committing.
 
-**Removing a screen whose state no longer exists:** `git rm -r screens/<id>`, then
-`grep -rn "<id>" kln90b/src kln90b/screens kln90b/docs/manual-plan.md` and remove every `<KlnScreen screen="<id>" />` and
-every mention; dated plans and specs under `kln90b/docs/superpowers/` stay as they are. If the page still has that variant
-in another situation (the runway list of a procedure whose runways differ), the page reference needs a screen of it
-staged elsewhere (style guide, section 13): a new screen, with a writer for its `fields.mdx`.
+**Removing a screen whose state no longer exists:** `git rm -r <site>/screens/<id>`, then remove every
+`<KlnScreen screen="<id>" />` and every mention that `grep -rn "<id>"` finds:
+- KLN 90B: `grep -rn "<id>" kln90b/src kln90b/screens kln90b/docs/manual-plan.md`; dated plans and specs under
+  `kln90b/docs/superpowers/` stay as they are. If the page still has that variant in another situation (the runway
+  list of a procedure whose runways differ), the page reference needs a screen of it staged elsewhere (style guide,
+  section 13): a new screen, with a writer for its `fields.mdx`.
+- KLN 89: `grep -rn "<id>" kln89/src kln89/screens`. While the site is a placeholder, a page that loses its screen
+  loses the `<KlnScreen>` and nothing else; tell the maintainer in the report.
 
-Then, in `kln90b/`: `npm run screens:test` and
-`node ../vendor/kln90b/node_modules/typescript/bin/tsc -p generator --noEmit`. A generator test that staged the old
+Then, in `<site>`: `npm run screens:test` and the table's type check. A generator test that staged the old
 behavior is changed to stage the new one, never loosened. A test that still passes after the pin moved may pass for
 the wrong reason (a message that no longer exists is trivially "answered"). For every test you changed, verify by
 mutation (the maintainer's CLAUDE.md): break the subject, see it fail, restore, `git diff` clean. The subject of a
-generator test is the generator (`kln90b/generator/`, a helper such as `adjustCourseIndicator`), so that is where
-the mutation goes; `vendor/kln90b` is never mutated.
+generator test is the generator (`<site>/generator/`, a helper such as `adjustCourseIndicator` or `answerMessages`),
+so that is where the mutation goes; the submodule is never mutated.
 
-Then run `npm run hardware-files` in `kln90b/`: it rewrites the SPAD.neXt and FSUIPC files that External hardware
+**A test of `shared/` that fails** (they run as the project `shared` under `npm run screens:test`) is fixed in
+`shared/`, never with a copy in the site. Then run `npm run screens:test` in both `kln90b/` and `kln89/`, and
+`npm run screens` in the other site, which must leave `git status` clean. If it does not, the fix changed the other
+site: ask the maintainer before you go on.
+
+### KLN 90B only: hardware files, STA 3, developer lists
+
+Run `npm run hardware-files` in `kln90b/`: it rewrites the SPAD.neXt and FSUIPC files that External hardware
 offers for download (`kln90b/public/downloads/`) from the new `HEvents.ts`. A changed file means the H events
 changed; External hardware is then part of the text work below.
 
 **The STA 3 page always shows the version of the KLN 90B the manual is written against**, the `version` of
 `vendor/kln90b/package.json` at the new pin. The screen `pages/sta/sta-3` reads it from there through a mock in its
 `screen.ts`, because the source tree holds only a template that kln90b's build fills in. After the full run, compare
-the second row of `screens/pages/sta/sta-3/screen.txt` with that `version`. If they differ (the mock no longer takes
-hold, the template or `Version.ts` moved), fix the mock in `screen.ts`; never write the version into the screen or
-the screen description by hand.
+the second row of `kln90b/screens/pages/sta/sta-3/screen.txt` with that `version`. If they differ (the mock no longer
+takes hold, the template or `Version.ts` moved), fix the mock in `screen.ts`; never write the version into the screen
+or the screen description by hand.
 
 Then run `npm run developer-lists` in `kln90b/`: it rereads the H events, LVars, SimVars, K events and panel.xml keys of
 the aircraft developer section and checks `src/data/developers/annotations.json` against them both ways
@@ -106,9 +157,26 @@ the aircraft developer section and checks `src/data/developers/annotations.json`
   section that shows or names the changed list, and its version history, needs a look; the name check of `npm run build`
   fails on a name a page still uses that the code no longer has.
 
-Commit the screens, the download files, the developer lists and the generator changes before the text work starts, so that writers see the committed screens.
+### Commit
+
+Commit the screens, the generator changes and the unit's own files (KLN 90B: the download files and the developer
+lists; KLN 89: the fonts and the placeholder `fields.mdx` entries) before the text work starts, so that writers see the
+committed screens.
 
 ## 3. Update the manual
+
+### KLN 89, while its site is a placeholder
+
+While the KLN 89 site is a placeholder (its home page says so, and its pages and the screens' `fields.mdx` are Lorem
+Ipsum), a KLN 89 pin move has no text work: no writers, no reviewers, no plan files. A new or changed field has a `<Field>` with Lorem Ipsum in its
+screen's `fields.mdx`, and a field that vanished has lost its entry (section 2). Collect what changed for the report
+(`git diff --stat <BASE> HEAD -- kln89/screens kln89/src/assets/fonts`) and go on with section 4.
+
+This changes when the KLN 89 manual is written. From then on, the text work below applies to the KLN 89 as well, with
+its paths (`kln89/` for the site, `vendor/kln89/kln89/` for the unit's code inside the submodule); extend this skill's
+table for it in that work.
+
+### KLN 90B
 
 Collect the changes, as coordinator. You may read the commit messages and the issues to find what changed; only the
 writers may not.
@@ -124,7 +192,7 @@ writers may not.
   hardware), `kln90b/data/navdata` and `kln90b/services` (procedures, EFB).
 - The major version for the footer (`kln90b/src/components/Footer.astro`).
 
-### Decide what reaches the manual
+#### Decide what reaches the manual
 
 Before any writer starts, sort every change you collected. This is your decision as coordinator, not the writer's: a
 writer who is pointed at changed code takes the pointer as an order to write about it. A change gets a writer only if
@@ -146,7 +214,7 @@ not sure whether a change passes, it does not; list it for the maintainer (secti
 Keep the changes you left out in your scratchpad, each with a line on why. If nothing passes, no writer starts, and
 the text work is done.
 
-### Writers and reviewers
+#### Writers and reviewers
 
 Record in the coordinator's plan (`kln90b/docs/manual-plan.md` and the package files in `kln90b/docs/plan/`) only what it holds
 anyway: the status of each page to rewrite, and in the package's file the screens added or removed. The list of what changed stays in your scratchpad, because writers read
@@ -178,20 +246,27 @@ issues stay.
 
 ## 4. Finish
 
-`npm run build` in `kln90b/` passes without new `[page links]` warnings. Run `npm run screens` once more on the
-committed tree: it must leave `git status` clean. Report to the maintainer what moved, which screens changed or went,
-which pages were rewritten (or that none was), what changed in kln90b and was left out of the manual with the reason
-for each, so that the maintainer can overrule it, and what could not be checked (the tutorial flights are flown by
-the maintainer only).
+`npm run build` in `<site>` passes without new `[page links]` warnings. Run `npm run screens` in `<site>` once more on
+the committed tree: it must leave `git status` clean. Report to the maintainer what moved, which screens changed or
+went, which pages were rewritten (or that none was), what changed in kln90b and was left out of the manual with the
+reason for each, so that the maintainer can overrule it, and what could not be checked (the tutorial flights are flown
+by the maintainer only). For the KLN 89, report the changed screens and fonts and the placeholder fields added or
+removed.
 Merge into main only after the maintainer approves, then delete the branch with `git branch -d`.
 
 ## Common mistakes
 
-- Taking the newest tag when the newest commit is ahead of it.
-- Running one screen through Vitest directly, or editing `kln90b-commit.txt`, to skip the full run.
+- Starting before the maintainer said which pin moves, or guessing it from the branch you are on.
+- Running a command of one unit against the other: a KLN 90B path, install or type check in a KLN 89 move, or the
+  reverse. Every path that differs is in the table.
+- Installing the KLN 89 in `vendor/kln89/kln89` instead of the workspace root `vendor/kln89`.
+- Taking the newest tag when the newest commit is ahead of it, or a KLN 90B tag as the KLN 89's.
+- Running one screen through Vitest directly, or editing the manifest, to skip the full run.
 - Deleting a screen folder but leaving its `<KlnScreen>` on a page (the build fails) or in the plan file.
 - Answering a message before the unit has posted it: the screen passes only because it is captured before the
-  message comes, and a screen with a few more steps on the same shared state flashes `msg`.
+  message comes, and a screen with a few more steps on the same shared state flashes the message prompt.
+- Fixing a failing shared test in one site instead of in `shared/`, or not running the other site's tests after it.
 - Passing a writer the content of a commit message or an issue instead of the code to read.
 - Starting a writer for every file that changed. A large diff in edge-case handling is no reason for new text; the
   manual gets deeper with every pin move until it reads like the code.
+- Starting writers for the KLN 89 while its site is a placeholder.
