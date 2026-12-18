@@ -32,6 +32,8 @@ const klncore = (dir: string) => path.join(VENDOR, 'klncore', dir) + path.sep;
 
 // The unit's setup: the fakes of the simulator and of its coui:// loads
 const setupFiles = [path.join(UNIT, 'test', 'setup.ts')];
+// For the projects that capture screens: the SUA outlines of NAV 4's map reach the recorder of the map elements
+const captureSetupFiles = [...setupFiles, path.join(SITE, 'generator', 'setup', 'suaOutline.ts')];
 
 // A plain object instead of defineConfig(): Vitest bundles this file into a temp file under kln89/node_modules, where a
 // runtime import of vitest/config does not resolve. The type import above is erased.
@@ -71,14 +73,14 @@ const config: ViteUserConfig = {
 				extends: true,
 				test: {
 					name: 'capture', environment: 'happy-dom', include: ['generator/test/**/*.capture.test.ts'],
-					setupFiles, testTimeout: 120_000,
+					setupFiles: captureSetupFiles, testTimeout: 120_000,
 				},
 			},
 			{
 				extends: true,
 				test: {
 					name: 'screens', environment: 'happy-dom', include: ['screens/**/screen.ts'],
-					setupFiles, testTimeout: 300_000,
+					setupFiles: captureSetupFiles, testTimeout: 300_000,
 				},
 			},
 			{

@@ -43,6 +43,12 @@ describe('mapToSvg', () => {
 		expect(pathsOf(svg)).toEqual(['M1 0h1v1h-1zM3 0h2v1h-2z', 'M1 1h1v1h-1z']);
 	});
 
+	it('writes round dots on request and square runs by default', () => {
+		const groups = [{field: 'a', draw: 'icon x', pixels: [[2, 0], [3, 0]] as [number, number][]}];
+		expect(mapToSvg(4, 1, groups, 'round')).toContain('<circle cx="2.5" cy="0.5" r="0.4"/><circle cx="3.5" cy="0.5" r="0.4"/>');
+		expect(mapToSvg(4, 1, groups)).toContain('<path d="M2 0h2v1h-2z"/>');
+	});
+
 	it('writes no group for a dark map and keeps its size', () => {
 		expect(mapToSvg(3, 2, [])).toBe(`${OPEN(3, 2)}\n</svg>\n`);
 	});

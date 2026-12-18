@@ -33,16 +33,30 @@ function pathsOf(pixels: readonly (readonly [number, number])[]): string[] {
 	});
 }
 
+/** The rows of a group, one line for each row with pixels and one `<circle>` of radius 0.4 for each pixel in it. */
+function dotsOf(pixels: readonly (readonly [number, number])[]): string[] {
+	const rows = new Map<number, number[]>();
+	for (const [x, y] of pixels) {
+		const row = rows.get(y);
+		if (row) row.push(x); else rows.set(y, [x]);
+	}
+	return Array.from(rows.keys()).sort((a, b) => a - b).map(y =>
+		rows.get(y)!.sort((a, b) => a - b).map(x => `<circle cx="${x + 0.5}" cy="${y + 0.5}" r="0.4"/>`).join(''));
+}
+
 /**
  * An SVG of a map, one pixel per map pixel.
  * @param width the size of the map in map pixels
  * @param groups the elements in drawing order
+ * @param shape how a pixel is drawn: `square` fills its place, as runs of a row; `round` is a dot of radius 0.4 around the
+ * center of its place, so that a map scaled to a display's dot pitch shows the round dots of a dot matrix
  * @returns an inline SVG in the color of its parent (`currentColor`) with a
  * `<g data-field="<field>" data-draw="<description>" data-box="<x> <y> <w> <h>">` for each element, in order, which holds
- * the element's pixels as rows of runs (see pathsOf); `data-box` is the bounding box of its pixels
+ * the element's pixels as rows (see pathsOf and dotsOf); `data-box` is the bounding box of its pixels. Square pixels are
+ * drawn with crisp edges.
  * @throws Error for an empty map, a pixel outside the map, a pixel of two groups and a group without pixels
  */
-export function mapToSvg(width: number, height: number, groups: MapGroup[]): string {
+export function mapToSvg(width: number, height: number, groups: MapGroup[], shape: 'square' | 'round' = 'square'): string {
 	if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
 		throw new Error(`the map size ${width} x ${height} is empty or not whole pixels`);
 	}
@@ -62,8 +76,10 @@ export function mapToSvg(width: number, height: number, groups: MapGroup[]): str
 		const ys = g.pixels.map(p => p[1]);
 		const [left, top] = [Math.min(...xs), Math.min(...ys)];
 		const box = `${left} ${top} ${Math.max(...xs) - left + 1} ${Math.max(...ys) - top + 1}`;
-		lines.push(`<g data-field="${escaped(g.field)}" data-draw="${escaped(g.draw)}" data-box="${box}">`, ...pathsOf(g.pixels), '</g>');
+		const rows = shape === 'round' ? dotsOf(g.pixels) : pathsOf(g.pixels);
+		lines.push(`<g data-field="${escaped(g.field)}" data-draw="${escaped(g.draw)}" data-box="${box}">`, ...rows, '</g>');
 	}
-	const open = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" shape-rendering="crispEdges" fill="currentColor">`;
+	const open = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"` +
+		`${shape === 'square' ? ' shape-rendering="crispEdges"' : ''} fill="currentColor">`;
 	return [open, ...lines, '</svg>'].join('\n') + '\n';
 }
