@@ -1,5 +1,5 @@
 /*
- * The KLN 89B's display, drawn as text in the unit's four fonts on its dot grid.
+ * The KLN 89's display, drawn as text in the unit's four fonts on its dot grid.
  *
  * The display is a dot matrix of 161 by 40 dots, and a dot is 5 by 6 pixels of the unit's panel, as in the unit's
  * stylesheet (vendor/kln89/kln89/KLN89B.scss): 805 by 240 of them in all. One such pixel is --u, derived from the width

@@ -3,15 +3,15 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 // The manual is served from https://falcon71.github.io/kln89/, unlinked and kept out of search engines until the
-// KLN 89B is released
+// KLN 89 is released
 export default defineConfig({
 	site: 'https://falcon71.github.io',
 	base: '/kln89',
 	trailingSlash: 'always',
 	integrations: [
 		starlight({
-			title: 'KLN 89B Simulator Manual',
-			description: 'Operating manual for the KLN 89B GPS in Microsoft Flight Simulator.',
+			title: 'KLN 89 Simulator Manual',
+			description: 'Operating manual for the KLN 89 GPS in Microsoft Flight Simulator.',
 			favicon: '/favicon.svg',
 			credits: false,
 			head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }],
