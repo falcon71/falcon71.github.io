@@ -6,7 +6,7 @@ plan holds no fact and no text from a real manual. What it says about the unit c
 made in the planning session (2026-12-18) and is a pointer for researchers, not a source for writers: every fact is
 checked in the code before it is written.
 
-**Status of the plan:** written in the planning session of 2026-12-18. Not yet approved by the maintainer.
+**Status of the plan:** written in the planning session of 2026-12-18 and approved by the maintainer the same day.
 
 The KLN 89 manual is made from the KLN 90B manual (`docs/kln89-house-rules.md`, section 3). So this plan says for
 every page which KLN 90B pages it is made from, and it repeats nothing of the KLN 90B's plan that holds unchanged:
