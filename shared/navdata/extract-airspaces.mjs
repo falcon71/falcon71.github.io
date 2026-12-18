@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 /**
  * Extracts the class B and class C airspace and the low altitude Center (ARTCC) boundaries within the regions of
  * regions.json from the FAA's ADDS GeoJSON files (Class Airspace and Airspace Boundary) into a neutral JSON file.
- * Usage: node generator/navdata/extract-airspaces.mjs <Class_Airspace.geojson> <Airspace_Boundary.geojson> <YYYY-MM-DD>
+ * Usage: node shared/navdata/extract-airspaces.mjs <Class_Airspace.geojson> <Airspace_Boundary.geojson> <YYYY-MM-DD>
  * The format is described in README.md. The files are read line by line: each feature is one line, and the class file
  * is far too large to load whole.
  */
@@ -221,7 +221,7 @@ export const serialize = result => JSON.stringify(result, null, 2)
 
 async function main(argv) {
 	if (argv.length !== 3 || !/^\d{4}-\d{2}-\d{2}$/.test(argv[2])) {
-		console.error('Usage: node generator/navdata/extract-airspaces.mjs <Class_Airspace.geojson> <Airspace_Boundary.geojson> <YYYY-MM-DD>');
+		console.error('Usage: node shared/navdata/extract-airspaces.mjs <Class_Airspace.geojson> <Airspace_Boundary.geojson> <YYYY-MM-DD>');
 		process.exit(2);
 	}
 	const regions = JSON.parse(fs.readFileSync(path.join(HERE, 'regions.json'), 'utf8'));

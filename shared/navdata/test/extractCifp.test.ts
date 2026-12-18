@@ -1,11 +1,12 @@
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {describe, expect, it} from 'vitest';
-import type {NavdataExtract} from '../lib/navdata.ts';
-import {SITE} from '../lib/paths.ts';
-import {extractCifp, parseRecord, serialize} from '../navdata/extract-cifp.mjs';
+import type {NavdataExtract} from '../extract.ts';
+import {fileURLToPath} from 'node:url';
+import {extractCifp, parseRecord, serialize} from '../extract-cifp.mjs';
 
-const FIXTURE = path.join(SITE, 'generator', 'test', 'fixtures', 'cifp', 'FAACIFP18');
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const FIXTURE = path.join(HERE, 'fixtures', 'cifp', 'FAACIFP18');
 const CIFP = readFileSync(FIXTURE, 'utf8');
 const line = (start: string) => CIFP.split('\n').find(l => l.startsWith(start))!;
 

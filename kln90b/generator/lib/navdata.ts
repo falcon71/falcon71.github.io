@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import {
 	AirportClass, BoundaryAltitudeType, BoundaryType, FacilityFrequencyType, FixTypeFlags, FlightPlan, ICAO, LegTurnDirection, LegType, RnavTypeFlags,
 	RunwaySurfaceType, UnitType, VorType, type AirportFacility, type ApproachProcedure, type BoundaryFacility, type Facility,
@@ -9,68 +7,15 @@ import {
 import {airspace} from '../../../vendor/kln90b/test/harness/navdata/airspaces';
 import {approach, runwayFix, sid, star, withProcedures} from '../../../vendor/kln90b/test/harness/navdata/procedures';
 import {airport, intersection, ndb, vor, type FrequencyOptions, type RunwayOptions} from '../harness-lgpl/builders.ts';
-import type {Airspace, AirspaceExtract} from '../navdata/extract-airspaces.mjs';
-import type {Approach, CifpExtract, CifpLeg, FixRef, Proc} from '../navdata/extract-cifp.mjs';
-import type {NamedPoint} from '../../../shared/generator/mapFrame.ts';
-import {SITE} from './paths.ts';
+import type {Airspace} from '../../../shared/navdata/extract-airspaces.mjs';
+import type {Approach, CifpLeg, FixRef, Proc} from '../../../shared/navdata/extract-cifp.mjs';
+import {
+	loadAirspaces, loadExtract, loadProcedures, place, placeIn, pointNamesOf,
+	type AirspaceExtract, type CifpExtract, type NavdataExtract,
+} from '../../../shared/navdata/extract.ts';
 
-export type {AirspaceExtract, CifpExtract};
-
-const NAVDATA = path.join(SITE, 'generator', 'navdata');
-const EXTRACT_FILE = /^nasr-\d{4}-\d{2}-\d{2}\.json$/;
-const CIFP_FILE = /^cifp-\d{4}\.json$/;
-const AIRSPACE_FILE = /^airspaces-\d{4}-\d{2}-\d{2}\.json$/;
-
-/** The extract `generator/navdata/extract-nasr.mjs` writes; the format is described in `navdata/README.md`. */
-export interface NavdataExtract {
-	cycle: string;
-	airports: {
-		ident: string; faaId: string; name: string; city: string; lat: number; lon: number; elevationFt: number;
-		towered: boolean; heliport: boolean;
-		runways: { designation: string; headingTrue: number; lengthFt: number; surface: string; lit: boolean; lat: number; lon: number }[];
-		frequencies: { use: string; mhz: number }[];
-	}[];
-	vors: { ident: string; name: string; type: string; lat: number; lon: number; mhz: number; declinationEast: number; region: string }[];
-	ndbs: { ident: string; name: string; lat: number; lon: number; khz: number; region: string }[];
-	fixes: { ident: string; lat: number; lon: number; region: string }[];
-	centers: { artcc: string; frequencies: number[] }[];
-}
-
-let extractCache: NavdataExtract | undefined;
-
-/** The newest `generator/navdata/nasr-*.json`, read once. */
-export function loadExtract(): NavdataExtract {
-	if (extractCache === undefined) {
-		const newest = fs.readdirSync(NAVDATA).filter(f => EXTRACT_FILE.test(f)).sort().pop();
-		if (newest === undefined) throw new Error(`no nasr-*.json in ${NAVDATA}; run generator/navdata/extract-nasr.mjs`);
-		extractCache = JSON.parse(fs.readFileSync(path.join(NAVDATA, newest), 'utf8')) as NavdataExtract;
-	}
-	return extractCache;
-}
-
-let proceduresCache: CifpExtract | undefined;
-
-/** The newest `generator/navdata/cifp-*.json`, the procedures of the extract's airports, read once. */
-export function loadProcedures(): CifpExtract {
-	if (proceduresCache === undefined) {
-		const newest = fs.readdirSync(NAVDATA).filter(f => CIFP_FILE.test(f)).sort().pop();
-		if (newest === undefined) throw new Error(`no cifp-*.json in ${NAVDATA}; run generator/navdata/extract-cifp.mjs`);
-		proceduresCache = JSON.parse(fs.readFileSync(path.join(NAVDATA, newest), 'utf8')) as CifpExtract;
-	}
-	return proceduresCache;
-}
-
-let airspacesCache: AirspaceExtract | undefined;
-
-/** The newest `generator/navdata/airspaces-*.json`, the class B and C airspace and the Centers of the extract's regions, read once. */
-export function loadAirspaces(): AirspaceExtract {
-	if (airspacesCache === undefined) {
-		const newest = fs.readdirSync(NAVDATA).filter(f => AIRSPACE_FILE.test(f)).sort().pop();
-		if (newest === undefined) throw new Error(`no airspaces-*.json in ${NAVDATA}; run generator/navdata/extract-airspaces.mjs`);
-		airspacesCache = JSON.parse(fs.readFileSync(path.join(NAVDATA, newest), 'utf8')) as AirspaceExtract;
-	}
-	return airspacesCache;
-}
+export {loadAirspaces, loadExtract, loadProcedures, place, placeIn, pointNamesOf};
+export type {AirspaceExtract, CifpExtract, NavdataExtract};
 
 const BOUNDARY_TYPES = {B: BoundaryType.ClassB, C: BoundaryType.ClassC, center: BoundaryType.Center} as const;
 
@@ -401,22 +346,6 @@ function withCifpProcedures(facilities: Facility[], x: NavdataExtract, p: CifpEx
 }
 
 /**
- * The position of an airport, VOR, NDB or fix of the extract, by the ident the unit shows (`KSEA`).
- * @throws Error when no place or more than one has the ident
- */
-export function place(ident: string): { lat: number; lon: number } {
-	return placeIn(loadExtract(), ident);
-}
-
-/** `place` in a given extract */
-export function placeIn(x: NavdataExtract, ident: string): { lat: number; lon: number } {
-	const found = [...x.airports, ...x.vors, ...x.ndbs, ...x.fixes].filter(p => p.ident === ident);
-	if (found.length === 0) throw new Error(`no airport, VOR, NDB or fix ${ident} in the navdata extract ${x.cycle}`);
-	if (found.length > 1) throw new Error(`${ident} is ambiguous in the navdata extract ${x.cycle}: ${found.length} places have it`);
-	return {lat: found[0].lat, lon: found[0].lon};
-}
-
-/**
  * The facility of an airport, VOR, NDB or fix of the extract, by the ident the unit shows (`KSEA`), for
  * `savedFlightplan`.
  * @throws Error when no facility or more than one has the ident
@@ -431,12 +360,4 @@ export function facilityIn(x: NavdataExtract, ident: string): Facility {
 	if (found.length === 0) throw new Error(`no airport, VOR, NDB or fix ${ident} in the navdata extract ${x.cycle}`);
 	if (found.length > 1) throw new Error(`${ident} is ambiguous in the navdata extract ${x.cycle}: ${found.length} facilities have it`);
 	return found[0];
-}
-
-/**
- * The places of the extract by the ident the unit shows, for naming the points the maps draw: the airports first,
- * then the VORs, NDBs and fixes, so that a point that is both an airport and a VOR is named after the airport.
- */
-export function pointNamesOf(x: NavdataExtract): NamedPoint[] {
-	return [...x.airports, ...x.vors, ...x.ndbs, ...x.fixes].map(p => ({name: p.ident, lat: p.lat, lon: p.lon}));
 }

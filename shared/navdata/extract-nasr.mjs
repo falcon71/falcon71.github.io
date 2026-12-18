@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 
 /**
  * Extracts the part of the FAA's NASR 28-day subscription (CSV) that the example screens need, for the regions in
- * regions.json, into a neutral JSON file. Usage: node generator/navdata/extract-nasr.mjs <unzipped CSV folder>
+ * regions.json, into a neutral JSON file. Usage: node shared/navdata/extract-nasr.mjs <unzipped CSV folder>
  * The format is described in README.md. An airport's `ident` is its ICAO identifier where APT_BASE.csv has one and its
  * FAA identifier otherwise; `faaId` is always the FAA one.
  */
@@ -482,7 +482,7 @@ export const serialize = result => JSON.stringify(result, null, 2) + '\n';
 
 function main(argv) {
 	if (argv.length !== 1) {
-		console.error('Usage: node generator/navdata/extract-nasr.mjs <unzipped NASR CSV folder>');
+		console.error('Usage: node shared/navdata/extract-nasr.mjs <unzipped NASR CSV folder>');
 		process.exit(2);
 	}
 	const regions = JSON.parse(fs.readFileSync(path.join(HERE, 'regions.json'), 'utf8'));

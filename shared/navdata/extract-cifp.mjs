@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 
 /**
  * Extracts the SIDs, STARs and approaches of the airports of the NASR extract from the FAA's CIFP (ARINC 424, the file
- * FAACIFP18) into a neutral JSON file. Usage: node generator/navdata/extract-cifp.mjs <FAACIFP18>
+ * FAACIFP18) into a neutral JSON file. Usage: node shared/navdata/extract-cifp.mjs <FAACIFP18>
  * The format is described in README.md. The coding stays as the CIFP publishes it: runway transitions keep `32B` and
  * `ALL`, and legs to the airport keep their fix. Turning the extract into the unit's procedures is navdata.ts's job.
  */
@@ -524,12 +524,12 @@ export const serialize = result => JSON.stringify(result, null, 2) + '\n';
 
 function main(argv) {
 	if (argv.length !== 1) {
-		console.error('Usage: node generator/navdata/extract-cifp.mjs <FAACIFP18>');
+		console.error('Usage: node shared/navdata/extract-cifp.mjs <FAACIFP18>');
 		process.exit(2);
 	}
 	const nasrFile = fs.readdirSync(HERE).filter(f => NASR_FILE.test(f)).sort().pop();
 	if (nasrFile === undefined) {
-		console.error(`no nasr-*.json in ${HERE}; run generator/navdata/extract-nasr.mjs first`);
+		console.error(`no nasr-*.json in ${HERE}; run shared/navdata/extract-nasr.mjs first`);
 		process.exit(1);
 	}
 	const nasr = JSON.parse(fs.readFileSync(path.join(HERE, nasrFile), 'utf8'));

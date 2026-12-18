@@ -40,7 +40,7 @@ the harness resolves `resources/` from `process.cwd()`.
 - `shared/generator/screensManifest.mjs`: the format of `screens/kln90b-commit.txt`, and what a run of the `screens`
   project does about it (`planScreensRun`).
 - `lib/paths.ts`: `SITE`, `REPO`, `SHARED`, `VENDOR` and `SCREENS`, and `screenId` below `SCREENS`.
-- `lib/navdata.ts`: loads the newest extract of `navdata/` and turns it into the facilities a screen boots with (`place()`
+- `lib/navdata.ts`: turns the newest extract of `shared/navdata/` (`shared/navdata/extract.ts` loads it) into the facilities a screen boots with (`place()`
   gives the position of an ident for a screen's `boot.position`). `lib/wmm.ts` is the magnetic model.
 - `lib/mapElements.ts`: records what the maps draw while a screen is captured, one element per drawing call, with the
   bookkeeping of `shared/generator/mapFrame.ts`; `shared/generator/mapSvg.ts` writes a map as SVG, one group per element.
@@ -139,7 +139,7 @@ A screen gets these without saying anything; it changes the ones that `boot` off
   `boot.start` outside that cycle makes the unit boot with an expired database.
 - The seed of `Math.random` is 1; `boot.seed` sets another one.
 - The last position the unit saved is the boot position (see Messages below); a `storage` of the screen's own wins.
-- The unit knows the class B and C airspace and the Centers of the airspace extract (`navdata/README.md`), and its
+- The unit knows the class B and C airspace and the Centers of the airspace extract (`shared/navdata/README.md`), and its
   airspace alert is off, so that no airspace message covers a screen. `boot.storage` sets `airspaceAlertEnabled: true`
   for a screen that shows the alert; a screen cannot pass `boot.airspaces`.
 - The magnetic variation is NOAA's WMMHR2025 evaluated to degree 12 at the start date, at every position. A screen

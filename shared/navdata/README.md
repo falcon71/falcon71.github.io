@@ -1,6 +1,6 @@
 # Navdata of the example screens
 
-The example screens show real US places. Their data is the FAA's public data, never the simulator's and never
+The example screens of the manuals show real US places. Their data is the FAA's public data, never the simulator's and never
 Navigraph's. `extract-nasr.mjs` turns the NASR 28-day subscription (CSV) into one neutral JSON file for the regions in
 `regions.json`, and `extract-cifp.mjs` takes the SIDs, STARs and approaches of that file's airports from the CIFP into a
 second one, and `extract-airspaces.mjs` the class B and C airspace and the Center boundaries of the regions from the
@@ -22,10 +22,10 @@ from those folders is committed except the generated files.
 
 1. Download the current CSV data from the FAA's NASR Subscription page (see Downloads) and unzip it into a folder outside
    this repository. Nothing from that folder is committed except the generated file.
-2. From `kln90b/`:
+2. From the repository root:
 
    ```bash
-   node generator/navdata/extract-nasr.mjs <unzipped CSV folder>
+   node shared/navdata/extract-nasr.mjs <unzipped CSV folder>
    ```
 
 3. The script writes `nasr-<effective date>.json` here and prints a summary: the counts per type (the Centers too),
@@ -110,10 +110,10 @@ columns per line. `extract-cifp.mjs` reads the file `FAACIFP18` of the download 
 
 1. Download the current CIFP (see Downloads) and unzip it into a folder outside this repository. Update the NASR
    extract first when its cycle changed too, since the CIFP extract takes the airports and facilities from it.
-2. From `kln90b/`:
+2. From the repository root:
 
    ```bash
-   node generator/navdata/extract-cifp.mjs <path to FAACIFP18>
+   node shared/navdata/extract-cifp.mjs <path to FAACIFP18>
    ```
 
 3. The script writes `cifp-<cycle>.json` here (`cifp-2610.json` for cycle 2610) and prints a summary: the NASR extract
@@ -173,7 +173,7 @@ waypoints are sorted by name or ident; legs stay in the order the CIFP gives the
   in column 29), `mhz` (columns 23-27, hundredths) and `declinationEast` (the station declination in columns 75-79,
   east positive). An NDB has `name` and `khz` (columns 23-27, tenths). A VOR or NDB with a value the script cannot read
   skips its procedure. A navaid that is only the recommended navaid of a `CF` or `PI` leg is listed too (`YVR` of region
-  `CY`, which NASR files as `K1`); `navdata.ts` makes no facility of it, since the unit never loads that navaid.
+  `CY`, which NASR files as `K1`); the generator's facility module makes none of it, since the unit never loads that navaid.
 - A localizer, TACAN or DME is no facility of either extract. As the navaid of a `CF` or `PI` leg it is left out, which
   the unit does not miss: it reads the navaid of an `AF` leg only. The summary counts them.
 
@@ -186,10 +186,10 @@ never loads one whole.
 ### Updating it
 
 1. Download both files as GeoJSON (see Downloads) into a folder outside this repository.
-2. From `kln90b/`, with the download date:
+2. From the repository root, with the download date:
 
    ```bash
-   node generator/navdata/extract-airspaces.mjs <Class_Airspace.geojson> <Airspace_Boundary.geojson> <YYYY-MM-DD>
+   node shared/navdata/extract-airspaces.mjs <Class_Airspace.geojson> <Airspace_Boundary.geojson> <YYYY-MM-DD>
    ```
 
 3. The script writes `airspaces-<date>.json` here and prints a summary: the counts per kind, and every airspace it

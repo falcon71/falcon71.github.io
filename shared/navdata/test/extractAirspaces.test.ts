@@ -2,10 +2,11 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {afterEach, describe, expect, it} from 'vitest';
-import {SITE} from '../lib/paths.ts';
-import {extractAirspaces, serialize, summary} from '../navdata/extract-airspaces.mjs';
+import {fileURLToPath} from 'node:url';
+import {extractAirspaces, serialize, summary} from '../extract-airspaces.mjs';
 
-const FIXTURES = path.join(SITE, 'generator', 'test', 'fixtures', 'airspaces');
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const FIXTURES = path.join(HERE, 'fixtures', 'airspaces');
 const CLASS_FILE = path.join(FIXTURES, 'Class_Airspace.geojson');
 const BOUNDARY_FILE = path.join(FIXTURES, 'Airspace_Boundary.geojson');
 const SEATTLE = {name: 'seattle', lat: 47.4490, lon: -122.3093, radiusNm: 250};

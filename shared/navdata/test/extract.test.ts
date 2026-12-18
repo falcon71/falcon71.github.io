@@ -2,10 +2,11 @@ import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
 import os from 'node:os';
 import path from 'node:path';
 import {afterEach, describe, expect, it} from 'vitest';
-import {SITE} from '../lib/paths.ts';
-import {extract, parseCsv, serialize} from '../navdata/extract-nasr.mjs';
+import {fileURLToPath} from 'node:url';
+import {extract, parseCsv, serialize} from '../extract-nasr.mjs';
 
-const FIXTURE = path.join(SITE, 'generator', 'test', 'fixtures', 'nasr');
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const FIXTURE = path.join(HERE, 'fixtures', 'nasr');
 const SEATTLE = {name: 'seattle', lat: 47.4490, lon: -122.3093, radiusNm: 250};
 const MIAMI = {name: 'miami', lat: 25.79, lon: -80.29, radiusNm: 50};
 
