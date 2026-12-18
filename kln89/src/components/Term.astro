@@ -1,0 +1,28 @@
+---
+/**
+ * An abbreviation or concept with a short explanation on hover, focus or tap.
+ *
+ *   <Term t="lorem" />                 shows "lorem"
+ *   <Term t="lorem">ipsum</Term>       shows the slot text, explains lorem
+ *
+ * The explanation comes from src/data/glossary.ts. An unknown term fails the build.
+ */
+import '@shared/styles/popover.css';
+import '@shared/styles/term.css';
+import { glossary } from '../data/glossary';
+
+interface Props {
+	t: string;
+}
+
+const { t } = Astro.props;
+const entry = glossary[t];
+if (!entry) throw new Error(`<Term t="${t}">: no such entry in src/data/glossary.ts`);
+const tip = entry.expansion ? `${entry.expansion}. ${entry.text}` : entry.text;
+---
+
+<abbr class="kln-term" tabindex="0" data-tip={tip}>{Astro.slots.has('default') ? <slot /> : t}</abbr>
+
+<script>
+	import '@shared/scripts/term';
+</script>

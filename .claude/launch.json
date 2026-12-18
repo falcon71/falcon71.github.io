@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "kln90b", "run", "dev", "--", "--port", "4400"],
       "port": 4400
+    },
+    {
+      "name": "kln89-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "kln89", "run", "dev", "--", "--port", "4401"],
+      "port": 4401
     }
   ]
 }

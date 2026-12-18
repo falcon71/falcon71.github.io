@@ -1,0 +1,177 @@
+---
+/**
+ * An example screen of the unit: a generated screen, drawn in the unit's fonts on its dot grid.
+ *
+ * A screen is shown by its id, with its explanations from screens/<id>/fields.mdx:
+ *   <KlnScreen screen="hello/nav-1" />
+ * It does not repeat any text or field. `title` replaces the title of the generated file. The explanation file writes
+ * <Field> and <Term> without imports.
+ *
+ * `rows` shows only some consecutive text rows, numbered from 1 at the top:
+ *   <KlnScreen screen="hello/nav-1" rows="3" />      <KlnScreen screen="hello/nav-1" rows="3-4" />
+ * Only the fields on those rows are explained and listed, and neither the page bar nor the names of the page types
+ * below the display are shown. The figure is #screen-hello/nav-1--rows-3-4, so that it does not collide with the whole
+ * screen on the same page. A screen with a map is always shown whole.
+ */
+import { getEntry, render } from 'astro:content';
+import '../styles/kln-screen.css';
+import '@shared/styles/popover.css';
+import Field from '@shared/components/Field.astro';
+import FieldDocs from './FieldDocs.astro';
+import Term from './Term.astro';
+import { PAGE_TYPES, pageBarColumn } from '../lib/display';
+import { excerptWindow, fieldsOnRows, hasFlash, parseRows, screenHtml, type RowRange } from '../lib/screenHtml';
+import { checkExplanations, documentedFields, loadCapture } from '../lib/screens';
+
+interface Props {
+	/** Id of a generated screen: its folder's path below screens/, e.g. "hello/nav-1". The figure is #screen-hello/nav-1 */
+	screen: string;
+	/** Caption shown under the screen; the title of the generated file when not given */
+	title?: string;
+	/** The text rows to show: "1", or consecutive rows "1-2" */
+	rows?: string;
+}
+
+const { screen, title: givenTitle, rows } = Astro.props;
+
+const { capture, map } = loadCapture(screen);
+const entry = await getEntry('screenFields', screen);
+if (!entry) {
+	throw new Error(`screen ${screen}: screens/${screen}/fields.mdx is missing; it needs a <Field> for each field, then run npm run screens -- ${screen}`);
+}
+checkExplanations(screen, capture, entry.body ?? '');
+let documented = documentedFields(capture, entry.body ?? '');
+// An excerpt: the rows shown and the fields on them, which are the only ones listed
+let excerpt: { rows: RowRange; value: string } | undefined;
+if (rows !== undefined) {
+	excerpt = { rows: parseRows(rows, capture, screen), value: rows };
+	documented = fieldsOnRows(capture, documented, excerpt.rows);
+}
+let stageHtml: string;
+try {
+	stageHtml = screenHtml(capture, documented, map, excerpt?.rows);
+} catch (e) {
+	throw new Error(`screen ${screen}: ${(e as Error).message}; run npm run screens -- ${screen}`, { cause: e });
+}
+const title = givenTitle ?? capture.title;
+const { Content: Explanations } = await render(entry);
+
+// Prefixed, because headings get plain anchors ("NAV 1" becomes #nav-1)
+const figureId = excerpt ? `screen-${screen}--rows-${excerpt.value}` : `screen-${screen}`;
+// The window of an excerpt in units of the display (kln-screen.css)
+const view = excerpt && excerptWindow(excerpt.rows);
+const windowStyle = view && `--top: ${view.top}; --h: ${view.height}`;
+const flashes = hasFlash(capture, excerpt?.rows);
+const hasFields = documented.size > 0;
+---
+
+<figure class="kln-figure" id={figureId} data-rows={excerpt?.value}>
+	<div class="kln-bezel">
+		<div class="kln-screen" role="group" aria-label={`${title}, example screen`} style={windowStyle}>
+			<div class="kln-stage">
+				<div class="kln-lit" set:html={stageHtml} />
+				<div class="kln-cells" aria-hidden="true"></div>
+			</div>
+		</div>
+		{
+			!excerpt && (
+				<div class="kln-page-types" aria-hidden="true">
+					{PAGE_TYPES.map((type) => (
+						<span style={`--bar: ${pageBarColumn(type)}`}>{type}</span>
+					))}
+				</div>
+			)
+		}
+	</div>
+	<figcaption>
+		<span class="kln-caption-title">{title}</span>
+		{hasFields && <span>Point at or tap a field on the screen for its explanation.</span>}
+		{
+			flashes && (
+				<span>
+					<span class="kln-legend-flash" aria-hidden="true" />
+					Flashes on the unit
+				</span>
+			)
+		}
+	</figcaption>
+	{
+		hasFields && (
+			<details class="kln-field-list">
+				<summary>All fields on this screen</summary>
+				<dl>
+					{excerpt ? (
+						<FieldDocs shown={documented} screen={screen}>
+							<Explanations components={{ Field, Term }} />
+						</FieldDocs>
+					) : (
+						<Explanations components={{ Field, Term }} />
+					)}
+				</dl>
+			</details>
+		)
+	}
+</figure>
+
+<script>
+	import { attachPopover, showPopover } from '@shared/scripts/popover';
+
+	// A text field is a span, a field drawn on the map is an SVG group
+	type FieldElement = HTMLElement | SVGElement;
+
+	function content(figure: HTMLElement, field: FieldElement): Node[] {
+		const doc = figure.querySelector<HTMLElement>(`.kln-field-doc[data-field="${field.dataset.field}"]`)!;
+		const head = document.createElement('div');
+		head.className = 'kln-popover-head';
+		// The chip repeats the field's screen text; an element drawn on the map has none, so it gets no chip
+		if (!(field instanceof SVGElement)) {
+			const chip = document.createElement('span');
+			chip.className = 'kln-chip';
+			chip.setAttribute('aria-hidden', 'true');
+			chip.textContent = field.textContent!.trim();
+			head.append(chip);
+		}
+		const title = document.createElement('strong');
+		title.textContent = doc.dataset.title ?? '';
+		head.append(title);
+		const body = document.createElement('div');
+		body.className = 'kln-popover-body';
+		body.innerHTML = doc.querySelector('dd')!.innerHTML;
+		return [head, body];
+	}
+
+	const options = { wide: true, prefer: 'below' as const };
+
+	for (const figure of document.querySelectorAll<HTMLElement>('.kln-figure')) {
+		for (const field of figure.querySelectorAll<FieldElement>('.kln-field')) {
+			// An element drawn on the map has no text, so a screen reader announces the explanation's title
+			if (field instanceof SVGElement) {
+				field.setAttribute('aria-label', figure.querySelector<HTMLElement>(`.kln-field-doc[data-field="${field.dataset.field}"]`)!.dataset.title ?? '');
+			}
+			attachPopover(field, () => content(figure, field), options, () => {
+				history.replaceState(null, '', `#${figure.id}--${field.dataset.field}`);
+			});
+		}
+	}
+
+	// A link like #screen-hello/nav-1--dis opens that field's explanation
+	function openFromHash() {
+		const match = /^#(screen-.+)--([a-z0-9-]+)$/.exec(location.hash);
+		const figure = match && document.getElementById(match[1]);
+		const field = figure?.querySelector<FieldElement>(`.kln-field[data-field="${match![2]}"]`);
+		if (!figure || !field) return;
+		figure.scrollIntoView({ block: 'center' });
+		showPopover(field, content(figure, field), { ...options, pin: true });
+	}
+
+	openFromHash();
+	addEventListener('hashchange', openFromHash);
+
+	// Print every field explanation: open the collapsed lists for the printout, then restore them
+	let closedLists: HTMLDetailsElement[] = [];
+	addEventListener('beforeprint', () => {
+		closedLists = [...document.querySelectorAll<HTMLDetailsElement>('.kln-field-list:not([open])')];
+		closedLists.forEach((d) => (d.open = true));
+	});
+	addEventListener('afterprint', () => closedLists.forEach((d) => (d.open = false)));
+</script>

@@ -1,0 +1,43 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+// The manual is served from https://falcon71.github.io/kln89/, unlinked and kept out of search engines until the
+// KLN 89B is released
+export default defineConfig({
+	site: 'https://falcon71.github.io',
+	base: '/kln89',
+	trailingSlash: 'always',
+	integrations: [
+		starlight({
+			title: 'KLN 89B Simulator Manual',
+			description: 'Placeholder for the manual of the KLN 89B simulation.',
+			favicon: '/favicon.svg',
+			credits: false,
+			head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }],
+			social: [
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/falcon71/kln90b' },
+				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/ZdQ6htedtT' },
+			],
+			customCss: [
+				'@fontsource/barlow-semi-condensed/500.css',
+				'@fontsource/barlow-semi-condensed/600.css',
+				'@fontsource-variable/public-sans/index.css',
+				'@fontsource-variable/public-sans/wght-italic.css',
+				'../shared/site/styles/theme.css',
+				'./src/styles/colors.css',
+			],
+			components: {
+				Footer: './src/components/Footer.astro',
+				SiteTitle: '../shared/site/components/SiteTitle.astro',
+			},
+			sidebar: [{ label: 'Hello world', link: '/' }],
+		}),
+	],
+	vite: {
+		// The shared site code lies outside this project, in ../shared/site; its imports of Starlight resolve to this
+		// site's copy
+		server: { fs: { allow: ['..'] } },
+		resolve: { dedupe: ['@astrojs/starlight'] },
+	},
+});

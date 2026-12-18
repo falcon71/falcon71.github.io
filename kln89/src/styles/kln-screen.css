@@ -1,0 +1,326 @@
+/*
+ * The KLN 89B's display, drawn as text in the unit's four fonts on its dot grid.
+ *
+ * The display is a dot matrix of 161 by 40 dots, and a dot is 5 by 6 pixels of the unit's panel, as in the unit's
+ * stylesheet (vendor/kln89/kln89/KLN89B.scss): 805 by 240 of them in all. One such pixel is --u, derived from the width
+ * of the container, so the display scales from a phone to a desktop without images and its dots keep the unit's
+ * proportion. The fonts are made so that one em is one text row of 9 dot rows: the font size is 54 units, and a cell of
+ * 7 dot columns is 35 units wide.
+ *
+ * The font size is rounded down to whole pixels, and --u with it: a browser puts the baseline of a line a whole number
+ * of pixels below its top, so at a font size between pixels the text would stand up to a pixel above the dot grid of
+ * the map. The display is then up to 805 / 54 pixels narrower than the container and stands in its middle.
+ *
+ * The text rows start at 54 r units from the top; the text of NAV 4 stands on rows shifted 4 dot rows down (24 units),
+ * beside its map. The map is an SVG of one unit per dot, stretched over the page area. The page bar is a glyph of the
+ * font in the cell that starts at dot row 36, at its dot column. An excerpt of some rows is a window of --h units from
+ * y = --top, which KlnScreen sets on the .kln-screen element.
+ *
+ * The colors, the glow and the unlit cells are the unit's stylesheet's, with its pixels as units.
+ */
+
+@font-face {
+	font-family: 'KLN89B';
+	src: url('../assets/fonts/kln89b.ttf') format('truetype');
+	font-display: block;
+}
+
+/* Reverse video: every dot of the cell except the glyph's */
+@font-face {
+	font-family: 'KLN89BReverse';
+	src: url('../assets/fonts/kln89b-reverse.ttf') format('truetype');
+	font-display: block;
+}
+
+/* The cursor: the glyph and the bottom dot row of its cell */
+@font-face {
+	font-family: 'KLN89BUnderline';
+	src: url('../assets/fonts/kln89b-underline.ttf') format('truetype');
+	font-display: block;
+}
+
+/* The bottom dot row of the cell alone: the dark phase of the cursor's flash */
+@font-face {
+	font-family: 'KLN89BUnderlineOnly';
+	src: url('../assets/fonts/kln89b-underline-only.ttf') format('truetype');
+	font-display: block;
+}
+
+.kln-figure {
+	/* $lit of KLN89B.scss */
+	--kln-lit: #ffe45e;
+	margin: 1.5rem 0 2rem;
+	max-width: 40rem;
+	break-inside: avoid;
+}
+
+.kln-bezel {
+	padding: clamp(0.5rem, 2.2cqi, 1rem);
+	background: #2b2f34;
+	border-radius: 6px;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+	container-type: inline-size;
+}
+
+.kln-screen,
+.kln-page-types {
+	--u: calc(100cqi / 805);
+	/* The left edge of the display in the container */
+	--left: calc((100cqi - var(--u) * 805) / 2);
+}
+
+@supports (width: round(down, 1px, 1px)) {
+	.kln-screen,
+	.kln-page-types {
+		--u: calc(round(down, 100cqi * 54 / 805, 1px) / 54);
+	}
+}
+
+.kln-screen {
+	--h: 240;
+	--top: 0;
+	position: relative;
+	height: calc(var(--u) * var(--h));
+	background: #000;
+	overflow: hidden;
+}
+
+.kln-stage {
+	position: absolute;
+	top: calc(var(--u) * var(--top) * -1);
+	left: var(--left);
+	width: calc(var(--u) * 805);
+	height: calc(var(--u) * 240);
+}
+
+/*
+ * Everything that is lit, in one layer with the unit's glow: the rim of a dot, the glow that fills the gaps between
+ * the dots, and the halo of the lit dots on the display around them ($glow of KLN89B.scss).
+ */
+.kln-lit {
+	position: absolute;
+	inset: 0;
+	color: var(--kln-lit);
+	filter: drop-shadow(0 0 var(--u) #ff4a00) drop-shadow(0 0 calc(var(--u) * 3) #ff2200)
+		drop-shadow(0 0 calc(var(--u) * 12) rgba(255, 30, 0, 0.6)) drop-shadow(0 0 calc(var(--u) * 60) rgba(255, 30, 0, 0.85));
+}
+
+/*
+ * The unlit cells: a dark pattern over the lit layer, clear where a dot of the font is and dark between the dots
+ * (.cells of KLN89B.scss). It takes no pointer.
+ */
+.kln-cells {
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(ellipse calc(var(--u) * 2) calc(var(--u) * 2.4) at center,
+		transparent 0, transparent 85%, rgba(0, 0, 0, 0.4) 125%);
+	background-size: calc(var(--u) * 5) calc(var(--u) * 6);
+	pointer-events: none;
+}
+
+.kln-text,
+.kln-page-bar {
+	position: absolute;
+	margin: 0;
+	font-family: 'KLN89B', monospace;
+	font-size: calc(var(--u) * 54);
+	line-height: calc(var(--u) * 54);
+	white-space: pre;
+}
+
+/* The text layers cover the map beneath them; only their fields take the pointer, so the map fields stay reachable */
+.kln-text {
+	top: 0;
+	left: 0;
+	pointer-events: none;
+}
+
+.kln-text .kln-field {
+	pointer-events: auto;
+}
+
+/* The text of NAV 4, on text rows shifted 4 dot rows down */
+.kln-text-shifted {
+	top: calc(var(--u) * 24);
+}
+
+.kln-row {
+	display: block;
+	height: calc(var(--u) * 54);
+}
+
+.kln89-reverse {
+	font-family: 'KLN89BReverse', monospace;
+}
+
+.kln89-underline {
+	font-family: 'KLN89BUnderline', monospace;
+}
+
+.kln89-underline-only {
+	font-family: 'KLN89BUnderlineOnly', monospace;
+}
+
+/* The bar over the name of the page type on the bezel, in the cell from dot row 36, at its dot column */
+.kln-page-bar {
+	top: calc(var(--u) * 216);
+	left: calc(var(--u) * 5 * var(--bar));
+}
+
+/* The map of NAV 4 over the page area: dot columns 49 to 160 and all 40 dot rows, one SVG unit per dot */
+.kln-map {
+	position: absolute;
+	top: 0;
+	left: calc(var(--u) * 245);
+	width: calc(var(--u) * 560);
+	height: calc(var(--u) * 240);
+}
+
+.kln-map svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* The names of the page types on the bezel below the display, each under the place of its bar */
+.kln-page-types {
+	position: relative;
+	height: calc(var(--u) * 44);
+	margin-top: calc(var(--u) * 6);
+	font-family: var(--kln-font-heading);
+	font-weight: 600;
+	/* Never smaller than a caption on a phone */
+	font-size: max(calc(var(--u) * 26), 0.625rem);
+	line-height: calc(var(--u) * 44);
+	color: #c4cad1;
+}
+
+.kln-page-types span {
+	position: absolute;
+	left: calc(var(--left) + var(--u) * 5 * (var(--bar) + 3.5));
+	transform: translateX(-50%);
+}
+
+/* Static stand-in for text that flashes on the unit. The manual never animates the screen. */
+.kln-flash {
+	outline: calc(var(--u) * 3) dashed var(--kln-lit);
+	outline-offset: calc(var(--u) * -1.5);
+}
+
+/* On reverse video the box sits outside the cell, or it would vanish in the lit dots */
+.kln89-reverse.kln-flash {
+	outline-offset: calc(var(--u) * 3);
+}
+
+/* A field with an explanation. Unmarked at rest, since nearly everything on a screen is one. */
+.kln-field {
+	cursor: help;
+	border-radius: calc(var(--u) * 3);
+}
+
+.kln-field:hover,
+.kln-field:focus-visible,
+.kln-field[aria-describedby] {
+	background: rgba(255, 228, 94, 0.28);
+	outline: calc(var(--u) * 3) solid var(--kln-lit);
+	outline-offset: calc(var(--u) * 1.5);
+}
+
+.kln-field.kln89-reverse:hover,
+.kln-field.kln89-reverse:focus-visible,
+.kln-field.kln89-reverse[aria-describedby] {
+	outline-offset: calc(var(--u) * 4.5);
+}
+
+/*
+ * A field drawn on the map is an SVG group with a transparent rect of its box as the hit area. It is lit like a text
+ * field: the tinted box with the outline (an SVG group takes no CSS outline, so the rect is drawn with a stroke, which
+ * keeps its width in the stretched SVG).
+ */
+.kln-map .kln-field {
+	outline: none;
+}
+
+.kln-map .kln-field > rect:first-child {
+	stroke: transparent;
+	stroke-width: calc(var(--u) * 3);
+	vector-effect: non-scaling-stroke;
+}
+
+.kln-map .kln-field:hover,
+.kln-map .kln-field:focus-visible,
+.kln-map .kln-field[aria-describedby] {
+	background: none;
+	outline: none;
+}
+
+.kln-map .kln-field:hover > rect:first-child,
+.kln-map .kln-field:focus-visible > rect:first-child,
+.kln-map .kln-field[aria-describedby] > rect:first-child {
+	fill: rgba(255, 228, 94, 0.28);
+	stroke: var(--kln-lit);
+}
+
+.kln-figure figcaption {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.25rem 1rem;
+	margin-top: 0.5rem;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+
+.kln-figure figcaption .kln-caption-title {
+	color: var(--sl-color-gray-2);
+	font-weight: 600;
+}
+
+.kln-legend-flash {
+	display: inline-block;
+	width: 1.6em;
+	height: 0.9em;
+	margin-right: 0.35em;
+	vertical-align: -0.1em;
+	outline: 1px dashed currentColor;
+	outline-offset: -1px;
+}
+
+/* All fields of a screen as a list: searchable, printable, and the source of the help window text */
+.kln-field-list {
+	margin-top: 0.75rem;
+	font-size: var(--sl-text-sm);
+}
+
+.kln-field-list summary {
+	cursor: pointer;
+	color: var(--sl-color-text-accent);
+}
+
+.kln-field-list dl {
+	margin-top: 0.5rem;
+}
+
+.kln-field-list dt {
+	font-weight: 600;
+	margin-top: 0.75rem;
+}
+
+.kln-field-list dd {
+	margin-inline-start: 0;
+}
+
+/* The field's screen text, shown in the help window. One em of the font is a whole text row. */
+.kln-chip {
+	display: block;
+	width: fit-content;
+	padding: 0 0.35em;
+	background: #000;
+	color: #ffe45e;
+	font-family: 'KLN89B', monospace;
+	font-weight: normal;
+	font-size: 1.6em;
+	line-height: 1;
+	white-space: pre;
+	border-radius: 2px;
+}

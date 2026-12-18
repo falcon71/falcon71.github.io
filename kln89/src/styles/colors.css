@@ -1,0 +1,23 @@
+/*
+ * The colors of this site, added to the shared theme (shared/site/styles/theme.css). One accent, a muted amber, for
+ * links and everything the reader can interact with. The lit color of the display belongs to the unit's screen only
+ * and is defined in kln-screen.css.
+ */
+
+:root {
+	--sl-color-accent-low: #3a2606;
+	--sl-color-accent: #e39a2d;
+	--sl-color-accent-high: #f6d7a3;
+
+	--kln-affordance: #f0a83c;
+	--kln-affordance-bg: rgba(240, 168, 60, 0.14);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #f6e3c2;
+	--sl-color-accent: #8a5200;
+	--sl-color-accent-high: #5c3600;
+
+	--kln-affordance: #96590a;
+	--kln-affordance-bg: rgba(150, 89, 10, 0.1);
+}
