@@ -144,7 +144,10 @@ describe('the map elements of NAV 4', () => {
 		const proto = MapPixelContext.prototype as any;
 		proto.drawSomethingNew = () => undefined;
 		try {
-			expect(() => recordMapElements()).toThrow(/^MapPixelContext has the methods drawSomethingNew, which mapElements.ts does not know/);
+			// Kept where afterEach stops it, should it ever start
+			expect(() => {
+				recorder = recordMapElements();
+			}).toThrow(/^MapPixelContext has the methods drawSomethingNew, which mapElements.ts does not know/);
 		} finally {
 			delete proto.drawSomethingNew;
 		}
