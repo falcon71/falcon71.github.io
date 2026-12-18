@@ -8,7 +8,9 @@ import {facility, place} from '../lib/navdata.ts';
 import {savedFlightplan} from '../../../vendor/kln89/kln89/test/harness/flightplan';
 import {CALC_TICK} from '../../../vendor/kln89/kln89/test/harness/nearest';
 import {ADJUST_COURSE_DELAY} from '../../../vendor/kln89/kln89/src/data/ModeMessages';
+import {DEFAULT_START} from '../../../vendor/kln89/klncore/testing/sim/clock';
 import {explanationMismatch} from '../../../shared/site/lib/explanations.ts';
+import {decimalYear, declination, screenModel, SCREEN_DEGREE} from '../../../shared/wmm/wmm.ts';
 import {parseScreenFile} from '../../src/lib/screenFile.ts';
 
 const FIXTURE = path.join(import.meta.dirname, 'fixtures', 'nav-1-smoke');
@@ -146,6 +148,29 @@ describe('generateScreen', () => {
 		const file = read(dir);
 		expect(file.text[2].slice(0, 2)).toBe('  ');
 		expect(file.text[0].slice(7)).toMatch(/KPDX .*KSEA/);
+	});
+
+	it('gives the unit the magnetic variation of the World Magnetic Model at the start date', async () => {
+		// In Leg mode the unit shows the DTK by the variation at the aircraft, which has flown less than a mile from
+		// HALFWAY when the screen is captured (KLNMagvar.getNavigationMagvar)
+		const year = decimalYear(DEFAULT_START);
+		const trueCourse = courseDeg(HALFWAY, place('KSEA'));
+		const variation = declination(screenModel(), HALFWAY.lat, HALFWAY.lon, year, 0, SCREEN_DEGREE);
+		// 5.91 true minus 14.71 east is -8.79, which is 351.21 magnetic: the unit shows 351
+		expect(trueCourse).toBeCloseTo(5.91, 2);
+		expect(variation).toBeCloseTo(14.71, 2);
+		// A model that answers 0 would leave the true course on the screen
+		expect(Math.abs(declination(screenModel(), place('KSEA').lat, place('KSEA').lon, year, 0, SCREEN_DEGREE)))
+			.toBeGreaterThan(10);
+
+		const dir = copyFixture();
+		await generateScreen(dir, nav1({
+			...PLAN, steps: async u => {
+				await waitForCourseMessage();
+				await answerMessages(u);
+			},
+		}));
+		expect(read(dir).text[2].slice(7)).toBe('DTK 351\u00B0 TK 351\u00B0');
 	});
 
 	// NAV 4 without a flight plan draws only the aircraft

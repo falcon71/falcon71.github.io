@@ -3,6 +3,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {it} from 'vitest';
 import {bootUnit, type HeadlessUnit} from '../../../vendor/kln89/kln89/test/harness/boot';
+import {DEFAULT_START} from '../../../vendor/kln89/klncore/testing/sim/clock';
+import {coreSimEnv} from '../../../vendor/kln89/klncore/testing/sim/install';
 import {serializeScreenFile} from '../../src/lib/screenFile.ts';
 import {STATUS_COLUMNS} from '../../src/lib/display.ts';
 import {explanationMismatch, fieldIdsOf} from '../../../shared/site/lib/explanations.ts';
@@ -13,6 +15,7 @@ import {extendToCursor, locateFields, locateMapFields, type FieldDef} from './fi
 import {recordMapElements} from './mapElements.ts';
 import {airspacesOf, facilitiesOf, loadAirspaces, loadExtract, loadProcedures, pointNamesOf} from './navdata.ts';
 import {isScreenId, screenId} from './paths.ts';
+import {decimalYear, declination, screenModel, SCREEN_DEGREE} from '../../../shared/wmm/wmm.ts';
 
 export interface ScreenDescription {
 	title: string;
@@ -66,6 +69,11 @@ const blocksOf = (rows: string[]) => rows.join('\n') + '\n';
 async function generate(dir: string, id: string, d: ScreenDescription): Promise<void> {
 	if (!isScreenId(id)) throw new Error('every folder name of the id must match [a-z0-9-]+');
 	const extract = loadExtract();
+	// The sim's magnetic variation, which the unit asks for through Facilities.getMagVar: the World Magnetic Model at the
+	// start date, at every position. The harness installs the hook once per test file and resets it in no test, so every
+	// screen sets it here, before the boot, from its own start date.
+	const year = decimalYear(d.boot?.start ?? DEFAULT_START);
+	coreSimEnv().magvar = (lat, lon) => declination(screenModel(), lat, lon, year, 0, SCREEN_DEGREE);
 	const unit = await bootUnit({
 		...d.boot, storage: screenStorage(d.boot?.storage), engineRunning: true, almanac: true,
 		facilities: facilitiesOf(extract, loadProcedures()), airspaces: airspacesOf(loadAirspaces(), extract),

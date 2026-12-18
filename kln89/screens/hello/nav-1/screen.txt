@@ -4,8 +4,8 @@ bar 91
 text
 |５５.７nm| KPDX   ▶ KSEA  |
 | 123kt|>    |
-|   Leg|DTK   6° TK   6°|
-|NAV 1 |>  6°To     0:27|
+|   Leg|DTK 351° TK 351°|
+|NAV 1 |>351°To     0:27|
 mask
 |.......................|
 |.......................|
@@ -23,6 +23,6 @@ field cdi text 1 10 21
 field dtk text 2 7 15
 field tk text 2 16 23
 field brg-select text 3 7 8
-field brg text 3 10 12
+field brg text 3 8 12
 field to-from text 3 12 14
 field ete text 3 19 23
