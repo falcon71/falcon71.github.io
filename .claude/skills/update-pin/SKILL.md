@@ -66,8 +66,8 @@ to see (`await u.panel.readMessages()`, or `Screen.read().dump()`
 with `Screen` from `vendor/kln90b/test/harness/render/screen`). Remove all of it before committing.
 
 **Removing a screen whose state no longer exists:** `git rm -r screens/<id>`, then
-`grep -rn "<id>" kln90b/src kln90b/screens docs/manual-plan.md` and remove every `<KlnScreen screen="<id>" />` and
-every mention; dated plans and specs under `docs/superpowers/` stay as they are. If the page still has that variant
+`grep -rn "<id>" kln90b/src kln90b/screens kln90b/docs/manual-plan.md` and remove every `<KlnScreen screen="<id>" />` and
+every mention; dated plans and specs under `kln90b/docs/superpowers/` stay as they are. If the page still has that variant
 in another situation (the runway list of a procedure whose runways differ), the page reference needs a screen of it
 staged elsewhere (style guide, section 13): a new screen, with a writer for its `fields.mdx`.
 
@@ -148,7 +148,7 @@ the text work is done.
 
 ### Writers and reviewers
 
-Record in the coordinator's plan (`docs/manual-plan.md` and the package files in `docs/plan/`) only what it holds
+Record in the coordinator's plan (`kln90b/docs/manual-plan.md` and the package files in `kln90b/docs/plan/`) only what it holds
 anyway: the status of each page to rewrite, and in the package's file the screens added or removed. The list of what changed stays in your scratchpad, because writers read
 the plan. Then start one writer per page group that has a change which passed, and a
 reviewer for each draft, with the prompts of `docs/coordinator-prompt.md` ("Starting agents"; `model` always set,

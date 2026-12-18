@@ -8,7 +8,7 @@ The mechanics live next to the code and are not repeated here:
 - `README.md` (repository root), "Writing a screen" and "Page links": how a page shows a screen and how page names
   become links.
 - `kln90b/generator/README.md`: how a screen is described and generated, and how the kln90b pin is moved.
-- `docs/superpowers/specs/2026-10-21-screen-generator-design.md`: why the generator works the way it does.
+- `kln90b/docs/superpowers/specs/2026-10-21-screen-generator-design.md`: why the generator works the way it does.
 
 Sections 1 to 6 are the ground rules. Sections 7 to 16 are the style guide proper. Sections 17 to 20 are the
 requirements for each chapter and for the site, the release procedure and the license. Section 21 is the checklist.
@@ -125,7 +125,7 @@ The coordinator plans the work, hands sections to writers, sends their drafts to
 - **What it tells a writer** is the outline, the topics the writer's pages own, where in the code to look, and
   reviewer findings in the reviewer's own words. It never passes on a fact about the unit that it learned from a
   manual; a writer finds every fact in the code.
-- It keeps the plan of the whole manual (`docs/manual-plan.md` and the package files in `docs/plan/`): which page
+- It keeps the plan of the whole manual (`kln90b/docs/manual-plan.md` and the package files in `kln90b/docs/plan/`): which page
   owns which topic, so that each fact is said once (section 8), and what the next session must know.
 - It alone edits the shared files (the glossary, the word list in section 12, the sidebar). Writers report new entries
   to it, so that parallel writers never overwrite each other.

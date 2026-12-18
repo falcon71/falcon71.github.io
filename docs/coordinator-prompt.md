@@ -39,13 +39,13 @@ No agent ever holds the whole manual. These carry the coherence instead, and eve
 
 ## Start of a session
 
-1. Read `CLAUDE.md`, `docs/style-guide.md` (all of it; it is the specification) and `docs/manual-plan.md`. Read
+1. Read `CLAUDE.md`, `docs/style-guide.md` (all of it; it is the specification) and `kln90b/docs/manual-plan.md`. Read
    `README.md` and `kln90b/generator/README.md` only when you need them; the subagents that use them read them.
 2. Find your task in the plan: the planning session if the plan has no approved package list yet, otherwise the
    package the maintainer named or the next one that is not done, or the final pass when every package is done. Say
    which one you start, in one line. If the previous package is still in review with the maintainer, or its branch
    is not merged, ask before you build on it.
-3. Read the plan file of your package (`docs/plan/<package>.md`), including the notes earlier packages left for it.
+3. Read the plan file of your package (`kln90b/docs/plan/<package>.md`), including the notes earlier packages left for it.
 4. Create a development branch for the package (`manual-<package>`), unless the plan says that the package
    continues on a branch that stays open (a package split from another one continues on that one's branch;
    maintainer, 2026-11-22). Commit to it; never push.
@@ -60,7 +60,7 @@ The plan is your structure and the coordinators' shared memory. It is committed 
 and no text taken from a real manual. It has an index that every session reads, and one file per package that only
 the sessions concerned read, so that the cost of reading the plan does not grow with the manual.
 
-**`docs/manual-plan.md`, the index.** Keep it short.
+**`kln90b/docs/manual-plan.md`, the index.** Keep it short.
 
 - **The outline:** every page of the manual with its slug and its package, in the order of the style guide's chapter
   list (section 17). The page reference follows the unit's page tree.
@@ -73,7 +73,7 @@ the sessions concerned read, so that the cost of reading the plan does not grow 
 - **Open questions** for the maintainer. Remove a question when it is answered; an answer that is a rule goes to
   the style guide, an answer about one page goes to that package's file.
 
-**`docs/plan/<package>.md`, one per package.**
+**`kln90b/docs/plan/<package>.md`, one per package.**
 
 - **The sections** of each page. Before the package is written this is the plan; afterwards you correct it to what
   was written, with the anchors.

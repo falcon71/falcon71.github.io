@@ -24,7 +24,7 @@ what was written, with their anchors. Pointers are paths relative to `vendor/kln
 
 ### Direct-to (`operation/direct-to.mdx`, `sidebar.order` 4)
 
-The example page of the task pages (`docs/manual-plan.md`, "Example pages"), approved 2026-11-18.
+The example page of the task pages (`kln90b/docs/manual-plan.md`, "Example pages"), approved 2026-11-18.
 
 1. Summary.
 2. `#flying-direct-to-a-waypoint`: the Direct To page (screens `direct-to/ident-entry`, `direct-to/approval`), the
@@ -58,7 +58,7 @@ Filed with the maintainer's approval:
   `#no-airport-in-the-nearest-list`.
 - kln90b#493: a direct-to to the default waypoint from the active waypoint, ACT or the Super NAV 5 window activates the
   first occurrence of a waypoint FPL 0 holds twice; comment in Direct-to, `#flying-direct-to-a-waypoint-of-the-flight-plan`.
-- kln90b#495: NAV 1 in OBS mode shows the from waypoint; for the NAV chapter (`docs/plan/nav-pages.md`).
+- kln90b#495: NAV 1 in OBS mode shows the from waypoint; for the NAV chapter (`kln90b/docs/plan/nav-pages.md`).
 
 Not filed: after a direct-to from Super NAV 5 the screen ends on NAV 5 and NAV 1 (the reviewer found it consistent with
 the unit's general rule).

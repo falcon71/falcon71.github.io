@@ -1,7 +1,7 @@
 # Package: apt (the APT chapter of the page reference)
 
 Done. Written in the dry run of 2026-11-04 and corrected on 2026-11-16 against the rules added that day. The chapter
-is the example page of the page reference (`docs/manual-plan.md`, "Example pages").
+is the example page of the page reference (`kln90b/docs/manual-plan.md`, "Example pages").
 
 ## Pages
 
@@ -44,12 +44,12 @@ The candidates of the dry run were triaged and filed on 2026-11-16; the paragrap
 - kln90b#476: the APT 3 diagram throws for airports with helipad-style runway entries and stays blank; the extract
   of the screens turns helipads into such entries, and whether the simulator's data does is unverified.
 - kln90b#479: a route from the EFB loads an approach into a unit not installed for approaches; `CHANGE APR?` then
-  throws. Belongs to Flight plans (`docs/plan/flight-plans.md`).
+  throws. Belongs to Flight plans (`kln90b/docs/plan/flight-plans.md`).
 - kln90b#482 (an enhancement, not a bug): the simulation has no search for an airport by its name or city. The
   chapter leaves it out (style guide, section 3); Known limitations names it and can link the issue
-  (`docs/plan/help.md`).
+  (`kln90b/docs/plan/help.md`).
 - kln90b#480 (the maintainer decides): a STAR or an approach is inserted before the first occurrence of the airport,
-  which puts it at the start of a round trip. Belongs to SID and STAR procedures (`docs/plan/sid-star.md`).
+  which puts it at the start of a round trip. Belongs to SID and STAR procedures (`kln90b/docs/plan/sid-star.md`).
 - kln90b#481 (the maintainer decides): the frequencies of the simulator's flight service stations are labeled
   `AFIS` on APT 4. The chapter has no comment for it yet; the package waypoint-pages, which changes the chapter,
   adds the comment to the paragraph or the field explanation that names the frequency types.
@@ -75,4 +75,4 @@ None.
 ## Changes to earlier pages
 
 The package waypoint-pages cuts this chapter back where Waypoints and the database then owns the text
-(`docs/plan/waypoint-pages.md`).
+(`kln90b/docs/plan/waypoint-pages.md`).

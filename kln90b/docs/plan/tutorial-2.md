@@ -7,7 +7,7 @@ aircraft requirement, the EFB afterwards, no flight plan file. The page runs on 
 **Split (coordinator, 2026-11-22).** The research showed about 330 to 400 lines and 22 to 26 screens for the whole
 flight, twice Tutorial flight 1. As this file foresaw, the package is split at the top of descent, near RADDY: this
 package writes the page up to there; the package tutorial-2-approach writes the descent, the arrival and the approach
-on the same page (`docs/plan/tutorial-2-approach.md`).
+on the same page (`kln90b/docs/plan/tutorial-2-approach.md`).
 
 ## Pages
 

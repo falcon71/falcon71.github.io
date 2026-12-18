@@ -2,7 +2,7 @@
 
 The plan file of the final pass (`docs/coordinator-prompt.md`, "The final pass"). The whole manual is read in parts,
 because no agent can hold all of it. This file says which parts there are, how far each one is, and what is still
-open, so that a later session can continue. The notes that the packages left are in `docs/manual-plan.md`, "For the
+open, so that a later session can continue. The notes that the packages left are in `kln90b/docs/manual-plan.md`, "For the
 final pass"; a note is deleted there when the final pass has applied it.
 
 ## Steps

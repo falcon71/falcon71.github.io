@@ -93,8 +93,8 @@ zip contains the folder itself.
 ## Notes for other packages
 
 The planning session of 2026-11-16 moved the notes this package left for pages that were not planned yet into the
-files of the packages that own them: `docs/plan/power-on.md`, `docs/plan/controls.md` (with Keyboard mode) and
-`docs/plan/help.md`; the notes about the generator and the home page are in `docs/manual-plan.md`, "Site and
+files of the packages that own them: `kln90b/docs/plan/power-on.md`, `kln90b/docs/plan/controls.md` (with Keyboard mode) and
+`kln90b/docs/plan/help.md`; the notes about the generator and the home page are in `kln90b/docs/manual-plan.md`, "Site and
 generator notes".
 
 ## Notes from other packages

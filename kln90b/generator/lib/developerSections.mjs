@@ -1,6 +1,6 @@
 // The check of the pages whose entries are hand-written `###` sections, one for each H event and LVar, against the
 // generated lists (h-events.json, lvars.json). The same idea as the panel.xml key sections (panelKeySections.mjs), whose
-// fence handling it shares. The form is fixed in docs/plan/dev-lists.md, "The form":
+// fence handling it shares. The form is fixed in kln90b/docs/plan/dev-lists.md, "The form":
 //   - the heading is the name as plain text with its prefix: `### H:KLN90B_ENT_Push`, `### L:KLN90B_XTK`;
 //   - an H event has no fixed lines;
 //   - an LVar has, after one blank line, `**Unit:** <unit><br />` and `**Written by:** <who>` (with `<br />` after

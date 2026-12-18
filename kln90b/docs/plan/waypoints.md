@@ -72,7 +72,7 @@ reference and center waypoints as tasks (Flight plans).
 ## Notes from other packages
 
 - From the package apt: the text about creating a user waypoint, the `USER POS?` entry and the scan rules that the
-  review cut from the APT chapter is in the git history (`docs/plan/apt.md`, "Text the review moved out of the
+  review cut from the APT chapter is in the git history (`kln90b/docs/plan/apt.md`, "Text the review moved out of the
   chapter"). The APT chapter keeps the offer once and the fields of a user-defined airport.
 - The word list has the terms: waypoint type, user waypoint, user-defined airport, approve the waypoint page.
 - From the planning survey: the real unit's search by name is not simulated; Known limitations names it, this page

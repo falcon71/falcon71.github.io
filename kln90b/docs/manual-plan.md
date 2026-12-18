@@ -1,7 +1,7 @@
 # Manual plan
 
 The index of the plan of the KLN 90B manual (`docs/coordinator-prompt.md`, "The plan"). Every coordinator session
-reads this file; the detail of a package is in `docs/plan/<package>.md`. The plan holds no fact and no text from a
+reads this file; the detail of a package is in `kln90b/docs/plan/<package>.md`. The plan holds no fact and no text from a
 real manual. What it says about the unit comes from the survey of the code made in the planning session (2026-11-16)
 and is a pointer for researchers, not a source for writers: every fact is checked in the code before it is written.
 
@@ -201,8 +201,8 @@ anchors and page links above. After them the order follows "owners before the pa
 | 20 | tutorial-1 | Tutorial flight 1 | done (2026-11-22) |
 | 21 | tutorial-2 | Tutorial flight 2, up to the top of descent (split, 2026-11-22) | done (2026-11-22) |
 | 22 | tutorial-2-approach | Tutorial flight 2, from the top of descent: the arrival, the approach, the visual approach | done (2026-11-22) |
-| – | final pass | the whole manual (`docs/coordinator-prompt.md`, "The final pass"; `docs/plan/final-pass.md`) | done (2026-11-23) |
-| – | pin 998e27d | the pages the pin move changes (`docs/plan/pin-998e27d.md`) | in review (2026-11-30) |
+| – | final pass | the whole manual (`docs/coordinator-prompt.md`, "The final pass"; `kln90b/docs/plan/final-pass.md`) | done (2026-11-23) |
+| – | pin 998e27d | the pages the pin move changes (`kln90b/docs/plan/pin-998e27d.md`) | in review (2026-11-30) |
 
 The SET chapter comes late on purpose: nearly every SET page is the setting of a function that another page owns, so
 it is written when those owners exist. A package that proves too large in its research is split by its session
@@ -284,7 +284,7 @@ follow the code and nothing is filed.
 | D5 | dev-features | Flight plan; Altitude alert sound; Failures | done (2026-12-16) |
 | D6 | dev-packaging | Hot swapping; Package detection; Bundling the unit with your aircraft; 3D models; the seam check of the section | done (2026-12-17) |
 
-The package files are `docs/plan/dev-*.md`. Each page package derives its pages' version histories from the release
+The package files are `kln90b/docs/plan/dev-*.md`. Each page package derives its pages' version histories from the release
 tags (developer guide, section 6); its file lists what the survey found as pointers to check.
 
 ## Open questions for the maintainer
@@ -295,7 +295,7 @@ tags (developer guide, section 6); its file lists what the survey found as point
 ## For the final pass
 
 The notes that the packages left here were applied by the final pass (2026-11-23). Its plan file,
-`docs/plan/final-pass.md`, records the parts, the decisions and what is still open for the maintainer.
+`kln90b/docs/plan/final-pass.md`, records the parts, the decisions and what is still open for the maintainer.
 
 ## Site and generator notes
 
@@ -336,4 +336,4 @@ Not manual text; for the maintainer or a session that works on the site.
   the unit looks up the Center abbreviation of CTR 2 by the first four characters (`kln90b/generator/lib/navdata.ts`,
   `boundaryOf`; package flight-plan-pages, 2026-11-20).
 - The FLR pages are in `kln90b/src/data/pageTree.ts` as `offKnobTree`: the page links read it, the knob demo does
-  not, so FLR is no stop of the outer knob there (`docs/plan/failures.md`).
+  not, so FLR is no stop of the outer knob there (`kln90b/docs/plan/failures.md`).

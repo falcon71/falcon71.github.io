@@ -39,8 +39,8 @@ The first reference page of the section and the example of its kind once approve
 ## Version history
 
 Written on the panel.xml page from the differences between the release tags and checked by the facts reviewer. The
-roll command entry of 2.3.0 went to the Autopilot page's history (`docs/plan/dev-outputs.md`), the EFB procedures to
-Flight plan's (`docs/plan/dev-features.md`).
+roll command entry of 2.3.0 went to the Autopilot page's history (`kln90b/docs/plan/dev-outputs.md`), the EFB procedures to
+Flight plan's (`kln90b/docs/plan/dev-features.md`).
 
 ## Where the wiki or the sample and the code disagree
 

@@ -42,7 +42,7 @@ As written, with the anchors:
     to Inside the GPS simulation.
 
 Take-home mode is not on this page: a pilot meets it only as the warning page of the power-on sequence
-(`docs/plan/power-on.md`).
+(`kln90b/docs/plan/power-on.md`).
 
 ### Inside the GPS simulation (`operation/gps-simulation.mdx`), Operation, optional reading
 
@@ -72,7 +72,7 @@ shared frame. Each one's comment holds the numbers it was computed from: the two
 diagram, RAIM with and without a spare measurement.
 
 The package failures adds a section on how the faulty satellite, jamming and spoofing act on this model
-(`docs/plan/failures.md`).
+(`kln90b/docs/plan/failures.md`).
 
 ## Topics this package owns
 
@@ -103,7 +103,7 @@ Variants without a screen, because they cannot be staged honestly:
 
 `sta-3` reads the software revision from kln90b's `package.json` through a mock in its `screen.ts`, because the
 source tree holds a template that only the kln90b build fills in. The value on the screen therefore changes with
-the pin (`docs/manual-plan.md`, "Site and generator notes").
+the pin (`kln90b/docs/manual-plan.md`, "Site and generator notes").
 
 ## Bugs
 
@@ -127,7 +127,7 @@ session files them.
   The page says only that the sky repeats every week.
 - The RAIM test reacts only to wrong satellite data, never to a wrong altitude; the page says so.
 - Take-home mode after a cold-and-dark start never gets a position in the pinned code (kln90b#455, closed, is
-  about this); the note for the page that describes take-home mode is in `docs/plan/power-on.md`.
+  about this); the note for the page that describes take-home mode is in `kln90b/docs/plan/power-on.md`.
 
 ## Notes from other packages
 
@@ -136,6 +136,6 @@ None.
 ## Changes to earlier pages
 
 - `pages/apt.mdx` and `pages/oth.mdx`: only `sidebar.order`, so that the chapters stand in page tree order
-  (`docs/manual-plan.md`, "Site and generator notes").
+  (`kln90b/docs/manual-plan.md`, "Site and generator notes").
 - `pages/apt.mdx`: the three bug-candidate comments became `kln90b#474`, `#475` and `#476`, after the triage
-  session of the same day (`docs/plan/apt.md`).
+  session of the same day (`kln90b/docs/plan/apt.md`).

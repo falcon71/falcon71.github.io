@@ -1,6 +1,6 @@
 # Package: tutorial-2-approach (Tutorial flight 2, from the top of descent)
 
-Split from the package tutorial-2 on 2026-11-22 (`docs/plan/tutorial-2.md`, "Split"). It writes the second half of
+Split from the package tutorial-2 on 2026-11-22 (`kln90b/docs/plan/tutorial-2.md`, "Split"). It writes the second half of
 the same page, `getting-started/tutorial-2.mdx`, after the section En route that tutorial-2 ends with near RADDY.
 Requirements: style guide, sections 10 and 17 ("Tutorial flights"). The page runs on Opus.
 
@@ -43,7 +43,7 @@ Super NAV 5 for single pages, because the map makes the staging too slow otherwi
 ## For the maintainer's flight in the simulator
 
 To check in the cockpit before the tutorial is published (researcher, writer and reviewer, 2026-11-22), in addition to
-the list in `docs/plan/tutorial-2.md`:
+the list in `kln90b/docs/plan/tutorial-2.md`:
 
 1. NAV 4 shows `VNV IN` and a countdown before RADDY; VNAV becomes active about 2 NM before HUMPP, at the same moment
    as `ARM-LEG` and `PRESS ALT TO SET BARO` (the order of the two may differ by a fraction of a mile).

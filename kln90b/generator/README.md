@@ -2,7 +2,7 @@
 
 Generates the example screens of the manual from the simulated unit. The kln90b source is the git submodule
 `vendor/kln90b`, pinned to a commit. Its test harness (`vendor/kln90b/test/harness/`, see `test/README.md` there) boots
-the unit headless under Vitest. The design is `docs/superpowers/specs/2026-10-21-screen-generator-design.md`.
+the unit headless under Vitest. The design is `kln90b/docs/superpowers/specs/2026-10-21-screen-generator-design.md`.
 
 ## Setup
 
