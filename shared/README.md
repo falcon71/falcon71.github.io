@@ -4,11 +4,13 @@ Code that both manual sites use: the KLN 90B site in `kln90b/` and the KLN 89 si
 own Astro project, lockfile, generator and submodule, and imports what lies here by path.
 
 - `site/` holds the parts of a site that know neither the unit nor its display: the theme without its colors, the help
-  window (popover), `Callout`, `Field`, `SiteTitle`, the frame of the footer, and the script and style of the tooltip
-  of `Term`. A site imports them through the alias `@shared/…`, which its `tsconfig.json` maps to `../shared/site/…`;
-  its Astro config lists the theme and the `SiteTitle` override by relative path and lets Vite serve files from the
-  folder above the site. `site/lib/explanations.ts` is the check of a screen's explanations against its fields, which
-  the site and the generator both run; both import it by relative path.
+  window (popover), `Callout`, `Field`, `SiteTitle`, the frame of the footer, the script and style of the tooltip
+  of `Term`, the script that wires the fields of a `KlnScreen` to the help window (`scripts/screenFields.ts`), the
+  excerpt of a screen's field explanations (`lib/fieldDocs.ts`) and the ids of the generated screens
+  (`lib/screenIds.ts`). A site imports them through the alias `@shared/…`, which its `tsconfig.json` maps to
+  `../shared/site/…`; its Astro config lists the theme and the `SiteTitle` override by relative path and lets Vite
+  serve files from the folder above the site. `site/lib/explanations.ts` is the check of a screen's explanations
+  against its fields, which the site and the generator both run; both import it by relative path.
 - `generator/` holds the parts of a generator that know neither the unit nor its display: the submodule checks
   (`vendorCheck.mjs`, given the submodule's path), the commit manifest (`screensManifest.mjs`, given its file and the
   name of the submodule in its texts), the runner that a site's `generator/run.mjs` calls (`run.mjs`), the screen id

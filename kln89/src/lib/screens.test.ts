@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import type {CellLook, ScreenCapture} from './screenFile';
-import {checkExplanations, documentedFields, loadCapture, nestedScreen, screenIdOfFile} from './screens';
+import {nestedScreen, screenIdOfFile} from '../../../shared/site/lib/screenIds.ts';
+import {checkExplanations, documentedFields, loadCapture} from './screens';
 
 function capture(fieldIds: string[], mapFieldIds: string[] = []): ScreenCapture {
 	const blank = () => Array.from({length: 4}, () => ' '.repeat(23));
@@ -76,26 +77,10 @@ describe('documentedFields', () => {
 	});
 });
 
-describe('screenIdOfFile', () => {
-	it('is the path below screens/ of the folder that holds the file', () => {
-		expect(screenIdOfFile('../../screens/hello/nav-1/screen.txt')).toBe('hello/nav-1');
-		expect(screenIdOfFile('../../screens/nav-4/map.svg')).toBe('nav-4');
-	});
-});
-
-describe('nestedScreen', () => {
-	it('takes a shared prefix for no nesting', () => {
-		expect(nestedScreen(['hello/nav-1', 'hello/nav-1-cursor', 'nav-4'])).toBeNull();
-	});
-
-	it('names the screen and the screen that lies inside it', () => {
-		expect(nestedScreen(['hello', 'hello/nav-1'])).toEqual(['hello', 'hello/nav-1']);
-		expect(nestedScreen(['hello/nav-1', 'hello'])).toEqual(['hello', 'hello/nav-1']);
-	});
-
+describe('the screen folders', () => {
 	it('finds no screen inside a screen among the committed screens', () => {
 		const keys = Object.keys(import.meta.glob('../../screens/**/screen.ts'));
 		expect(keys).toContain('../../screens/hello/nav-4/screen.ts');
-		expect(nestedScreen(keys.map(screenIdOfFile))).toBeNull();
+		expect(nestedScreen(keys.map(key => screenIdOfFile(key, '../../screens/')))).toBeNull();
 	});
 });

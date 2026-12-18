@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import type {CellLook, FieldPart, ScreenCapture} from './screenFile';
 import {mapToSvg} from '../../../shared/generator/mapSvg.ts';
-import {excerptWindow, fieldsOnRows, hasFlash, onlyFieldDocs, parseRows, screenHtml} from './screenHtml';
+import {excerptWindow, fieldsOnRows, hasFlash, parseRows, screenHtml} from './screenHtml';
 import {loadCapture} from './screens';
 
 const ROWS = 4;
@@ -299,35 +299,6 @@ describe('an excerpt of some rows', () => {
 		it('looks only at the rows of an excerpt', () => {
 			expect(hasFlash(c, {first: 2, last: 3})).toBe(true);
 			expect(hasFlash(c, {first: 0, last: 1})).toBe(false);
-		});
-	});
-
-	describe('onlyFieldDocs', () => {
-		const doc = (id: string, body: string) =>
-			`<div class="kln-field-doc" data-field="${id}" data-title="T ${id}"><dt>T ${id}</dt><dd>${body}</dd></div>`;
-		const dis = doc('dis', '<p>The <abbr class="kln-term">dis</abbr>.</p>');
-		const gs = doc('gs', '<div><p>nested</p></div>');
-		const from = doc('from', 'x');
-		const html = `\n${dis}\n${gs}\n${from}\n`;
-
-		it('keeps the explanations of the shown fields with everything inside them', () => {
-			expect(onlyFieldDocs(html, new Set(['gs']), 'hello/nav-1')).toBe(`\n${gs}\n`);
-			expect(onlyFieldDocs(html, new Set(['dis', 'from']), 'hello/nav-1')).toBe(`\n${dis}\n${from}\n`);
-		});
-
-		it('keeps everything when all are shown, and only the text before the first when none is', () => {
-			expect(onlyFieldDocs(html, new Set(['dis', 'gs', 'from']), 'hello/nav-1')).toBe(html);
-			expect(onlyFieldDocs(html, new Set(), 'hello/nav-1')).toBe('\n');
-		});
-
-		it('reads an explanation with the attributes the dev server adds', () => {
-			const dev = '<div class="kln-field-doc" data-field="gs" data-title="Gs" data-astro-source-file="Field.astro"><dt>Gs</dt></div>';
-			expect(onlyFieldDocs(dis + dev, new Set(['gs']), 'hello/nav-1')).toBe(dev);
-		});
-
-		it('names the screen and the field when a shown field has no explanation in the HTML', () => {
-			expect(() => onlyFieldDocs(html, new Set(['gs', 'ete']), 'hello/nav-1'))
-				.toThrow('screen hello/nav-1: the rendered explanations have none of the field ete');
 		});
 	});
 
