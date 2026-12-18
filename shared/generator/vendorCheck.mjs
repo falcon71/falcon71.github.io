@@ -26,7 +26,7 @@ import path from 'node:path';
  */
 export function checkVendor(state, submodule) {
 	if (!state.exists) {
-		return `The ${path.posix.basename(submodule.path)} submodule is not checked out. Run: git submodule update --init`;
+		return `The ${path.posix.basename(submodule.path)} submodule is not checked out. Run: git submodule update --init ${submodule.path}`;
 	}
 	if (!state.nodeModules) {
 		return `The submodule has no dependencies installed. Run: npm ci --prefix ${submodule.path}`;
@@ -34,7 +34,7 @@ export function checkVendor(state, submodule) {
 	// git submodule status prefixes the line with "+" when the checkout differs from the recorded pin, "-" when it is
 	// not initialized and "U" on a merge conflict
 	if (/^[+\-U]/.test(state.statusLine)) {
-		return 'The submodule is not at the commit this repository pins. Run: git submodule update';
+		return `The submodule is not at the commit this repository pins. Run: git submodule update ${submodule.path}`;
 	}
 	if (state.porcelain.trim() !== '') {
 		return `The submodule has local changes, which would make the screens depend on them. Discard them in ${submodule.path}.`;

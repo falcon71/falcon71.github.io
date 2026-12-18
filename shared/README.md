@@ -6,11 +6,12 @@ own Astro project, lockfile, generator and submodule, and imports what lies here
 - `site/` holds the parts of a site that know neither the unit nor its display: the theme without its colors, the help
   window (popover), `Callout`, `Field`, `SiteTitle`, the frame of the footer, the script and style of the tooltip
   of `Term`, the script that wires the fields of a `KlnScreen` to the help window (`scripts/screenFields.ts`), the
-  excerpt of a screen's field explanations (`lib/fieldDocs.ts`) and the ids of the generated screens
-  (`lib/screenIds.ts`). A site imports them through the alias `@shared/…`, which its `tsconfig.json` maps to
-  `../shared/site/…`; its Astro config lists the theme and the `SiteTitle` override by relative path and lets Vite
-  serve files from the folder above the site. `site/lib/explanations.ts` is the check of a screen's explanations
-  against its fields, which the site and the generator both run; both import it by relative path.
+  excerpt of a screen's field explanations (`lib/fieldDocs.ts`, rendered by `components/FieldDocs.astro`) and the
+  ids of the generated screens (`lib/screenIds.ts`). A site imports them through the alias `@shared/…`, which its
+  `tsconfig.json` maps to `../shared/site/…`; its Astro config lists the theme and the `SiteTitle` override by
+  relative path and lets Vite serve files from the folder above the site. `site/lib/explanations.ts` is the check of
+  a screen's explanations against its fields, which the site and the generator both run; both import it by relative
+  path.
 - `generator/` holds the parts of a generator that know neither the unit nor its display: the submodule checks
   (`vendorCheck.mjs`, given the submodule's path), the commit manifest (`screensManifest.mjs`, given its file and the
   name of the submodule in its texts), the runner that a site's `generator/run.mjs` calls (`run.mjs`), the screen id
@@ -33,5 +34,9 @@ own Astro project, lockfile, generator and submodule, and imports what lies here
 ## Tests
 
 The tests of shared code (`**/*.test.ts`) run as the Vitest project `shared` under both sites' `npm run screens:test`,
-so the same code is tested with the Vitest of each submodule. `rule.test.ts` holds the code and the styles to the rules
-above; the tests themselves may use units as example values.
+so the same code is tested with the Vitest of each submodule. `rule.test.ts` holds the first two rules as far as a
+scan of the text can: no file imports from a site, a submodule or outside `shared/`, the tests included; code imports
+only relative paths, `node:` modules, Starlight's components and `astro:` modules (a test also Vitest); and no code
+names a unit, while the tests may use units as example values. Every file below `shared/` must be known code or known
+data; a new kind of file fails the test until the test knows it. The rest is for review to hold: that the code knows no
+size of a screen, and the last two rules.

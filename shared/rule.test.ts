@@ -1,26 +1,26 @@
-// The rules of shared/ (README.md): shared code imports nothing from a site or a submodule and names no unit. Read are
-// the code and the styles below shared/, comments included; the tests are not, and may use units as example values.
+// The rules of shared/ (README.md) that a test can hold: shared code imports nothing from a site, a submodule or
+// outside shared/, and names no unit. Every file below shared/ is either code, which is read line by line, comments
+// included, or data, which is not; a file that is neither fails. The import rule binds the tests as well, since they
+// run under both sites' toolchains; only the naming rule exempts them, as they may use units as example values. This
+// file is not read, because its fixtures break the rules on purpose.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {describe, expect, it} from 'vitest';
 
 const SHARED = path.dirname(fileURLToPath(import.meta.url));
-const READ = /\.(ts|mts|mjs|astro|css)$/;
+const SELF = 'rule.test.ts';
+const CODE = /\.(ts|mts|mjs|js|tsx|jsx|astro|css)$/;
+const DATA = /\.(json|md|csv|geojson|txt|cof)$|(^|\/)FAACIFP\d+$/i;
+const TEST = /\.test\.ts$/;
 
-/** The files the rules apply to, as paths relative to shared/ with `/`. */
+/** Every file below shared/, as paths relative to shared/ with `/`. */
 function sharedFiles(dir = SHARED): string[] {
 	return fs.readdirSync(dir, {withFileTypes: true}).flatMap(entry => {
 		const full = path.join(dir, entry.name);
 		if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : sharedFiles(full);
-		return READ.test(entry.name) && !entry.name.endsWith('.test.ts') ? [path.relative(SHARED, full).split(path.sep).join('/')] : [];
+		return [path.relative(SHARED, full).split(path.sep).join('/')];
 	});
-}
-
-/** Every line of every file the rules apply to. */
-function sharedLines(): {file: string; line: number; text: string}[] {
-	return sharedFiles().flatMap(file => fs.readFileSync(path.join(SHARED, file), 'utf8').split(/\r?\n/)
-		.map((text, i) => ({file, line: i + 1, text})));
 }
 
 // The specifiers of a line: `from '...'`, `import '...'`, `import('...')`, `@import '...'`, `url(...)`
@@ -32,6 +32,9 @@ const SPECIFIERS = [
 	/\burl\(\s*['"]?([^'")\s]+)/g,
 ];
 const FOREIGN = /(^|\/)(kln90b|kln89|vendor)(\/|$)/;
+/** The packages code may import; a test may import Vitest as well. */
+const PACKAGES = /^(node:|@astrojs\/starlight\/|astro:|data:)/;
+const TEST_PACKAGES = /^vitest$/;
 
 /** Why the specifier of a file breaks the rule, or null. */
 function foreign(file: string, specifier: string): string | null {
@@ -39,45 +42,103 @@ function foreign(file: string, specifier: string): string | null {
 	if (specifier.startsWith('.')) {
 		const target = path.resolve(SHARED, path.dirname(file), specifier);
 		const rel = path.relative(SHARED, target);
-		if (rel.startsWith('..') || path.isAbsolute(rel)) return 'leaves shared/';
+		return rel.startsWith('..') || path.isAbsolute(rel) ? 'leaves shared/' : null;
 	}
-	return null;
+	if (PACKAGES.test(specifier) || (TEST.test(file) && TEST_PACKAGES.test(specifier))) return null;
+	return 'is neither a relative path nor a package shared code may import';
 }
 
-const UNIT = /kln ?90b|kln ?89/i;
+const UNIT = /kln[ -]?90b|kln[ -]?89/i;
+
+/** What breaks the rules in a file of the given path (relative to shared/, with `/`) and text: an empty list if nothing. */
+function check(file: string, text: string): string[] {
+	if (DATA.test(file)) return [];
+	if (!CODE.test(file)) return [`${file}: is neither known code nor known data`];
+	return text.split(/\r?\n/).flatMap((line, i) => {
+		const where = `${file}:${i + 1}`;
+		const imports = SPECIFIERS.flatMap(re => Array.from(line.matchAll(re), m => m[1])).flatMap(specifier => {
+			const why = foreign(file, specifier);
+			return why === null ? [] : [`${where}: "${specifier}" ${why}: ${line.trim()}`];
+		});
+		const names = !TEST.test(file) && UNIT.test(line) ? [`${where}: names a unit: ${line.trim()}`] : [];
+		return [...imports, ...names];
+	});
+}
 
 describe('the shared code', () => {
-	it('is found', () => {
-		expect(sharedFiles()).toContain('generator/vendorCheck.mjs');
-		expect(sharedFiles()).toContain('site/styles/theme.css');
-		expect(sharedFiles().includes('rule.test.ts')).toBe(false);
+	it('is found, of every kind', () => {
+		const files = sharedFiles();
+		expect(files).toContain('generator/vendorCheck.mjs');
+		expect(files).toContain('generator/mapSvg.ts');
+		expect(files).toContain('site/components/Field.astro');
+		expect(files).toContain('site/styles/theme.css');
+		expect(files).toContain('generator/test/vendorCheck.test.ts');
+		expect(files).toContain('navdata/nasr-2026-10-01.json');
+		expect(files).toContain(SELF);
 	});
 
-	it('imports nothing from a site or a submodule', () => {
-		const offending = sharedLines().flatMap(({file, line, text}) => SPECIFIERS
-			.flatMap(re => Array.from(text.matchAll(re), m => m[1]))
-			.flatMap(specifier => {
-				const why = foreign(file, specifier);
-				return why === null ? [] : [`${file}:${line}: "${specifier}" ${why}: ${text.trim()}`];
-			}));
-		expect(offending).toEqual([]);
-	});
-
-	it('names no unit', () => {
-		const offending = sharedLines().filter(({text}) => UNIT.test(text)).map(({file, line, text}) => `${file}:${line}: ${text.trim()}`);
+	it('keeps the rules', () => {
+		const offending = sharedFiles().filter(file => file !== SELF)
+			.flatMap(file => check(file, DATA.test(file) ? '' : fs.readFileSync(path.join(SHARED, file), 'utf8')));
 		expect(offending).toEqual([]);
 	});
 });
 
-describe('the check of an import', () => {
-	it('refuses a path into a site, a submodule or out of shared/, and lets a package and a path inside pass', () => {
-		expect(foreign('generator/run.mjs', '../../kln90b/generator/lib/paths.ts')).toBe('names a site or a submodule');
-		expect(foreign('generator/run.mjs', '@x/vendor/y')).toBe('names a site or a submodule');
-		expect(foreign('generator/run.mjs', 'kln89/x')).toBe('names a site or a submodule');
-		expect(foreign('generator/run.mjs', '../../docs/x.ts')).toBe('leaves shared/');
-		expect(foreign('generator/run.mjs', '../site/lib/explanations.ts')).toBeNull();
-		expect(foreign('generator/run.mjs', './screensManifest.mjs')).toBeNull();
-		expect(foreign('generator/run.mjs', 'node:path')).toBeNull();
+describe('the check of a file', () => {
+	it('finds a unit named in each kind of code, with or without a space or a hyphen', () => {
+		expect(check('generator/a.ts', '// the KLN 90B')).toEqual(['generator/a.ts:1: names a unit: // the KLN 90B']);
+		expect(check('generator/a.mts', 'x\nconst u = "kln89";')).toEqual(['generator/a.mts:2: names a unit: const u = "kln89";']);
+		expect(check('generator/a.mjs', '/* KLN-90B */')).toEqual(['generator/a.mjs:1: names a unit: /* KLN-90B */']);
+		expect(check('site/A.astro', '<p>KLN 89</p>')).toEqual(['site/A.astro:1: names a unit: <p>KLN 89</p>']);
+		expect(check('site/a.css', '/* kln-89 */')).toEqual(['site/a.css:1: names a unit: /* kln-89 */']);
+		expect(check('site/a.js', 'kln90b')).toEqual(['site/a.js:1: names a unit: kln90b']);
+		expect(check('site/a.tsx', 'KLN90B')).toEqual(['site/a.tsx:1: names a unit: KLN90B']);
+	});
+
+	it('lets a test name a unit but not import from a site or a submodule', () => {
+		expect(check('generator/test/a.test.ts', `expect(x).toBe('The kln90b submodule');`)).toEqual([]);
+		expect(check('generator/test/a.test.ts', `import {p} from '../../../kln90b/generator/lib/paths.ts';`)).toEqual([
+			`generator/test/a.test.ts:1: "../../../kln90b/generator/lib/paths.ts" names a site or a submodule: import {p} from '../../../kln90b/generator/lib/paths.ts';`,
+		]);
+		expect(check('generator/test/a.test.ts', `import {k} from '../../../vendor/kln89/klncore/src/K.ts';`)).toEqual([
+			`generator/test/a.test.ts:1: "../../../vendor/kln89/klncore/src/K.ts" names a site or a submodule: import {k} from '../../../vendor/kln89/klncore/src/K.ts';`,
+		]);
+		expect(check('generator/test/a.test.ts', `import {describe} from 'vitest';`)).toEqual([]);
+	});
+
+	it('refuses an import that leaves shared/, in code and in a style', () => {
+		expect(check('generator/a.ts', `import {x} from '../../docs/x.ts';`))
+			.toEqual([`generator/a.ts:1: "../../docs/x.ts" leaves shared/: import {x} from '../../docs/x.ts';`]);
+		expect(check('site/styles/a.css', `@import "../../../src/styles/colors.css";`))
+			.toEqual([`site/styles/a.css:1: "../../../src/styles/colors.css" leaves shared/: @import "../../../src/styles/colors.css";`]);
+		expect(check('site/styles/a.css', `src: url('../../../vendor/f.woff2');`))
+			.toEqual([`site/styles/a.css:1: "../../../vendor/f.woff2" names a site or a submodule: src: url('../../../vendor/f.woff2');`]);
+		expect(check('generator/a.ts', `import {x} from '../site/lib/explanations.ts';`)).toEqual([]);
+	});
+
+	it('lets code import only relative paths, node:, Starlight and astro:', () => {
+		const text = [
+			`import fs from 'node:fs';`,
+			`import Footer from '@astrojs/starlight/components/Footer.astro';`,
+			`import {getCollection} from 'astro:content';`,
+			`import {x} from './x.ts';`,
+			`import {Sdk} from '@microsoft/msfs-sdk';`,
+			`import {y} from '/src/y.ts';`,
+			`import {describe} from 'vitest';`,
+		].join('\n');
+		expect(check('site/a.ts', text)).toEqual([
+			`site/a.ts:5: "@microsoft/msfs-sdk" is neither a relative path nor a package shared code may import: import {Sdk} from '@microsoft/msfs-sdk';`,
+			`site/a.ts:6: "/src/y.ts" is neither a relative path nor a package shared code may import: import {y} from '/src/y.ts';`,
+			`site/a.ts:7: "vitest" is neither a relative path nor a package shared code may import: import {describe} from 'vitest';`,
+		]);
+	});
+
+	it('reads no data, and refuses a file that is neither code nor data', () => {
+		expect(check('README.md', 'The KLN 90B, from "../kln90b/x"')).toEqual([]);
+		expect(check('navdata/a.json', '{"kln89": 1}')).toEqual([]);
+		expect(check('navdata/test/fixtures/cifp/FAACIFP18', 'KLN89')).toEqual([]);
+		expect(check('site/a.svelte', '')).toEqual(['site/a.svelte: is neither known code nor known data']);
+		expect(check('generator/Makefile', '')).toEqual(['generator/Makefile: is neither known code nor known data']);
 	});
 
 	it('finds the specifiers of every form', () => {

@@ -32,6 +32,9 @@ from those folders is committed except the generated files.
    how many regions it derived from the fixes of an ARTCC, how many it had to set to `K1`, and every record or value it
    skipped or defaulted, with the reason. Commit the new file and delete the old one; the records are sorted and
    indented so that the diff shows what changed.
+4. A new extract changes the screens of both manuals, and neither site's commit manifest notices, since it records
+   only the commit of the site's submodule: run `npm run screens` in `kln90b/` and in `kln89/` and commit the screens
+   that changed.
 
 Add a region to `regions.json` (`name`, `lat`, `lon`, `radiusNm`) to extract more. A record is included when it lies
 within `radiusNm` of any region's center, measured along the great circle on a sphere of radius 3440.065 NM.
@@ -119,6 +122,9 @@ columns per line. `extract-cifp.mjs` reads the file `FAACIFP18` of the download 
 3. The script writes `cifp-<cycle>.json` here (`cifp-2610.json` for cycle 2610) and prints a summary: the NASR extract
    it used, the counts of airports, SIDs, STARs, approaches and waypoints, every procedure it skipped with the reason,
    and what it left out of the procedures it kept. Commit the new file and delete the old one.
+4. A new extract changes the screens of both manuals, and neither site's commit manifest notices, since it records
+   only the commit of the site's submodule: run `npm run screens` in `kln90b/` and in `kln89/` and commit the screens
+   that changed.
 
 ### What gets in
 
@@ -195,6 +201,9 @@ never loads one whole.
 3. The script writes `airspaces-<date>.json` here and prints a summary: the counts per kind, and every airspace it
    skipped with the reason. Commit the new file and delete the old one. A file in which the script finds no feature line
    at all stops it, naming the file: the FAA has changed the layout.
+4. A new extract changes the screens of both manuals, and neither site's commit manifest notices, since it records
+   only the commit of the site's submodule: run `npm run screens` in `kln90b/` and in `kln89/` and commit the screens
+   that changed.
 
 ### What gets in
 

@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
  * Extracts the SIDs, STARs and approaches of the airports of the NASR extract from the FAA's CIFP (ARINC 424, the file
  * FAACIFP18) into a neutral JSON file. Usage: node shared/navdata/extract-cifp.mjs <FAACIFP18>
  * The format is described in README.md. The coding stays as the CIFP publishes it: runway transitions keep `32B` and
- * `ALL`, and legs to the airport keep their fix. Turning the extract into the unit's procedures is navdata.ts's job.
+ * `ALL`, and legs to the airport keep their fix. Each generator turns the extract into its unit's procedures.
  */
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));

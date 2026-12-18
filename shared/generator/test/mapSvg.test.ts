@@ -49,6 +49,19 @@ describe('mapToSvg', () => {
 		expect(mapToSvg(4, 1, groups)).toContain('<path d="M2 0h2v1h-2z"/>');
 	});
 
+	it('draws round dots as one line per row, sorted, without crisp edges', () => {
+		const svg = mapToSvg(5, 2, [{field: 'x', draw: 'd', pixels: [[4, 1], [3, 0], [0, 1], [1, 0]]}], 'round');
+		expect(svg.split('\n')).toEqual([
+			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5 2" width="5" height="2" fill="currentColor">',
+			'<g data-field="x" data-draw="d" data-box="0 0 5 2">',
+			'<circle cx="1.5" cy="0.5" r="0.4"/><circle cx="3.5" cy="0.5" r="0.4"/>',
+			'<circle cx="0.5" cy="1.5" r="0.4"/><circle cx="4.5" cy="1.5" r="0.4"/>',
+			'</g>',
+			'</svg>',
+			'',
+		]);
+	});
+
 	it('writes no group for a dark map and keeps its size', () => {
 		expect(mapToSvg(3, 2, [])).toBe(`${OPEN(3, 2)}\n</svg>\n`);
 	});
