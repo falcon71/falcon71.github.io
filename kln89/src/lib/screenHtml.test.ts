@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import type {CellLook, FieldPart, ScreenCapture} from './screenFile';
 import {mapToSvg} from '../../../shared/generator/mapSvg.ts';
-import {excerptWindow, fieldsOnRows, hasFlash, parseRows, screenHtml} from './screenHtml';
+import {checkScreenProps, excerptWindow, fieldsOnRows, hasFlash, parseRows, screenHtml} from './screenHtml';
 import {loadCapture} from './screens';
 
 const ROWS = 4;
@@ -311,5 +311,24 @@ describe('an excerpt of some rows', () => {
 		expect([...html.matchAll(/data-field="([^"]+)"/g)].map(m => m[1])).toEqual(['dis', 'from', 'arrow', 'to']);
 		expect(html).toContain('KPDX');
 		expect(html.includes('DTK')).toBe(false);
+	});
+});
+
+describe('checkScreenProps', () => {
+	it('takes screen, title and rows', () => {
+		expect(checkScreenProps({screen: 'hello/nav-1', title: 'NAV 1', rows: '1'})).toBe('hello/nav-1');
+		expect(checkScreenProps({screen: 'hello/nav-4'})).toBe('hello/nav-4');
+	});
+
+	it('names the prop it does not take and the screen', () => {
+		expect(() => checkScreenProps({screen: 'hello/nav-1', left: 'x'}))
+			.toThrow('KlnScreen screen="hello/nav-1": it takes no prop "left", only screen, title and rows');
+		expect(() => checkScreenProps({screen: 'hello/nav-1', title: 'T', id: 'nav-1', status: 'NAV 1'}))
+			.toThrow('KlnScreen screen="hello/nav-1": it takes no prop "id", "status", only screen, title and rows');
+	});
+
+	it('refuses a screen without its id', () => {
+		expect(() => checkScreenProps({title: 'NAV 1'})).toThrow('KlnScreen needs a screen, the id of a generated screen');
+		expect(() => checkScreenProps({screen: ''})).toThrow('KlnScreen needs a screen, the id of a generated screen');
 	});
 });

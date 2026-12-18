@@ -15,7 +15,7 @@ maptext
 |                       |
 |                       |
 |                       |
-|       80              |
+|       100             |
 mapmask
 |.......................|
 |.......................|
@@ -25,7 +25,7 @@ field dis text 0 0 6
 field active text 1 0 4
 field mode text 2 3 6
 field gs text 3 0 6
-field range map 3 7 9
+field range map 3 7 10
 mapfield route
 mapfield waypoints
 mapfield labels

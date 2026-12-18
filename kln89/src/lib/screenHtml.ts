@@ -37,6 +37,24 @@ interface Segment {
 	field?: string;
 }
 
+/** The props of `<KlnScreen>`: a generated screen alone, without hand-built text or markup */
+const SCREEN_PROPS = ['screen', 'title', 'rows'];
+
+/**
+ * Checks the props of `<KlnScreen>`.
+ * @returns the id of the screen
+ * @throws Error without a screen, and naming the screen and every prop that it does not take
+ */
+export function checkScreenProps(props: Record<string, unknown>): string {
+	const {screen} = props;
+	if (typeof screen !== 'string' || screen === '') throw new Error('KlnScreen needs a screen, the id of a generated screen');
+	const others = Object.keys(props).filter(name => !SCREEN_PROPS.includes(name));
+	if (others.length > 0) {
+		throw new Error(`KlnScreen screen="${screen}": it takes no prop ${others.map(name => `"${name}"`).join(', ')}, only screen, title and rows`);
+	}
+	return screen;
+}
+
 /**
  * The rows that `<KlnScreen rows>` names: one row "3" or consecutive rows "1-2", numbered from 1 at the top text row.
  * @param screen the screen's id for the messages

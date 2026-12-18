@@ -20,7 +20,7 @@ import Field from '@shared/components/Field.astro';
 import FieldDocs from './FieldDocs.astro';
 import Term from './Term.astro';
 import { PAGE_TYPES, pageBarColumn } from '../lib/display';
-import { excerptWindow, fieldsOnRows, hasFlash, parseRows, screenHtml, type RowRange } from '../lib/screenHtml';
+import { checkScreenProps, excerptWindow, fieldsOnRows, hasFlash, parseRows, screenHtml, type RowRange } from '../lib/screenHtml';
 import { checkExplanations, documentedFields, loadCapture } from '../lib/screens';
 
 interface Props {
@@ -32,7 +32,8 @@ interface Props {
 	rows?: string;
 }
 
-const { screen, title: givenTitle, rows } = Astro.props;
+const screen = checkScreenProps(Astro.props);
+const { title: givenTitle, rows } = Astro.props;
 
 const { capture, map } = loadCapture(screen);
 const entry = await getEntry('screenFields', screen);

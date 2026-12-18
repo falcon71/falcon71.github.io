@@ -3,8 +3,8 @@ import {BOOT, fly} from '../../shared/kpdx-ksea.ts';
 
 defineScreen(import.meta.url, {
 	title: 'Lorem ipsum',
-	// At 80 NM both airports and their labels are on the map
-	boot: {...BOOT, storage: {...BOOT.storage, [setting('nav4Range')]: 80}},
+	// At 100 NM both airports are on the map with their labels whole; at 80 NM the map's edges cut the labels
+	boot: {...BOOT, storage: {...BOOT.storage, [setting('nav4Range')]: 100}},
 	steps: async u => {
 		await fly(u);
 		u.panel.inner(3);
