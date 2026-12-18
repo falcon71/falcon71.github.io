@@ -1,8 +1,11 @@
 # CLAUDE.md
 
-This repository is falcon71's GitHub Pages site. Its content is the pilot's manual of the KLN 90B simulation for
-Microsoft Flight Simulator 2024, an Astro/Starlight site in `kln90b/`, served at https://falcon71.github.io/kln90b/.
-`README.md` says how to build it and how a page shows a screen. (`kln90b/AGENTS.md` is Astro's generic advice.)
+This repository is falcon71's GitHub Pages site. Its content is the pilot's manuals of the KLN simulations for
+Microsoft Flight Simulator 2024, each an Astro/Starlight site of its own: the KLN 90B in `kln90b/`, served at
+https://falcon71.github.io/kln90b/, and the KLN 89B in `kln89/`, a placeholder for a unit that is not released.
+`README.md` says how to build them and how a page shows a screen. (`kln90b/AGENTS.md` is Astro's generic advice.)
+Code both sites use lies in `shared/`, which imports nothing from a site or `vendor/` and names no unit
+(`shared/README.md`).
 
 **Read [docs/style-guide.md](docs/style-guide.md) before you write, coordinate or review anything.** It is the
 specification of the manual and its style guide in one. The aircraft developer section of the site has its own guide,
@@ -19,7 +22,8 @@ ask.
 
 - **A writer never reads a real KLN manual or anything derived from one**: not the reference library, not Claude's
   index of it, not the kln90b project's Claude memory, not a copy found on the web. Writers work from the code and tests in
-  `vendor/kln90b`, the kln90b wiki pages the style guide names, and the simulated unit through the screen generator.
+  the submodule of the manual they work on (`vendor/kln90b` or `vendor/kln89`), the kln90b wiki pages the style guide
+  names, and the simulated unit through that manual's screen generator.
   kln90b's other `docs/` files and its issues paraphrase the manual and are not a writer's source (section 4).
 - The coordinator and the reviewers may read the manuals (this project's memory says where), but nothing from them is
   ever copied into this repository, an issue or a message to a writer.
@@ -27,8 +31,10 @@ ask.
 
 ## Rules
 
-- **Never change `vendor/kln90b`.** It is the pinned kln90b submodule; the pin moves only by a deliberate commit
-  (`kln90b/generator/README.md`, "Moving the pin"). The kln90b project must not learn about this manual.
+- **Never change `vendor/kln90b` or `vendor/kln89`.** They are the pinned kln90b submodules, on its branches `main`
+  and `kln89`; a pin moves only by a deliberate commit ("Moving the pin" in `kln90b/generator/README.md` and
+  `kln89/generator/README.md`). The kln90b project must not learn about these manuals.
+- **The KLN 89B site stays unlinked and `noindex`** until the maintainer says the unit is released.
 - Bugs in the simulation go to https://github.com/falcon71/kln90b/issues, errors in the manual to this repository's
   issues, both with the `bug` label after a search for duplicates; a kln90b issue also gets the `KLN 90B` label. Never close an issue. Details: style guide, section 5.
 - Commit messages are plain sentences in American English.

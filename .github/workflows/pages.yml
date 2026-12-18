@@ -1,4 +1,5 @@
-# Builds the KLN 90B manual and publishes the site to GitHub Pages.
+# Builds the KLN 90B manual and the KLN 89B manual and publishes the site to GitHub Pages. The KLN 89B manual is
+# published at /kln89/ without a link from anywhere until the unit is released.
 # Repository settings → Pages → Source must be "GitHub Actions".
 name: Deploy to GitHub Pages
 
@@ -25,8 +26,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: kln90b/package-lock.json
-      - name: Build the manual
+          cache-dependency-path: |
+            kln90b/package-lock.json
+            kln89/package-lock.json
+      - name: Build the KLN 90B manual
         working-directory: kln90b
         env:
           # The home page reads the current kln90b releases from the GitHub API; the token raises the rate limit
@@ -34,11 +37,17 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Build the KLN 89B manual
+        working-directory: kln89
+        run: |
+          npm ci
+          npm run build
       - name: Assemble the site
         run: |
-          mkdir -p _site/kln90b
+          mkdir -p _site/kln90b _site/kln89
           cp index.html _site/
           cp -r kln90b/dist/. _site/kln90b/
+          cp -r kln89/dist/. _site/kln89/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

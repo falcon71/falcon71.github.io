@@ -99,6 +99,7 @@ index.html             the site root, forwards to /kln90b/ as today
 shared/site/           site code both manuals use
 shared/generator/      generator code both manuals use
 shared/navdata/        the navdata extracts and their extraction scripts
+shared/wmm/            the magnetic model
 kln90b/                the KLN 90B site, its generator, its screens, its docs
 kln89/                 the KLN 89 site, its generator, its screens
 vendor/kln90b          submodule, branch main, the current pin
@@ -131,8 +132,10 @@ The rule, which `shared/README.md` states and a test holds:
 **Shared:**
 
 - `shared/site/`: the theme without its color values, the popover (script and styles), `Callout`, `Field`,
-  `SiteTitle`, the footer's frame (the disclaimer and the place of the license line), the tooltip of `Term` without
-  its glossary, and `explanations.ts`.
+  `SiteTitle`, the footer's frame (the disclaimer and the place of the license line), the script and the style of the
+  tooltip of `Term` (the component itself, with its glossary, is each site's), `explanations.ts`, the excerpt of a
+  screen's field explanations (`fieldDocs`), the ids of the generated screens (`screenIds`) and the field script of
+  `KlnScreen`.
 - `shared/generator/`: the submodule checks (given the submodule's path), the commit manifest (given its file and the
   name it prints), the script that checks, plans and starts Vitest (given the site, the submodule, the config and the
   working directory), the screen id, the element bookkeeping of a map frame with its coverage check, and the SVG
@@ -140,6 +143,7 @@ The rule, which `shared/README.md` states and a test holds:
 - `shared/navdata/`: the extracts (`nasr-*.json`, `cifp-*.json`, `airspaces-*.json`, `regions.json`), the three
   extraction scripts, their fixtures and tests, and the README. The screens of both manuals stand in the same extract
   around Seattle.
+- `shared/wmm/`: the magnetic model, from which both generators give the screens their magnetic variation.
 
 **Per unit,** because it imports from the submodule or knows the display: the screen file format, the capture, the
 field locators, the recorder of the map's drawing calls, `KlnScreen` with its styles and fonts, the binding of the
@@ -147,12 +151,11 @@ extract to the harness's facility builders (with the LGPL copy of the builders e
 `api.ts`, the glossary, the colors, the home page, the sidebar and the text of the footer.
 
 **KLN 90B only,** unchanged apart from import paths: the developer lists, the hardware files, the release buttons,
-the knob demo and the faceplate, the drawings, the page links, `DirectToKey`, `ChapterContents`, the magnetic model.
-The magnetic model moves to `shared/` only if the KLN 89's boot turns out to need the sim's variation; the builder
-finds that out.
+the knob demo and the faceplate, the drawings, the page links, `DirectToKey`, `ChapterContents`. (The magnetic model
+was to move to `shared/` only if the KLN 89's boot needed the sim's variation; it did, and the model is shared.)
 
-Pages of a site import a shared component through an alias, `@shared/…`, set in each site's Astro config and
-`tsconfig.json`, so that an import does not count folders upward. The existing KLN 90B pages that import `Callout`
+Pages of a site import a shared component through an alias, `@shared/…`, set in each site's `tsconfig.json`, so that
+an import does not count folders upward. The existing KLN 90B pages that import `Callout`
 get that import line changed; nothing else in them changes. Each site keeps a `Term.astro` and a `Footer.astro` of
 its own, a few lines each, which hand its glossary and its license text to the shared part, so that `<Term>` and the
 footer override keep their names.

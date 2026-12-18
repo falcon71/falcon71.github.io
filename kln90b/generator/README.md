@@ -39,7 +39,10 @@ the harness resolves `resources/` from `process.cwd()`.
 - `shared/generator/vendorCheck.mjs`: the submodule checks, and `vendorCommit()` for the commit the submodule is at.
 - `shared/generator/screensManifest.mjs`: the format of `screens/kln90b-commit.txt`, and what a run of the `screens`
   project does about it (`planScreensRun`).
-- `lib/paths.ts`: `SITE`, `REPO`, `SHARED`, `VENDOR` and `SCREENS`, and `screenId` below `SCREENS`.
+- `lib/paths.ts`: `SITE`, `REPO`, `SHARED`, `VENDOR` and `SCREENS`, and `screenId` below `SCREENS`
+  (`shared/generator/screenId.ts`).
+- `lib/generate.ts`: boots the unit, runs the steps, captures the screen and writes its files. It checks the
+  explanations against the fields with `shared/site/lib/explanations.ts`, the check the site build runs too.
 - `lib/navdata.ts`: turns the newest extract of `shared/navdata/` (`shared/navdata/extract.ts` loads it) into the facilities a screen boots with (`place()`
   gives the position of an ident for a screen's `boot.position`). `shared/wmm/wmm.ts` is the magnetic model.
 - `lib/mapElements.ts`: records what the maps draw while a screen is captured, one element per drawing call, with the

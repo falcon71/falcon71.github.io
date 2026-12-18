@@ -15,6 +15,11 @@ own Astro project, lockfile, generator and submodule, and imports what lies here
   (`vendorCheck.mjs`, given the submodule's path), the commit manifest (`screensManifest.mjs`, given its file and the
   name of the submodule in its texts), the runner that a site's `generator/run.mjs` calls (`run.mjs`), the screen id
   (`screenId.ts`), the bookkeeping of the elements of a map (`mapFrame.ts`) and the SVG of a map (`mapSvg.ts`).
+- `navdata/` holds the navdata extracts the screens of both manuals boot with, the scripts that extract them from the
+  FAA's data, and `extract.ts`, which loads the newest extract; its README says how an extract is made. Each
+  generator binds an extract to the facility builders of its own harness.
+- `wmm/` holds NOAA's World Magnetic Model and `wmm.ts`, which evaluates it; both generators give the screens their
+  magnetic variation from it. Its README says where the data comes from.
 
 ## The rules
 
