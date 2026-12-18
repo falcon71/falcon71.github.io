@@ -7,5 +7,7 @@ section 6). Made from `kln90b/src/content/docs/getting-started/installation.md` 
   installed together, if that still holds (`vendor/kln89/kln89/tools/packageFiles.mts`, `rollup.config.mjs`); where a
   pilot finds an aircraft with the unit, as a link to a list kept elsewhere, the way the KLN 90B page links the
   wiki; what is kept over an update.
-- With the release the maintainer also decides the link from the KLN 90B site, `noindex`, the sitemap
-  (`README.md`, "Publishing") and the page "Differences from the KLN 89" of the KLN 90B's developer section.
+- With the release the maintainer also decides the link from the KLN 90B site, `noindex` and the sitemap
+  (`README.md`, "Publishing"). The version histories of the developer pages start with that release as their
+  baseline, and the page "Differences from the KLN 89" of the KLN 90B's developer section follows at some point
+  after it (house rules, section 7).

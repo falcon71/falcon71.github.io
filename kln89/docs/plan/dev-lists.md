@@ -15,7 +15,7 @@ the example of a developer page made from the KLN 90B's, once approved.
   `vendor/kln89/kln89/src/SimVarSync.ts`, `vendor/kln89/kln89/src/controls/PanelXmlErrorPage.tsx`): the keys that depend on another key and
   are reported as a problem without it; which keys have an override LVar; what the key for the GPS SimVars also
   switches (the flight planner, the answer to the EFB).
-- No version history by release (house rules, section 7).
+- No version history before version 1.0 of the unit (house rules, section 7).
 - The section on `Output.WriteGPSSimVars` of the KLN 90B page has a note about one variable that is written partly
   regardless; the reason given there is the KLN 90B's and is checked anew (`vendor/kln89/kln89/src/SimVarSync.ts`).
 

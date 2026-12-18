@@ -8,7 +8,7 @@ full.
 
 Made from `kln90b/src/content/docs/getting-started/tutorial-1.mdx`. The route, the lesson (basic operation and
 direct-to, no flight plan), the phases, the charts to look up and the altitudes carry over
-(`kln89/docs/manual-plan.md`, "Open questions": the route). Every step and every screen is the KLN 89's: another
+(house rules, section 6: the route is the KLN 90B's). Every step and every screen is the KLN 89's: another
 power-on sequence, other controls, other pages for the same information.
 
 - Each phase of the KLN 90B page is kept; each step is rewritten for the unit and tried on the generator.

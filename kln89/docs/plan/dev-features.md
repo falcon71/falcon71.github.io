@@ -24,4 +24,4 @@ pages in the order of the index.
   (`vendor/kln89/kln89/src/data/NavOutputs.ts`, the constructor, before the hot swap exists in `vendor/kln89/kln89/src/KLN89BCore.ts`); it was
   not seen in the simulator. Presented to the maintainer in the planning session; the paragraph and its comment are
   carried over as they are unless the issue is fixed at the pin by then.
-- Bundling has no page (`kln89/docs/manual-plan.md`, "Open questions").
+- Bundling has no page yet; the package dev-identity writes it (`kln89/docs/plan/dev-identity.md`).

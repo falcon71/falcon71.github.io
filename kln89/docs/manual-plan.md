@@ -69,8 +69,9 @@ tasks in Flight plans; the MOD, D/T, TRI, STA and SUP chapters as chapters, whos
 of the height above an airport; airports, VORs, NDBs and intersections defined by the pilot.
 
 **The ALT chapter.** ALT 1 and ALT 2 are numbered pages that only the ALT button opens. They get a chapter of the
-page reference, after OTH, so that a page name in the text links somewhere and a pilot finds "ALT 2" in the sidebar.
-The KLN 90B's FLR chapter is the precedent for a page type no knob reaches (`kln90b/docs/plan/failures.md`).
+page reference, after OTH (maintainer, 2026-12-18: the pages hold more than the KLN 90B's pages outside its page
+tree), so that a page name in the text links somewhere and a pilot finds "ALT 2" in the sidebar. The KLN 90B's FLR
+chapter is the precedent for a page type no knob reaches (`kln90b/docs/plan/failures.md`).
 
 **Pages of the unit that are in no page type** have no chapter. Their screens and field explanations stand on the
 page that owns their task, as in the KLN 90B manual:
@@ -158,6 +159,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 16 | help-quickstart | Quickstart; External hardware; FAQ and troubleshooting; Known limitations; Contact | not started |
 | 17 | tutorial-1 | Tutorial flight 1 | not started |
 | 18 | tutorial-2 | Tutorial flight 2 | not started |
+| – | dev-identity | the developer section and the pages of the pilot's manual that give borrowed names, brought to the unit's own names; Bundling the unit with your aircraft | blocked: waits for the unit's own names; to be worked before the final pass |
 | – | final pass | the whole manual, and a reconciliation of every pair of the derivation record | not started |
 | – | installation | Installation; the download on the home page | blocked: waits for the release of the unit |
 
@@ -216,6 +218,7 @@ page, the group is the only one of the sidebar.
 | Altitude alert sound | `developers/altitude-alert-sound` | the same | dev-features |
 | Hot swapping | `developers/hot-swapping` | the same | dev-features |
 | Package detection | `developers/package-detection` | the same | dev-features |
+| Bundling the unit with your aircraft | `developers/bundling` | the same | dev-identity (blocked) |
 | Differences from the KLN 90B | `developers/differences` | new | dev-setup |
 
 The sidebar keeps this order: the setup, the reference pages, the topic pages, and the differences last.
@@ -225,8 +228,13 @@ KLN 90B's integration, so the two pages written first are the ones such a develo
 what differs. The reference pages follow, then the topic pages.
 
 These pages of the KLN 90B's section have no counterpart (survey, 2026-12-18): **Failures**, because the KLN 89 has
-none; **3D models**, a page of links, for which the survey found nothing to link; and **Bundling the unit with your aircraft**,
-because the unit reads its files from a path fixed in its code and has no key to move it (an open question, below).
+none, and **3D models**, a page of links, for which the survey found nothing to link.
+
+**Bundling the unit with your aircraft is written later** (maintainer, 2026-12-18). With the names it borrows, the
+unit reads its files from a path fixed in its code and has no key to move it, and an aircraft cannot tell which of
+the two packages is installed. The page is written once the KLN 89 has its own identity, by the package
+dev-identity, which the maintainer expects between the packages of this plan and before the final pass. Until then
+no page speaks of bundling, and Package detection says what the detection can and cannot tell.
 
 ### Topic ownership
 
@@ -254,21 +262,10 @@ of either unit (house rules, section 3, "Two pins").
 
 ## Open questions for the maintainer
 
-- **The routes of the tutorial flights.** The plan assumes the KLN 90B's two routes, so that the narrative, the
-  charts and the altitudes carry over and only the steps and the screens change.
-- **The ALT pages as a chapter of the page reference** (above). The alternative is the KLN 90B's rule for a page of
-  no type: no chapter, the screens on Airspace and altitude alerting and on VNAV.
-- **The dated change notes of the developer pages** while the unit has no release (house rules, section 7). They
-  cost a look at every pin move of the KLN 89.
-- **What the manual says of what is not built:** the search for a waypoint by its name and the update of the
-  database. The KLN 90B manual lists such things on Known limitations; the package help-quickstart follows it unless
-  told otherwise.
-- **The page "Differences from the KLN 89" of the KLN 90B site** is planned for the release of the KLN 89, as a
-  package of the KLN 90B's plan then.
-- **Bundling the unit with an aircraft.** The KLN 89 cannot be bundled the way the KLN 90B is, and with the names it
-  borrows an aircraft cannot tell which of the two packages is installed. The plan writes no page on bundling and has
-  Package detection say what the detection can and cannot tell. If bundling is to be possible, that is a change of
-  the unit first.
+None. Answered on 2026-12-18 and entered where they belong: the tutorial flights keep the KLN 90B's routes and
+Known limitations its rules (house rules, section 6); the ALT pages have a chapter (above); the version history of
+the developer pages starts once version 1.0 has been released, and the KLN 90B site gets its page "Differences from
+the KLN 89" at some point after that release (house rules, section 7); bundling is the package dev-identity.
 
 ## Site and generator notes
 

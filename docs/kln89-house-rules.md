@@ -272,6 +272,11 @@ Sections 2, 3 and 17 of the style guide hold. What follows from the state of the
   an air data computer, an altitude input, altitude alerting. No key is named outside the developer section.
 - **The screens** use the same navigation data extract as the KLN 90B's (`shared/navdata`), and the same places
   where a screen is the counterpart of a KLN 90B screen.
+- **The tutorial flights fly the KLN 90B's two routes** (maintainer, 2026-12-18; style guide, section 17), so that
+  the narrative, the charts and the altitudes are the same and only the steps and the screens differ.
+- **Known limitations follows the KLN 90B's rules** (maintainer, 2026-12-18; style guide, section 10): what the
+  simulation does not do that a pilot might expect, one short entry each, in pilot terms. What the unit has not
+  built is listed there and mentioned nowhere else.
 
 ## 7. The developer section of the KLN 89
 
@@ -280,7 +285,8 @@ developer is integrating the unit now (maintainer, 2026-12-18).
 
 - **It documents the unit as it is at the pin, borrowed names included** (maintainer, 2026-12-18). The KLN 89 still
   answers to names of the KLN 90B (events, variables, paths of its package), and the pages give those names, because
-  they are what works. When the unit gets names of its own, a pin move brings them into the documentation.
+  they are what works. When the unit gets names of its own, a pin move brings them into the documentation; the
+  plan holds a package for that, which also writes the page on bundling the unit with an aircraft.
 - **Section 1 of the developer guide is out of date on one point:** it says that every name differs between the
   units and that a page never mentions the other unit. For the KLN 89 section:
   - A borrowed name is given as the name it is. The page that tells the developer how to add the unit says once that
@@ -293,8 +299,9 @@ developer is integrating the unit now (maintainer, 2026-12-18).
   which behave differently. It is the last page of the section. It follows section 4 of the developer guide: the
   lists of names that only one unit has are computed from the generated lists of the two sites, never typed, and
   each row links the page that has the detail. It compares with the KLN 90B as that unit's site documents it, so a
-  pin move of either unit can change it, and it is looked at after each. A page of its kind is added to the
-  KLN 90B site when the KLN 89 is released; until then the KLN 90B site links nothing of the KLN 89.
+  pin move of either unit can change it, and it is looked at after each. A page of its kind, "Differences from the
+  KLN 89", is added to the KLN 90B site at some point after version 1.0 of the KLN 89 has been released
+  (maintainer, 2026-12-18); until then the KLN 90B site links nothing of the KLN 89.
 - **The interface may change until the first release.** The overview of the section says so in one caution box,
   because an integration then breaks without an error. No other page repeats it.
 - **Sources.** The code in `vendor/kln89/kln89` and `vendor/kln89/klncore`, as section 3 of the developer guide
@@ -307,10 +314,9 @@ developer is integrating the unit now (maintainer, 2026-12-18).
   of the KLN 90B, where such a statement is left out and never filed.
 - **Snippets** come from the KLN 90B's developer pages, where the maintainer has tried them, with every name checked
   against the KLN 89's code, and from the KLN 89's `cfg/panel.xml`, shown as committed.
-- **Version history.** The KLN 89 has no release, so no page has a version history by release. While that is so, a
-  page whose topic changes with a pin move lists the change under the date of the move, in the form of the developer
-  guide's section 6, so that the developer who integrated against the earlier pin sees what to change. The first
-  release becomes the baseline, and these dated entries are removed then.
+- **Version history.** It starts once version 1.0 of the KLN 89 has been released (maintainer, 2026-12-18): 1.0 is
+  the baseline, as 2.0.0 is the KLN 90B's, and the first entry of a page is the release after it that changed its
+  topic. Until then no page has a version history, and a change between two pins is recorded nowhere on the site.
 - **No role reads a real manual** for this section, as for the KLN 90B's.
 
 ## 8. How a KLN 89 package is worked
