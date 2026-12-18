@@ -48,7 +48,7 @@ jobs:
           cp index.html robots.txt googlea4b73bbbd9d3136e.html _site/
           cp -r kln90b/dist/. _site/kln90b/
           cp -r kln89/dist/. _site/kln89/
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -60,4 +60,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
