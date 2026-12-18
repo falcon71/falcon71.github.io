@@ -1,3 +1,7 @@
 [submodule "vendor/kln90b"]
 	path = vendor/kln90b
 	url = https://github.com/falcon71/kln90b.git
+[submodule "vendor/kln89"]
+	path = vendor/kln89
+	url = https://github.com/falcon71/kln90b.git
+	branch = kln89

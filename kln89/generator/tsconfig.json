@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "es2017",
+    "lib": ["es2022", "dom"],
+    "allowJs": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "jsx": "react",
+    "jsxFactory": "FSComponent.buildComponent",
+    "jsxFragmentFactory": "FSComponent.Fragment",
+    "types": [],
+    "typeRoots": ["../../vendor/kln89/node_modules/@types"],
+    "paths": {
+      "@klncore/testing/*": ["../../vendor/kln89/klncore/testing/*"],
+      "@klncore/*": ["../../vendor/kln89/klncore/src/*"],
+      "*": ["../../vendor/kln89/node_modules/*"]
+    }
+  },
+  "include": [
+    "**/*.ts", "**/*.mts", "../screens/**/*.ts", "../../shared/**/*.ts",
+    /* The unit's declarations of its .scss and .glyphs imports, which its map pulls in */
+    "../../vendor/kln89/kln89/src/global.d.ts"
+  ]
+}
