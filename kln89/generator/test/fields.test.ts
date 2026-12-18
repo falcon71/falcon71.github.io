@@ -28,6 +28,24 @@ describe('locateFields', () => {
 		expect(() => locateFields(screen, [{id: 'x', find: /XTK/}])).toThrow('field x: /XTK/ matches nothing');
 	});
 
+	it('says on a full-screen page that a regex without an area searches no whole row', () => {
+		const full = {text: ['34.5 nm                ', 'Baro:29.92"  Alt   -1ft', 'RMI 130\u00B0     OBS ---\u00B0  ', 'ANNUN ON     Pass  Ok? '], map: null};
+		const message = (f: () => unknown) => {
+			try {
+				f();
+			} catch (e) {
+				return (e as Error).message;
+			}
+			return null;
+		};
+		// 29.92" lies in cells 5 to 10, across the cell of the divider
+		expect(message(() => locateFields(full, [{id: 'baro', find: /29\.92"/}]))).toBe('field baro: /29\\.92"/ matches nothing; ' +
+			"this screen has no divider in cell 6, a full-screen page, whose rows only a regex with area: 'F' searches");
+		expect(locateFields(full, [{id: 'baro', find: {re: /29\.92"/, area: 'F'}}]).get('baro')).toEqual([{grid: 'text', row: 1, from: 5, to: 11}]);
+		// A screen with the divider keeps the short message
+		expect(message(() => locateFields(screen, [{id: 'x', find: /XTK/}]))).toBe('field x: /XTK/ matches nothing');
+	});
+
 	it('fails on the area M without a map', () => {
 		expect(() => locateFields(screen, [{id: 'range', find: {re: /\d+/, area: 'M'}}])).toThrow('field range: area M does not exist on a screen without a map');
 		expect(() => locateFields(screen, [{id: 'range', find: {area: 'M', row: 0}}])).toThrow('field range: area M does not exist on a screen without a map');
@@ -320,17 +338,20 @@ describe('extendToCursor', () => {
 	const fields = (...entries: [string, number, number, number][]) =>
 		new Map(entries.map(([id, row, from, to]) => [id, [{grid: 'text' as const, row, from, to}]]));
 
+	/** The text of a page of the page area: every row has the divider in cell 6 */
+	const FRAMED = Array<string>(4).fill('      |                ');
+
 	it('widens a field to the whole cursor that marks it', () => {
 		const mask0 = mask([0, 7, 11, 'c']);
 		const f = new Map([['from', [{grid: 'text' as const, row: 0, from: 8, to: 10}]]]);
-		extendToCursor(f, {mask: mask0, map: null});
+		extendToCursor(f, {text: FRAMED, mask: mask0, map: null});
 		expect(f.get('from')).toEqual([{grid: 'text', row: 0, from: 7, to: 11}]);
 	});
 
 	it('widens to each look of a cursor, and leaves a field without cursor alone', () => {
 		for (const look of ['U', 'u', 'c'] as const) {
 			const f = fields(['wpt', 0, 8, 10], ['dtk', 2, 8, 12]);
-			extendToCursor(f, {mask: mask([0, 7, 13, look]), map: null});
+			extendToCursor(f, {text: FRAMED, mask: mask([0, 7, 13, look]), map: null});
 			expect(f.get('wpt')).toEqual([{grid: 'text', row: 0, from: 7, to: 13}]);
 			expect(f.get('dtk')).toEqual([{grid: 'text', row: 2, from: 8, to: 12}]);
 		}
@@ -339,36 +360,45 @@ describe('extendToCursor', () => {
 	it('does not count reverse video or flashing text as a cursor', () => {
 		for (const look of ['I', 'i', 'b'] as const) {
 			const f = fields(['ent', 1, 8, 9]);
-			extendToCursor(f, {mask: mask([1, 7, 12, look]), map: null});
+			extendToCursor(f, {text: FRAMED, mask: mask([1, 7, 12, look]), map: null});
 			expect(f.get('ent')).toEqual([{grid: 'text', row: 1, from: 8, to: 9}]);
 		}
 	});
 
 	it('ends a cursor at the edge of the area it starts in', () => {
 		const status = fields(['gs', 1, 2, 4]);
-		extendToCursor(status, {mask: mask([1, 2, 12, 'U']), map: null});
+		extendToCursor(status, {text: FRAMED, mask: mask([1, 2, 12, 'U']), map: null});
 		expect(status.get('gs')).toEqual([{grid: 'text', row: 1, from: 2, to: 6}]);
 		const page = fields(['to', 0, 8, 10]);
-		extendToCursor(page, {mask: mask([0, 3, 12, 'U']), map: null});
+		extendToCursor(page, {text: FRAMED, mask: mask([0, 3, 12, 'U']), map: null});
 		expect(page.get('to')).toEqual([{grid: 'text', row: 0, from: 7, to: 12}]);
 	});
 
 	it('does not let a cursor in the status column mark a field of the page area', () => {
 		const f = fields(['gs', 1, 4, 6], ['to', 1, 7, 9]);
-		extendToCursor(f, {mask: mask([1, 4, 7, 'u']), map: null});
+		extendToCursor(f, {text: FRAMED, mask: mask([1, 4, 7, 'u']), map: null});
 		expect(f.get('gs')).toEqual([{grid: 'text', row: 1, from: 4, to: 6}]);
 		expect(f.get('to')).toEqual([{grid: 'text', row: 1, from: 7, to: 9}]);
 	});
 
+	it('lets a cursor cross cells 5 to 7 in a row without the divider, as on a full-screen page', () => {
+		const text = ['      |                ', 'Baro:29.92"  Alt   -1ft', '      |                ', '      |                '];
+		const f = fields(['baro', 1, 5, 7], ['other', 0, 5, 6]);
+		extendToCursor(f, {text, mask: mask([1, 5, 10, 'c'], [0, 4, 9, 'U']), map: null});
+		expect(f.get('baro')).toEqual([{grid: 'text', row: 1, from: 5, to: 10}]);
+		// A row with the divider keeps its zones
+		expect(f.get('other')).toEqual([{grid: 'text', row: 0, from: 4, to: 6}]);
+	});
+
 	it('merges the parts of one field that lie in the same cursor', () => {
 		const f = new Map([['two', [{grid: 'text' as const, row: 3, from: 8, to: 10}, {grid: 'text' as const, row: 3, from: 12, to: 14}, {grid: 'text' as const, row: 0, from: 7, to: 8}]]]);
-		extendToCursor(f, {mask: mask([3, 7, 16, 'U']), map: null});
+		extendToCursor(f, {text: FRAMED, mask: mask([3, 7, 16, 'U']), map: null});
 		expect(f.get('two')).toEqual([{grid: 'text', row: 3, from: 7, to: 16}, {grid: 'text', row: 0, from: 7, to: 8}]);
 	});
 
 	it('refuses a cursor that marks two fields', () => {
 		const f = fields(['a', 2, 8, 10], ['b', 2, 14, 16]);
-		expect(() => extendToCursor(f, {mask: mask([2, 7, 20, 'U']), map: null}))
+		expect(() => extendToCursor(f, {text: FRAMED, mask: mask([2, 7, 20, 'U']), map: null}))
 			.toThrow('the cursor in row 2, columns 7 to 20, marks the fields a and b');
 	});
 
@@ -377,14 +407,14 @@ describe('extendToCursor', () => {
 			['shifted', [{grid: 'map' as const, row: 1, from: 8, to: 10}]],
 			['plain', [{grid: 'text' as const, row: 2, from: 8, to: 10}]],
 		]);
-		extendToCursor(f, {mask: mask([2, 7, 9, 'u']), map: {mask: mask([1, 7, 12, 'c'])}});
+		extendToCursor(f, {text: FRAMED, mask: mask([2, 7, 9, 'u']), map: {mask: mask([1, 7, 12, 'c'])}});
 		expect(f.get('shifted')).toEqual([{grid: 'map', row: 1, from: 7, to: 12}]);
 		expect(f.get('plain')).toEqual([{grid: 'text', row: 2, from: 7, to: 10}]);
 	});
 
 	it('ignores the cursor of the text grid for a field on the shifted grid', () => {
 		const f = new Map([['shifted', [{grid: 'map' as const, row: 1, from: 8, to: 10}]]]);
-		extendToCursor(f, {mask: mask([1, 7, 12, 'U']), map: {mask: mask()}});
+		extendToCursor(f, {text: FRAMED, mask: mask([1, 7, 12, 'U']), map: {mask: mask()}});
 		expect(f.get('shifted')).toEqual([{grid: 'map', row: 1, from: 8, to: 10}]);
 	});
 
@@ -393,7 +423,7 @@ describe('extendToCursor', () => {
 			['a', [{grid: 'map' as const, row: 0, from: 8, to: 9}]],
 			['b', [{grid: 'map' as const, row: 0, from: 12, to: 13}]],
 		]);
-		expect(() => extendToCursor(f, {mask: mask(), map: {mask: mask([0, 7, 14, 'U'])}}))
+		expect(() => extendToCursor(f, {text: FRAMED, mask: mask(), map: {mask: mask([0, 7, 14, 'U'])}}))
 			.toThrow('the cursor in row 0, columns 7 to 14 of the map, marks the fields a and b');
 	});
 });

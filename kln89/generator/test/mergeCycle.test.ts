@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {checkStable, mergeCycle, mergeLooks} from '../lib/capture.ts';
+import {checkStable, mergeCycle, mergeGrids, mergeLooks} from '../lib/capture.ts';
 import type {ReadLook} from '../lib/capture.ts';
 
 describe('mergeLooks', () => {
@@ -34,6 +34,12 @@ describe('mergeCycle', () => {
 		expect(merged.mask).toEqual([['b']]);
 	});
 
+	it('marks a cell dark on any one read of the four', () => {
+		for (const masks of [['B', '.', '.', '.'], ['.', 'B', '.', '.'], ['.', '.', 'B', '.']]) {
+			expect(mergeCycle(masks.map(mask => read('K', mask))).mask).toEqual([['b']]);
+		}
+	});
+
 	it('marks a flashing cursor', () => {
 		const merged = mergeCycle([read('K', 'U'), read('K', 'U'), read('K', 'U'), read('K', 'u')]);
 		expect(merged.mask).toEqual([['c']]);
@@ -50,13 +56,71 @@ describe('mergeCycle', () => {
 		expect(merged.mask).toEqual([['.'], ['b', 'I']]);
 	});
 
+	it('marks cells that are dark on the same read', () => {
+		const merged = mergeCycle([read('KA', 'UI'), read('KA', 'uB'), read('KA', 'UI'), read('KA', 'UI')]);
+		expect(merged.mask).toEqual([['c', 'i']]);
+	});
+
 	it('fails on a cell it cannot merge', () => {
-		expect(() => mergeCycle([read('K', 'I'), read('K', 'U')])).toThrow('a cell showed the looks I and U');
+		expect(() => mergeCycle([read('K', 'I'), read('K', 'I'), read('K', 'I'), read('K', 'U')])).toThrow('a cell showed the looks I and U');
+	});
+
+	it('fails on a cell whose look differs on two reads', () => {
+		expect(() => mergeCycle([read('AK', '..'), read('AK', '..'), read('AK', '.I'), read('AK', '.I')]))
+			.toThrow('the screen changed during the blink cycle: row 0, column 1 showed the looks ., ., I, I');
+		expect(() => mergeCycle([read('K', '.'), read('K', 'U'), read('K', 'U'), read('K', 'u')]))
+			.toThrow('the screen changed during the blink cycle: row 0, column 0 showed the looks ., U, U, u');
+	});
+
+	it('fails on flashing cells that are dark on different reads', () => {
+		expect(() => mergeCycle([read('KA', '..'), read('KA', '.B'), read('KA', '..'), read('KA', 'B.')]))
+			.toThrow('the screen changed during the blink cycle: row 0, column 0 showed the looks ., ., ., B, but row 0, column 1 the looks ., B, ., .');
+	});
+
+	it('fails on a flashing cell whose character changes', () => {
+		expect(() => mergeCycle([read('1', '.'), read('1', '.'), read('2', 'B'), read('2', '.')]))
+			.toThrow('the screen changed during the blink cycle: row 0, column 0 showed the looks ., ., B, . with the characters "1", "1", "2", "2"');
+	});
+
+	it('lets a steady cell change its character', () => {
+		const merged = mergeCycle([read('1K', '..'), read('1K', '.B'), read('2K', '..'), read('2K', '..')]);
+		expect(merged).toEqual({text: ['2K'], mask: [['.', 'b']]});
 	});
 
 	it('throws when the reads differ in size', () => {
 		expect(() => mergeCycle([read('AB', '..'), read('A', '.')])).toThrow(/size/);
 		expect(() => mergeCycle([read('A', '.'), {text: ['A', 'B'], mask: ['.', '.']}])).toThrow(/size/);
+		expect(() => mergeCycle([read('A', '.'), {text: ['A', 'B'], mask: ['.']}])).toThrow('mergeCycle: the reads of one cycle differ in size');
+	});
+});
+
+describe('mergeGrids', () => {
+	const shifted = (mask: string) => read('W', mask);
+
+	it('merges the text grid and the shifted grid when their cells are dark on the same read', () => {
+		const merged = mergeGrids(
+			[read('K', '.'), read('K', 'B'), read('K', '.'), read('K', '.')],
+			[shifted('U'), shifted('u'), shifted('U'), shifted('U')]);
+		expect(merged).toEqual({grid: {text: ['K'], mask: [['b']]}, map: {text: ['W'], mask: [['c']]}});
+	});
+
+	it('merges a flashing cell of the shifted grid alone', () => {
+		const merged = mergeGrids(
+			[read('K', '.'), read('K', '.'), read('K', '.'), read('K', '.')],
+			[shifted('I'), shifted('I'), shifted('B'), shifted('I')]);
+		expect(merged.map).toEqual({text: ['W'], mask: [['i']]});
+	});
+
+	it('fails when the two grids flash on different reads', () => {
+		expect(() => mergeGrids(
+			[read('K', '.'), read('K', 'B'), read('K', '.'), read('K', '.')],
+			[shifted('U'), shifted('U'), shifted('u'), shifted('U')]))
+			.toThrow('the screen changed during the blink cycle: row 0, column 0 showed the looks ., B, ., ., but shifted row 0, column 0 the looks U, U, u, U');
+	});
+
+	it('merges the text grid alone without a map', () => {
+		expect(mergeGrids([read('K', 'B'), read('K', '.'), read('K', '.'), read('K', '.')], null))
+			.toEqual({grid: {text: ['K'], mask: [['b']]}, map: null});
 	});
 });
 

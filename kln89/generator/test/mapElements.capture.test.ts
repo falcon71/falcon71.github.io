@@ -9,6 +9,7 @@ import {mapRows} from '../../../vendor/kln89/kln89/test/harness/render/map';
 import {pointFrom} from '../../../vendor/kln89/klncore/testing/navdata/geometry';
 import {NAV4_MAP_GRIDS, shiftedCellsBox} from '../../../vendor/kln89/kln89/src/controls/map/Nav4Map';
 import {CoordinateMapDrawContext, MapPixelContext} from '../../../vendor/kln89/klncore/src/map/MapDrawContext';
+import {PixelGrid} from '../../../vendor/kln89/klncore/src/map/PixelGrid';
 import {checkCoverage, type MapElement} from '../../../shared/generator/mapFrame.ts';
 import {captureScreen} from '../lib/capture.ts';
 import {recordMapElements, type MapRecorder} from '../lib/mapElements.ts';
@@ -165,3 +166,48 @@ describe('the map elements of NAV 4', () => {
 			.toThrow('the map pixel 0,39 is lit, but no drawing call of the last frame lit it');
 	});
 });
+
+/** A map of NAV 4's size with its own drawing context, registered for a canvas of its own as NAV 4 registers its map */
+function ownMap(context = (grid: PixelGrid) => new MapPixelContext(grid, {} as any, {shorten: 0})) {
+	const grid = new PixelGrid(112, 40);
+	const canvas = document.createElement('canvas') as HTMLCanvasElement;
+	NAV4_MAP_GRIDS.set(canvas, grid);
+	return {grid, canvas, ctx: context(grid)};
+}
+
+describe('the recorder of the map elements', () => {
+	it('keeps no call a grid saw before its first frame', () => {
+		recorder = recordMapElements();
+		const {canvas, ctx} = ownMap();
+		ctx.drawLine(0, 0, 3, 0);
+		expect(recorder.elementsOf(canvas)).toEqual([]);
+		ctx.reset();
+		ctx.drawLine(0, 1, 3, 1);
+		expect(recorder.elementsOf(canvas)).toEqual([{draw: 'plain at 0,1 3,1', pixels: [[0, 1], [1, 1], [2, 1]]}]);
+	});
+
+	it('starts a new frame on reset, which keeps nothing of the frame before', () => {
+		recorder = recordMapElements();
+		const {grid, canvas, ctx} = ownMap();
+		ctx.reset();
+		ctx.drawLine(0, 0, 3, 0);
+		ctx.reset();
+		ctx.drawLine(0, 1, 3, 1);
+		// A dot of the first frame's line, lit again outside a drawing call, belongs to no element of the second frame
+		grid.plot(0, 0);
+		expect(recorder.elementsOf(canvas)).toEqual([{draw: 'plain at 0,1 3,1', pixels: [[0, 1], [1, 1], [2, 1]]}]);
+	});
+
+	it('fails on a subclass of MapPixelContext with a method it does not know, at its first frame and in elementsOf', () => {
+		class Probe extends MapPixelContext {
+			drawSomethingNew(): void {
+			}
+		}
+		recorder = recordMapElements();
+		const {canvas, ctx} = ownMap(grid => new Probe(grid, {} as any, {shorten: 0}));
+		const unknown = /^Probe has the methods drawSomethingNew, which mapElements.ts does not know; say there whether they draw$/;
+		expect(() => ctx.reset()).toThrow(unknown);
+		expect(() => recorder!.elementsOf(canvas)).toThrow(unknown);
+	});
+});
+

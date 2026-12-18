@@ -2,16 +2,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {afterEach, describe, expect, it} from 'vitest';
-import {generateScreen, setting, type ScreenDescription} from '../lib/generate.ts';
+import {generateScreen, messageUnread, setting, type ScreenDescription} from '../lib/generate.ts';
 import {answerMessages, courseDeg, flyAircraft, wait} from '../api.ts';
 import {facility, place} from '../lib/navdata.ts';
 import {savedFlightplan} from '../../../vendor/kln89/kln89/test/harness/flightplan';
 import {CALC_TICK} from '../../../vendor/kln89/kln89/test/harness/nearest';
+import {MapPixelContext} from '../../../vendor/kln89/klncore/src/map/MapDrawContext';
 import {ADJUST_COURSE_DELAY} from '../../../vendor/kln89/kln89/src/data/ModeMessages';
 import {DEFAULT_START} from '../../../vendor/kln89/klncore/testing/sim/clock';
 import {explanationMismatch} from '../../../shared/site/lib/explanations.ts';
 import {decimalYear, declination, screenModel, SCREEN_DEGREE} from '../../../shared/wmm/wmm.ts';
 import {parseScreenFile} from '../../src/lib/screenFile.ts';
+import type {CapturedScreen} from '../lib/capture.ts';
 
 const FIXTURE = path.join(import.meta.dirname, 'fixtures', 'nav-1-smoke');
 const temps: string[] = [];
@@ -218,9 +220,112 @@ describe('generateScreen', () => {
 		expect(fs.existsSync(path.join(dir, 'map.svg'))).toBe(false);
 	});
 
+	it('gives the unit the magnetic variation at the year of boot.start', async () => {
+		// As the test above, at a start in the last year of the model, where the variation has drifted far enough to
+		// change the DTK the unit shows
+		const start = new Date('2029-11-01T12:00:00Z');
+		const trueCourse = courseDeg(HALFWAY, place('KSEA'));
+		const dtk = (year: number) =>
+			Math.round((trueCourse - declination(screenModel(), HALFWAY.lat, HALFWAY.lon, year, 0, SCREEN_DEGREE) + 360) % 360);
+		expect(dtk(decimalYear(DEFAULT_START))).toBe(351);
+		expect(dtk(decimalYear(start))).toBe(352);
+
+		const dir = copyFixture();
+		await generateScreen(dir, nav1({
+			...PLAN, boot: {...PLAN.boot, start}, steps: async u => {
+				await waitForCourseMessage();
+				await answerMessages(u);
+			},
+		}));
+		expect(read(dir).text[2].slice(7)).toBe('DTK 352\u00B0 TK 352\u00B0');
+	});
+
+	it('widens a field under the cursor to the whole cursor', async () => {
+		const dir = copyFixture();
+		await generateScreen(dir, nav1({
+			steps: async u => {
+				u.panel.crsr();
+				await u.ticks();
+			},
+			fields: [{id: 'page', find: {area: 'P', row: 1, from: 1, to: 3}}, {id: 'dis', find: {area: 'S', row: 0}}],
+		}));
+		const file = read(dir);
+		// The cursor is on the cyclic field of row 1, cells 8 to 22 (capture.capture.test.ts); the locator takes cells 8 and 9
+		expect(file.mask[1].join('')).toBe('........ccccccccccccccc');
+		expect(file.fields.get('page')).toEqual([{grid: 'text', row: 1, from: 8, to: 23}]);
+		expect(file.fields.get('dis')).toEqual([{grid: 'text', row: 0, from: 0, to: 6}]);
+	});
+
+	it('rejects a lit dot of the map that no drawing call lit, and writes nothing', async () => {
+		// A frame of the map that starts with a dot lit outside every drawing call
+		const proto = MapPixelContext.prototype as any;
+		const reset = proto.reset;
+		proto.reset = function (this: MapPixelContext) {
+			reset.call(this);
+			this.grid.plot(100, 2);
+		};
+		try {
+			const dir = copyFixture(AIRCRAFT_MDX);
+			await expect(generateScreen(dir, nav4())).rejects.toThrow(
+				'screen nav-1-smoke: map: the map pixel 100,2 is lit, but no drawing call of the last frame lit it');
+			expect(fs.existsSync(path.join(dir, 'screen.txt'))).toBe(false);
+			expect(fs.existsSync(path.join(dir, 'map.svg'))).toBe(false);
+		} finally {
+			proto.reset = reset;
+		}
+	});
+
+	it('writes each element of the map with the field that claims it', async () => {
+		const dir = copyFixture([
+			'<Field id="leg" title="Lorem ipsum">x</Field>', '<Field id="kpdx" title="Lorem ipsum">x</Field>',
+			'<Field id="ksea" title="Lorem ipsum">x</Field>', '<Field id="aircraft" title="Lorem ipsum">x</Field>',
+		].join('\n'));
+		await generateScreen(dir, nav4({
+			boot: {...PLAN.boot, storage: {...PLAN.boot.storage, [setting('nav4Range')]: 80, [setting('nav4Orientation')]: 'N'}},
+			fields: [
+				{id: 'leg', find: {map: true, draw: /^plain /}},
+				{id: 'kpdx', find: {map: true, draw: /KPDX at|\u25A0 at 55,34/, many: true}},
+				{id: 'ksea', find: {map: true, draw: /KSEA at|\u25A0 at 57,6/, many: true}},
+				{id: 'aircraft', find: {map: true, draw: /^icon \u25C6 /}},
+			],
+		}));
+		const svg = fs.readFileSync(path.join(dir, 'map.svg'), 'utf8');
+		const groups = Array.from(svg.matchAll(/<g data-field="([^"]*)" data-draw="([^"]*)"/g), g => [g[1], g[2]]);
+		expect(groups).toEqual([
+			['leg', 'plain KPDX KSEA'],
+			['kpdx', 'icon \u25A0 at 55,34'], ['kpdx', 'label KPDX at 55,34'],
+			['ksea', 'icon \u25A0 at 57,6'], ['ksea', 'label KSEA at 57,6'],
+			['aircraft', 'icon \u25C6 at 56,20'],
+		]);
+		expect(read(dir).mapFields).toEqual(['leg', 'kpdx', 'ksea', 'aircraft']);
+	});
+
 	it('rejects a folder name that is not a screen id', async () => {
 		const dir = path.join(copyFixture(), '..', 'Not_An_Id');
 		fs.mkdirSync(dir);
 		await expect(generateScreen(dir, nav1())).rejects.toThrow(/^screen Not_An_Id: .*\[a-z0-9-\]/);
+	});
+});
+
+describe('messageUnread', () => {
+	const BLANK = '                       ';
+	/** A capture of NAV 1's frame with `row` as row 2 and `mask` as its looks */
+	const capture = (row: string, mask: string): CapturedScreen => ({
+		text: [BLANK, BLANK, row, BLANK], mask: [BLANK, BLANK, mask, BLANK].map(m => Array.from(m.replace(/ /g, '.'))) as CapturedScreen['mask'],
+		pageBar: 91, map: null,
+	});
+
+	it('finds the flashing message prompt in the status column', () => {
+		expect(messageUnread(capture(`${MESSAGE_PROMPT}    |                `, 'ii.....................'))).toBe(true);
+	});
+
+	it('takes a steady prompt for a message that was read', () => {
+		expect(messageUnread(capture(`${MESSAGE_PROMPT}    |                `, 'II.....................'))).toBe(false);
+	});
+
+	it('takes the glyphs of the prompt elsewhere for no prompt, flashing or not', () => {
+		expect(messageUnread(capture(`      |  ${MESSAGE_PROMPT}            `, '.........ii............'))).toBe(false);
+		expect(messageUnread(capture(`${MESSAGE_PROMPT}    |                `, 'i......................'))).toBe(false);
+		expect(messageUnread(capture(`${MESSAGE_PROMPT}    |                `, '.i.....................'))).toBe(false);
 	});
 });

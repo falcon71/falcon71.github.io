@@ -23,6 +23,15 @@ const fileOf = (files: Record<string, string>, id: string, name: string): string
  * @throws Error when the screen was never generated, or has a map whose file is missing
  */
 export function loadCapture(id: string): {capture: ScreenCapture; map?: string} {
+	return loadCaptureFrom(screenFiles, mapFiles, id);
+}
+
+/**
+ * loadCapture over the given files, keyed as import.meta.glob keys them (`../../screens/<id>/screen.txt`), so that a
+ * test can leave one out.
+ */
+export function loadCaptureFrom(screenFiles: Record<string, string>, mapFiles: Record<string, string>,
+								id: string): {capture: ScreenCapture; map?: string} {
 	const text = fileOf(screenFiles, id, 'screen.txt');
 	if (text === undefined) throw new Error(`no generated screen "${id}"; run npm run screens -- ${id}`);
 	let capture: ScreenCapture;

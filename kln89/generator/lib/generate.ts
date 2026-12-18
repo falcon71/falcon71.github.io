@@ -24,7 +24,7 @@ export interface ScreenDescription {
 	/**
 	 * Lets the status column flash its message prompt on this screen, which is otherwise an error: a message is unread
 	 * then, and a pilot would have read it. Answer it in the steps instead, with `answerMessages(u)` after whatever raised
-	 * it. Only a screen that shows the message prompt needs this, and it stages a real message for it.
+	 * it. Only a screen that shows the message prompt needs this, and its steps stage a real message for it.
 	 */
 	keepMessages?: boolean;
 	/** Brings the unit to the page, from the unit as the boot left it at NAV 1 */
@@ -56,7 +56,7 @@ function screenStorage(own?: Record<string, unknown>): Record<string, unknown> {
 }
 
 /** Whether the status column flashes its message prompt: a message is unread */
-function messageUnread(capture: CapturedScreen): boolean {
+export function messageUnread(capture: CapturedScreen): boolean {
 	return capture.text.some((row, r) => {
 		const at = row.slice(0, STATUS_COLUMNS).indexOf(MESSAGE_PROMPT);
 		return at >= 0 && capture.mask[r][at] === FLASHING_REVERSE && capture.mask[r][at + 1] === FLASHING_REVERSE;

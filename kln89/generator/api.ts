@@ -10,7 +10,10 @@ export type {FieldDef, Locator} from './lib/fields.ts';
 export type {HeadlessUnit};
 export {facility, place} from './lib/navdata.ts';
 export {savedFlightplan} from '../../vendor/kln89/kln89/test/harness/flightplan';
-export {moveAircraft, CALC_TICK} from '../../vendor/kln89/kln89/test/harness/nearest';
+export {moveAircraft, showNearest, CALC_TICK} from '../../vendor/kln89/kln89/test/harness/nearest';
+export {showPage} from '../../vendor/kln89/kln89/test/harness/waypointPages';
+export {START_UP_MS} from '../../vendor/kln89/kln89/test/harness/pages';
+export {ADJUST_COURSE_DELAY} from '../../vendor/kln89/kln89/src/data/ModeMessages';
 export {Aircraft, type AircraftInit};
 export {courseDeg, distanceNm, pointFrom} from '../../vendor/kln89/klncore/testing/flight/geo';
 

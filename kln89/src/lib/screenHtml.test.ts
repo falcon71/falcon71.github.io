@@ -68,8 +68,8 @@ describe('screenHtml', () => {
 	});
 
 	it('escapes the text', () => {
-		const c = capture({fields: new Map([['a', [text(0, 0, 3)]]])}, {0: 'A>&'});
-		expect(screenHtml(c, new Set(['a']))).toContain('<span class="kln-field" tabindex="0" data-field="a">A&gt;&amp;</span>');
+		const c = capture({fields: new Map([['a', [text(0, 0, 5)]]])}, {0: '<A>&"'});
+		expect(screenHtml(c, new Set(['a']))).toContain('<span class="kln-field" tabindex="0" data-field="a">&lt;A&gt;&amp;&quot;</span>');
 	});
 
 	it('places the page bar at its dot column', () => expect(screenHtml(nav1, new Set())).toContain('style="--bar: 91"'));
@@ -298,6 +298,7 @@ describe('an excerpt of some rows', () => {
 
 		it('looks only at the rows of an excerpt', () => {
 			expect(hasFlash(c, {first: 2, last: 3})).toBe(true);
+			expect(hasFlash(c, {first: 1, last: 2})).toBe(true);
 			expect(hasFlash(c, {first: 0, last: 1})).toBe(false);
 		});
 	});

@@ -39,6 +39,8 @@ export interface FieldDef {
 
 const ID = /^[a-z0-9-]+$/;
 const DIVIDER_COLUMN = STATUS_COLUMNS;
+/** The character in the divider's cell, in a row of a page that has a status column and a page area */
+const DIVIDER = '|';
 const CURSOR: ReadonlySet<CellLook> = new Set<CellLook>(['U', 'u', 'c']);
 
 interface Text {
@@ -110,7 +112,12 @@ function locateRegex(re: RegExp, areaName: Area | undefined, row: number | undef
 		const rows = row === undefined ? Array.from({length: ROWS}, (_, i) => i) : [checkRow(reg, row)];
 		for (const index of rows) found.push(...matches(re, reg, index, screen));
 	}
-	if (found.length === 0) throw new Error(`${re} matches nothing`);
+	if (found.length === 0) {
+		// A full-screen page has no status column and no page area, which is all a regex without an area searches
+		const fullScreen = areaName === undefined && screen.text.every(r => Array.from(r)[DIVIDER_COLUMN] !== DIVIDER);
+		throw new Error(`${re} matches nothing` + (fullScreen ? `; this screen has no divider in cell ${DIVIDER_COLUMN}, ` +
+			"a full-screen page, whose rows only a regex with area: 'F' searches" : ''));
+	}
 	if (found.length > 1) throw new Error(`${re} matches ${found.length} times`);
 	return found;
 }
@@ -230,16 +237,21 @@ function zone(column: number): number {
 /**
  * Widens the text fields to the cursor that marks them: a run of underlined cells in one row of one grid belongs as a
  * whole to the field it touches, so that pointing anywhere at what the cursor marks opens that field. A run ends at
- * the edge of the area it starts in. Changes `fields` in place.
- * @param screen the looks of the 4 rows of 23 cells, and those of the shifted grid of a screen with a map
+ * the edge of the area it starts in: the status column, the divider or the page area in a row that has the divider,
+ * the whole row in a row without it (a full-screen page), and the page area on the shifted grid. Changes `fields` in
+ * place.
+ * @param screen the text and the looks of the 4 rows of 23 cells, and the looks of the shifted grid of a screen with a
+ * map
  * @throws Error when one cursor marks two fields
  */
 export function extendToCursor(fields: Map<string, FieldPart[]>,
-							   screen: {mask: CellLook[][]; map: {mask: CellLook[][]} | null}): void {
+							   screen: {text: string[]; mask: CellLook[][]; map: {mask: CellLook[][]} | null}): void {
 	const grids: [Grid, CellLook[][]][] = [['text', screen.mask]];
 	if (screen.map !== null) grids.push(['map', screen.map.mask]);
 	for (const [grid, mask] of grids) {
 		for (let row = 0; row < ROWS; row++) {
+			const framed = grid === 'map' || Array.from(screen.text[row])[DIVIDER_COLUMN] === DIVIDER;
+			const zoneOf = (column: number) => framed ? zone(column) : 0;
 			let col = 0;
 			while (col < COLUMNS) {
 				if (!CURSOR.has(mask[row][col])) {
@@ -247,8 +259,8 @@ export function extendToCursor(fields: Map<string, FieldPart[]>,
 					continue;
 				}
 				const from = col;
-				const start = zone(col);
-				while (col < COLUMNS && CURSOR.has(mask[row][col]) && zone(col) === start) col++;
+				const start = zoneOf(col);
+				while (col < COLUMNS && CURSOR.has(mask[row][col]) && zoneOf(col) === start) col++;
 				const run: FieldPart = {grid, row, from, to: col};
 				const marked = [...fields].filter(([, parts]) => parts.some(part => overlap(part, run)));
 				if (marked.length > 1) {

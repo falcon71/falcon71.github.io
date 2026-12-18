@@ -1,7 +1,9 @@
 import {describe, expect, it} from 'vitest';
 import type {CellLook, ScreenCapture} from './screenFile';
 import {nestedScreen, screenIdOfFile} from '../../../shared/site/lib/screenIds.ts';
-import {checkExplanations, documentedFields, loadCapture} from './screens';
+import fs from 'node:fs';
+import path from 'node:path';
+import {checkExplanations, documentedFields, loadCapture, loadCaptureFrom} from './screens';
 
 function capture(fieldIds: string[], mapFieldIds: string[] = []): ScreenCapture {
 	const blank = () => Array.from({length: 4}, () => ' '.repeat(23));
@@ -32,6 +34,21 @@ describe('loadCapture', () => {
 		expect(c.map).toBeTruthy();
 		expect(c.mapFields).toEqual(['route', 'waypoints', 'labels', 'aircraft']);
 		expect(map!.startsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 40"')).toBe(true);
+	});
+});
+
+describe('loadCaptureFrom', () => {
+	const nav4 = fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'screens', 'hello', 'nav-4', 'screen.txt'), 'utf8');
+
+	it('names the command for a screen with a map whose map.svg is missing', () => {
+		expect(() => loadCaptureFrom({'../../screens/hello/nav-4/screen.txt': nav4}, {}, 'hello/nav-4'))
+			.toThrow('screen hello/nav-4: map.svg is missing; run npm run screens -- hello/nav-4');
+	});
+
+	it('reads the screen and its map from the files it is given', () => {
+		const {capture: c, map} = loadCaptureFrom({'../../screens/x/screen.txt': nav4}, {'../../screens/x/map.svg': '<svg/>'}, 'x');
+		expect(c.mapFields).toEqual(['route', 'waypoints', 'labels', 'aircraft']);
+		expect(map).toBe('<svg/>');
 	});
 });
 

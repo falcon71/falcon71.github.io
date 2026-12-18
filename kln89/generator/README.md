@@ -105,9 +105,15 @@ type. On NAV 4 the page area is a map of 112 by 40 dots, and the text of that pa
 down, the shifted grid.
 
 The capture reads the screen on four consecutive display ticks, one blink cycle, and merges the reads, so that a
-flashing cell is marked whatever the phase was. The characters are those of the last read. It fails when the page bar or
-the presence of the map changes during the cycle. A capture holds the text rows, the look of each cell, the dot column
-of the page bar or that there is none, and on NAV 4 the shifted grid with its looks and the map's dots.
+flashing cell is marked whatever the phase was. A flash is the dark tick of the unit's blink, one display tick in four:
+a cell flashes when one read differs from the other three in its look, and every flashing cell of both grids differs on
+the same read. The characters are those of the last read, so a clock may tick during the cycle in a cell whose look
+stays. Anything else fails with `the screen changed during the blink cycle`, naming the cell and its looks: a look that
+differs on two reads, flashing cells dark on different reads, a flashing cell whose character changes, and a page bar or
+a presence of the map that changes during the cycle. A page that changes the screen from a timer of its own fails with
+it as well: the start-up animation does, until the logo is steady, while the Power-On page flashes its row on the
+display tick and captures. A capture holds the text rows, the look of each cell, the dot column of the page bar or that
+there is none, and on NAV 4 the shifted grid with its looks and the map's dots.
 
 The looks of a cell, as `screen.txt` writes them: `.` normal, `I` reverse video, `U` underlined (the cursor), `u` the
 underline alone, `b` flashing text, `i` flashing reverse video, `c` the flashing cursor. A cell that shows a
@@ -134,8 +140,8 @@ cut with `from` and `to`) only for contents that are free. An array of locators 
 must not overlap.
 
 A field that the cursor marks is widened to the whole cursor, the run of underlined cells in its row (`U`, `u` and
-`c`), which ends at the edge of the area it starts in, so the regex only has to find the entry. Generation fails when
-one cursor touches two fields.
+`c`), which ends at the edge of the area it starts in, so the regex only has to find the entry. A row without the
+divider, on a full-screen page, is one area. Generation fails when one cursor touches two fields.
 
 ### Map fields
 
@@ -195,18 +201,37 @@ A screen gets these without saying anything; it changes the ones that `boot` off
 ### Messages
 
 A pending message flashes the message prompt in the status column, in reverse video. Generation fails when the captured
-screen shows it. A step that raises a message answers it in the step, as a pilot does: `answerMessages(u)` presses MSG,
+screen shows it. Only the flashing prompt of an unread message fails it, as the flashing `msg` does on the KLN 90B; the
+steady prompt of a message that was read and is still valid does not. A step that raises a message answers it in the step, as a pilot does: `answerMessages(u)` presses MSG,
 reads every message, sets the course of the external indicator when the unit asks for one with `Adj Nav Crs to`,
 presses MSG until the page is back and waits two seconds, so that the unit reads the indicator. The flight plan of the
 hello world raises that message (`screens/shared/kpdx-ksea.ts`). A screen that is meant to show the prompt sets
-`keepMessages: true`, which only turns that check off; it stages a real pending message.
+`keepMessages: true`, which only turns that check off; the screen's steps stage a real pending message.
+
+### Other pages
+
+The hello world shows NAV 1 and NAV 4; a screen of another page gets there with the steps. `api.ts` re-exports what
+that takes from the harness: `showPage(u, 'APT', 1)` turns the knobs to a page, `showNearest(u, 'APT')` shows the
+nearest airport on its page 1, and `ADJUST_COURSE_DELAY` is how long the unit waits before it asks for the course of
+the indicator.
+
+- A full-screen page, such as the message page or the start-up pages, has no status column, divider or page area. A
+  regex without an area searches only those, so its fields need `area: 'F'`; the error of a regex that matches
+  nothing says so when the screen has no divider.
+- The unit boots with the engine running, at NAV 1. The start-up pages are reached by a power cycle in the steps: the
+  knob twice (`u.panel.power()`), then `u.advance(ms)`; `START_UP_MS` after the power-on the start-up has run out and
+  the Self Test page shows. A capture during the start-up animation fails (see "The display and the capture").
+- The hello world's screens are also the fixtures of the site library's tests (`src/lib/screenHtml.test.ts`,
+  `src/lib/screens.test.ts`): when they go, those tests need fixtures of their own.
 
 ## Fonts
 
 The site draws the display as text in the unit's four fonts: the glyphs, reverse video, underlined, and the underline
 alone. `npm run fonts` in `kln89/` checks the submodule as `npm run screens` does, calls the unit's `writeFonts` at the
 pin and writes the four files to `src/assets/fonts/`. They are committed with the LGPL texts beside them. A changed
-file after a pin move means the glyphs changed.
+file after a pin move means the glyphs changed. `test/fonts.test.ts` compares the committed files with what the font
+tool of the pin makes, so `npm run screens:test` fails after a pin move that changed the glyphs until the fonts are
+written again.
 
 ## Moving the pin
 

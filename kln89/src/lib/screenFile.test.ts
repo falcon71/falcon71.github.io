@@ -21,6 +21,11 @@ function withLine(text: string, index: number, line: string): string {
 describe('screen file', () => {
 	it('round-trips a screen', () => expect(parseScreenFile(serializeScreenFile(base()))).toEqual(base()));
 
+	it('takes the last dot column a page bar can start at, 154', () => {
+		const c = {...base(), pageBar: 154};
+		expect(parseScreenFile(serializeScreenFile(c))).toEqual(c);
+	});
+
 	it('round-trips a screen with a map', () => {
 		const c = withMap();
 		expect(parseScreenFile(serializeScreenFile(c))).toEqual(c);
@@ -80,6 +85,8 @@ describe('screen file', () => {
 	it('ignores comments and blank lines outside the blocks', () => {
 		const text = '\n# a note\n' + serializeScreenFile(withMap()).replace('bar none', '\n# another\nbar none\n');
 		expect(parseScreenFile(text)).toEqual(withMap());
+		// Between the mask and the map's text, where the parser looks ahead for maptext
+		expect(parseScreenFile(serializeScreenFile(withMap()).replace('\nmaptext\n', '\n# the map\nmaptext\n'))).toEqual(withMap());
 	});
 
 	it.each([
@@ -188,6 +195,8 @@ describe('screen file', () => {
 			expect(() => parseScreenFile(two)).toThrow('screen file line 16: field page appears twice; the parts of a field follow one another');
 			const parts = text.replace('field page text 3 0 5', 'field page text 3 0 5\nfield page text 2 0 1');
 			expect(parseScreenFile(parts).fields.get('page')).toHaveLength(2);
+			const split = mapText.replace('mapfield aircraft', 'field range map 2 7 9\nmapfield aircraft\nfield range map 1 7 9');
+			expect(() => parseScreenFile(split)).toThrow(/line \d+: field range appears twice; the parts of a field follow one another/);
 		});
 
 		it('rejects an unknown line and a field without a map', () => {

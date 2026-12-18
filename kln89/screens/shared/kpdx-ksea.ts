@@ -1,10 +1,9 @@
 // The state of the unit that the hello world's screens share: flying the stored flight plan from KPDX to KSEA, halfway
 // between them, at 123 kt.
 import {
-	answerMessages, courseDeg, facility, flyAircraft, place, savedFlightplan, wait, type HeadlessUnit,
+	ADJUST_COURSE_DELAY, answerMessages, courseDeg, facility, flyAircraft, place, savedFlightplan, wait, type HeadlessUnit,
 	type ScreenDescription,
 } from '../../generator/api.ts';
-import {ADJUST_COURSE_DELAY} from '../../../vendor/kln89/kln89/src/data/ModeMessages';
 
 const KPDX = place('KPDX');
 const KSEA = place('KSEA');

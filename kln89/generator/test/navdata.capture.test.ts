@@ -110,6 +110,11 @@ describe('facilitiesOf', () => {
 		expect(a.frequencies[0].freqBCD16).toBe(0x1990);
 	});
 
+	it('keeps a frequency at either edge of the comm band', () => {
+		const a = airportOf(extract({airports: [apt({frequencies: [{use: 'CTAF', mhz: 118}, {use: 'UNICOM', mhz: 136.975}]})]}));
+		expect(a.frequencies.map(f => [f.type, f.freqMHz])).toEqual([[FacilityFrequencyType.CTAF, 118], [FacilityFrequencyType.Unicom, 136.975]]);
+	});
+
 	it('drops what is no VHF comm frequency of a service', () => {
 		const a = airportOf(extract({airports: [apt({
 			frequencies: [

@@ -63,12 +63,31 @@ export interface GridRead {
 	mask: string[];
 }
 
+/** A merged grid: its rows of text and the look of each cell over the cycle */
+export interface MergedGrid {
+	text: string[];
+	mask: CellLook[][];
+}
+
+/** The first flashing cell of a grid: the read on which it differs, and the cell and its looks as a message names them */
+interface Flash {
+	read: number;
+	cell: string;
+	looks: string;
+}
+
+const CHANGED = 'the screen changed during the blink cycle';
+
+/** The message for two flashing cells that are dark on different reads */
+function differentReads(a: Flash, b: Flash): string {
+	return `${CHANGED}: ${a.cell} showed ${a.looks}, but ${b.cell} ${b.looks}`;
+}
+
 /**
- * Merges the reads of one blink cycle into one grid. The characters are those of the last read (a clock may tick during
- * the cycle); the look of each cell is mergeLooks of the looks it read.
- * @throws Error when the reads differ in size, and on a cell that cannot be merged
+ * Merges the reads of one grid and finds the read on which its flashing cells are dark.
+ * @param rows how the messages name a row of the grid: `row`, or `shifted row`
  */
-export function mergeCycle(reads: GridRead[]): {text: string[]; mask: CellLook[][]} {
+function mergeGrid(reads: GridRead[], rows: string): {merged: MergedGrid; flash: Flash | null} {
 	if (reads.length === 0) throw new Error('mergeCycle needs at least one read');
 	const last = reads[reads.length - 1];
 	for (const read of reads) {
@@ -76,9 +95,56 @@ export function mergeCycle(reads: GridRead[]): {text: string[]; mask: CellLook[]
 			read.mask.every((row, r) => row.length === last.mask[r].length);
 		if (!same) throw new Error('mergeCycle: the reads of one cycle differ in size');
 	}
-	const mask = last.mask.map((row, r) => Array.from(row, (_, c) =>
-		mergeLooks(new Set(reads.map(read => read.mask[r][c] as ReadLook)))));
-	return {text: last.text, mask};
+	if (reads.length < 3) throw new Error('mergeCycle needs the reads of a blink cycle, at least three');
+	let flash: Flash | null = null;
+	const mask = last.mask.map((row, r) => Array.from(row, (_, c) => {
+		const looks = reads.map(read => read.mask[r][c] as ReadLook);
+		if (looks.every(look => look === looks[0])) return mergeLooks(new Set(looks));
+		const here: Flash = {read: -1, cell: `${rows} ${r}, column ${c}`, looks: `the looks ${looks.join(', ')}`};
+		// A flash is the dark tick: one read differs from all the others, which agree
+		here.read = looks.findIndex((look, i) => {
+			const others = looks.filter((_, j) => j !== i);
+			return look !== others[0] && others.every(other => other === others[0]);
+		});
+		if (here.read < 0) throw new Error(`${CHANGED}: ${here.cell} showed ${here.looks}`);
+		const chars = reads.map(read => Array.from(read.text[r] ?? '')[c] ?? '');
+		if (chars.some(ch => ch !== chars[0])) {
+			const named = chars.map(ch => `"${ch}"`).join(', ');
+			throw new Error(`${CHANGED}: ${here.cell} showed ${here.looks} with the characters ${named}`);
+		}
+		if (flash === null) flash = here;
+		else if (flash.read !== here.read) throw new Error(differentReads(flash, here));
+		return mergeLooks(new Set(looks));
+	}));
+	return {merged: {text: last.text, mask}, flash};
+}
+
+/**
+ * Merges the reads of one blink cycle into one grid. The characters are those of the last read (a clock may tick during
+ * the cycle, in a cell whose look stays); the look of each cell is mergeLooks of the looks it read. A cell flashes when
+ * one read of the cycle, the dark tick, differs from all the others, and every flashing cell is dark on the same read.
+ * @throws Error `the screen changed during the blink cycle: …` naming the cell and its looks when a cell's look differs on
+ * more than one read, when two flashing cells differ on different reads, or when a flashing cell's character changes;
+ * when the reads differ in size, and on a cell that cannot be merged
+ */
+export function mergeCycle(reads: GridRead[]): MergedGrid {
+	return mergeGrid(reads, 'row').merged;
+}
+
+/**
+ * Merges the reads of the text grid and, on NAV 4, of the shifted grid as mergeCycle does, and holds the flashing cells
+ * of both grids to one dark read.
+ * @throws Error as mergeCycle, and `the screen changed during the blink cycle: …` naming a cell of each grid when the two
+ * grids flash on different reads
+ */
+export function mergeGrids(grid: GridRead[], map: GridRead[] | null): {grid: MergedGrid; map: MergedGrid | null} {
+	const text = mergeGrid(grid, 'row');
+	if (map === null) return {grid: text.merged, map: null};
+	const shifted = mergeGrid(map, 'shifted row');
+	if (text.flash !== null && shifted.flash !== null && text.flash.read !== shifted.flash.read) {
+		throw new Error(differentReads(text.flash, shifted.flash));
+	}
+	return {grid: text.merged, map: shifted.merged};
 }
 
 /** What decides which screen a read is of */
@@ -134,7 +200,7 @@ const CYCLE_TICKS = 4;
  * @param recorder the recorder of the map elements, which the caller starts before the page opens and stops after the
  * capture. Without one, `elements` is empty.
  * @throws Error `the screen changed during the blink cycle: …` when the page bar or the presence of the map differs
- * between the reads, and on a cell that cannot be merged (see mergeLooks)
+ * between the reads or the reads are not one blink (see mergeGrids), and on a cell that cannot be merged (see mergeLooks)
  */
 export async function captureScreen(unit: HeadlessUnit, recorder?: MapRecorder): Promise<CapturedScreen> {
 	const reads: Read[] = [];
@@ -144,10 +210,11 @@ export async function captureScreen(unit: HeadlessUnit, recorder?: MapRecorder):
 	}
 	checkStable(reads.map(read => read.state));
 	const last = reads[reads.length - 1];
-	const {text, mask} = mergeCycle(reads.map(read => read.grid));
+	const merged = mergeGrids(reads.map(read => read.grid), last.canvas === null ? null : reads.map(read => read.mapGrid!));
+	const {text, mask} = merged.grid;
 	let map: CapturedScreen['map'] = null;
 	if (last.canvas !== null) {
-		const grid = mergeCycle(reads.map(read => read.mapGrid!));
+		const grid = merged.map!;
 		// mapRows() reads the first canvas.nav4-map of the document, which must be the one on the screen
 		if (document.querySelector('canvas.nav4-map') !== last.canvas) {
 			throw new Error('the map on the screen is not the first canvas.nav4-map of the document');
