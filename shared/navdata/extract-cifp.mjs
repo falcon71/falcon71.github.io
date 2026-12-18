@@ -245,7 +245,7 @@ export function parseRecord(line) {
 /**
  * Extracts the procedures of the NASR extract's airports from the text of FAACIFP18.
  * @param {string} cifpText
- * @param {import('../lib/navdata.ts').NavdataExtract} nasr
+ * @param {import('./extract.ts').NavdataExtract} nasr
  * @param {Partial<CifpStats>} [stats] filled with what the summary prints
  * @returns {CifpExtract}
  */
