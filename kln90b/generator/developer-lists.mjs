@@ -10,13 +10,15 @@
 // The site build reads only the generated files and the annotations, never the submodule. See README.md.
 import {existsSync, readFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
-import {checkVendor, gatherVendorState} from "./vendorCheck.mjs";
+import {checkVendor, gatherVendorState} from "../../shared/generator/vendorCheck.mjs";
 import {addMissingEntries, checkAnnotations, generatedNames} from "./lib/annotations.mjs";
 import {buildLists} from "./lib/developerLists.mjs";
 import {ANNOTATIONS_FILE, formatLists, writeGenerated} from "./lib/developerFiles.mjs";
 import {directorySource, gitSource} from "./lib/source.mjs";
 
-const VENDOR = join(import.meta.dirname, "..", "..", "vendor", "kln90b");
+const REPO = join(import.meta.dirname, "..", "..");
+const SUBMODULE = {repo: REPO, path: "vendor/kln90b"};
+const VENDOR = join(REPO, "vendor", "kln90b");
 
 const args = process.argv.slice(2);
 const flags = {tag: null, addAnnotations: false, listUnannotated: false, noPorts: false};
@@ -51,7 +53,7 @@ try {
 }
 
 function run() {
-    const problem = checkVendor(gatherVendorState());
+    const problem = checkVendor(gatherVendorState(SUBMODULE), SUBMODULE);
     if (problem !== null) fail(problem);
     const {lists, panelXml} = buildLists(directorySource(VENDOR));
     writeGenerated(lists, panelXml);

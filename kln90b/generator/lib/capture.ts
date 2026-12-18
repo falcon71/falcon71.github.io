@@ -2,7 +2,8 @@ import type {Cell} from '../../../vendor/kln90b/test/harness/render/screen';
 import {readRows, Screen} from '../../../vendor/kln90b/test/harness/render/screen';
 import {blinkCycle} from '../../../vendor/kln90b/test/harness/render/blink';
 import type {Layout, MapSide} from '../../src/lib/screenFile.ts';
-import type {MapElement, MapRecorder} from './mapElements.ts';
+import type {MapElement} from '../../../shared/generator/mapFrame.ts';
+import type {MapRecorder} from './mapElements.ts';
 
 export interface CapturedScreen {
 	layout: Layout;

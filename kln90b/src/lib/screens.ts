@@ -1,7 +1,7 @@
 // The generated screens (screens/<id>/screen.txt and map-<side>.svg), read at build time. The id is the path of the
 // screen's folder below screens/, packages included ("pages/apt/apt-1-ksea"). The files come through import.meta.glob,
 // which works in the Astro build and under Vitest alike.
-import {explanationMismatch, fieldIdsOf} from './explanations.ts';
+import {explanationMismatch, fieldIdsOf} from '../../../shared/site/lib/explanations.ts';
 import {parseScreenFile, type MapSide, type ScreenCapture} from './screenFile.ts';
 
 const screenFiles = import.meta.glob<string>('../../screens/**/screen.txt', {query: '?raw', import: 'default', eager: true});

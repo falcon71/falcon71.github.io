@@ -104,7 +104,7 @@ export function attachPopover(
 	};
 	target.addEventListener('click', toggle);
 	target.addEventListener('keydown', (e) => {
-		if (e.key === 'Enter' || e.key === ' ') {
+		if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') {
 			e.preventDefault();
 			toggle();
 		}

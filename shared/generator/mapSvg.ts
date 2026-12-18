@@ -1,5 +1,5 @@
-// The maps of NAV 5 and APT 3 are canvases, which the text capture skips. They are written as SVG, one group per element
-// the unit drew, so that a diff shows which element changed and the site can explain each one.
+// A map of a unit is a canvas, which the text capture skips. It is written as SVG, one group per element the unit drew,
+// so that a diff shows which element changed and the site can explain each one.
 
 /** One element of a map: the field it belongs to, its description and the map pixels it lit, as [x, y]. */
 export interface MapGroup {
@@ -34,8 +34,8 @@ function pathsOf(pixels: readonly (readonly [number, number])[]): string[] {
 }
 
 /**
- * An SVG of a map, one pixel per map pixel (block of 4 canvas pixels).
- * @param width the size of the map in map pixels; a half page map is 99 x 78
+ * An SVG of a map, one pixel per map pixel.
+ * @param width the size of the map in map pixels
  * @param groups the elements in drawing order
  * @returns an inline SVG in the color of its parent (`currentColor`) with a
  * `<g data-field="<field>" data-draw="<description>" data-box="<x> <y> <w> <h>">` for each element, in order, which holds

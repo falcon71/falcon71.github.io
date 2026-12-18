@@ -24,25 +24,26 @@ Run them from `kln90b/`:
   commit in `screens/kln90b-commit.txt`. Extra arguments are Vitest filters, for example `npm run screens -- screens/pages/nav/nav-1`
   for one screen or `npm run screens -- screens/pages/apt` for a package; such a run refuses to start while `screens/kln90b-commit.txt` is missing or names another commit than the submodule's,
   because the screens it does not generate would stay at the old one. Run `npm run screens` without filters then.
-- `npm run screens:test` runs the generator's own tests (projects `unit` and `capture`). Neither the manifest nor its check
-  concerns them.
+- `npm run screens:test` runs the generator's own tests (projects `unit` and `capture`) and the tests of `shared/`
+  (project `shared`). Neither the manifest nor its check concerns them.
 
-`generator/run.mjs` first checks that the submodule is checked out, has its dependencies, sits at the pinned commit and
-has no local changes. It then starts the submodule's Vitest with `generator/vitest.config.mts`, with the submodule as
-working directory, because the harness resolves `resources/` from `process.cwd()`.
+`generator/run.mjs` calls `runGenerator` of `shared/generator/run.mjs` with this site's submodule and manifest. It first
+checks that the submodule is checked out, has its dependencies, sits at the pinned commit and has no local changes. It
+then starts the submodule's Vitest with `generator/vitest.config.mts`, with the submodule as working directory, because
+the harness resolves `resources/` from `process.cwd()`.
 
 ## Layout
 
 - `vitest.config.mts`: the projects it declares, the `.scss` stub, and `resolveFromVendor`, which makes bare imports from files
   of this repository resolve inside the submodule so that there is one copy of Vitest and the SDK.
-- `vendorCheck.mjs`: the submodule checks, and `vendorCommit()` for the commit the submodule is at.
-- `screensManifest.mjs`: the format of `screens/kln90b-commit.txt`, and what a run of the `screens` project does about it
-  (`planScreensRun`).
-- `lib/paths.ts`: `VENDOR`, `SITE` and `SCREENS`.
+- `shared/generator/vendorCheck.mjs`: the submodule checks, and `vendorCommit()` for the commit the submodule is at.
+- `shared/generator/screensManifest.mjs`: the format of `screens/kln90b-commit.txt`, and what a run of the `screens`
+  project does about it (`planScreensRun`).
+- `lib/paths.ts`: `SITE`, `REPO`, `SHARED`, `VENDOR` and `SCREENS`, and `screenId` below `SCREENS`.
 - `lib/navdata.ts`: loads the newest extract of `navdata/` and turns it into the facilities a screen boots with (`place()`
   gives the position of an ident for a screen's `boot.position`). `lib/wmm.ts` is the magnetic model.
-- `lib/mapElements.ts`: records what the maps draw while a screen is captured, one element per drawing call;
-  `lib/mapSvg.ts` writes a map as SVG, one group per element.
+- `lib/mapElements.ts`: records what the maps draw while a screen is captured, one element per drawing call, with the
+  bookkeeping of `shared/generator/mapFrame.ts`; `shared/generator/mapSvg.ts` writes a map as SVG, one group per element.
 - `harness-lgpl/`: the copied builders of the harness with the changes made to them, under the LGPL (see its README).
 - `tsconfig.json`: type check with `node ../vendor/kln90b/node_modules/typescript/bin/tsc -p generator --noEmit`.
 - `test/`: tests of the generator; `*.capture.test.ts` boots the unit and needs happy-dom.

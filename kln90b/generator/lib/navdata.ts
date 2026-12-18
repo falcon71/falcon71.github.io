@@ -11,7 +11,7 @@ import {approach, runwayFix, sid, star, withProcedures} from '../../../vendor/kl
 import {airport, intersection, ndb, vor, type FrequencyOptions, type RunwayOptions} from '../harness-lgpl/builders.ts';
 import type {Airspace, AirspaceExtract} from '../navdata/extract-airspaces.mjs';
 import type {Approach, CifpExtract, CifpLeg, FixRef, Proc} from '../navdata/extract-cifp.mjs';
-import type {NamedPoint} from './mapElements.ts';
+import type {NamedPoint} from '../../../shared/generator/mapFrame.ts';
 import {SITE} from './paths.ts';
 
 export type {AirspaceExtract, CifpExtract};

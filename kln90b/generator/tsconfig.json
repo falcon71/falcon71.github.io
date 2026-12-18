@@ -17,5 +17,5 @@
     "typeRoots": ["../../vendor/kln90b/node_modules/@types"],
     "paths": {"*": ["../../vendor/kln90b/node_modules/*"]}
   },
-  "include": ["**/*.ts", "**/*.mts", "../screens/**/*.ts"]
+  "include": ["**/*.ts", "**/*.mts", "../screens/**/*.ts", "../../shared/**/*.ts"]
 }

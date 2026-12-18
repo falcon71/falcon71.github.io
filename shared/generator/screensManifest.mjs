@@ -1,12 +1,22 @@
-// The kln90b commit the generated screens come from is recorded once, in screens/kln90b-commit.txt, instead of in every
-// screen file, so that a pin move changes in git only the screens that really changed.
+// The submodule commit the generated screens of a site come from is recorded once, in a manifest file of the site, instead
+// of in every screen file, so that a pin move changes in git only the screens that really changed. The site gives its
+// manifest as `{label, file}`: `label` names the submodule in the texts, `file` is the manifest's path in the site.
 
 const COMMIT = /^[0-9a-f]{40}$/;
-const COMMENT = '# Written by "npm run screens": the kln90b commit all screens in this folder were generated from.';
 
-/** The content of `screens/kln90b-commit.txt`. */
-export function manifestText(commit) {
-	return `${COMMENT}\n${commit}\n`;
+/**
+ * @typedef {object} Manifest
+ * @property {string} label the name of the submodule in the texts
+ * @property {string} file the path of the manifest file in the site, with `/`
+ */
+
+/**
+ * The content of the manifest file.
+ * @param {string} commit
+ * @param {Manifest} manifest
+ */
+export function manifestText(commit, manifest) {
+	return `# Written by "npm run screens": the ${manifest.label} commit all screens in this folder were generated from.\n${commit}\n`;
 }
 
 /**
@@ -28,9 +38,10 @@ export function parseManifest(text) {
  * @param {string[]} args the arguments after `run.mjs`
  * @param {string | null} recorded the commit of the manifest, null when missing
  * @param {string} pinned the commit of the submodule
+ * @param {Manifest} manifest
  * @returns {{problem: string | null, writeManifest: boolean}} `writeManifest`: write it once Vitest exits 0
  */
-export function planScreensRun(args, recorded, pinned) {
+export function planScreensRun(args, recorded, pinned, manifest) {
 	const projects = [];
 	const rest = [];
 	for (let i = 0; i < args.length; i++) {
@@ -41,7 +52,7 @@ export function planScreensRun(args, recorded, pinned) {
 	if (rest.length === 0) return {problem: null, writeManifest: true};
 	if (recorded === pinned) return {problem: null, writeManifest: false};
 	return {
-		problem: `The screens were generated from kln90b ${recorded ?? '(no commit recorded in screens/kln90b-commit.txt)'}, `
+		problem: `The screens were generated from ${manifest.label} ${recorded ?? `(no commit recorded in ${manifest.file})`}, `
 			+ `but the submodule is at ${pinned}. A run with filters would leave the other screens at the old commit. `
 			+ 'Run `npm run screens` without filters first.',
 		writeManifest: false,

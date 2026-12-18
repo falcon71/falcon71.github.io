@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import type {CellAttr, FieldPart, ScreenCapture} from './screenFile.ts';
-import {mapToSvg} from '../../generator/lib/mapSvg.ts';
+import {mapToSvg} from '../../../shared/generator/mapSvg.ts';
 import {blocksFromCapture, blocksFromMarkup, excerptWindow, fieldsOnRows, onlyFieldDocs, parseRows, screenHtml} from './screenHtml.ts';
 import {loadCapture} from './screens.ts';
 

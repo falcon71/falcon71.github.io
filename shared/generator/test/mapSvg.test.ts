@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {mapToSvg, type MapGroup} from '../lib/mapSvg.ts';
+import {mapToSvg, type MapGroup} from '../mapSvg.ts';
 
 /** The `d` of every <path> of the SVG, in order */
 const pathsOf = (svg: string): string[] => Array.from(svg.matchAll(/<path d="([^"]*)"\/>/g), m => m[1]);

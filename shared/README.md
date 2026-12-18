@@ -7,7 +7,12 @@ own Astro project, lockfile, generator and submodule, and imports what lies here
   window (popover), `Callout`, `Field`, `SiteTitle`, the frame of the footer, and the script and style of the tooltip
   of `Term`. A site imports them through the alias `@shared/…`, which its `tsconfig.json` maps to `../shared/site/…`;
   its Astro config lists the theme and the `SiteTitle` override by relative path and lets Vite serve files from the
-  folder above the site.
+  folder above the site. `site/lib/explanations.ts` is the check of a screen's explanations against its fields, which
+  the site and the generator both run; both import it by relative path.
+- `generator/` holds the parts of a generator that know neither the unit nor its display: the submodule checks
+  (`vendorCheck.mjs`, given the submodule's path), the commit manifest (`screensManifest.mjs`, given its file and the
+  name of the submodule in its texts), the runner that a site's `generator/run.mjs` calls (`run.mjs`), the screen id
+  (`screenId.ts`), the bookkeeping of the elements of a map (`mapFrame.ts`) and the SVG of a map (`mapSvg.ts`).
 
 ## The rules
 
@@ -20,5 +25,6 @@ own Astro project, lockfile, generator and submodule, and imports what lies here
 
 ## Tests
 
-The tests of shared code run under both sites' `npm run screens:test`, so the same code is tested with the Vitest of
-each submodule.
+The tests of shared code (`**/*.test.ts`) run as the Vitest project `shared` under both sites' `npm run screens:test`,
+so the same code is tested with the Vitest of each submodule. `rule.test.ts` holds the code and the styles to the rules
+above; the tests themselves may use units as example values.

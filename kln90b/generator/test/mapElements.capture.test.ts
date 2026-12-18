@@ -7,7 +7,8 @@ import {pointFrom} from '../../../vendor/kln90b/test/harness/flight/geo';
 import {CanvasDrawContext, CoordinateCanvasDrawContext} from '../../../vendor/kln90b/kln90b/controls/Canvas';
 import {adjustCourseIndicator} from '../api.ts';
 import {captureScreen} from '../lib/capture.ts';
-import {blocksOf, checkCoverage, FrameElements, recordMapElements, type MapElement} from '../lib/mapElements.ts';
+import {blocksOf} from '../../../shared/generator/mapFrame.ts';
+import {recordMapElements} from '../lib/mapElements.ts';
 import {facilitiesOf, loadExtract, place, pointNamesOf} from '../lib/navdata.ts';
 
 /**
@@ -158,49 +159,5 @@ describe('recordMapElements', () => {
 			recorder.stop();
 		}
 		expect(recorder.elementsOf(canvas).map(e => e.draw)).toEqual(['icon $ at 50,40']);
-	});
-});
-
-const map = (...rows: string[]) => rows.join('\n') + '\n';
-
-describe('FrameElements', () => {
-	it('gives a pixel to the element that turned it on and takes it from its owner when it turns off', () => {
-		const frame = new FrameElements(3, 2);
-		frame.add('a', map('...', '...'), map('##.', '...'));
-		frame.add('b', map('##.', '...'), map('###', '..#'));
-		frame.add('c', map('###', '..#'), map('#.#', '...'));
-		expect(frame.finish()).toEqual<MapElement[]>([{draw: 'a', pixels: [[0, 0]]}, {draw: 'b', pixels: [[2, 0]]}]);
-	});
-
-	it('numbers repeated descriptions after leaving out the elements without pixels', () => {
-		const frame = new FrameElements(3, 1);
-		frame.add('x', map('...'), map('...'));
-		frame.add('x', map('...'), map('#..'));
-		frame.add('y', map('#..'), map('##.'));
-		frame.add('x', map('##.'), map('###'));
-		expect(frame.finish().map(e => e.draw)).toEqual(['x', 'y', 'x #2']);
-	});
-
-	it('rejects a read of another size', () => {
-		expect(() => new FrameElements(3, 1).add('x', map('....'), map('...'))).toThrow('3 x 1');
-	});
-});
-
-describe('checkCoverage', () => {
-	const elements: MapElement[] = [{draw: 'a', pixels: [[0, 0]]}, {draw: 'b', pixels: [[2, 1]]}];
-
-	it('accepts elements that light exactly the pixels of the map', () => {
-		expect(checkCoverage(map('#..', '..#'), elements)).toBeUndefined();
-	});
-
-	it('names a lit pixel no element lit and a dark pixel an element lit', () => {
-		expect(() => checkCoverage(map('#.#', '..#'), elements)).toThrow('the map pixel 2,0 is lit');
-		expect(() => checkCoverage(map('#..', '...'), elements)).toThrow('the map pixel 2,1 is dark');
-	});
-
-	it('does not compare the pixels it is told are hidden', () => {
-		const hidden = (x: number, y: number) => x === 2;
-		expect(checkCoverage(map('#.#', '...'), elements, hidden)).toBeUndefined();
-		expect(() => checkCoverage(map('..#', '..#'), elements, hidden)).toThrow('the map pixel 0,0 is dark');
 	});
 });

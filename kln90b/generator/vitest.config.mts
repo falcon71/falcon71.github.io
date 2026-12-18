@@ -1,6 +1,6 @@
 import path from 'node:path';
 import type {ViteUserConfig} from 'vitest/config';
-import {SITE, VENDOR} from './lib/paths.ts';
+import {SHARED, SITE, VENDOR} from './lib/paths.ts';
 
 const IGNORED_SCSS = '\0kln90b-ignored-scss';
 
@@ -32,8 +32,8 @@ const setupFiles = [path.join(VENDOR, 'test', 'harness', 'setup', 'dom.ts')];
 // runtime import of vitest/config does not resolve. The type import above is erased.
 const config: ViteUserConfig = {
 	root: SITE,
-	// The harness and the SDK live in the submodule, outside the site root
-	server: {fs: {allow: [VENDOR, SITE]}},
+	// The harness and the SDK live in the submodule, and the shared code in shared/, outside the site root
+	server: {fs: {allow: [VENDOR, SITE, SHARED]}},
 	plugins: [ignoreScss, resolveFromVendor],
 	// Same JSX factory as the kln90b tsconfig.json: FSComponent, not React
 	oxc: {jsx: {runtime: 'classic', pragma: 'FSComponent.buildComponent', pragmaFrag: 'FSComponent.Fragment'}},
@@ -65,6 +65,12 @@ const config: ViteUserConfig = {
 					name: 'screens', environment: 'happy-dom', include: ['screens/**/screen.ts'],
 					setupFiles, testTimeout: 300_000,
 				},
+			},
+			{
+				extends: true,
+				// The tests of the code both sites use (shared/README.md)
+				root: SHARED,
+				test: {name: 'shared', environment: 'node', include: ['**/*.test.ts'], exclude: ['**/node_modules/**']},
 			},
 		],
 	},
