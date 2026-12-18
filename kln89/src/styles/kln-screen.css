@@ -16,7 +16,9 @@
  * font in the cell that starts at dot row 36, at its dot column. An excerpt of some rows is a window of --h units from
  * y = --top, which KlnScreen sets on the .kln-screen element.
  *
- * The colors, the glow and the unlit cells are the unit's stylesheet's, with its pixels as units.
+ * The display is drawn for reading, not as it looks in the simulator: sharp dots in one flat color on black, without
+ * the unit's glow and without its pattern of unlit dots, which both distract from the text (the maintainer,
+ * 2026-12-18).
  */
 
 @font-face {
@@ -47,8 +49,12 @@
 }
 
 .kln-figure {
-	/* $lit of KLN89B.scss */
-	--kln-lit: #ffe45e;
+	/*
+	 * The orange a lit dot has in the simulator, as one flat color: halfway between the yellow core of a dot ($lit of
+	 * KLN89B.scss, #ffe45e) and the orange rim of its glow ($glow-rim, #ff4a00), which the eye blends at this size
+	 */
+	--kln-lit: #ff972f;
+	--kln-lit-tint: rgba(255, 151, 47, 0.28);
 	margin: 1.5rem 0 2rem;
 	max-width: 40rem;
 	break-inside: avoid;
@@ -93,29 +99,11 @@
 	height: calc(var(--u) * 240);
 }
 
-/*
- * Everything that is lit, in one layer with the unit's glow: the rim of a dot, the glow that fills the gaps between
- * the dots, and the halo of the lit dots on the display around them ($glow of KLN89B.scss).
- */
+/* Everything that is lit: the text rows, the page bar and the map, in the one color of a lit dot */
 .kln-lit {
 	position: absolute;
 	inset: 0;
 	color: var(--kln-lit);
-	filter: drop-shadow(0 0 var(--u) #ff4a00) drop-shadow(0 0 calc(var(--u) * 3) #ff2200)
-		drop-shadow(0 0 calc(var(--u) * 12) rgba(255, 30, 0, 0.6)) drop-shadow(0 0 calc(var(--u) * 60) rgba(255, 30, 0, 0.85));
-}
-
-/*
- * The unlit cells: a dark pattern over the lit layer, clear where a dot of the font is and dark between the dots
- * (.cells of KLN89B.scss). It takes no pointer.
- */
-.kln-cells {
-	position: absolute;
-	inset: 0;
-	background-image: radial-gradient(ellipse calc(var(--u) * 2) calc(var(--u) * 2.4) at center,
-		transparent 0, transparent 85%, rgba(0, 0, 0, 0.4) 125%);
-	background-size: calc(var(--u) * 5) calc(var(--u) * 6);
-	pointer-events: none;
 }
 
 .kln-text,
@@ -221,7 +209,7 @@
 .kln-field:hover,
 .kln-field:focus-visible,
 .kln-field[aria-describedby] {
-	background: rgba(255, 228, 94, 0.28);
+	background: var(--kln-lit-tint);
 	outline: calc(var(--u) * 3) solid var(--kln-lit);
 	outline-offset: calc(var(--u) * 1.5);
 }
@@ -257,7 +245,7 @@
 .kln-map .kln-field:hover > rect:first-child,
 .kln-map .kln-field:focus-visible > rect:first-child,
 .kln-map .kln-field[aria-describedby] > rect:first-child {
-	fill: rgba(255, 228, 94, 0.28);
+	fill: var(--kln-lit-tint);
 	stroke: var(--kln-lit);
 }
 
@@ -316,7 +304,8 @@
 	width: fit-content;
 	padding: 0 0.35em;
 	background: #000;
-	color: #ffe45e;
+	/* --kln-lit of .kln-figure, which the help window is outside of */
+	color: #ff972f;
 	font-family: 'KLN89B', monospace;
 	font-weight: normal;
 	font-size: 1.6em;
