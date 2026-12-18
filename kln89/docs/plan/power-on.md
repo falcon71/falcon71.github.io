@@ -1,0 +1,31 @@
+# Package power-on (3)
+
+Power-on and initialization. Needs controls. Researcher and writer: Sonnet. Reviewer: Opus.
+`kln90b/docs/plan/power-on.md` says how the KLN 90B's page is built.
+
+## Power-on and initialization (`unit/power-on`)
+
+Made from `kln90b/src/content/docs/unit/power-on.mdx`. Largely written anew inside the KLN 90B page's sections: the
+sequence has other pages.
+
+- The sections and anchors of the KLN 90B page stay where the thing exists: turning the unit on, an aircraft loaded
+  with the engine running, the pages after the self test, the first pages, initializing the position and the time,
+  what the unit keeps while it is off.
+- The pages of the sequence (`vendor/kln89/kln89/src/pages/PowerOnPage.tsx`, `StartupTiming.ts`, `vendor/kln89/kln89/src/pages/startup/`): the
+  Self Test page with its barometer field and its tones, a page of its own for the date, the time and the position,
+  the page of a unit installed for visual flight only, the Database page, the page for the fuel on board with a
+  fuel computer that does not send it. Each gets its section, named for what the pilot sees, and its screen.
+- The KLN 90B page's sections for pages the KLN 89 does not have go.
+- The start with the engine running and what the unit restores: `vendor/kln89/kln89/src/KLN89BCore.ts`,
+  `vendor/kln89/kln89/src/pages/PageManager.ts`. What it keeps over a power-off and what it forgets:
+  `vendor/kln89/kln89/src/data/VolatileMemory.ts`, `vendor/kln89/kln89/src/settings/`.
+- A failed self test exists without failures (a start whose restore hangs); whether a pilot ever meets it decides
+  whether it gets a section (style guide, section 8).
+- Owned elsewhere, one sentence and the link: the baro setting and the tones of the approval (Airspace and altitude
+  alerting), the fuel on board (OTH chapter), the first character of an entry (Waypoints and the database), the
+  receiver (GPS reception and RAIM).
+
+## Screens
+
+Planned by the session. The generator settles every boot until the first fix; a state before that is staged as the
+KLN 90B's screens stage it (`kln90b/docs/manual-plan.md`, "Site and generator notes").

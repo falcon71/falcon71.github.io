@@ -295,6 +295,53 @@ these differences:
   published; list it in the report.
 - The version history of a page is derived from the release tags by the writer and checked by the facts reviewer.
 
+## The KLN 89 manual
+
+The maintainer starts a coordinator session of the KLN 89 manual with:
+
+> You are the coordinator of the KLN 89 manual. Read `docs/coordinator-prompt.md` and follow it.
+
+Everything above holds for it, read with the table of `docs/kln89-house-rules.md`, section 1 (the site is `kln89/`,
+the plan `kln89/docs/manual-plan.md`, the branch `kln89-manual-<package>`). These things differ:
+
+- **Read the house rules in full** at the start, after the style guide, and give them to every agent with the guides.
+  Read both plans: the KLN 89's index says only what differs from `kln90b/docs/manual-plan.md`.
+- **The role and its rules in a researcher's or a writer's prompt** read: "You never read a real KLN manual or
+  anything derived from one. Do not open anything under `D:\from7`, the kln90b project's Claude memory, or the text
+  of kln90b issues. In `vendor/kln89` do not open the files of any `docs/` folder other than
+  `kln89/docs/architecture-brief.md`, `kln89/docs/architecture.md` and `kln89/docs/testing.md`, and take no fact
+  about the KLN 89 from `vendor/kln89/kln90b`. The wiki describes the KLN 90B and is no source. Your sources are the
+  code and tests in `vendor/kln89/kln89` and `vendor/kln89/klncore` and the unit through the screen generator of
+  `kln89/`. The KLN 90B manual in `kln90b/` is the text you start from: a source of wording, never of facts about
+  the KLN 89."
+- **A page is made from the KLN 90B's** (house rules, section 3). The package file names, for each page, the
+  KLN 90B pages it is made from.
+- **Research is a comparison.** The researcher gets those KLN 90B pages and checks every statement of them in the
+  KLN 89's code (`vendor/kln89/kln89`, `vendor/kln89/klncore`). Its sheet says per statement: holds, differs (how,
+  with `file:line`) or absent, and lists what the KLN 89 has that the pages do not cover.
+- **The package plan** takes the sections of the KLN 90B pages as they are and changes only what the sheet requires:
+  a section the KLN 89 has no use for goes, a section for what only the KLN 89 has is added. Headings, anchors and
+  screen ids stay the KLN 90B's where the thing is the same.
+- **The writer copies the KLN 90B file and adapts it.** It returns, next to the usual list, every sentence it
+  changed, added or removed with its reason in the unit, and every place where the KLN 89's code does something
+  other than the copied sentence said, with file and function. A writer reads the KLN 90B site and never changes it.
+- **The reviewer** checks the facts against the KLN 89's code and, for the pilot's manual only, the real KLN 89
+  guide, and answers two more questions: is every sentence that was carried over unchanged true of the KLN 89, and
+  does every changed sentence have a reason in the unit? A sentence reworded without one is a finding, and the fix
+  is the KLN 90B's wording.
+- **Sorting the differences** is yours: unit difference, pin difference or change for both (house rules, section
+  3). You set the marks of the pin differences; "Two pins" there says how to tell one. You make a change for both
+  in both sites in one commit, and send the KLN 90B side through the reviewer.
+- **The seam check** also runs `npm run drift` in `kln89/`: every pair the package touched is reconciled and
+  recorded, and no pair of the package is left on its list.
+- **Bugs** are presented to the maintainer and filed with the labels `bug` and `KLN 89` (house rules, section 5),
+  after a look at the newest commit of the branch.
+- **The report** names, for each new page, the command that shows it against its source, because the maintainer
+  reviews the difference.
+- **The developer section** of the KLN 89 is written by "The aircraft developer section" above and the house rules,
+  section 7. You read the submodule's two documents on the interface yourself and give a writer only the code to
+  look at.
+
 ## Talking to the maintainer
 
 Ask when the code and the style guide leave a decision open, when a feature's behavior is unclear and no test settles

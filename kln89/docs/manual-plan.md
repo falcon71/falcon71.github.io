@@ -1,0 +1,281 @@
+# Manual plan of the KLN 89
+
+The index of the plan of the KLN 89 manual (`docs/coordinator-prompt.md`, "The plan" and "The KLN 89 manual"). Every
+coordinator session of the KLN 89 reads this file; the detail of a package is in `kln89/docs/plan/<package>.md`. The
+plan holds no fact and no text from a real manual. What it says about the unit comes from two surveys of the code
+made in the planning session (2026-12-18) and is a pointer for researchers, not a source for writers: every fact is
+checked in the code before it is written.
+
+**Status of the plan:** written in the planning session of 2026-12-18. Not yet approved by the maintainer.
+
+The KLN 89 manual is made from the KLN 90B manual (`docs/kln89-house-rules.md`, section 3). So this plan says for
+every page which KLN 90B pages it is made from, and it repeats nothing of the KLN 90B's plan that holds unchanged:
+where this file is silent on a topic, `kln90b/docs/manual-plan.md` is the plan, read for the KLN 89.
+
+## Outline
+
+The chapters and their order are the KLN 90B's (style guide, section 17). The page reference follows the page tree
+of the KLN 89 (`vendor/kln89/kln89/src/pages/PageTrees.ts`), which has one outer knob and so one row of page types.
+A slug is the path under `kln89/src/content/docs/`, linked as `/kln89/<slug>/`. "From" names the KLN 90B pages the
+page is made from, by their slugs; "new" is a page with no counterpart.
+
+| Chapter | Page | Slug | From | Package |
+| --- | --- | --- | --- | --- |
+| Getting started | Installation | `getting-started/installation` | the same | installation (waits for the release) |
+| | Quickstart | `getting-started/quickstart` | the same | help-quickstart |
+| | Tutorial flight 1 | `getting-started/tutorial-1` | the same | tutorial-1 |
+| | Tutorial flight 2 | `getting-started/tutorial-2` | the same | tutorial-2 |
+| The unit | Controls and display | `unit/controls-and-display` | the same | controls |
+| | Keyboard mode | `unit/keyboard-mode` | the same | controls |
+| | Power-on and initialization | `unit/power-on` | the same | power-on |
+| Operation | Waypoints and the database | `operation/waypoints` | the same | waypoints |
+| | User waypoints | `operation/user-waypoints` | the same | waypoints |
+| | Nearest | `operation/nearest` | the same; `pages/oth` (the flight service and Center pages) | nearest-direct-to |
+| | Direct-to | `operation/direct-to` | the same | nearest-direct-to |
+| | Flight plans | `operation/flight-plans` | the same | flight-plans |
+| | Modes of operation | `operation/modes-of-operation` | the same; `pages/mod` | navigation |
+| | Sequencing and turn anticipation | `operation/sequencing` | the same | navigation |
+| | SID and STAR procedures | `operation/departures-arrivals` | the same | sid-star |
+| | DME arcs | `operation/dme-arcs` | the same | sid-star |
+| | Non-precision approaches | `operation/approaches` | the same | approaches |
+| | VNAV | `operation/vnav` | the same | vnav-alerts |
+| | GPS reception and RAIM | `operation/gps-receiver` | the same | receiver-oth |
+| | Inside the GPS simulation (optional reading) | `operation/gps-simulation` | the same, without its part on failures | receiver-oth |
+| | Messages | `operation/messages` | the same | messages |
+| | Airspace and altitude alerting | `operation/alerts` | the same | vnav-alerts |
+| | Trip planning and calculators | `operation/trip-planning` | the same; `pages/tri` | set-cal |
+| Page reference | APT | `pages/apt` | the same | waypoint-pages |
+| | VOR, NDB, INT | `pages/vor`, `pages/ndb`, `pages/int` | the same | waypoint-pages |
+| | USR | `pages/usr` | `pages/sup`; the user waypoint parts of `pages/apt`, `pages/vor`, `pages/ndb`, `pages/int` | waypoints |
+| | ACT | `pages/act` | the same | waypoint-pages |
+| | NAV | `pages/nav` | the same; `pages/dt` (the flight times) | nav-pages |
+| | FPL | `pages/fpl` | the same; `pages/dt` (the figures beside a flight plan) | flight-plans |
+| | CAL | `pages/cal` | the same; `pages/tri` | set-cal |
+| | SET | `pages/set` | the same | set-cal |
+| | OTH | `pages/oth` | the same; `pages/sta` | receiver-oth |
+| | ALT (opened with the ALT button) | `pages/alt` | `operation/alerts` (the ALT page); `pages/nav` (the safe altitudes, the altitude and VNAV fields) | vnav-alerts |
+| Reference lists | Message page messages | `lists/messages` | the same | messages |
+| | Scratchpad messages (the unit shows its short messages in another place and form, so the page has its own name) | `lists/scratchpad-messages` | `lists/status-line-messages` | messages |
+| | Glossary | `lists/glossary` | the same | every package adds entries; messages checks the page |
+| Help | External hardware | `help/external-hardware` | the same | help-quickstart |
+| | FAQ and troubleshooting | `help/faq` | the same | help-quickstart |
+| | Known limitations | `help/known-limitations` | the same | help-quickstart |
+| | Contact | `help/contact` | the same | help-quickstart |
+
+**What is not carried over,** because the KLN 89 does not have it (survey, 2026-12-18; each package checks its own
+part again): Simulated failures and the FLR chapter (house rules, section 6); the CTR and REF chapters with their
+tasks in Flight plans; the MOD, D/T, TRI, STA and SUP chapters as chapters, whose functions are on other pages
+(the "From" column); the pages that use the whole screen for navigation; the page of the operating time; the alert
+of the height above an airport; airports, VORs, NDBs and intersections defined by the pilot.
+
+**The ALT chapter.** ALT 1 and ALT 2 are numbered pages that only the ALT button opens. They get a chapter of the
+page reference, after OTH, so that a page name in the text links somewhere and a pilot finds "ALT 2" in the sidebar.
+The KLN 90B's FLR chapter is the precedent for a page type no knob reaches (`kln90b/docs/plan/failures.md`).
+
+**Pages of the unit that are in no page type** have no chapter. Their screens and field explanations stand on the
+page that owns their task, as in the KLN 90B manual:
+
+| Page of the unit | Shown and explained on |
+| --- | --- |
+| The pages of the power-on sequence, the page for the fuel on board among them | Power-on and initialization |
+| The Direct To page; the page that asks which use of a waypoint is meant | Direct-to |
+| The Duplicate Waypoint page; the waypoint page shown for approval | Waypoints and the database |
+| The pages that create a user waypoint, and the page that saves the present position | User waypoints |
+| The menu of the NRST button and the pages of its choices that are no waypoint pages | Nearest |
+| The waypoint type identification page, the make-room pages | Flight plans (for a procedure: SID and STAR procedures) |
+| The steps of selecting a procedure or an approach | SID and STAR procedures, Non-precision approaches |
+| The menu of the map | NAV chapter |
+| The MSG page | Messages |
+
+## Topic ownership
+
+**The owners are the KLN 90B's** (`kln90b/docs/manual-plan.md`, "Topic ownership"), with the same anchors, wherever
+the topic exists on the KLN 89 and this table does not say otherwise. The table below holds only what differs. The
+session that writes an owner copies the KLN 90B's row here, corrected to what was written and with the anchors, so
+that this table grows into the full one; **(planned)** marks an anchor as there.
+
+| Topic | Owner | What other pages may say |
+| --- | --- | --- |
+| The screen: the page area, the status column and what each of its lines shows, the page bar, the prompts, where the scratchpad messages appear, what flashes | Controls and display, `#the-screen` (planned) | Quickstart: a few sentences; others: nothing |
+| Fields that are changed with <kbd>CLR</kbd> | Controls and display, in `#entering-data-with-the-cursor` (planned) | a page with such a field: one sentence and the link |
+| The brightness of the display | Controls and display | SET chapter: the page of its setting |
+| Leg and OBS mode: the OBS button, the mode field, the selected course and where it comes from, the CDI scale factor | Modes of operation (the KLN 90B's anchors where the section is the same) | NAV chapter: the fields; every page on which the mode field is a stop of the cursor: nothing |
+| The figures beside the waypoints of a flight plan (distance, times, desired track) | FPL chapter | Flight plans and Trip planning: in use, with the link |
+| The flight times and the flight timer with its rule | NAV chapter, the section of the page that shows them | Trip planning links |
+| The system time zone and the pages that share it | SET chapter, `#the-time-zone` (planned), in the section of the page that sets it | a page that shows the zone names it and links |
+| The nearest lists of every kind, the menu of the NRST button, the nearest special use airspaces, flight service stations and Center frequencies | Nearest | OTH chapter: nothing; waypoint chapters: the nearest variant of their page |
+| Minimum safe altitudes (`MSA`, `ESA`) | ALT chapter | CAL chapter and Trip planning link |
+| The baro setting; altitude alerting | Airspace and altitude alerting | ALT chapter: the fields; SET chapter: the page of the alert's settings; Power-on: the field of the Self Test page |
+| VNAV | VNAV | ALT chapter: the fields; NAV chapter: the line of NAV 1 |
+| User waypoints: creating, the limit, editing, deleting | User waypoints | USR chapter: the pages and fields; OTH chapter: the list as a page |
+| The units of measure | SET chapter | every other page shows its values in the default units and says nothing; a field explanation may name the setting once |
+| The first character of an identifier entry | Waypoints and the database, `#entering-an-identifier` | SET chapter: the page |
+| The receiver's pages | OTH chapter | GPS reception and RAIM: the procedures and the links |
+| Trip planning between waypoints and along a flight plan | Trip planning and calculators, or the CAL chapter alone if the package set-cal folds the page into it (style guide, section 10, "Task pages"); no earlier page links to it by anchor | CAL chapter: the pages |
+| The bus voltage monitor and its message | SET chapter | Message page messages: the entry |
+| What the unit is approved for and what depends on it | the page that owns each feature, in its Availability box | no list of installation options anywhere |
+| Scratchpad messages: how they appear and how long | Messages, `#scratchpad-messages` (planned) | the list gives each text |
+
+## Example pages
+
+The examples of each kind are the approved pages of the KLN 90B manual (`kln90b/docs/manual-plan.md`, "Example
+pages"), and for a page made from one of them the source page itself is the example. One thing they cannot show is
+how a screen of the KLN 89 and its fields are described: the first approved chapter of the page reference of the
+KLN 89 becomes the example for that and is named here.
+
+| Kind | Example |
+| --- | --- |
+| A screen of the KLN 89 with its field explanations | the chapter of the package waypoint-pages, once approved |
+| A developer page made from the KLN 90B's | panel.xml, `developers/panel-xml.mdx`, once approved |
+
+## Packages
+
+In the order they are worked. The developer section comes first (maintainer, 2026-12-18: an aircraft developer is
+integrating the unit). After it the order is the KLN 90B's, "owners before the pages that link to them".
+
+| # | Package | Pages | Status |
+| --- | --- | --- | --- |
+| D1 | dev-tooling | no page: the generators of the lists for the KLN 89's code, the name check, the empty chapter, the drift check | not started |
+| D2 | dev-setup | Adding the unit to an aircraft; Differences from the KLN 90B | not started |
+| D3 | dev-lists | panel.xml; Controls; Variables | not started |
+| D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
+| D5 | dev-features | Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section | not started |
+| 1 | site | no page: what the pilot's manual needs of the site before its first page | not started |
+| 2 | controls | Controls and display; Keyboard mode | not started |
+| 3 | power-on | Power-on and initialization | not started |
+| 4 | waypoints | Waypoints and the database; User waypoints; USR chapter | not started |
+| 5 | waypoint-pages | APT, VOR, NDB, INT and ACT chapters | not started |
+| 6 | nearest-direct-to | Nearest; Direct-to | not started |
+| 7 | navigation | Modes of operation; Sequencing and turn anticipation | not started |
+| 8 | nav-pages | NAV chapter | not started |
+| 9 | flight-plans | Flight plans; FPL chapter | not started |
+| 10 | sid-star | SID and STAR procedures; DME arcs | not started |
+| 11 | approaches | Non-precision approaches | not started |
+| 12 | vnav-alerts | VNAV; Airspace and altitude alerting; ALT chapter | not started |
+| 13 | receiver-oth | GPS reception and RAIM; Inside the GPS simulation; OTH chapter | not started |
+| 14 | set-cal | SET chapter; Trip planning and calculators; CAL chapter | not started |
+| 15 | messages | Messages; Message page messages; Scratchpad messages; the Glossary page | not started |
+| 16 | help-quickstart | Quickstart; External hardware; FAQ and troubleshooting; Known limitations; Contact | not started |
+| 17 | tutorial-1 | Tutorial flight 1 | not started |
+| 18 | tutorial-2 | Tutorial flight 2 | not started |
+| – | final pass | the whole manual, and a reconciliation of every pair of the derivation record | not started |
+| – | installation | Installation; the download on the home page | blocked: waits for the release of the unit |
+
+### Why the packages are this size
+
+A package of the KLN 90B manual was sized by four costs: the research in the code, the writing, the screens with
+their field explanations, and the review with the maintainer's reading at the end. Making a page from an approved
+one changes them unequally.
+
+- **The writing gets much cheaper.** The structure, the voice and most sentences are there.
+- **The research gets cheaper, but does not go away.** It no longer builds a picture of the unit from nothing; it
+  checks a finite list of statements. Every one of them must still be found in the KLN 89's code.
+- **The screens cost what they cost before.** Every screen is new: another display, other steps to reach the
+  state, every field located again. Their explanations are adapted, which helps a little.
+- **The review gets no cheaper, and a part of it gets harder.** A sentence that was carried over reads as true.
+  The reviewer has to check each one against the KLN 89's code all the same, and that is the check this method
+  depends on.
+- **The maintainer's reading gets cheaper,** because it is the difference to a page that was already approved
+  (`npm run drift`).
+
+So the packages are larger than the KLN 90B's where both units run the same code of the shared core and the page is
+mostly carried over, and they keep the KLN 90B's size where the KLN 89 is its own unit:
+
+- **Merged:** the waypoint chapters with APT (two packages of the KLN 90B); Flight plans with the figures of the
+  D/T pages (two); the receiver with the OTH chapter (two); SET with trip planning and the calculators (two); Help
+  with the Quickstart; Tutorial flight 2 in one piece (two); the last two developer packages.
+- **Kept at the KLN 90B's size:** Controls and display, Power-on, the NAV chapter with the map, VNAV and the ALT
+  pages, which are written largely anew; and the pages where a mistake is costly, Modes of operation, Sequencing,
+  the procedures and the approaches, which stay small enough for a reviewer to check sentence by sentence.
+
+That makes about a quarter fewer sessions than the KLN 90B manual took. **The package controls is the
+measure:** it is the first of the pilot's manual, it is mostly new, and it shows what a session holds. After it the
+coordinator proposes to the maintainer to merge or to split what follows; a package that proves too large is split
+by its session, as always, and the package files name the likely splits.
+
+## Aircraft developer section
+
+The section of `docs/developer-style-guide.md` and of the house rules, section 7, planned from the survey of the
+interface code at the pin (2026-12-18). Its pages are in `kln89/src/content/docs/developers/`, a sidebar group
+"Aircraft developers" after Help, with the hidden overview `developers/index.mdx`. While the pilot's manual has no
+page, the group is the only one of the sidebar.
+
+### Outline
+
+| Page | Slug | From | Package |
+| --- | --- | --- | --- |
+| Adding the unit to an aircraft | `developers/adding-the-unit` | the same | dev-setup |
+| panel.xml | `developers/panel-xml` | the same | dev-lists |
+| Controls | `developers/controls` | the same | dev-lists |
+| Variables | `developers/variables` | the same | dev-lists |
+| CDI/HSI | `developers/cdi-hsi` | the same | dev-outputs |
+| RMI | `developers/rmi` | the same | dev-outputs |
+| Autopilot | `developers/autopilot` | the same | dev-outputs |
+| External annunciators | `developers/external-annunciators` | the same | dev-outputs |
+| Flight plan | `developers/flight-plan` | the same | dev-features |
+| Altitude alert sound | `developers/altitude-alert-sound` | the same | dev-features |
+| Hot swapping | `developers/hot-swapping` | the same | dev-features |
+| Package detection | `developers/package-detection` | the same | dev-features |
+| Differences from the KLN 90B | `developers/differences` | new | dev-setup |
+
+The sidebar keeps this order: the setup, the reference pages, the topic pages, and the differences last.
+
+**The order of the work is not the order of the sidebar.** The developer who is integrating the unit knows the
+KLN 90B's integration, so the two pages written first are the ones such a developer needs: how the unit is added, and
+what differs. The reference pages follow, then the topic pages.
+
+These pages of the KLN 90B's section have no counterpart (survey, 2026-12-18): **Failures**, because the KLN 89 has
+none; **3D models**, a page of links, for which the survey found nothing to link; and **Bundling the unit with your aircraft**,
+because the unit reads its files from a path fixed in its code and has no key to move it (an open question, below).
+
+### Topic ownership
+
+The KLN 90B's table holds (`kln90b/docs/manual-plan.md`, "Aircraft developer section"), read for the KLN 89. What
+differs:
+
+| Topic | Owner | What other pages say |
+| --- | --- | --- |
+| That the unit answers to names of the KLN 90B, and what follows for an aircraft: the entry in panel.cfg, the instrument's name in panel.xml, that only one of the two packages can be installed | Adding the unit to an aircraft, `#borrowed-names` (planned) | every page gives the names as they are; Differences: one row and the link |
+| That the interface may change until the first release | the overview, in its caution box | nothing |
+| Everything that differs from the KLN 90B, as a list | Differences from the KLN 90B | each row links the page that has the detail; no other page compares |
+| The key, event or variable that only one unit has, as a name | Differences from the KLN 90B, in lists computed from the generated lists of both sites | the reference pages list what the KLN 89 has |
+| What the KLN 89 does with a key or an event of the KLN 90B that it does not know | Differences from the KLN 90B | panel.xml and Controls: nothing |
+
+### Packages
+
+The package files are `kln89/docs/plan/dev-*.md`. Each page package makes its pages from the KLN 90B's and records
+them (house rules, section 3).
+
+**The two sites are pinned to different commits, and the developer section shows it most.** At the planning
+session the KLN 90B on the KLN 89's branch already has keys and a variable that the released KLN 90B, which its site
+documents, does not have. "Differences from the KLN 90B" compares with the KLN 90B as its site documents it; its
+computed lists therefore change by themselves when either pin moves, and the page is looked at after every pin move
+of either unit (house rules, section 3, "Two pins").
+
+## Open questions for the maintainer
+
+- **The routes of the tutorial flights.** The plan assumes the KLN 90B's two routes, so that the narrative, the
+  charts and the altitudes carry over and only the steps and the screens change.
+- **The ALT pages as a chapter of the page reference** (above). The alternative is the KLN 90B's rule for a page of
+  no type: no chapter, the screens on Airspace and altitude alerting and on VNAV.
+- **The dated change notes of the developer pages** while the unit has no release (house rules, section 7). They
+  cost a look at every pin move of the KLN 89.
+- **What the manual says of what is not built:** the search for a waypoint by its name and the update of the
+  database. The KLN 90B manual lists such things on Known limitations; the package help-quickstart follows it unless
+  told otherwise.
+- **The page "Differences from the KLN 89" of the KLN 90B site** is planned for the release of the KLN 89, as a
+  package of the KLN 90B's plan then.
+- **Bundling the unit with an aircraft.** The KLN 89 cannot be bundled the way the KLN 90B is, and with the names it
+  borrows an aircraft cannot tell which of the two packages is installed. The plan writes no page on bundling and has
+  Package detection say what the detection can and cannot tell. If bundling is to be possible, that is a change of
+  the unit first.
+
+## Site and generator notes
+
+Not manual text; for the maintainer or a session that works on the site.
+
+- The update-pin skill has no text work for the KLN 89 "while the site is a placeholder". The package dev-tooling
+  extends the skill for the time after that: the developer lists and the pages of the section after a pin move of
+  the KLN 89, and the marks of pin differences in both directions (house rules, section 3, "Two pins").
+- The KLN 90B site's extraction of the developer lists will stop at the KLN 90B's next pin move, on forms of the
+  code that the KLN 89's branch already has (`kln89/docs/plan/dev-tooling.md`).

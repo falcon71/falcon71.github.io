@@ -3,6 +3,9 @@
 This is the one document that says what the KLN 90B manual on this site is, who works on it under which rules, and how
 it is written. It supersedes the earlier draft specification. Read it in full before you write, coordinate or review.
 
+The KLN 89 manual is written by this guide too. [kln89-house-rules.md](kln89-house-rules.md) says what differs for
+it and how the two manuals are kept alike.
+
 The mechanics live next to the code and are not repeated here:
 
 - `README.md` (repository root), "Writing a screen" and "Page links": how a page shows a screen and how page names
@@ -1153,7 +1156,11 @@ session in this repository and asks for an update to that release. The session:
 6. Updates the pages for every other change a pilot meets in normal use: new or removed pages and fields, changed
    behavior, new messages, changed installation options (in pilot terms).
 7. Updates the version in the footer if the major version changed.
-8. Hands the result to review like any other change.
+8. Looks at the other unit's manual, the one thing a pin move touches outside its own site
+   (`docs/kln89-house-rules.md`, section 3, "Two pins"): where that manual marks a paragraph as ahead of this unit
+   and the new pin now has the change, the paragraph of this manual is brought into line with it and the mark goes;
+   where this manual is now ahead, it gets the mark.
+9. Hands the result to review like any other change.
 
 **An update does not deepen the manual.** The depth is the one section 8 sets, whatever the release worked on. A
 release that corrects edge cases and details the manual never described changes no text: what the manual says

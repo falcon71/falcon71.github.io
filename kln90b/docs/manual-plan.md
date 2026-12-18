@@ -287,6 +287,14 @@ follow the code and nothing is filed.
 The package files are `kln90b/docs/plan/dev-*.md`. Each page package derives its pages' version histories from the release
 tags (developer guide, section 6); its file lists what the survey found as pointers to check.
 
+## From the KLN 89 sessions
+
+The KLN 89 manual is made from this one (`docs/kln89-house-rules.md`, section 3). A session of the KLN 89 notes
+here what it owes this manual and did not do itself: a rule of style that now holds for both, a correction that
+needs research on this side. Whoever works on this manual next takes the notes up and deletes them.
+
+- None yet.
+
 ## Open questions for the maintainer
 
 - **The FAA extract** carries no state and only public airports, so APT 2's state abbreviation and the private and

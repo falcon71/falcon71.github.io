@@ -1,4 +1,4 @@
-# Builds the KLN 90B manual and the KLN 89B manual and publishes the site to GitHub Pages. The KLN 89B manual is
+# Builds the KLN 90B manual and the KLN 89 manual and publishes the site to GitHub Pages. The KLN 89 manual is
 # published at /kln89/ without a link from anywhere until the unit is released.
 # Repository settings → Pages → Source must be "GitHub Actions".
 name: Deploy to GitHub Pages
@@ -37,7 +37,7 @@ jobs:
         run: |
           npm ci
           npm run build
-      - name: Build the KLN 89B manual
+      - name: Build the KLN 89 manual
         working-directory: kln89
         run: |
           npm ci

@@ -1,7 +1,7 @@
 # falcon71.github.io
 
 GitHub Pages site of falcon71. The KLN 90B manual lives in [`kln90b/`](kln90b/) and is published at
-https://falcon71.github.io/kln90b/. The KLN 89B manual lives in [`kln89/`](kln89/). The KLN 89B is not released yet:
+https://falcon71.github.io/kln90b/. The KLN 89 manual lives in [`kln89/`](kln89/). The KLN 89 is not released yet:
 its site holds only a home page, which says so, is published without a link from anywhere and tells search engines
 not to index it.
 
@@ -14,11 +14,11 @@ not to index it.
 | `kln90b/src/content/docs/`     | The pages, one Markdown/MDX file each                              |
 | `kln90b/src/components/`       | Screen (`KlnScreen`), tooltip (`Term`), knob demo, drawings        |
 | `kln90b/src/data/glossary.ts`  | Every explained term; tooltips and the glossary page read it       |
-| `kln89/`                       | The KLN 89B manual, an Astro site of its own like `kln90b/`, with its own screen generator and screens; unreleased |
+| `kln89/`                       | The KLN 89 manual, an Astro site of its own like `kln90b/`, with its own screen generator and screens; unreleased |
 | `shared/`                      | Code both sites use, imported by path; its rules are in `shared/README.md` |
 | `vendor/kln90b`                | Git submodule: the kln90b repository on its branch `main`, pinned to a commit; the KLN 90B screens are generated from it |
-| `vendor/kln89`                 | Git submodule: the same repository on its branch `kln89`, pinned to a commit; the KLN 89B screens are generated from it |
-| `docs/`                        | The style guides and the coordinator's prompt, which hold for both manuals |
+| `vendor/kln89`                 | Git submodule: the same repository on its branch `kln89`, pinned to a commit; the KLN 89 screens are generated from it |
+| `docs/`                        | The style guides and the coordinator's prompt, which hold for both manuals, and the house rules of the KLN 89 manual |
 | `.github/workflows/pages.yml`  | Builds both manuals and deploys the site                           |
 
 Each site has its own `package.json` and lockfile and is built on its own. Neither build needs a submodule; only the
@@ -51,19 +51,19 @@ In short, from the repository root:
 ```bash
 git submodule update --init
 npm ci --prefix vendor/kln90b      # for the KLN 90B generator
-npm ci --prefix vendor/kln89       # for the KLN 89B generator
+npm ci --prefix vendor/kln89       # for the KLN 89 generator
 ```
 
 ## Publishing
 
 Pushing to `main` runs the workflow, which builds both manuals, each with `npm ci` and `npm run build` in its folder,
-and deploys `index.html` with the sites below it. The KLN 89B site is part of every deployment but stays unlinked:
+and deploys `index.html` with the sites below it. The KLN 89 site is part of every deployment but stays unlinked:
 neither `index.html` nor the KLN 90B site names it, and its pages carry `noindex`. When the unit is released, removing
 that tag and adding a link is a change of its own.
 
 At the root the workflow also deploys `robots.txt`, which names the KLN 90B sitemap for search engines, and
 `googlea4b73bbbd9d3136e.html`, the file by which Google Search Console verifies the ownership of the site; deleting
-it revokes that verification. When the KLN 89B unit is released, its sitemap joins the KLN 90B one in `robots.txt`.
+it revokes that verification. When the KLN 89 unit is released, its sitemap joins the KLN 90B one in `robots.txt`.
 
 The download buttons of the KLN 90B home page link the newest full release of each major version, which the build
 reads from the GitHub API (`kln90b/src/lib/releases.ts`). For 2024 only tags with the prefix `kln90b_` count
@@ -105,10 +105,10 @@ the fields on its rows are explained and listed; its figure is `#screen-<id>--ro
 `#screen-<id>--rows-1-2--<field>`, so the same screen can also be shown whole on the page. Any other value, a row the
 screen does not have and `rows` on a screen with a map fail the build. On the KLN 90B, rows 1 to 6 are the page and 7
 is the status line (on a full page, 1 to 7 are its seven rows), and the excerpt keeps the side, the bezel and the
-dashed boxes. On the KLN 89B, rows 1 to 4 are the text rows, and the excerpt shows neither the page bar nor the names
+dashed boxes. On the KLN 89, rows 1 to 4 are the text rows, and the excerpt shows neither the page bar nor the names
 of the page types.
 
-A screen must not show an unread message unless it says so: the KLN 90B flashes `msg` on its status line, the KLN 89B
+A screen must not show an unread message unless it says so: the KLN 90B flashes `msg` on its status line, the KLN 89
 its message prompt in the status column. The generator starts the unit at its last position, a step that raises a
 message answers it, and a screen that is meant to show the message sets `keepMessages: true` ("Messages" in each
 generator's README). Screens that share a state import it from `<site>/screens/shared/`, a folder without a
@@ -118,7 +118,7 @@ generator's README). Screens that share a state import it from `<site>/screens/s
 
 A screen that is no state of the unit is written by hand: an illustration of a status line alone, say, or one that shows
 nothing the unit would display. A page that a draft drew wrongly is generated in the nearest real state instead, not
-written by hand. The knob demo of the quickstart is not a `<KlnScreen>` at all. The KLN 89B site has no hand-built
+written by hand. The knob demo of the quickstart is not a `<KlnScreen>` at all. The KLN 89 site has no hand-built
 screens.
 
 ```mdx

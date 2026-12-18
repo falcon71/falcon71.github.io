@@ -1,6 +1,6 @@
 # Screen generator
 
-Generates the example screens of the KLN 89B manual from the simulated unit. The source is the git submodule
+Generates the example screens of the KLN 89 manual from the simulated unit. The source is the git submodule
 `vendor/kln89`, the `kln89` branch of the kln90b repository, pinned to a commit. That branch is an npm workspace of
 the projects `kln89/`, `kln90b/` and `klncore/`; the KLN 89's test harness (`vendor/kln89/kln89/test/harness/`, over
 `vendor/kln89/klncore/testing/`) boots the unit headless under Vitest. The design is

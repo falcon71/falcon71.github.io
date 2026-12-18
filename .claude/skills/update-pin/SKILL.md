@@ -14,8 +14,10 @@ checkout. If you came here because `npm run screens` refused, tell the maintaine
 (the manifest belongs to one site, see the table) and ask whether to move that pin.
 
 A pin move touches one site only: the submodule, the site folder and the files of that unit in the table. The other
-site and its submodule stay as they are. Code in `shared/` changes only when a shared test fails after the move
-(section 2).
+site and its submodule stay as they are, with one exception: the hidden marks `ahead of the KLN …` that the other
+site's manual carries for changes the new pin now has are removed there, once this site's paragraphs are in line
+(`docs/kln89-house-rules.md`, section 3, "Two pins"; `docs/style-guide.md`, section 19, step 8). Code in `shared/`
+changes only when a shared test fails after the move (section 2).
 
 Everything below that differs between the units reads from this table: `<submodule>` and `<site>` are the first two
 rows, and a step that names one unit is that unit's alone.

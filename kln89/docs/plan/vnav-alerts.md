@@ -1,0 +1,15 @@
+# Package vnav-alerts (12)
+
+VNAV; Airspace and altitude alerting; the ALT chapter. Needs approaches. Researcher and writers: Opus for VNAV,
+Sonnet for the rest. Reviewer: Opus. `kln90b/docs/plan/vnav-alerts.md` says how the KLN 90B's pages are built. Kept
+at the KLN 90B's size: VNAV is the unit's own.
+
+| Page | Made from | What to check in the code |
+| --- | --- | --- |
+| VNAV (`operation/vnav`) | `operation/vnav.mdx` | Largely anew inside the KLN 90B page's sections: the unit has a class of its own (`vendor/kln89/kln89/src/data/Vnav.ts`, `VnavAlert.ts`), and the pilot defines the descent in another way than on the KLN 90B. The states, the countdown, the alert, which waypoint, what ends it: each from the code. The KLN 90B page's section on the angle and its drawing are reworked or go |
+| Airspace and altitude alerting (`operation/alerts`) | `operation/alerts.mdx` | The airspace alert is the core's (`vendor/kln89/klncore/src/data/navdata/AirspaceAlert.ts`; texts in `vendor/kln89/kln89/src/data/navdata/AirspaceAlertTexts.ts`); altitude alerting too (`vendor/kln89/klncore/src/services/AltAlert.ts`), with its settings on one SET page. The KLN 90B page's section on the height above an airport goes. The baro setting keeps its section |
+| ALT chapter (`pages/alt`) | the ALT page of `operation/alerts.mdx`; the safe altitudes and the altitude and VNAV fields of `pages/nav.mdx` | ALT 1 and ALT 2 (`vendor/kln89/kln89/src/pages/AltPage.tsx`, `vendor/kln89/kln89/src/data/AltitudeMinimums.ts`). The chapter says how the ALT button steps through the pages and back. Minimum safe altitudes are owned here, with the KLN 90B chapter's anchor `#minimum-safe-altitudes` |
+
+## Pin differences to expect
+
+The safe altitudes: the KLN 89's pin has another grid and another reach than the KLN 90B's pin.

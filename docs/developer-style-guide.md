@@ -15,9 +15,13 @@ The section tells an aircraft developer how to put the simulated unit into an ai
 bind its controls and read its outputs. It describes the integration in the simulator, not the unit. What the unit
 does for a pilot is the pilot's manual's business, and a developer page links there instead of explaining it.
 
-Each unit has its own section with its own names. The kln90b repository becomes a monorepo with the KLN 89 beside the
-KLN 90B, and every variable, event, path and configuration key differs between the two. A page of the KLN 90B
-section therefore never mentions the KLN 89, and no page is shared.
+Each unit has its own section. The kln90b repository is a monorepo with the KLN 89 beside the KLN 90B, and the two
+units do not have the same variables, events, paths and configuration keys. A page of the KLN 90B section therefore
+never mentions the KLN 89, and no page is shared.
+
+The KLN 89's section is written by this guide, with the differences of
+[kln89-house-rules.md](kln89-house-rules.md), section 7: while the KLN 89 answers to names of the KLN 90B, its pages
+give those names, and one page of it compares the two units.
 
 The contributor pages (building from source and the like) stay on the kln90b wiki. So does the wiki page "Aircraft
 using the KLN 90B".

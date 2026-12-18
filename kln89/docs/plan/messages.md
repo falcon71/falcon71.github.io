@@ -1,0 +1,15 @@
+# Package messages (15)
+
+Messages; Message page messages; Scratchpad messages; the Glossary page. Needs set-cal, so that every message has
+the page that explains its cause. Researcher and writers: Sonnet. Reviewer: Opus. `kln90b/docs/plan/messages.md`
+says how the KLN 90B's pages are built.
+
+| Page | Made from | What to check in the code |
+| --- | --- | --- |
+| Messages (`operation/messages`) | `operation/messages.mdx` | The handler is the core's (`vendor/kln89/klncore/src/data/MessageHandler.ts`); the page and the prompt are the unit's (`vendor/kln89/kln89/src/pages/MessagePage.tsx`, `vendor/kln89/kln89/src/controls/StatusColumn.tsx`). `#scratchpad-messages` takes the place of the KLN 90B page's section on the status line messages. The annunciators the unit drives are fewer |
+| Message page messages (`lists/messages`) | `lists/messages.mdx` | Every text is the unit's own, in its own spelling; none is carried over. An entry whose message both units have keeps the meaning and what to do, checked. The texts are spread over the code: the survey lists `vendor/kln89/kln89/src/KLN89BCore.ts`, `kln89/src/data/` (`ModeMessages.ts`, `CourseMessage.ts`, `VnavAlert.ts`, `CalTimers.ts`, `BusMonitor.ts`, `RecycleMessage.ts`, `ProcedureLoad.ts`), `vendor/kln89/kln89/src/settings/KLN89BUserFlightplans.ts` and the core's message classes. The messages that only a failure raises do not exist |
+| Scratchpad messages (`lists/scratchpad-messages`) | `lists/status-line-messages.mdx` | The texts and where each is raised: `vendor/kln89/kln89/src/controls/StatusColumn.tsx`, `FlightplanList.tsx`, `controls/selects/WaypointSelector.tsx`, `vendor/kln89/kln89/src/data/UserWaypointCreation.ts`, and single pages |
+| Glossary (`lists/glossary`) | `lists/glossary.mdx` | The page over `kln89/src/data/glossary.ts`; this package checks the entries the earlier packages added against the KLN 90B's and against their use |
+
+The researcher makes the list of all texts from the code first; a text found in no source file is a question, not
+an entry.
