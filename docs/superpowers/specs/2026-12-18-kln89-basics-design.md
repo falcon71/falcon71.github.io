@@ -69,9 +69,9 @@ the boxes under the map's text, which are darkened after everything is drawn, an
 underline alone) from `kln89/font/matrix.glyphs` with `writeFonts` of `kln89/tools/font/font.mts`.
 
 **In the KLN 90B site,** these parts know neither the unit nor the display: the theme apart from its colors, the
-popover, `Callout`, `Field`, `SiteTitle`, `ChapterContents`, the frame of the footer, the check of explanations against
-fields, the screen id, the submodule checks, the commit manifest, the script that starts Vitest, the bookkeeping of map
-elements and the SVG writer, and the navdata extract with its extraction scripts.
+popover, `Callout`, `Field`, `SiteTitle`, the frame of the footer, the check of explanations against fields, the
+screen id, the submodule checks, the commit manifest, the script that starts Vitest, the bookkeeping of map elements
+and the SVG writer, and the navdata extract with its extraction scripts.
 
 ## Approaches
 
@@ -131,8 +131,8 @@ The rule, which `shared/README.md` states and a test holds:
 **Shared:**
 
 - `shared/site/`: the theme without its color values, the popover (script and styles), `Callout`, `Field`,
-  `SiteTitle`, `ChapterContents`, the footer's frame (the disclaimer and the place of the license line), the tooltip
-  of `Term` without its glossary, and `explanations.ts`.
+  `SiteTitle`, the footer's frame (the disclaimer and the place of the license line), the tooltip of `Term` without
+  its glossary, and `explanations.ts`.
 - `shared/generator/`: the submodule checks (given the submodule's path), the commit manifest (given its file and the
   name it prints), the script that checks, plans and starts Vitest (given the site, the submodule, the config and the
   working directory), the screen id, the element bookkeeping of a map frame with its coverage check, and the SVG
@@ -147,8 +147,9 @@ extract to the harness's facility builders (with the LGPL copy of the builders e
 `api.ts`, the glossary, the colors, the home page, the sidebar and the text of the footer.
 
 **KLN 90B only,** unchanged apart from import paths: the developer lists, the hardware files, the release buttons,
-the knob demo and the faceplate, the drawings, the page links, `DirectToKey`, the magnetic model. The magnetic model
-moves to `shared/` only if the KLN 89's boot turns out to need the sim's variation; the builder finds that out.
+the knob demo and the faceplate, the drawings, the page links, `DirectToKey`, `ChapterContents`, the magnetic model.
+The magnetic model moves to `shared/` only if the KLN 89's boot turns out to need the sim's variation; the builder
+finds that out.
 
 Pages of a site import a shared component through an alias, `@shared/…`, set in each site's Astro config and
 `tsconfig.json`, so that an import does not count folders upward. The existing KLN 90B pages that import `Callout`

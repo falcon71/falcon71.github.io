@@ -1,6 +1,6 @@
 /*
- * Site theme. One accent, a muted instrument green, for links and everything the reader can interact with.
- * The bright phosphor green belongs to the unit's screen only and is defined in kln-screen.css.
+ * The theme of a manual site, without its colors. Each site sets the accent and the color of what the reader can
+ * interact with in its own src/styles/colors.css, which the site's Astro config lists after this file.
  */
 
 :root {
@@ -18,12 +18,6 @@
 	--sl-color-gray-6: #262a2f;
 	--sl-color-black: #1b1e22;
 
-	--sl-color-accent-low: #173322;
-	--sl-color-accent: #4caf6e;
-	--sl-color-accent-high: #a3dcb4;
-
-	--kln-affordance: #6cc58b;
-	--kln-affordance-bg: rgba(108, 197, 139, 0.14);
 	--kln-figure-bg: #22262b;
 }
 
@@ -38,12 +32,6 @@
 	--sl-color-gray-7: #eff1f3;
 	--sl-color-black: #f8f9fa;
 
-	--sl-color-accent-low: #d5ecdc;
-	--sl-color-accent: #2c6e43;
-	--sl-color-accent-high: #1c4a2c;
-
-	--kln-affordance: #2f7a4a;
-	--kln-affordance-bg: rgba(47, 122, 74, 0.1);
 	--kln-figure-bg: #eceef1;
 }
 

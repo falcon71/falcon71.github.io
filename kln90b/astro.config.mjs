@@ -28,12 +28,13 @@ export default defineConfig({
 				'@fontsource/barlow-semi-condensed/600.css',
 				'@fontsource-variable/public-sans/index.css',
 				'@fontsource-variable/public-sans/wght-italic.css',
-				'./src/styles/theme.css',
+				'../shared/site/styles/theme.css',
+				'./src/styles/colors.css',
 			],
 			components: {
 				Footer: './src/components/Footer.astro',
 				Hero: './src/components/Hero.astro',
-				SiteTitle: './src/components/SiteTitle.astro',
+				SiteTitle: '../shared/site/components/SiteTitle.astro',
 			},
 			sidebar: [
 				{
@@ -95,4 +96,10 @@ export default defineConfig({
 			],
 		}),
 	],
+	vite: {
+		// The shared site code lies outside this project, in ../shared/site; its imports of Starlight resolve to this
+		// site's copy
+		server: { fs: { allow: ['..'] } },
+		resolve: { dedupe: ['@astrojs/starlight'] },
+	},
 });

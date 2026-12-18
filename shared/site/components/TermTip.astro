@@ -1,0 +1,33 @@
+---
+/**
+ * A word with a short explanation on hover, focus or tap. The site's own Term.astro looks the explanation up in its
+ * glossary and hands it over as `tip`; the slot is the text shown.
+ */
+import '../styles/popover.css';
+
+interface Props {
+	tip: string;
+}
+
+const { tip } = Astro.props;
+---
+
+<abbr class="kln-term" tabindex="0" data-tip={tip}><slot /></abbr>
+
+<style is:global>
+	.kln-term {
+		text-decoration: underline dotted;
+		text-decoration-color: var(--kln-affordance);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.2em;
+		cursor: help;
+	}
+</style>
+
+<script>
+	import { attachPopover } from '../scripts/popover';
+
+	for (const term of document.querySelectorAll<HTMLElement>('.kln-term')) {
+		attachPopover(term, () => [document.createTextNode(term.dataset.tip ?? '')]);
+	}
+</script>

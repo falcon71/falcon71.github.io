@@ -91,7 +91,7 @@ written by hand. The knob demo of the quickstart is not a `<KlnScreen>` at all.
 ```
 
 - `{id:text}` marks a field, label and value together. `{id!:text}` shows it inverse, `{id~:text}` marks it as
-  flashing on the unit. `<Field>` needs `import Field from '../../components/Field.astro'`.
+  flashing on the unit. `<Field>` needs `import Field from '@shared/components/Field.astro'`.
 - Pointing at a field shows its explanation; a click or tap keeps it open. `#screen-status-line-demo--page` links straight
   to it.
 - With only `left` or only `right` the screen is cut in half, and `status` is just that side's page name. With both

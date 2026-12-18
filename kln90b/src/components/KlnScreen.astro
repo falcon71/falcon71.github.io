@@ -28,8 +28,8 @@
  */
 import { getEntry, render } from 'astro:content';
 import '../styles/kln-screen.css';
-import '../styles/popover.css';
-import Field from './Field.astro';
+import '@shared/styles/popover.css';
+import Field from '@shared/components/Field.astro';
 import FieldDocs from './FieldDocs.astro';
 import Term from './Term.astro';
 import {
@@ -165,7 +165,7 @@ const stageHtml = screenHtml(blocks, documented, maps, mapCheck);
 </figure>
 
 <script>
-	import { attachPopover, showPopover } from '../scripts/popover';
+	import { attachPopover, showPopover } from '@shared/scripts/popover';
 
 	// A text field is a span, a field drawn on a map is an SVG group
 	type FieldElement = HTMLElement | SVGElement;

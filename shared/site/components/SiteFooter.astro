@@ -1,0 +1,52 @@
+---
+/**
+ * Starlight's footer plus the license line and the simulation disclaimer, which stays visible on every page.
+ * The site's own Footer.astro gives the license line as the slot.
+ */
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default />
+<p class="kln-license"><slot /></p>
+<div class="kln-disclaimer" role="note">
+	For flight simulation only. Not for real-world navigation or flight.
+</div>
+
+<style>
+	.kln-license {
+		margin-top: 2rem;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+
+	/*
+	 * Fixed to the bottom of the window. The site menu is drawn over its left part on wide screens, so the text is
+	 * centered in the area right of the menu (--sl-content-inline-start is 0 when the menu is hidden or on phones).
+	 */
+	.kln-disclaimer {
+		position: fixed;
+		inset: auto 0 0 0;
+		z-index: 50;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: var(--kln-disclaimer-height);
+		padding: 0.25rem 1rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
+		padding-inline-start: calc(var(--sl-content-inline-start, 0rem) + 1rem);
+		background: var(--sl-color-gray-6);
+		border-top: 2px solid var(--sl-color-accent);
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+		line-height: 1.4;
+		text-align: center;
+	}
+
+	@media print {
+		.kln-disclaimer {
+			position: static;
+			margin-top: 1rem;
+			padding-inline-start: 1rem;
+		}
+	}
+</style>

@@ -1,5 +1,10 @@
 {
   "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "paths": {
+      "@shared/*": ["../shared/site/*"]
+    }
+  },
   "include": [
     ".astro/types.d.ts",
     "**/*"

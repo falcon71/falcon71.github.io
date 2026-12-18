@@ -1,0 +1,23 @@
+/*
+ * The colors of this site, added to the shared theme (shared/site/styles/theme.css). One accent, a muted instrument
+ * green, for links and everything the reader can interact with. The bright phosphor green belongs to the unit's screen
+ * only and is defined in kln-screen.css.
+ */
+
+:root {
+	--sl-color-accent-low: #173322;
+	--sl-color-accent: #4caf6e;
+	--sl-color-accent-high: #a3dcb4;
+
+	--kln-affordance: #6cc58b;
+	--kln-affordance-bg: rgba(108, 197, 139, 0.14);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d5ecdc;
+	--sl-color-accent: #2c6e43;
+	--sl-color-accent-high: #1c4a2c;
+
+	--kln-affordance: #2f7a4a;
+	--kln-affordance-bg: rgba(47, 122, 74, 0.1);
+}
