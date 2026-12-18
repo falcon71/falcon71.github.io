@@ -1,14 +1,26 @@
+import {readFileSync} from 'node:fs';
+import path from 'node:path';
 import {describe, expect, it} from 'vitest';
 import {
-	CELL_DOTS, COLUMNS, DISPLAY_DOTS, DOT_PX, MAP, PAGE_AREA_COLUMN, pageBarColumn, PAGE_TYPES, ROWS, STATUS_COLUMNS,
+	CELL_DOTS, COLUMNS, DISPLAY_DOTS, DOT_PX, MAP, PAGE_AREA_COLUMN, PAGE_BAR, pageBarColumn, PAGE_TYPES, ROWS,
+	SHIFT_DOT_ROWS, STATUS_COLUMNS,
 } from '../../src/lib/display';
 import * as unit from '../../../vendor/kln89/kln89/src/Screen';
 import {NAV4_HEIGHT, NAV4_WIDTH} from '../../../vendor/kln89/kln89/src/data/Nav4Geometry';
+import {shiftedCellsBox} from '../../../vendor/kln89/kln89/src/controls/map/Nav4Map';
+import {UNIT} from '../lib/paths.ts';
 
-// No test holds PAGE_BAR (dot rows 37 and 38: $page-bar-dot-row of kln89/KLN89B.scss is 36, the row of the glyph's cell, and
-// the glyph has its bar below the first dot row) and SHIFT_DOT_ROWS (the `4 +` of shiftedCellsBox in
-// kln89/src/controls/map/Nav4Map.tsx) against the unit: the unit exports neither. MAP.left is held against
-// PAGE_AREA_COLUMN * CELL_DOTS.w below.
+// MAP.left is held against PAGE_AREA_COLUMN * CELL_DOTS.w below.
+
+/** The dot rows of a glyph of the unit's font/matrix.glyphs, top first, `#` lit */
+function glyphRows(name: string): string[] {
+	const lines = readFileSync(path.join(UNIT, 'font', 'matrix.glyphs'), 'utf8').split(/\r?\n/);
+	const header = lines.findIndex(line => line.split(/\s+/)[1] === name);
+	if (header < 0) throw new Error(`no glyph ${name} in font/matrix.glyphs`);
+	const rows = lines.slice(header + 1).filter(line => !line.startsWith(';'));
+	return rows.slice(0, CELL_DOTS.h);
+}
+
 describe('the constants of the display', () => {
 	it('are the unit\'s', () => {
 		expect(COLUMNS).toBe(unit.COLUMNS);
@@ -35,5 +47,20 @@ describe('the constants of the display', () => {
 	it('have the unit\'s page types and page bar columns', () => {
 		expect([...PAGE_TYPES]).toEqual([...unit.PAGE_TYPES]);
 		for (const type of unit.PAGE_TYPES) expect(pageBarColumn(type), type).toBe(unit.pageBarColumn(type));
+	});
+
+	it('shift the map\'s text by the unit\'s dot rows', () => {
+		// The second number of a box of shifted row 0 is its first dot row
+		expect(SHIFT_DOT_ROWS).toBe(shiftedCellsBox(PAGE_AREA_COLUMN, PAGE_AREA_COLUMN, 0)[1]);
+	});
+
+	it('have the page bar on the unit\'s dot rows', () => {
+		// The stylesheet places the cell of the bar's glyph on $page-bar-dot-row; the glyph's lit rows lie below its top
+		const scss = readFileSync(path.join(UNIT, 'KLN89B.scss'), 'utf8');
+		const match = /^\$page-bar-dot-row:\s*(\d+);/m.exec(scss);
+		if (match === null) throw new Error('no $page-bar-dot-row in KLN89B.scss');
+		const lit = glyphRows('page-bar').flatMap((row, r) => row.includes('#') ? [r] : []);
+		expect(lit).toEqual(Array.from({length: PAGE_BAR.height}, (_, i) => lit[0] + i));
+		expect(PAGE_BAR.row).toBe(Number(match[1]) + lit[0]);
 	});
 });
