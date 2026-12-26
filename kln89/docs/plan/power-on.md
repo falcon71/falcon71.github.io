@@ -34,3 +34,10 @@ KLN 90B's screens stage it (`kln90b/docs/manual-plan.md`, "Site and generator no
 
 - From dev-tooling: a unit with an air data computer and without an encoding altimeter shows `No Altitude Input` on the Self Test
   page and no baro field, although it has an altitude (kln90b#617); the paragraph carries the comment with the issue.
+
+## Notes from dev-setup
+
+- The screen `power-on/self-test` exists with its field explanations, made for the developer page Adding the unit to an aircraft. This package
+  owns it from here on: check its terms against the official ones ("D-bar", "TO/FROM indicator"), take the glossary terms and the link to
+  the baro setting back in, and keep the `kln90b#617` comment until the fix.
+- The developer page links `/kln89/unit/power-on/#the-self-test-page`.

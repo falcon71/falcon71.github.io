@@ -137,7 +137,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | # | Package | Pages | Status |
 | --- | --- | --- | --- |
 | D1 | dev-tooling | no page: the generators of the lists for the KLN 89's code, the name check, the empty chapter, the drift check | done |
-| D2 | dev-setup | Adding the unit to an aircraft; Differences from the KLN 90B | not started |
+| D2 | dev-setup | Adding the unit to an aircraft; Differences from the KLN 90B | in review (2026-12-26) |
 | D3 | dev-lists | panel.xml; Controls; Variables | not started |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
 | D5 | dev-features | Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section | not started |
@@ -243,7 +243,7 @@ differs:
 
 | Topic | Owner | What other pages say |
 | --- | --- | --- |
-| That the unit answers to names of the KLN 90B, and what follows for an aircraft: the entry in panel.cfg, the instrument's name in panel.xml, that only one of the two packages can be installed | Adding the unit to an aircraft, `#borrowed-names` (planned) | every page gives the names as they are; Differences: one row and the link |
+| That the unit answers to names of the KLN 90B, and what follows for an aircraft: the entry in panel.cfg, the instrument's name in panel.xml, that only one of the two packages can be installed | Adding the unit to an aircraft, `#names-shared-with-the-kln-90b` | every page gives the names as they are; Differences: one row and the link |
 | That the interface may change until the first release | the overview, in its caution box | nothing |
 | Everything that differs from the KLN 90B, as a list | Differences from the KLN 90B | each row links the page that has the detail; no other page compares |
 | The key, event or variable that only one unit has, as a name | Differences from the KLN 90B, in lists computed from the generated lists of both sites | the reference pages list what the KLN 89 has |
@@ -262,7 +262,13 @@ of either unit (house rules, section 3, "Two pins").
 
 ## Open questions for the maintainer
 
-None. Answered on 2026-12-18 and entered where they belong: the tutorial flights keep the KLN 90B's routes and
+- **Telling the two units apart** (2026-12-26, package dev-setup). An aircraft that is to take either unit has no documented way to see
+  which one is loaded, although some bindings differ (the left outer knob's events). In the code a prefix of its own in the `KLN89`
+  block (`LVarPrefix`) looks like a way, because the unit writes `L:<prefix>ObsSource` at load. It is untried in the simulator, and it renames
+  every LVar the aircraft reads. Is it to be tried and documented on Package detection (dev-features), or does it wait for the unit's own
+  names (dev-identity)?
+
+Answered on 2026-12-18 and entered where they belong: the tutorial flights keep the KLN 90B's routes and
 Known limitations its rules (house rules, section 6); the ALT pages have a chapter (above); the version history of
 the developer pages starts once version 1.0 has been released, and the KLN 90B site gets its page "Differences from
 the KLN 89" at some point after that release (house rules, section 7); bundling is the package dev-identity.

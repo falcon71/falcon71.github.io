@@ -12,6 +12,26 @@
     },
     "files": [
         {
+            "file": "kln89/screens/power-on/self-test/fields.mdx",
+            "state": "8dc47c9474b8eb818b49a76c137aebb6c5071dc7",
+            "sources": [
+                {
+                    "file": "kln90b/screens/power-on/self-test/fields.mdx",
+                    "state": "fc4933b86dcdef3147ad057a1273f64d1de7a7dd"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/developers/adding-the-unit.mdx",
+            "state": "44e59c283bdc6188ada905318167adc57b33a1cd",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/adding-the-unit.mdx",
+                    "state": "f62620e7ab328138ab20cfac36712ba569fa29f4"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/developers/index.mdx",
             "state": "2b8a886e23c2358d6546044e55d5a7010c936551",
             "sources": [

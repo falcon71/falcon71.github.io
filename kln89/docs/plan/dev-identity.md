@@ -12,7 +12,7 @@ until then, and its session plans the detail from the difference between the two
   gets the new prefix (a single value, `kln89/docs/plan/dev-tooling.md`) and fails on every page that still gives an
   old name.
 - **Every developer page** to the new names, by its writer and the facts reviewer. Adding the unit to an aircraft:
-  the section `#borrowed-names` goes or shrinks to what is still borrowed, and the entry in panel.cfg and the size
+  the section `#names-shared-with-the-kln-90b` goes or shrinks to what is still borrowed, and the entry in panel.cfg and the size
   of the panel are checked anew. Differences from the KLN 90B: the rows on what is borrowed go, and the computed
   lists change by themselves. Package detection: whether an aircraft can now tell the two units apart.
 - **The pages of the pilot's manual that give a borrowed name or a consequence of one,** as far as they are written
@@ -30,3 +30,8 @@ until then, and its session plans the detail from the difference between the two
 
 The page "Differences from the KLN 89" of the KLN 90B site, which follows at some point after version 1.0 of the
 KLN 89 (house rules, section 7).
+
+## Notes from dev-setup
+
+- The section "Names shared with the KLN 90B" of Adding the unit to an aircraft and the rows of Differences that rest on it (the package's files,
+  the left outer knob events, package detection, bundling) are rewritten by this package.

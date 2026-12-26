@@ -231,6 +231,8 @@ term.
 | Use | Not |
 | --- | --- |
 | the KLN 89 (never with the B in the site's text) | the KLN 89B |
+| the OBS button, the NRST button, the CRSR button; the outer knob, the inner knob (one pair, no side) (from the code, unchecked) | the left or right knob |
+| the power knob (from the code, unchecked) | the power/brightness knob (the brightness is automatic) |
 
 ## 5. Bugs
 

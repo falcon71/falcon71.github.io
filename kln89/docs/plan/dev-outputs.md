@@ -15,3 +15,21 @@ The anchors are the KLN 90B's where the section stays (`#course-input-and-output
 `#switches`, `#annunciators`); `#roll-steering` goes.
 
 Each page gives its own Self Test values and links Adding the unit, `#testing-the-integration`, once.
+
+## Notes from dev-setup
+
+Read in the code by its researcher and its facts reviewer; check before writing. Paths below `vendor/kln89/kln89/src/` unless named.
+
+- **The Self Test page's values:** `GPS WP CROSS TRK` 4,630 m, `GPS CDI SCALING` 9,260 m, `L:KLN90B_HSI_TF_FLAGS` 2,
+  `L:KLN90B_GPS_WP_BEARING` and `GPS WP BEARING` 130° in radians, `GPS WP DESIRED TRACK` 315° in radians and `GPS OBS VALUE` 315, both in
+  leg and in OBS mode, `GPS WP DISTANCE` 34.5 NM in meters, `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` true and steady,
+  `GPS APPROACH MODE` 3, `L:KLN90B_AltAlert` true with `Output.AltitudeAlertEnabled`, `L:KLN90B_FcsLocEng` false
+  (`vendor/kln89/klncore/src/data/navdata/NavCalculator.ts`, `data/NavOutputs.ts`, `controls/StatusColumn.tsx`). There is no roll value.
+- **A pin difference:** `GPS OBS VALUE` on the Self Test page in OBS mode; the released KLN 90B sends the selected course.
+- **`L:KLN90B_FcsLocEng`** is no lamp but an output for a flight control system. It belongs on Autopilot, where Differences links it.
+- **`L:KLN90B_MsgLight`** does not flash for a scratchpad message; the KLN 90B's flashes for a status line message.
+- **The variation of the magnetic outputs** is that of the approach's airport while a waypoint of an approach is active
+  (`data/navdata/KLN89BMagvar.ts`, `getNavigationMagvar`).
+- **A LEG/OBS switch of the aircraft** has no input: the unit reads no `GPS OBS ACTIVE` and sends `K:GPS_OBS_ON` or `K:GPS_OBS_OFF` every
+  second (`data/NavOutputs.ts`).
+- Differences links `cdi-hsi/#course-input-and-output`. If the heading loses its second half, change the link with it.

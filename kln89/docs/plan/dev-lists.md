@@ -58,3 +58,21 @@ what is written whatever the key for the GPS SimVars says (`vendor/kln89/kln89/s
 - **kln90b#618** (filed 2026-12-26): at a start with the engine running the unit reads `FUEL TOTAL QUANTITY WEIGHT` instead of
   the `EX1` variable. The annotation of that SimVar describes the pin. JSON holds no comment, so the page that shows or names the
   SimVar carries `{/* kln90b#618: ... */}`, and the annotation goes when the fix lands.
+
+## Notes from dev-setup
+
+Read in the code by its researcher and its facts reviewer; check before writing. Paths below `vendor/kln89/kln89/src/` unless named.
+
+- **`L:KLN90B_HeadingInput`** has an effect only when panel.xml sets `Input.HeadingInput` and `Input.Airdata.IsInterfaced`
+  (`SimVarSync.ts`, `tick`). The KLN 90B page's text on the LVar does not hold.
+- **Dependent keys without their `IsInterfaced`** (`Input.Airdata.BaroSource`, the keys of `Input.FuelComputer`) and
+  `Input.HeadingInput` without the air data computer are listed on the error page; the KLN 90B ignores the first two in silence
+  (`settings/KLN89BPlaneSettings.ts`). An unknown key is ignored without an entry (`vendor/kln89/klncore/src/settings/PanelXmlReader.ts`).
+- **`FOBTransmitted` and `FuelUsedTransmitted` both false:** no entry on the error page, and the entered fuel on board is not
+  counted down (`vendor/kln89/klncore/src/inputs/FuelComputer.ts`, `countDownEnteredFob`). The KLN 90B reports it.
+- The KLN 90B's Troubleshooting entries on `BasePath`, MOD 1 and `Output.ObsTarget` go.
+- **The OBS event** toggles the mode at every event, and does nothing while a start-up page shows (`pages/MainPage.tsx`).
+- **`L:KLN90B_Rs232OutputTransmitted`** needs no key: it is true from the Self Test page on, or from the first page after a start with
+  the engine running, until the power-off (`pages/PageManager.ts`).
+- Differences links the sections of the two left outer knob events (`#hkln90b_leftlargeknob_left`, `#hkln90b_leftlargeknob_right`), keys
+  by their anchors and `#invalid-values`.

@@ -25,3 +25,16 @@ pages in the order of the index.
   not seen in the simulator. Presented to the maintainer in the planning session; the paragraph and its comment are
   carried over as they are unless the issue is fixed at the pin by then.
 - Bundling has no page yet; the package dev-identity writes it (`kln89/docs/plan/dev-identity.md`).
+
+## Notes from dev-setup
+
+Read in the code by its researcher and its facts reviewer; check before writing. Paths below `vendor/kln89/kln89/src/` unless named.
+
+- **Plan 0** holds at most 25 waypoints. A longer plan loses waypoints at the front, never before the first waypoint of the active leg.
+  `GPS FLIGHT PLAN WP INDEX` counts in FPL 0 and then does not index plan 0; `activeLateralLeg` does (`data/PlannerContent.ts`, `legWindow`).
+- **Direct-to:** the target is leg 1 of plan 1 and the legs after it follow. For a target outside FPL 0 plan 0 is empty.
+- **OBS mode:** plan 0 is empty and there is no plan 1, so `getFlightPlan(1)` throws, also in the KLN 90B page's script. `GPS WP PREV LAT`
+  and `LON` still give the point 1,000 NM before the waypoint (`vendor/kln89/klncore/src/services/ModeController.ts`, `setObsTrue`).
+- **An aircraft that takes either unit** needs one script when the `KLN89` block sets `FlightPlannerId` to `kln90b`.
+- **Package detection:** the KLN 90B page's snippet sets `L:KLN90B_Installed` to true for the KLN 89 as well. An aircraft has no documented
+  way to tell which unit is loaded; see the open question in the index.
