@@ -50,8 +50,11 @@ what is written whatever the key for the GPS SimVars says (`vendor/kln89/kln89/s
   comment. The page shows the sample unedited.
 - The groups of the generated H events are the headers of the code; `BUTTONS` holds the OBS and NRST events, whose names say
   "LeftLargeKnob".
-- **Bug candidate** (found 2026-12-26, presented to the maintainer; not filed yet): with `Input.AltimeterInterfaced` false and
+- **kln90b#617** (filed 2026-12-26): with `Input.AltimeterInterfaced` false and
   `Input.Airdata.IsInterfaced` true, the unit has the altitude of the air data computer, but the condition of `Altitude Fail`
   (`vendor/kln89/kln89/src/KLN89BCore.ts`, where `ModeMessages` is made) and the Self Test page
   (`vendor/kln89/kln89/src/pages/startup/SelfTestPage.tsx`) test the first key alone. The entries of both keys on panel.xml describe
-  what the pin does and carry the issue's comment once it is filed.
+  what the pin does and carry the comment with the issue.
+- **kln90b#618** (filed 2026-12-26): at a start with the engine running the unit reads `FUEL TOTAL QUANTITY WEIGHT` instead of
+  the `EX1` variable. The annotation of that SimVar describes the pin. JSON holds no comment, so the page that shows or names the
+  SimVar carries `{/* kln90b#618: ... */}`, and the annotation goes when the fix lands.

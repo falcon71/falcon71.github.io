@@ -33,4 +33,4 @@ KLN 90B's screens stage it (`kln90b/docs/manual-plan.md`, "Site and generator no
 ## Notes from other packages
 
 - From dev-tooling: a unit with an air data computer and without an encoding altimeter shows `No Altitude Input` on the Self Test
-  page and no baro field, although it has an altitude (bug candidate, `kln89/docs/plan/dev-lists.md`).
+  page and no baro field, although it has an altitude (kln90b#617); the paragraph carries the comment with the issue.
