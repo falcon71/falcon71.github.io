@@ -137,7 +137,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | # | Package | Pages | Status |
 | --- | --- | --- | --- |
 | D1 | dev-tooling | no page: the generators of the lists for the KLN 89's code, the name check, the empty chapter, the drift check | done |
-| D2 | dev-setup | Adding the unit to an aircraft; Differences from the KLN 90B | in review (2026-12-26) |
+| D2 | dev-setup | Adding the unit to an aircraft; Differences from the KLN 90B | done (2026-12-26) |
 | D3 | dev-lists | panel.xml; Controls; Variables | not started |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
 | D5 | dev-features | Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section | not started |
