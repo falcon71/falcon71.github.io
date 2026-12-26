@@ -11,7 +11,7 @@
  *
  *   <KlnUnit screen="pages/nav/home-nav-1" label="..." markers />
  *
- * The panel is drawn in a 912 x 290 box. The screen window is at 246, 30 and 422 x 196, the ratio of the screen
+ * The panel is drawn in a 912 x 289 box, the proportion of the real unit (6.312 by 2.00 inches). The screen window is at 246, 30 and 422 x 196, the ratio of the screen
  * (215 x 100), so the generated screen fills it exactly.
  */
 import '../styles/kln-screen.css';
@@ -65,7 +65,7 @@ const placed = (side: FaceplateSide) =>
 ---
 
 <div class="kln-unit" role="img" aria-label={label} data-pagefind-ignore>
-	<svg viewBox="0 0 912 290" aria-hidden="true" class="kln-unit-panel">
+	<svg viewBox="0 0 912 289" aria-hidden="true" class="kln-unit-panel">
 		<defs>
 			<linearGradient id="kln-unit-face" x1="0" y1="0" x2="0" y2="1">
 				<stop offset="0" stop-color="#3a3d41" />
@@ -92,9 +92,9 @@ const placed = (side: FaceplateSide) =>
 		</defs>
 
 		<!-- Faceplate and its three fields -->
-		<rect x="1" y="1" width="910" height="288" rx="7" fill="url(#kln-unit-face)" stroke="#55595e" stroke-width="2" />
-		<rect x="10" y="10" width="208" height="270" rx="6" fill="url(#kln-unit-recess)" />
-		<rect x="694" y="10" width="208" height="270" rx="6" fill="url(#kln-unit-recess)" />
+		<rect x="1" y="1" width="910" height="287" rx="7" fill="url(#kln-unit-face)" stroke="#55595e" stroke-width="2" />
+		<rect x="10" y="10" width="208" height="269" rx="6" fill="url(#kln-unit-recess)" />
+		<rect x="694" y="10" width="208" height="269" rx="6" fill="url(#kln-unit-recess)" />
 		<rect x="228" y="12" width="458" height="226" rx="9" fill="#0d0e0f" stroke="#4a4e53" stroke-width="2" />
 		<rect x="244" y="28" width="426" height="200" rx="3" fill="#000" />
 
@@ -198,7 +198,7 @@ const placed = (side: FaceplateSide) =>
 		/* kln-screen.css sets the phosphor color on .kln-figure, which the drawing is not */
 		--kln-phosphor: #00d109;
 		position: relative;
-		aspect-ratio: 912 / 290;
+		aspect-ratio: 912 / 289;
 		filter: drop-shadow(0 1.5rem 2.5rem rgba(0, 0, 0, 0.55));
 	}
 
@@ -268,11 +268,11 @@ const placed = (side: FaceplateSide) =>
 		fill: #151515;
 	}
 
-	/* The screen window, in percent of the 912 x 290 panel */
+	/* The screen window, in percent of the 912 x 289 panel */
 	.kln-unit-window {
 		position: absolute;
 		left: calc(246 / 912 * 100%);
-		top: calc(30 / 290 * 100%);
+		top: calc(30 / 289 * 100%);
 		width: calc(422 / 912 * 100%);
 		/* Inside a page's text, Starlight puts a top margin on every element after the first; it would push the
 		   screen down out of its window */

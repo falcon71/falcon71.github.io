@@ -1,5 +1,5 @@
 /**
- * The page type labels printed on the faceplate around each pair of knobs, with their places in the 912 x 290 panel of
+ * The page type labels printed on the faceplate around each pair of knobs, with their places in the 912 x 289 panel of
  * the front panel drawing (`KlnUnit.astro`). The knob demo draws the same labels and lights the selected one.
  *
  * The labels are in knob order: `labels[i]` names page type `i` of the side's tree in `pageTree.ts`. On the faceplate

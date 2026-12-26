@@ -1,10 +1,12 @@
 ---
 /**
  * The hero of a home page, in place of Starlight's: the page title over a large drawing of the unit, across the whole
- * width of the content area, fading into the page at the bottom. A site's `Hero.astro`, its override of Starlight's
- * hero, puts its drawing into the slot and gives the size of the drawing's box:
+ * width of the content area. In the dark scheme it is an instrument panel at night that fades into the page at the
+ * bottom. In the light scheme the whole unit stands on a light ground, since a dark panel does not fade well into a
+ * light page. A site's `Hero.astro`, its override of Starlight's hero, puts its drawing into the slot and gives the
+ * size of the drawing's box:
  *
- *   <HomeHero width={912} height={290}><KlnUnit ... /></HomeHero>
+ *   <HomeHero width={912} height={289}><KlnUnit ... /></HomeHero>
  *
  * The drawing's outer element has the class `kln-unit`. The hero's one color, of the line at the title and of the glow
  * behind the drawing, is `--kln-hero-accent` of the site's `src/styles/colors.css`.
@@ -52,10 +54,22 @@ const title = data.hero?.title ?? data.title;
 		padding-top: clamp(1.5rem, 5cqi, 3.5rem);
 		overflow: hidden;
 		isolation: isolate;
-		/* An instrument panel at night, the same in both color schemes */
+		/* An instrument panel at night */
+		--kln-hero-ground: linear-gradient(180deg, #0f1214 0%, #1a1e22 55%, #23282d 100%);
+		--kln-hero-glow: 16%;
+		--kln-hero-title: #f3f5f7;
+		--kln-hero-title-bg: rgba(18, 22, 25, 0.72);
 		background:
-			radial-gradient(ellipse 60% 70% at 50% 75%, color-mix(in srgb, var(--kln-hero-accent) 16%, transparent), transparent 70%),
-			linear-gradient(180deg, #0f1214 0%, #1a1e22 55%, #23282d 100%);
+			radial-gradient(ellipse 60% 70% at 50% 75%, color-mix(in srgb, var(--kln-hero-accent) var(--kln-hero-glow), transparent), transparent 70%),
+			var(--kln-hero-ground);
+	}
+
+	/* In daylight: a light ground that ends in the color of the page, and no glow, which would end in an edge there */
+	:global([data-theme='light']) .kln-hero {
+		--kln-hero-ground: linear-gradient(180deg, #d3d8dd 0%, #e3e7ea 50%, var(--sl-color-bg) 100%);
+		--kln-hero-glow: 0%;
+		--kln-hero-title: var(--sl-color-white);
+		--kln-hero-title-bg: rgba(255, 255, 255, 0.6);
 	}
 
 	/* The fade into the page background at the bottom */
@@ -68,6 +82,10 @@ const title = data.hero?.title ?? data.title;
 		background: linear-gradient(to bottom, transparent, var(--sl-color-bg));
 		pointer-events: none;
 		z-index: 2;
+	}
+
+	:global([data-theme='light']) .kln-hero::after {
+		display: none;
 	}
 
 	.kln-hero-copy {
@@ -83,7 +101,7 @@ const title = data.hero?.title ?? data.title;
 		display: inline-block;
 		margin: 0;
 		padding: 0.6em 0.9em;
-		background: rgba(18, 22, 25, 0.72);
+		background: var(--kln-hero-title-bg);
 		border-left: 3px solid var(--kln-hero-accent);
 		border-radius: 0.375rem;
 		backdrop-filter: blur(4px);
@@ -91,11 +109,11 @@ const title = data.hero?.title ?? data.title;
 		font-weight: 600;
 		font-size: clamp(1.75rem, 1rem + 3.2cqi, 3rem);
 		line-height: 1.1;
-		color: #f3f5f7;
+		color: var(--kln-hero-title);
 		text-wrap: balance;
 	}
 
-	/* The bottom edge of the unit is cut off and the buttons under the screen fade into the page */
+	/* In the dark scheme the bottom edge of the unit is cut off and the buttons under the screen fade into the page */
 	.kln-hero-art {
 		position: relative;
 		z-index: 1;
@@ -111,6 +129,16 @@ const title = data.hero?.title ?? data.title;
 		flex: none;
 		width: var(--kln-unit-w);
 		height: fit-content;
+	}
+
+	/* In the light scheme the whole unit shows, with room for its shadow below it */
+	:global([data-theme='light']) .kln-hero-art {
+		height: auto;
+		padding-bottom: 2.5rem;
+	}
+
+	:global([data-theme='light']) .kln-hero-art > :global(.kln-unit) {
+		filter: drop-shadow(0 0.75rem 1.25rem rgba(20, 26, 33, 0.35));
 	}
 
 	@media print {
