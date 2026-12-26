@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 // @ts-ignore: plain ES module without declarations
-import {pathInInstrument, xmlElements} from '../lib/xmlPaths.mjs';
+import {pathInInstrument, xmlElements} from '../developer/xmlPaths.mjs';
 
 describe('xmlElements', () => {
 	it('gives each element its path, leaf flag and line, and skips comments', () => {

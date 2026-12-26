@@ -1,0 +1,13 @@
+---
+/**
+ * The table of contents of the manual or of one chapter, built from the sidebar: `<ChapterContents chapter="developers" />`.
+ * See @shared/components/ChapterContents.astro.
+ */
+import ChapterContents from '@shared/components/ChapterContents.astro';
+
+interface Props {
+	chapter?: string;
+}
+---
+
+<ChapterContents {...Astro.props} />

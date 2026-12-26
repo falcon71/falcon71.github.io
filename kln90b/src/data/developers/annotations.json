@@ -99,13 +99,13 @@
     "GPS CDI SCALING": {
       "meaning": "Full-scale deflection of the D-bar.",
       "unit": "",
-      "values": "5 NM at power-on and on the Self Test page; 0.3, 1 or 5 NM en route as the pilot sets it; in approach arm mode 5 NM beyond 30 NM of the airport, ramping down to 1 NM within it; 0.3 NM in approach active mode.",
+      "values": "5 NM at power-on and on the Self Test page. 0.3, 1 or 5 NM en route, as the pilot sets it. In approach arm mode 5 NM ramps down to 1 NM once the aircraft is within 30 NM of the airport; 1 and 0.3 NM stay. In approach active mode it ramps down to 0.3 NM, reached at the FAF.",
       "sign": ""
     },
     "GPS COURSE TO STEER": {
       "meaning": "Course to steer of the roll steering.",
       "unit": "radians",
-      "values": "0 without a heading input, without an active waypoint, below 5 kt groundspeed and on the Self Test page.",
+      "values": "0 without a heading input, without an active waypoint, without a fix, below 5 kt groundspeed and on the Self Test page.",
       "sign": ""
     },
     "GPS DRIVES NAV1": {
@@ -135,25 +135,25 @@
     "GPS FLIGHT PLAN WP INDEX": {
       "meaning": "Index of the active waypoint in FPL 0.",
       "unit": "",
-      "values": "1-based; 0 without an active waypoint; never above GPS FLIGHT PLAN WP COUNT.",
+      "values": "1-based; 0 without an active waypoint, or in a direct-to to a waypoint outside FPL 0; never above GPS FLIGHT PLAN WP COUNT.",
       "sign": ""
     },
     "GPS GROUND MAGNETIC TRACK": {
       "meaning": "Ground track, magnetic, with the variation at the aircraft.",
       "unit": "",
-      "values": "0 while the unit has no track.",
+      "values": "0 below 2 kt groundspeed and while the unit is off. Without a fix the last value is held.",
       "sign": ""
     },
     "GPS GROUND SPEED": {
       "meaning": "Groundspeed.",
       "unit": "",
-      "values": "0 while the unit has no groundspeed.",
+      "values": "0 while the unit is off. Without a fix the last value is held.",
       "sign": ""
     },
     "GPS GROUND TRUE TRACK": {
       "meaning": "Ground track, true.",
       "unit": "",
-      "values": "0 while the unit has no track.",
+      "values": "0 below 2 kt groundspeed and while the unit is off. Without a fix the last value is held.",
       "sign": ""
     },
     "GPS GSI SCALING": {
@@ -213,13 +213,13 @@
     "GPS POSITION LAT": {
       "meaning": "Latitude of the unit's position.",
       "unit": "",
-      "values": "0 without a position.",
+      "values": "0 while the unit is off. Without a fix the last known position is held.",
       "sign": "Positive = north."
     },
     "GPS POSITION LON": {
       "meaning": "Longitude of the unit's position.",
       "unit": "",
-      "values": "0 without a position.",
+      "values": "0 while the unit is off. Without a fix the last known position is held.",
       "sign": "Positive = east."
     },
     "GPS VERTICAL ANGLE": {
@@ -243,13 +243,13 @@
     "GPS WP BEARING": {
       "meaning": "Magnetic bearing to the active waypoint, tuned for the default autopilot: on a DME arc it is the desired track. Not for an RMI; use L:KLN90B_GPS_WP_BEARING.",
       "unit": "",
-      "values": "0 without an active waypoint.",
+      "values": "0 without an active waypoint or without a fix.",
       "sign": ""
     },
     "GPS WP CROSS TRK": {
       "meaning": "Cross-track error for a mechanical CDI/HSI. Filtered: lags and moves smoothly. For a digital display use L:KLN90B_XTK.",
       "unit": "",
-      "values": "Limited to 2 full scales (twice GPS CDI SCALING). 0 without an active waypoint.",
+      "values": "Limited to 2 full scales (twice GPS CDI SCALING). 0 without an active waypoint or without a fix.",
       "sign": "Positive = fly right, negative = fly left (the opposite of L:KLN90B_XTK)."
     },
     "GPS WP DESIRED TRACK": {
@@ -261,7 +261,7 @@
     "GPS WP DISTANCE": {
       "meaning": "Distance to the active waypoint.",
       "unit": "",
-      "values": "0 without an active waypoint.",
+      "values": "0 without an active waypoint or without a fix.",
       "sign": ""
     },
     "GPS WP ETA": {
@@ -321,17 +321,17 @@
     "GPS WP TRACK ANGLE ERROR": {
       "meaning": "Desired track (or selected course) less ground track.",
       "unit": "",
-      "values": "-π to π. 0 without a track, and in leg mode without an active waypoint.",
+      "values": "-π to π. 0 below 2 kt groundspeed, and in leg mode without an active waypoint or without a fix.",
       "sign": "Positive = ground track is left of the desired track."
     },
     "GPS WP TRUE BEARING": {
       "meaning": "True bearing to the active waypoint; on a DME arc it is the desired track.",
       "unit": "",
-      "values": "0 without an active waypoint.",
+      "values": "0 without an active waypoint or without a fix.",
       "sign": ""
     },
     "GROUND VELOCITY": {
-      "meaning": "Groundspeed of the aircraft.",
+      "meaning": "Groundspeed of the aircraft. Never read.",
       "unit": "",
       "values": "",
       "sign": ""

@@ -10,7 +10,7 @@
 // Any other call of a getter, any getText or getElementsByTagName in parsePlaneSettings, another method called with the
 // element, a path that is no literal, or a default in another form stops the extraction.
 import {loadTypeScript} from "./typescript.mjs";
-import {pathInInstrument, xmlElements} from "./xmlPaths.mjs";
+import {pathInInstrument, xmlElements} from "../../../shared/generator/developer/xmlPaths.mjs";
 
 /**
  * Keys the parser reads that no page documents (maintainer, 2026-12-14). They are left out by name, so that any other

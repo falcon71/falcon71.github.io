@@ -265,8 +265,8 @@ fixed form, a blank line and the meaning as prose. The first line ends in `<br /
     **Values:** `true`, `false`<br />
     **Default:** `false`
 
-`check-developer-names.mjs` holds the page to `panel-keys.json` (`lib/panelKeySections.mjs`, tests in
-`test/panelKeySections.test.ts`) and fails with the file, the line and the expected text when:
+`check-developer-names.mjs` holds the page to `panel-keys.json` (`shared/generator/developer/panelKeySections.mjs`, tests in
+`shared/generator/test/panelKeySections.test.ts`) and fails with the file, the line and the expected text when:
 
 - a key has no section, has a second one, or a section names anything that is no key (also a path in code formatting);
 - the sections are not in the order of the list;
@@ -274,7 +274,8 @@ fixed form, a blank line and the meaning as prose. The first line ends in `<br /
   in code formatting, separated by `, `. `boolean-or-simvar` is the same with `a SimVar name` in plain text and, for a key with a
   `trueSimVar`, ends in `; true means <SimVar>` with both in code formatting (`**Values:** `true`, `false`, a SimVar name; `true`
   means `PLANE HEADING DEGREES GYRO`<br />`). `string` is `Text`. Default is the default in code formatting, or `empty` when it
-  is empty. A kind not in this list stops the check.
+  is empty. `number` (with its limits) and `name` have a form too (`kln89/generator/README.md`); this unit has no
+  key of these kinds. A kind not in this list stops the check.
 
 The prose is not checked here; the name check below reads it like any other text. A new, removed, renamed or reordered key, or a
 changed value or default, after a pin move fails the build at the page and says what to write.
@@ -282,7 +283,7 @@ changed value or default, after a pin move fails the build at the page and says 
 ### The H event and LVar sections
 
 The H events and LVars are hand-written `###` sections too, held to `h-events.json` and `lvars.json` by
-`lib/developerSections.mjs` (tests in `test/developerSections.test.ts`). The heading is the name as plain text with its prefix
+`shared/generator/developer/developerSections.mjs` (tests in `shared/generator/test/developerSections.test.ts`). The heading is the name as plain text with its prefix
 (`### H:KLN90B_ENT_Push`, `### L:KLN90B_XTK`); headings inside code blocks are ignored. A page that does not exist yet is skipped,
 with a note in the output. The messages give file and line.
 
@@ -296,7 +297,7 @@ with a note in the output. The messages give file and line.
 
 ### The name check
 
-`check-developer-names.mjs` (`lib/nameCheck.mjs`) reads every page below `src/content/docs/developers/` and fails the build when
+`check-developer-names.mjs` (`shared/generator/developer/nameCheck.mjs`, given the prefix `PREFIX` of `lib/developerFiles.mjs`) reads every page below `src/content/docs/developers/` and fails the build when
 it finds a name the generated files and the allow list do not have:
 
 - every `L:KLN90B_...` and `H:KLN90B_...` name, anywhere in the text, code blocks and front matter included, and every bare
@@ -327,12 +328,15 @@ means every port the name is written through is gated, and a name with no port i
 port stops the build unless `PARTLY_GATED` in `src/lib/developerNames.ts` decides it with the reason (`GPS OVERRIDDEN` counts as
 gated: its only `true` write is gated, the ungated write only releases it). An entry that is no longer partly gated stops the build too. An entry that is the place of a SimVar named by a panel.xml key
 (`<Input.HeadingInput>`) reads "the SimVar named in" and the key, linked to its section on the panel.xml page; a key the list
-lacks stops the build. The logic is `src/lib/developerNames.ts`.
+lacks stops the build. The logic is `shared/site/lib/developerNames.ts`; `src/lib/developerNames.ts` keeps what is this site's:
+`PARTLY_GATED` and the page of the panel.xml keys.
 
 `DeveloperList` shows a generated list merged with the annotations as a table:
 `<DeveloperList list="simVarsWritten" names={['GPS WP CROSS TRK']} />`. `list` is `simVarsWritten`,
 `kEvents`, `simVarsRead` or `panelKeys`; `names` narrows to those names in that order and stops the build for a name the list
-lacks. The logic is `src/lib/developerTable.ts`. `PanelXml` shows the copied `cfg/panel.xml` whole.
+lacks. The logic is `shared/site/lib/developerTable.ts`. `PanelXml` shows the copied `cfg/panel.xml` whole. `DeveloperNames`,
+`DeveloperList` and `ChapterContents` render through the components of the same name in `shared/site/components/`; the files in
+`src/components/` hand in this site's data.
 
 **Adding a page to the chapter.** Create `src/content/docs/developers/<slug>.mdx` and add `{ label: '...', slug:
 'developers/<slug>' }` to the `items` of the group "Aircraft developers" in `astro.config.mjs`, in the order of the section's

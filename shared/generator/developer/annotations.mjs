@@ -17,9 +17,9 @@ const SKELETON_FIELDS = {
 
 /**
  * The names of each section: K events as written, SimVars the unit writes or reads (one entry whichever way).
- * The H events, LVars and panel.xml keys have none: their pages are written by hand and checked (lib/developerSections.mjs,
- * lib/panelKeySections.mjs).
- * @param {ReturnType<typeof import("./developerLists.mjs").buildLists>["lists"]} lists
+ * The H events, LVars and panel.xml keys have none: their pages are written by hand and checked (developerSections.mjs,
+ * panelKeySections.mjs).
+ * @param {{simVarsWritten: {name: string}[], simVarsRead: {name: string}[], kEvents: {name: string}[]}} lists The generated lists
  * @returns {Record<string, string[]>}
  */
 export function generatedNames(lists) {
@@ -56,7 +56,7 @@ export function checkAnnotations(names, annotations) {
         }
         for (const [name, entry] of Object.entries(entries)) {
             if (!generated.has(name)) {
-                errors.push(`annotations.${section}: the entry "${name}" names nothing generated (renamed or removed in kln90b? remove or rename the entry)`);
+                errors.push(`annotations.${section}: the entry "${name}" names nothing generated (renamed or removed in the pinned code? remove or rename the entry)`);
                 continue;
             }
             if (entry === null || typeof entry !== "object" || Array.isArray(entry)) {

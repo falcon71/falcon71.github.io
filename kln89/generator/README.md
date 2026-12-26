@@ -35,6 +35,10 @@ Run them from `kln89/`:
 - `npm run screens:test` runs the generator's own tests (projects `unit` and `capture`) and the tests of `shared/`
   (project `shared`). Neither the manifest nor its check concerns them.
 - `npm run fonts` writes the display's fonts (see "Fonts" below).
+- `npm run developer-lists` writes the lists of the aircraft developer section, and `npm run check-developer-names` holds
+  its pages to them (see "Developer lists" below).
+- `npm run drift` lists the files that no longer agree with the KLN 90B files they were made from (see "The drift check"
+  below).
 - The type check: `node ../vendor/kln89/node_modules/typescript/bin/tsc -p generator --noEmit`.
 
 `generator/run.mjs` calls `runGenerator` of `shared/generator/run.mjs` with this site's submodule and manifest. It first
@@ -65,6 +69,8 @@ workspace, as working directory, which is where the unit's own tests run.
 - `harness-lgpl/`: the copied facility builders of the harness with the additions made to them, under the LGPL (see its
   README).
 - `fonts.mjs`: `npm run fonts`.
+- `developer-lists.mjs`, `check-developer-names.mjs` and `drift.mjs`, with their modules in `lib/`: see "Developer lists"
+  and "The drift check".
 - `tsconfig.json`: the type check above.
 - `test/`: tests of the generator; `*.capture.test.ts` boots the unit and needs happy-dom.
 
@@ -234,6 +240,190 @@ file after a pin move means the glyphs changed. `test/fonts.test.ts` compares th
 tool of the pin makes, so `npm run screens:test` fails after a pin move that changed the glyphs until the fonts are
 written again.
 
+## Developer lists
+
+The aircraft developer section shows lists that are generated from the unit's source, never typed: the H events, the
+LVars, the SimVars and K events the unit writes, the SimVars it reads, and the panel.xml keys with their values and
+defaults. The site build reads only the committed files below, not the submodule.
+
+### Commands
+
+Run them from `kln89/`:
+
+- `npm run developer-lists` reads the pinned submodule (the checks of `run.mjs` apply: checked out, dependencies
+  installed, at the pin, no local changes), writes `src/data/developers/generated/` and checks the annotations. The
+  submodule's TypeScript (`npm ci --prefix vendor/kln89`) is what reads the source.
+- `npm run developer-lists -- --add-annotations` first adds an empty entry to `annotations.json` for each generated name
+  that has none (existing entries stay as they are).
+- `npm run developer-lists -- --list-unannotated` names the entries whose `meaning` is still empty. The plain run prints
+  how many there are.
+
+There is no mode for a release tag: the unit has no releases.
+
+### Files
+
+`src/data/developers/generated/` holds one file for each list and `panel.xml`, the copy of the unit's `cfg/panel.xml`,
+byte for byte. Never edit them; rerun the script. The names and the form of the files are the KLN 90B site's
+(`kln90b/generator/README.md`, "Developer lists"). What is particular to this unit:
+
+- **H events**: name and group. The group is the header of the `//` block above the event in `HEvents.ts`, without the
+  note in parentheses. The internal events (`KLN89_Internal_*`) are left out. The names are borrowed, so a name does not
+  say what the control is (`KLN90B_LeftLargeKnob_Left` is the OBS button); the constant does (`EVT_OBS`), and
+  `readHEvents` of `lib/developerLists.mjs` returns it with each event. A `//` comment after a blank line is taken for
+  the header of a group, so a new group name in the diff of `h-events.json` needs a look.
+- **LVars**: listed under the default prefix (`L:KLN90B_Power`), which the key `LVarPrefix` changes.
+- **SimVars read**: `source` is `interface` for a read through a port, `direct` for a plain `SimVar` call, and
+  `receiver` for what only the model of the GPS receiver reads (`klncore/src/gps/`). A port the core knows under a
+  second name (`airdata`, `heading`, `obs`) is listed as the port of the unit's `Interconnect` it stands for (`rs232In`,
+  `obsResolver`). A SimVar named by a panel.xml key is an entry in angle brackets with `dynamic: true`; its default
+  belongs to the key and is not listed as a SimVar of its own. A value type the code gives as a string (`"gallons"`) is
+  listed as that string.
+- **`gated`** means that the name is written through `Interconnect.gps()`. An `if` around a write is not read: a write
+  behind `if (this.interconnect.writesGpsSimVars)` through another port is listed as not gated.
+- **panel.xml keys**: `{path, kind, values, default, inSample}`, with `trueSimVar` for a `boolean-or-simvar`, and `min`,
+  `max` and, when only whole numbers are taken, `whole: true` for a `number`. The kind `name` takes letters, digits and
+  `_`. The order is that of the sample; a key the sample lacks follows the last key with the same parent, or stands at
+  the end when no listed key has that parent. `inSample` is false for a key that only a comment of the sample shows. No
+  key is left out by name.
+
+### How the source is read
+
+`lib/developerLists.mjs` alone says what the unit's files, classes and prefixes are. `lib/project.mjs` follows the
+imports from the entry point (`KLN89B.tsx`) through the unit and the core, and only the files it reaches are scanned,
+whole: core code the unit does not import adds no name. A file that is imported but whose code never runs in this unit
+is not told apart: `PLANE ALT ABOVE GROUND` is listed (`receiver`), although only a failure the unit does not have reads
+it. An identifier in a name is looked up among the constants of the module, so a local variable with the name of such a
+constant is listed with the constant's value.
+
+The lists hold what the unit's own code names, not what classes of the SDK read for it. An SDK class that reaches
+SimVars, itself or through others it names, stops the script unless `UNIT.sites.sdk.known` lists it with the reason why
+no list lacks a name for it.
+
+Some methods are not evaluated: the getters of the parser and of the reader of `panel.xml`, and `Interconnect.gps()`.
+The lists say what they do, and `UNIT` holds a hash of the code of each, without comments and white space. When one
+changes, the script stops and names the new hash. Read the method, correct the extraction if needed, and only then enter
+the hash.
+
+### What the extraction stops at
+
+A generator fails rather than drops. The header comment of each module lists the forms it knows; anything else stops
+with the file and line. Besides an unknown declaration, name, type or getter these are: a use of `SimVar` or `Coherent`
+other than the known calls, an SDK class that reaches SimVars and is not known, a read or write whose port or name
+reached the call in a form the extraction does not follow (but not a read through a field with no type of its own whose
+value type is a variable), a comment in `HEvents.ts` that would head a group with no blank line above it, an LVar never
+read nor written, an `"L:..."`, `"K:..."` or event string anywhere else, a file other than the parser that looks into
+`panel.xml`, a dependency check on a key no getter reads, a key of the sample the parser does not read, also in a
+comment, a value put in place of what a getter returns (`reader.getString(...) || OTHER`), and a changed method whose
+hash is held (above). After a stop, extend the module and its test, or ask the maintainer whether the new form is
+wanted.
+
+`test/developerLists.test.ts` runs the extraction on the pinned submodule, holds it to the committed files and compares
+it with a plain text search of the source. It fails after a pin move until `npm run developer-lists` has run.
+
+### The checks of the developer pages
+
+`npm run check-developer-names` holds the aircraft developer pages to the generated lists; `npm run build` runs it first
+(`prebuild`). The checks are the KLN 90B's, in `shared/generator/developer/`; `kln90b/generator/README.md` describes
+them: the name check, the key sections of `panel-xml.mdx`, the LVar sections of `variables.mdx` and the H event sections
+of `controls.mdx`. A page that does not exist yet is skipped with a note. `lib/developerPages.mjs` runs them for this
+site, with what differs:
+
+- **The names.** The unit answers to the names of the KLN 90B, so its prefix is `KLN90B_`. The check also looks at names
+  that start with `KLN89_` or `KLN89B_` (`L:KLN89_Power`, `KLN89_MSG_Push`), which are errors as long as no generated
+  list has them. When the unit gets names of its own, `PREFIX` in `lib/unitNames.mjs` is the one value of the check that
+  changes; the old prefix is then one of the others by itself. The check stops when the generated names do not start
+  with `PREFIX`. A prefix with nothing behind it (`L:KLN89_`, as a value of `LVarPrefix`) passes.
+- **`differences.mdx`** compares the two units, so its known names are those of both units' generated lists. Every other
+  page and the annotations are held to the KLN 89's lists alone.
+- **Keys only the KLN 90B has.** A word in code formatting (in the annotations any word) that is the path or the last
+  element of such a key (`VFROnly`, `RmiInstalled`) is refused on every page but `differences.mdx`, unless it is also an
+  element of a key of the KLN 89 or on the allow list. In plain prose, and in a code block that is not XML, it passes.
+- **SimVars and K events are not checked**, as on the KLN 90B: `K:VOR1_SET`, which only the KLN 90B writes, passes on
+  every page.
+- **Two more kinds of panel.xml key** have a fixed Values line, `number` (with or without "whole") and `name`:
+
+      **Values:** a number from `0` to `33`<br />
+      **Values:** a whole number from `0` to `99`<br />
+      **Values:** letters, digits and `_`<br />
+
+`src/data/developers/name-allowlist.json` lists names the pages may use that the code does not have, each with a
+`reason`.
+
+### The components of the developer pages
+
+`DeveloperNames`, `DeveloperList`, `PanelXml` and `ChapterContents` are used as in the KLN 90B site (its README). All
+but `PanelXml` render through components of the same name in `shared/site/components/`; the files here hand in this
+site's lists. `PARTLY_GATED` in `src/lib/developerNames.ts` decides the SimVars written through a gated and an ungated
+port.
+
+`UnitDifferences` shows the names only one of the two units has, for the page "Differences from the KLN 90B":
+`<UnitDifferences list="lvars" only="kln89" />`. `list` is `hEvents`, `lvars`, `simVarsWritten`, `kEvents`,
+`simVarsRead` or `panelKeys`; `only` is `kln89` or `kln90b`. The logic is `src/lib/unitDifferences.ts`.
+
+- The names are computed from the generated files of both sites, in the order of the unit that has them. These files are
+  the only ones this site reads from `kln90b/`.
+- An H event, an LVar and a panel.xml key link their section on the site of the unit that has them, so those pages must
+  exist before a page uses the component.
+- `simVarsRead` lists what one unit reads through a port or directly and the other does not read at all. What only the
+  receiver model reads is left out. A SimVar that both read, each in its own way, is no difference: an aircraft that
+  sets it serves both. SimVars and K events are compared without regard to case, as the simulator does.
+- An empty result stops the build, because the heading over the list would stand over nothing: remove both.
+- Names are compared as they are written. Once the unit has a prefix of its own, every H event and LVar differs, and the
+  comparison has to be changed with the page.
+
+**Adding a page to the chapter.** Create `src/content/docs/developers/<slug>.mdx` and add
+`{ label: '...', slug: 'developers/<slug>' }` to the group "Aircraft developers" in `astro.config.mjs`, in the order of
+the section's index. While the group is empty, `ChapterContents` finds its folder from the overview page and shows no
+list.
+
+## The drift check
+
+`docs/derivation.json` records each file of this site that was made from files of the KLN 90B site, and the state of
+both sides at which they were last reconciled (`docs/kln89-house-rules.md`, section 3, says when to reconcile and how).
+`npm run drift` checks the record. The logic is `drift.mjs` and `lib/drift.mjs`, tests in `test/drift.test.ts`; the
+script takes the record as its first argument and names no unit.
+
+### Commands
+
+Run them from `kln89/`. Paths of files may be relative to the folder you are in or to the repository root.
+
+- `npm run drift` lists every recorded pair in which a side changed since it was recorded, names the side, and shows the
+  changes of each changed side since then: word by word, `[-removed-]{+added+}`, in colors in a terminal (or with
+  `--color`). White space that changed (an indent, a blank line, lines joined or split) is also shown as lines. It says
+  when nothing drifted. Files that have the same path in both sites and no entry are listed last, as "Not recorded".
+- `npm run drift -- --list` is the same without the changes.
+- `npm run -s drift -- compare <file>` shows how a recorded file differs from each of its sources as they are now:
+  `[-only in the source-]{+only in the file+}`. For a long page in color:
+  `npm run -s drift -- compare <file> --color | less -R`.
+- `npm run drift -- record <file> <source> [--part "..."] [<source> [--part "..."]]` writes the entry of a file with the
+  present states. `--part` says which part of the source before it the file took. The sources named replace those of an
+  existing entry; a source named again without `--part` keeps its part, and `--part=` removes it. The file must be below
+  `site`, a source below `sourceSite`.
+- `npm run drift -- record <file>` renews an entry after a reconciliation; sources and parts stay. Recording accepts
+  every change since the last record, so it names each side that had changed, with the `git diff` that shows it, and
+  each dropped source with its part. Read the check first.
+- `npm run drift -- move <old path> <new path>` follows a rename: it changes the path wherever the record has it and
+  keeps states and parts, so that the next check shows what changed with the rename. Use it instead of recording anew.
+
+The exit code is 0 when the check ran, whatever it found, and 1 when it could not run right: a malformed record, a file
+of the record that is not there (also one renamed only in letter case), or a recorded content that git does not have.
+For a missing file and a lost content the output says what to do, and the other pairs are still listed. There is no
+command to delete an entry: delete it in the file.
+
+### The record
+
+A state is the git blob id of the working file as git would store it, so line endings do not count, and a record made
+before a commit still holds after it and after a merge. `record` stores those blobs in the repository's object store,
+which is the only thing the script changes besides the record. Record after the last edit, then commit the files and the
+record together: a content that was never committed is missing in another clone and is lost when git cleans up, and its
+changes can then not be shown.
+
+`config` names the two site folders (`site`, `sourceSite`) and, in `pairable`, the paths below them at which the same
+path in both sites is likely a pair (`*` stands for part of a name, `**/` for any folders). A file at such a path that
+was not made from the other stays listed as "Not recorded"; the config has no way to except it. An entry is
+`{"file", "state", "sources": [{"file", "state", "part"?}]}`, with paths from the repository root. Entries are sorted by
+file, so that two branches merge; a file with two entries after a merge is reported as malformed.
+
 ## Moving the pin
 
 1. Check out the new commit inside `vendor/kln89` (it must exist on GitHub, on the branch `kln89`).
@@ -243,8 +433,12 @@ written again.
 4. Run `npm run fonts` and commit the fonts if they changed.
 5. Run `npm run screens:test`, then `npm run screens` without filters, which also writes the new commit to
    `screens/kln89-commit.txt`, and review the diff: a screen file changes only when the screen itself changed, so it
-   shows which screens and which field explanations need a look. While the site is a placeholder, a new or changed
+   shows which screens and which field explanations need a look. On a screen that no page describes yet, a new or changed
    field gets placeholder text.
+6. Run `npm run developer-lists`. A stop, or a changed generated file, says which pages of the developer section to look at.
+7. Run `npm run drift` and reconcile the pairs the move touched.
+
+The `update-pin` skill has the whole procedure, the text work included.
 
 A pin move touches this site only. A shared test that fails after it is fixed in `shared/`, and both sites' tests are
 run afterward.

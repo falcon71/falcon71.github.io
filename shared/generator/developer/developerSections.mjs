@@ -1,7 +1,7 @@
 // The check of the pages whose entries are hand-written `###` sections, one for each H event and LVar, against the
 // generated lists (h-events.json, lvars.json). The same idea as the panel.xml key sections (panelKeySections.mjs), whose
-// fence handling it shares. The form is fixed in kln90b/docs/plan/dev-lists.md, "The form":
-//   - the heading is the name as plain text with its prefix: `### H:KLN90B_ENT_Push`, `### L:KLN90B_XTK`;
+// fence handling it shares. The prefix of the unit's names (written UNIT_ here) comes in as an argument. The form:
+//   - the heading is the name as plain text with its prefix: `### H:UNIT_ENT_Push`, `### L:UNIT_XTK`;
 //   - an H event has no fixed lines;
 //   - an LVar has, after one blank line, `**Unit:** <unit><br />` and `**Written by:** <who>` (with `<br />` after
 //     <who> when the third line follows); a deprecated LVar has a third line starting `**Deprecated:**`, any other none.
@@ -151,16 +151,17 @@ const splitLines = text => text.split(/\r?\n/);
  * @param {string} pagesDir The folder of the developer pages
  * @param {string} site The site folder, which the file names in the messages are relative to
  * @param {{lvars: any[], hEvents: any[]}} lists The generated lists
+ * @param {string} prefix What the names of the unit start with
  * @param {(path: string) => boolean} exists
  * @param {(path: string) => string} read
  * @returns {{errors: string[], notes: string[]}}
  */
-export function checkSectionPages(pagesDir, site, lists, exists, read) {
+export function checkSectionPages(pagesDir, site, lists, prefix, exists, read) {
     const errors = [];
     const notes = [];
     for (const [name, check] of [
-        ["variables.mdx", (file, text) => checkLvarPage(file, text, lists.lvars)],
-        ["controls.mdx", (file, text) => checkControlsPage(file, text, lists.hEvents, lists.lvars)],
+        ["variables.mdx", (file, text) => checkLvarPage(file, text, lists.lvars, prefix)],
+        ["controls.mdx", (file, text) => checkControlsPage(file, text, lists.hEvents, lists.lvars, prefix)],
     ]) {
         const page = join(pagesDir, name);
         if (exists(page)) {
@@ -177,11 +178,12 @@ export function checkSectionPages(pagesDir, site, lists, exists, read) {
  * @param {string} file
  * @param {string} text
  * @param {{name: string, direction: string, valueTypes: string[], deprecated: boolean}[]} lvars The generated list
+ * @param {string} prefix What the names of the unit start with
  */
-export function checkLvarPage(file, text, lvars) {
+export function checkLvarPage(file, text, lvars, prefix) {
     const lines = splitLines(text);
     return checkSections(file, lines, headingsOutsideFences(lines), {
-        prefix: "L:KLN90B_", entries: lvars, headingOf: l => l.name, complete: true, noun: "LVar",
+        prefix: `L:${prefix}`, entries: lvars, headingOf: l => l.name, complete: true, noun: "LVar",
         fixedLines: expectedLvarLines, isDeprecated: l => l.deprecated,
     });
 }
@@ -193,16 +195,17 @@ export function checkLvarPage(file, text, lvars) {
  * @param {string} text
  * @param {{name: string}[]} hEvents The generated list (names without the `H:` prefix)
  * @param {{name: string, direction: string, valueTypes: string[], deprecated: boolean}[]} lvars The generated list
+ * @param {string} prefix What the names of the unit start with
  */
-export function checkControlsPage(file, text, hEvents, lvars) {
+export function checkControlsPage(file, text, hEvents, lvars, prefix) {
     const lines = splitLines(text);
     const headings = headingsOutsideFences(lines);
     return [
         ...checkSections(file, lines, headings, {
-            prefix: "H:KLN90B_", entries: hEvents, headingOf: e => `H:${e.name}`, complete: true, noun: "H event",
+            prefix: `H:${prefix}`, entries: hEvents, headingOf: e => `H:${e.name}`, complete: true, noun: "H event",
         }),
         ...checkSections(file, lines, headings, {
-            prefix: "L:KLN90B_", entries: lvars, headingOf: l => l.name, complete: false, noun: "LVar",
+            prefix: `L:${prefix}`, entries: lvars, headingOf: l => l.name, complete: false, noun: "LVar",
             fixedLines: expectedLvarLines, isDeprecated: l => l.deprecated,
         }),
     ];

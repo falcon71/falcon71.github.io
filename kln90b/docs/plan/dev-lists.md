@@ -41,7 +41,7 @@ while the unit is off, then a `###` section per LVar, `#lkln90b_xtk`), GPS SimVa
 unit writes is silenced by `Output.WriteGPSSimVars` false, so there is one list), K events (`#k-events`), SimVars the
 unit reads (`#simvars-the-unit-reads`), Source line, Version history (2.3.0, 2.2.0, 2.1.0, 2.0.3, 2.0.2).
 
-**Tooling:** the sections are checked by `kln90b/generator/lib/developerSections.mjs` (run by the name check);
+**Tooling:** the sections are checked by `shared/generator/developer/developerSections.mjs` (run by the name check);
 `DeveloperNames` renders the name lists and stops on an empty list or on a name written through both a gated and an
 ungated port that `PARTLY_GATED` in `src/lib/developerNames.ts` does not decide (only `GPS OVERRIDDEN`, whose ungated
 write is a `false` release). The `hEvents` and `lvars` annotations and the matching `DeveloperList` tables are gone.

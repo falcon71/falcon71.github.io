@@ -1,0 +1,47 @@
+---
+/**
+ * A generated list of the aircraft developer section as a table, with the hand-written annotations merged in.
+ * `list` picks the list, the other props narrow it (see `Filter` in ../lib/developerTable.ts):
+ *
+ *   <DeveloperList list="simVarsWritten" names={['GPS WP CROSS TRK']} />
+ *
+ * The site's own DeveloperList.astro hands in its lists and annotations.
+ * `names` also sets the order of the rows. A name the list does not have stops the build.
+ */
+import { buildTable, type Annotations, type Filter, type ListName, type Lists } from '../lib/developerTable';
+
+interface Props extends Filter {
+	list: ListName;
+	lists: Lists;
+	annotations: Annotations;
+}
+
+const { list, lists, annotations, ...filter } = Astro.props;
+const { columns, rows } = buildTable(list, lists, annotations, filter);
+---
+
+<table class="kln-dev-list">
+	<thead>
+		<tr>
+			{columns.map((column) => <th>{column}</th>)}
+		</tr>
+	</thead>
+	<tbody>
+		{
+			rows.map((row) => (
+				<tr>
+					{row.map((cell) => (
+						<td>{cell.code ? <code>{cell.text}</code> : cell.text}</td>
+					))}
+				</tr>
+			))
+		}
+	</tbody>
+</table>
+
+<style>
+	/* The name stays on one line, so that it can be copied whole */
+	.kln-dev-list td:first-child code {
+		white-space: nowrap;
+	}
+</style>

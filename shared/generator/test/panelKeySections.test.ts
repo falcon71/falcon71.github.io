@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 // @ts-ignore: plain ES module without declarations
-import {checkPanelKeySections, expectedLines} from '../lib/panelKeySections.mjs';
+import {checkPanelKeySections, expectedLines} from '../developer/panelKeySections.mjs';
 
 const KEYS = [
 	{path: 'Input.HeadingInput', kind: 'boolean-or-simvar', values: ['true', 'false', 'a SimVar name'], default: 'false', trueSimVar: 'PLANE HEADING DEGREES GYRO'},
@@ -24,7 +24,21 @@ describe('expectedLines', () => {
 	});
 
 	it('stops at a kind it does not know', () => {
-		expect(() => expectedLines({path: 'X', kind: 'number', values: [], default: '1'})).toThrow(/X has the kind "number"/);
+		expect(() => expectedLines({path: 'X', kind: 'date', values: [], default: '1'})).toThrow(/X has the kind "date"/);
+	});
+
+	it('writes a number with its limits, whole or not, and a name with its letters', () => {
+		expect(expectedLines({path: 'N', kind: 'number', values: [], default: '', min: 0, max: 33}))
+			.toEqual(['**Values:** a number from `0` to `33`<br />', '**Default:** empty']);
+		expect(expectedLines({path: 'N', kind: 'number', values: [], default: '5', min: -1.5, max: 99, whole: true}))
+			.toEqual(['**Values:** a whole number from `-1.5` to `99`<br />', '**Default:** `5`']);
+		expect(expectedLines({path: 'P', kind: 'name', values: [], default: 'KLN90B'}))
+			.toEqual(['**Values:** letters, digits and `_`<br />', '**Default:** `KLN90B`']);
+	});
+
+	it('stops at a number without both limits', () => {
+		expect(() => expectedLines({path: 'Input.N', kind: 'number', values: [], default: '1', min: 0})).toThrow('The panel.xml key Input.N is a number without two limits (min 0, max undefined)');
+		expect(() => expectedLines({path: 'Input.N', kind: 'number', values: [], default: '1', max: 9})).toThrow('(min undefined, max 9)');
 	});
 });
 

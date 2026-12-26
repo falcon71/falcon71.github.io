@@ -1,15 +1,16 @@
 // The name check of the aircraft developer pages, run before every `astro build` (npm run build) and on its own
-// (npm run check-developer-names). See lib/nameCheck.mjs for what it checks and README.md for the allow list.
+// (npm run check-developer-names). See shared/generator/developer/nameCheck.mjs for what it checks and README.md for the allow list.
 import {existsSync, readFileSync} from "node:fs";
 import {join, relative} from "node:path";
-import {ALLOWLIST_FILE, ANNOTATIONS_FILE, PAGES, readGenerated, SITE} from "./lib/developerFiles.mjs";
-import {checkAnnotationText, checkPages, knownNames} from "./lib/nameCheck.mjs";
-import {checkSectionPages} from "./lib/developerSections.mjs";
-import {checkPanelKeySections} from "./lib/panelKeySections.mjs";
+import {readGenerated} from "../../shared/generator/developer/listFiles.mjs";
+import {checkAnnotationText, checkPages, knownNames} from "../../shared/generator/developer/nameCheck.mjs";
+import {checkSectionPages} from "../../shared/generator/developer/developerSections.mjs";
+import {checkPanelKeySections} from "../../shared/generator/developer/panelKeySections.mjs";
+import {ALLOWLIST_FILE, ANNOTATIONS_FILE, GENERATED, PAGES, PREFIX, SITE} from "./lib/developerFiles.mjs";
 
 try {
-    const lists = readGenerated();
-    const known = knownNames(lists, existsSync(ALLOWLIST_FILE) ? JSON.parse(readFileSync(ALLOWLIST_FILE, "utf8")) : []);
+    const lists = readGenerated(GENERATED);
+    const known = knownNames(lists, existsSync(ALLOWLIST_FILE) ? JSON.parse(readFileSync(ALLOWLIST_FILE, "utf8")) : [], {prefix: PREFIX, otherPrefixes: []});
     const {pages, errors} = existsSync(PAGES) ? checkPages(PAGES, SITE, known) : {pages: 0, errors: []};
     // The tables show the text of the annotations on the pages, so it is hand-written text of the section too
     if (existsSync(ANNOTATIONS_FILE)) {
@@ -21,7 +22,7 @@ try {
         errors.push(...checkPanelKeySections(relative(SITE, panelXmlPage).split("\\").join("/"), readFileSync(panelXmlPage, "utf8"), lists.panelKeys));
     }
     // The H event and LVar sections of the Controls and Variables pages are written by hand too; a page not yet written is skipped
-    const sections = checkSectionPages(PAGES, SITE, lists, existsSync, path => readFileSync(path, "utf8"));
+    const sections = checkSectionPages(PAGES, SITE, lists, PREFIX, existsSync, path => readFileSync(path, "utf8"));
     errors.push(...sections.errors);
     const notes = sections.notes;
     for (const note of notes) console.log(`Name check: ${note}`);

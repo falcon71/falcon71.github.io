@@ -1,10 +1,13 @@
-// The name check of the aircraft developer pages. Every `L:KLN90B_...` and `H:KLN90B_...` name and every panel.xml key
+// The name check of the aircraft developer pages. Every `L:` and `H:` name of the unit and every panel.xml key
 // path the pages write must be one the pinned code has (the generated lists) or one on the allow list, which gives a
 // reason for each entry. It runs before `astro build`, so that a name typed from memory fails the build.
 //
+// The names of the unit start with its prefix (written UNIT_ here). A name with one of the further prefixes, which a writer
+// may take for the unit's, is looked at as well.
+//
 // What is checked, in prose and in code blocks alike:
-//   - every L:KLN90B_ and H:KLN90B_ name, wherever it stands in the text;
-//   - a bare event name (KLN90B_ENT_Push, as in myevents.txt or a SPAD.neXt file) against the H events;
+//   - every L:UNIT_ and H:UNIT_ name, wherever it stands in the text;
+//   - a bare event name (UNIT_ENT_Push, as in myevents.txt or a SPAD.neXt file) against the H events;
 //   - a dotted panel.xml key path (Input.ObsSource) in code formatting or in a code block that is not XML: a token of
 //     PascalCase elements whose first element is the first element of a key path in any case (Input, input, Output), or
 //     whose last element is the last element of a key (Ouput.WriteGPSSimVars). The path must be a key, or a parent of one
@@ -12,11 +15,11 @@
 //   - the elements of an XML code block (language xml, html or none, with an element in it): each must be a key or a parent
 //     of one, with its path taken from <Instrument> (a fragment without <Instrument> is matched at the end of a key path,
 //     at an element boundary). A block whose title names another file and not panel.xml (title="sound.xml") is skipped;
-//     a title without a file name, or one that names panel.xml ("KLN90B panel.xml snippet"), is checked.
+//     a title without a file name, or one that names panel.xml ("The panel.xml snippet"), is checked.
 // The text fields of the annotations file are checked the same way (checkAnnotationText), the key tokens anywhere in them.
 // Not checked: the name of a key alone in prose (`AppArmSwitchInstalled`), because a single word in code formatting is
-// also a variable, a SimVar or anything else; and the whole cfg/panel.xml shown through the PanelXml component, which is
-// no text of the page.
+// also a variable, a SimVar or anything else (the words in `foreignKeys` are refused); and the whole cfg/panel.xml shown
+// through the PanelXml component, which is no text of the page.
 import {readdirSync, readFileSync, statSync} from "node:fs";
 import {join, relative} from "node:path";
 import {pathInInstrument, xmlElements} from "./xmlPaths.mjs";
@@ -24,10 +27,25 @@ import {pathInInstrument, xmlElements} from "./xmlPaths.mjs";
 /**
  * @param {{hEvents: {name: string}[], lvars: {name: string}[], panelKeys: {path: string}[]}} lists The generated lists
  * @param {{name: string, reason: string}[]} allowlist
+ * @param {{prefix: string, otherPrefixes: string[]}} prefixes What the names of the unit start with, and the further
+ * prefixes whose names are looked at
  * @returns {{names: Set<string>, bareEvents: Set<string>, keys: Set<string>, parents: Set<string>, roots: Set<string>,
- * lastElements: Set<string>, allowed: Set<string>}}
+ * lastElements: Set<string>, allowed: Set<string>, nameToken: RegExp, bareEvent: RegExp,
+ * foreignKeys: Set<string>}} `foreignKeys` is empty: a site that knows the keys of another unit fills it with the words that
+ * are refused in code formatting
  */
-export function knownNames(lists, allowlist) {
+export function knownNames(lists, allowlist, {prefix, otherPrefixes}) {
+    const prefixes = [prefix, ...otherPrefixes];
+    for (const p of prefixes) {
+        if (!/^[A-Za-z][A-Za-z0-9]*_$/.test(p)) throw new Error(`"${p}" is no prefix of names (letters and digits, then _)`);
+    }
+    // A wrong prefix would find no name on any page, and the check would pass everything
+    for (const name of [...lists.hEvents.map(e => `H:${e.name}`), ...lists.lvars.map(e => e.name)]) {
+        if (!prefixes.some(p => name.slice(2).startsWith(p))) {
+            throw new Error(`The generated name "${name}" starts with no prefix the check looks at (${prefixes.join(", ")})`);
+        }
+    }
+    const anyPrefix = `(?:${prefixes.join("|")})`;
     const names = new Set([...lists.hEvents.map(e => `H:${e.name}`), ...lists.lvars.map(e => e.name)]);
     const bareEvents = new Set(lists.hEvents.map(e => e.name));
     const lastElements = new Set(lists.panelKeys.map(k => k.path.split(".").at(-1)));
@@ -50,12 +68,16 @@ export function knownNames(lists, allowlist) {
         if (allowed.has(entry.name)) throw new Error(`The allow list names "${entry.name}" twice`);
         allowed.add(entry.name);
     }
-    return {names, bareEvents, keys, parents, roots, lastElements, allowed};
+    return {
+        names, bareEvents, keys, parents, roots, lastElements, allowed,
+        nameToken: new RegExp(`\\b[LH]:${anyPrefix}[A-Za-z0-9_]+`, "g"),
+        bareEvent: new RegExp(`(?<![\\w:])${anyPrefix}[A-Za-z0-9_]+`, "g"),
+        foreignKeys: new Set(),
+    };
 }
 
 const FENCE = /^\s*(`{3,}|~{3,})(.*)$/;
-const NAME_TOKEN = /\b[LH]:KLN90B_[A-Za-z0-9_]+/g;
-const BARE_EVENT = /(?<![\w:])KLN90B_[A-Za-z0-9_]+/g;
+const WORD = /(?<![\w.])[A-Za-z]\w*(?!\w|\.\w)/g;
 const KEY_TOKEN = /(?<![\w.])[A-Za-z][A-Za-z0-9]*(?:\.[A-Z][A-Za-z0-9]*)+/g;
 /** Languages of a block that may hold panel.xml, and the files a block title may name instead of it. */
 const XML_LANGUAGES = ["xml", "html", ""];
@@ -87,12 +109,12 @@ export function checkPage(file, text, known) {
     let fence = null; // {marker, language, title, start, body: string[]}
     lines.forEach((line, index) => {
         const lineNo = index + 1;
-        for (const [name] of line.matchAll(NAME_TOKEN)) {
+        for (const [name] of line.matchAll(known.nameToken)) {
             if (!known_(name)) {
                 errors.push(`${file}:${lineNo}: "${name}" is no name of the pinned code (add it to the allow list with a reason if the page must name it)`);
             }
         }
-        for (const [name] of line.matchAll(BARE_EVENT)) {
+        for (const [name] of line.matchAll(known.bareEvent)) {
             if (!known.bareEvents.has(name) && !known.allowed.has(name)) {
                 errors.push(`${file}:${lineNo}: "${name}" is no H event of the pinned code (add it to the allow list with a reason if the page must name it)`);
             }
@@ -109,6 +131,11 @@ export function checkPage(file, text, known) {
             }
             for (const [, , code] of line.matchAll(INLINE_CODE)) {
                 checkKeyTokens(code, lineNo);
+                for (const [word] of code.matchAll(WORD)) {
+                    if (known.foreignKeys.has(word) && !known.allowed.has(word)) {
+                        errors.push(`${file}:${lineNo}: "${word}" is a panel.xml key this unit does not have (add it to the allow list with a reason if the page must name it)`);
+                    }
+                }
             }
             return;
         }

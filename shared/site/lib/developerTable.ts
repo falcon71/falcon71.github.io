@@ -1,6 +1,7 @@
 /**
- * The tables of the aircraft developer pages (the SimVars and K events; the H events and LVars are hand-written sections): a generated list (src/data/developers/generated/) merged with the hand-written
- * annotations (src/data/developers/annotations.json). The component DeveloperList.astro renders what this builds.
+ * The tables of the aircraft developer pages (the SimVars and K events; the H events and LVars
+ * are hand-written sections): a generated list of the site merged with its hand-written annotations. The component
+ * DeveloperList.astro renders what this builds.
  */
 
 export type ListName = 'simVarsWritten' | 'kEvents' | 'simVarsRead' | 'panelKeys';
@@ -29,7 +30,7 @@ export interface Lists {
 	simVarsWritten: Written[];
 	kEvents: Written[];
 	simVarsRead: { name: string; valueTypes: string[]; readVia: string[]; source: 'interface' | 'direct' | 'receiver' }[];
-	panelKeys: { path: string; kind: string; values: string[]; default: string; inSample: boolean; trueSimVar?: string }[];
+	panelKeys: { path: string; kind: string; values: string[]; default: string; inSample: boolean; trueSimVar?: string; min?: number; max?: number; whole?: boolean }[];
 }
 
 /** What narrows a table. The rows keep the order of `names` when it is given, else that of the generated list. */
@@ -122,11 +123,29 @@ export function buildTable(list: ListName, lists: Lists, annotations: Annotation
 				columns: ['Key', 'Values', 'Default'],
 				rows: rows.map((e) => [
 					code(e.path),
-					plain(e.kind === 'string' ? 'Text' : sentence(e.values.join(', '), e.trueSimVar && `true = ${e.trueSimVar}.`)),
+					plain(valuesOfKey(e)),
 					plain(e.default === '' ? '(empty)' : e.default),
 				]),
 			};
 		}
+	}
+}
+
+function valuesOfKey(key: Lists['panelKeys'][number]): string {
+	switch (key.kind) {
+		case 'string':
+			return 'Text';
+		case 'name':
+			return 'Letters, digits and _';
+		case 'number':
+			if (key.min === undefined || key.max === undefined) throw new Error(`DeveloperList: the panel.xml key ${key.path} is a number without two limits`);
+			return `${key.whole ? 'A whole number' : 'A number'} from ${key.min} to ${key.max}`;
+		case 'boolean':
+		case 'choice':
+		case 'boolean-or-simvar':
+			return sentence(key.values.join(', '), key.trueSimVar && `true = ${key.trueSimVar}.`);
+		default:
+			throw new Error(`DeveloperList: the panel.xml key ${key.path} has the kind "${key.kind}", which the table does not know`);
 	}
 }
 

@@ -1,27 +1,12 @@
 import {execFileSync} from 'node:child_process';
-import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {afterEach, describe, expect, it} from 'vitest';
 // @ts-ignore: plain ES module without declarations
-import {formatList, formatLists, readGenerated, writeGenerated} from '../lib/developerFiles.mjs';
-// @ts-ignore: plain ES module without declarations
 import {gitSource, isUnitSource, memorySource} from '../lib/source.mjs';
 // @ts-ignore: plain ES module without declarations
 import {buildLists} from '../lib/developerLists.mjs';
-
-describe('formatList', () => {
-	it('writes one entry on each line', () => {
-		expect(formatList([{name: 'a', n: 1}, {name: 'b', n: 2}])).toBe('[\n  {"name":"a","n":1},\n  {"name":"b","n":2}\n]');
-		expect(formatList([])).toBe('[]');
-	});
-
-	it('writes all lists as one object that is valid JSON', () => {
-		const text = formatLists({one: [{a: 1}], two: []});
-		expect(text).toBe('{\n  "one": [\n    {"a":1}\n  ],\n  "two": []\n}\n');
-		expect(JSON.parse(text)).toEqual({one: [{a: 1}], two: []});
-	});
-});
 
 describe('isUnitSource', () => {
 	it('takes the TypeScript of kln90b/ and leaves out tests, declarations and dependencies', () => {
@@ -79,28 +64,6 @@ describe('buildLists', () => {
 		const old = {...rest, 'kln90b/Sensors.ts': 'SimVar.SetSimVarValue(LVAR_XTK, SimVarValueType.NM, 0);'};
 		const lvar: any = buildLists(memorySource(old)).lists.lvars[0];
 		expect([lvar.direction, lvar.writeVia, lvar.readVia]).toEqual(['written', [], []]);
-	});
-});
-
-describe('writeGenerated and readGenerated', () => {
-	const dirs: string[] = [];
-	afterEach(() => dirs.splice(0).forEach(d => rmSync(d, {recursive: true, force: true})));
-
-	it('writes one file for each list and the sample, and reads the lists back', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'developer-lists-'));
-		dirs.push(dir);
-		const {lists, panelXml} = buildLists(memorySource(FILES));
-		writeGenerated(lists, panelXml, dir);
-		expect(readFileSync(join(dir, 'h-events.json'), 'utf8')).toBe('[\n  {"name":"KLN90B_ENT_Push","group":"MENU"}\n]\n');
-		expect(readFileSync(join(dir, 'simvars-written.json'), 'utf8')).toBe('[]\n');
-		expect(readFileSync(join(dir, 'panel.xml')).equals(panelXml)).toBe(true);
-		expect(readGenerated(dir)).toEqual(lists);
-	});
-
-	it('tells to run the generator when a file is missing', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'developer-lists-'));
-		dirs.push(dir);
-		expect(() => readGenerated(dir)).toThrow(/Run: npm run developer-lists/);
 	});
 });
 

@@ -1,0 +1,20 @@
+[
+  {"name":"KLN90B_Power_Toggle","group":"POWER"},
+  {"name":"KLN90B_Power_On","group":"POWER"},
+  {"name":"KLN90B_Power_Off","group":"POWER"},
+  {"name":"KLN90B_MSG_Push","group":"BUTTONS"},
+  {"name":"KLN90B_LeftLargeKnob_Left","group":"BUTTONS"},
+  {"name":"KLN90B_ALT_Push","group":"BUTTONS"},
+  {"name":"KLN90B_LeftLargeKnob_Right","group":"BUTTONS"},
+  {"name":"KLN90B_DCT_Push","group":"BUTTONS"},
+  {"name":"KLN90B_CLR_Push","group":"BUTTONS"},
+  {"name":"KLN90B_ENT_Push","group":"BUTTONS"},
+  {"name":"KLN90B_RightCursor_Toggle","group":"KNOBS"},
+  {"name":"KLN90B_RightLargeKnob_Left","group":"KNOBS"},
+  {"name":"KLN90B_RightLargeKnob_Right","group":"KNOBS"},
+  {"name":"KLN90B_RightSmallKnob_Left","group":"KNOBS"},
+  {"name":"KLN90B_RightSmallKnob_Right","group":"KNOBS"},
+  {"name":"KLN90B_RightScan_Toggle","group":"KNOBS"},
+  {"name":"KLN90B_ApprArm_Push","group":"External Devices"},
+  {"name":"KLN90B_RightKeyboard_Toggle","group":"KEYBOARD"}
+]

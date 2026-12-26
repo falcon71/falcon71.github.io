@@ -1,54 +1,24 @@
 ---
 /**
- * A generated list of the aircraft developer section as a table, with the hand-written annotations merged in.
- * `list` picks the list, the other props narrow it (see `Filter` in src/lib/developerTable.ts):
+ * A generated list of the aircraft developer section as a table, with the hand-written annotations of this site:
  *
  *   <DeveloperList list="simVarsWritten" names={['GPS WP CROSS TRK']} />
  *
- * `names` also sets the order of the rows. A name the list does not have stops the build.
+ * See @shared/components/DeveloperList.astro.
  */
+import DeveloperList from '@shared/components/DeveloperList.astro';
+import type { Annotations, Filter, ListName, Lists } from '@shared/lib/developerTable';
 import annotations from '../data/developers/annotations.json';
 import kEvents from '../data/developers/generated/k-events.json';
 import panelKeys from '../data/developers/generated/panel-keys.json';
 import simVarsRead from '../data/developers/generated/simvars-read.json';
 import simVarsWritten from '../data/developers/generated/simvars-written.json';
-import { buildTable, type Annotations, type Filter, type ListName, type Lists } from '../lib/developerTable';
 
 interface Props extends Filter {
 	list: ListName;
 }
 
-const { list, ...filter } = Astro.props;
-const { columns, rows } = buildTable(
-	list,
-	{ simVarsWritten, kEvents, simVarsRead, panelKeys } as Lists,
-	annotations as Annotations,
-	filter,
-);
+const lists = { simVarsWritten, kEvents, simVarsRead, panelKeys } as Lists;
 ---
 
-<table class="kln-dev-list">
-	<thead>
-		<tr>
-			{columns.map((column) => <th>{column}</th>)}
-		</tr>
-	</thead>
-	<tbody>
-		{
-			rows.map((row) => (
-				<tr>
-					{row.map((cell) => (
-						<td>{cell.code ? <code>{cell.text}</code> : cell.text}</td>
-					))}
-				</tr>
-			))
-		}
-	</tbody>
-</table>
-
-<style>
-	/* The name stays on one line, so that it can be copied whole */
-	.kln-dev-list td:first-child code {
-		white-space: nowrap;
-	}
-</style>
+<DeveloperList {...Astro.props} lists={lists} annotations={annotations as Annotations} />

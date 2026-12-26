@@ -24,7 +24,7 @@ The first reference page of the section and the example of its kind once approve
 - The sample (`<PanelXml />`, titled `panel.xml`, long lines wrapped), then Keys (`#keys`): a hand-written `###`
   section per key, its plain path as heading (anchor `#inputheadinginput`), `**Values:**` and `**Default:**` on two
   lines, then the meaning as prose with code formatting and links (maintainer, 2026-12-14: the table needed sideways
-  scrolling, and headings a component draws reach no table of contents). `generator/lib/panelKeySections.mjs`, run by
+  scrolling, and headings a component draws reach no table of contents). `shared/generator/developer/panelKeySections.mjs`, run by
   the name check, holds the sections to `panel-keys.json`: one per key, in its order, the two lines exactly. The
   `panelKeys` annotations were moved into the page and removed.
 - Invalid values (`#invalid-values`): the rules, the default for a rejected value, the page at load.

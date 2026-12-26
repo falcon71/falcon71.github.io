@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 // @ts-ignore: plain ES module without declarations
-import {checkAnnotationText, checkPage, knownNames} from '../lib/nameCheck.mjs';
+import {checkAnnotationText, checkPage, knownNames} from '../developer/nameCheck.mjs';
 
 const LISTS = {
 	hEvents: [{name: 'KLN90B_ENT_Push'}],
@@ -13,7 +13,8 @@ const LISTS = {
 	],
 };
 const ALLOWED = [{name: 'L:KLN90B_Installed', reason: 'written by the package detection snippet'}];
-const known = knownNames(LISTS, ALLOWED);
+const PREFIXES = {prefix: 'KLN90B_', otherPrefixes: []};
+const known = knownNames(LISTS, ALLOWED, PREFIXES);
 const check = (text: string) => checkPage('p.mdx', text, known);
 
 describe('knownNames', () => {
@@ -24,10 +25,10 @@ describe('knownNames', () => {
 	});
 
 	it('requires a reason for each allow list entry', () => {
-		expect(() => knownNames(LISTS, [{name: 'L:KLN90B_Installed', reason: ' '}])).toThrow(/has no reason/);
-		expect(() => knownNames(LISTS, [{name: 'L:KLN90B_Installed'} as any])).toThrow(/has no reason/);
-		expect(() => knownNames(LISTS, [{reason: 'x'} as any])).toThrow(/without a name/);
-		expect(() => knownNames(LISTS, [...ALLOWED, ...ALLOWED])).toThrow(/twice/);
+		expect(() => knownNames(LISTS, [{name: 'L:KLN90B_Installed', reason: ' '}], PREFIXES)).toThrow(/has no reason/);
+		expect(() => knownNames(LISTS, [{name: 'L:KLN90B_Installed'} as any], PREFIXES)).toThrow(/has no reason/);
+		expect(() => knownNames(LISTS, [{reason: 'x'} as any], PREFIXES)).toThrow(/without a name/);
+		expect(() => knownNames(LISTS, [...ALLOWED, ...ALLOWED], PREFIXES)).toThrow(/twice/);
 	});
 });
 
@@ -61,7 +62,7 @@ describe('checkPage: LVars and H events', () => {
 describe('checkPage: bare event names', () => {
 	it('passes a known event as it stands in myevents.txt, and an allowed one', () => {
 		expect(check('```txt\nKLN90B_ENT_Push#(>H:KLN90B_ENT_Push)\n```')).toEqual([]);
-		expect(checkPage('p.mdx', 'KLN90B_Special', knownNames(LISTS, [{name: 'KLN90B_Special', reason: 'x'}]))).toEqual([]);
+		expect(checkPage('p.mdx', 'KLN90B_Special', knownNames(LISTS, [{name: 'KLN90B_Special', reason: 'x'}], PREFIXES))).toEqual([]);
 	});
 
 	it('fails a misspelled or internal event without the prefix', () => {
@@ -71,6 +72,34 @@ describe('checkPage: bare event names', () => {
 
 	it('does not read the name of an LVar or H event with its prefix twice', () => {
 		expect(check('`L:KLN90B_XTK` `H:KLN90B_ENT_Push`')).toEqual([]);
+	});
+});
+
+describe('the prefixes of the names', () => {
+	const two = knownNames(LISTS, [{name: 'L:KLN89_Installed', reason: 'x'}], {prefix: 'KLN90B_', otherPrefixes: ['KLN89_', 'KLN89B_']});
+
+	it('looks at a name with a further prefix, as an LVar, an H event and a bare event', () => {
+		expect(checkPage('p.mdx', 'Read `L:KLN89_Power`,\nbind `H:KLN89B_ENT_Push`\nor `KLN89_MSG_Push`.', two)).toEqual([
+			expect.stringContaining('p.mdx:1: "L:KLN89_Power" is no name of the pinned code'),
+			expect.stringContaining('p.mdx:2: "H:KLN89B_ENT_Push" is no name of the pinned code'),
+			expect.stringContaining('p.mdx:3: "KLN89_MSG_Push" is no H event of the pinned code'),
+		]);
+	});
+
+	it('still looks at the names of the unit, and takes an allowed name with a further prefix', () => {
+		expect(checkPage('p.mdx', '`L:KLN90B_XTK` `L:KLN90B_Bogus` `L:KLN89_Installed`', two)).toEqual([expect.stringContaining('"L:KLN90B_Bogus"')]);
+	});
+
+	it('leaves other prefixes alone when none is given', () => {
+		expect(check('`L:KLN89_Power` `KLN89_MSG_Push`')).toEqual([]);
+	});
+
+	it('stops at a prefix that is none, and at a generated name no prefix covers', () => {
+		expect(() => knownNames(LISTS, [], {prefix: '', otherPrefixes: []})).toThrow('"" is no prefix of names');
+		expect(() => knownNames(LISTS, [], {prefix: 'KLN90B_', otherPrefixes: ['KLN89']})).toThrow('"KLN89" is no prefix of names');
+		expect(() => knownNames(LISTS, [], {prefix: 'KLN90B_', otherPrefixes: ['KLN 89_']})).toThrow('"KLN 89_" is no prefix of names');
+		expect(() => knownNames({...LISTS, hEvents: []}, [], {prefix: 'KLN89_', otherPrefixes: []})).toThrow('The generated name "L:KLN90B_XTK" starts with no prefix');
+		expect(() => knownNames(LISTS, [], {prefix: 'KLN89_', otherPrefixes: []})).toThrow('The generated name "H:KLN90B_ENT_Push" starts with no prefix the check looks at (KLN89_)');
 	});
 });
 
@@ -108,7 +137,7 @@ describe('checkPage: panel.xml key paths', () => {
 	});
 
 	it('honors the allow list for paths', () => {
-		const withPath = knownNames(LISTS, [...ALLOWED, {name: 'Input.Legacy', reason: 'named for a migration'}]);
+		const withPath = knownNames(LISTS, [...ALLOWED, {name: 'Input.Legacy', reason: 'named for a migration'}], PREFIXES);
 		expect(checkPage('p.mdx', '`Input.Legacy`', withPath)).toEqual([]);
 	});
 });

@@ -1,0 +1,24 @@
+---
+/**
+ * A generated list of the aircraft developer section as a table, with the hand-written annotations of this site:
+ *
+ *   <DeveloperList list="simVarsWritten" names={['GPS WP CROSS TRK']} />
+ *
+ * See @shared/components/DeveloperList.astro.
+ */
+import DeveloperList from '@shared/components/DeveloperList.astro';
+import type { Annotations, Filter, ListName, Lists } from '@shared/lib/developerTable';
+import annotations from '../data/developers/annotations.json';
+import kEvents from '../data/developers/generated/k-events.json';
+import panelKeys from '../data/developers/generated/panel-keys.json';
+import simVarsRead from '../data/developers/generated/simvars-read.json';
+import simVarsWritten from '../data/developers/generated/simvars-written.json';
+
+interface Props extends Filter {
+	list: ListName;
+}
+
+const lists = { simVarsWritten, kEvents, simVarsRead, panelKeys } as Lists;
+---
+
+<DeveloperList {...Astro.props} lists={lists} annotations={annotations as Annotations} />

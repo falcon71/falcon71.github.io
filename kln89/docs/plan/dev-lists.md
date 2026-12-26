@@ -37,3 +37,16 @@ what is written whatever the key for the GPS SimVars says (`vendor/kln89/kln89/s
 
 - The survey read a `console.log` of every event the unit receives (`vendor/kln89/kln89/src/KLN89BCore.ts`, the event handler).
   The KLN 90B's code has the same line, so it is no finding of the KLN 89 alone and nothing for a page.
+
+## Notes from dev-tooling
+
+- **SimVars the unit lists as read and never reads:** `GROUND VELOCITY` and `PLANE ALT ABOVE GROUND`, both of the receiver model (`source`
+  `receiver`): the code that reads them does not run in this unit. The Variables page of the KLN 90B lists the first one among the
+  SimVars the unit reads. Decide for the KLN 89 page whether the receiver's reads are shown at all
+  (`<DeveloperNames list="simVarsRead" source="..." />`), and treat the KLN 90B page the same (a change for both).
+- `L:KLN90B_HeadingInput` starts as true only with `Input.Airdata.IsInterfaced` true as well
+  (`vendor/kln89/kln89/src/settings/KLN89BPlaneSettings.ts`).
+- `Input.Airdata.BaroSource` and the keys below `Input.FuelComputer` other than `IsInterfaced` stand in the sample only inside a
+  comment. The page shows the sample unedited.
+- The groups of the generated H events are the headers of the code; `BUTTONS` holds the OBS and NRST events, whose names say
+  "LeftLargeKnob".

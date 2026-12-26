@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {buildTable, type Annotations, type Lists} from '../../src/lib/developerTable.ts';
+import {buildTable, type Annotations, type Lists} from './developerTable.ts';
 
 const LISTS: Lists = {
 	simVarsWritten: [
@@ -63,6 +63,23 @@ describe('buildTable', () => {
 			['Input.Name', 'Text', 'x'],
 			['VFROnly', 'true, false', 'false'],
 		]);
+	});
+
+	it('shows the limits of a number and the letters of a name, and stops at a kind it does not know', () => {
+		const key = {values: [], default: '', inSample: true};
+		const rows = (panelKeys: Lists['panelKeys']) => texts(buildTable('panelKeys', {...LISTS, panelKeys}, ANNOTATIONS).rows);
+		expect(rows([
+			{...key, path: 'A', kind: 'number', min: 0, max: 33},
+			{...key, path: 'B', kind: 'number', min: 1, max: 99, whole: true, default: '1'},
+			{...key, path: 'C', kind: 'name', default: 'x'},
+		])).toEqual([
+			['A', 'A number from 0 to 33', '(empty)'],
+			['B', 'A whole number from 1 to 99', '1'],
+			['C', 'Letters, digits and _', 'x'],
+		]);
+		expect(() => rows([{...key, path: 'A', kind: 'number', min: 0}])).toThrow('the panel.xml key A is a number without two limits');
+		expect(() => rows([{...key, path: 'B', kind: 'number', max: 9}])).toThrow('the panel.xml key B is a number without two limits');
+		expect(() => rows([{...key, path: 'A', kind: 'date'}])).toThrow('the panel.xml key A has the kind "date"');
 	});
 
 	it('stops at a name the list does not have under the filter, so that a page cannot show less than it says', () => {

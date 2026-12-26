@@ -1,0 +1,17 @@
+[
+  {"name":"L:KLN90B_Power","direction":"written","valueTypes":["Bool"],"writeVia":[{"port":"direct","gated":false}],"readVia":[],"deprecated":false},
+  {"name":"L:KLN90B_RightScan","direction":"written","valueTypes":["Bool"],"writeVia":[{"port":"direct","gated":false}],"readVia":[],"deprecated":false},
+  {"name":"L:KLN90B_HSI_TF_FLAGS","direction":"written","valueTypes":["Enum"],"writeVia":[{"port":"superflag","gated":false}],"readVia":[],"deprecated":false},
+  {"name":"L:KLN90B_GPS_WP_BEARING","direction":"written","valueTypes":["Radians"],"writeVia":[{"port":"obiBus","gated":false}],"readVia":[],"deprecated":false},
+  {"name":"L:KLN90B_MsgLight","direction":"written","valueTypes":["Bool"],"writeVia":[{"port":"msgAnnunciator","gated":false}],"readVia":[],"deprecated":false},
+  {"name":"L:KLN90B_WptLight","direction":"written","valueTypes":["Bool"],"writeVia":[{"port":"wptAnnunciator","gated":false}],"readVia":[],"deprecated":false},
+  {"name":"L:KLN90B_Rs232OutputTransmitted","direction":"written","valueTypes":["Bool"],"writeVia":[{"port":"sim","gated":false}],"readVia":[],"deprecated":false},
+  {"name":"L:KLN90B_ElectricitySimVarIndex","direction":"both","valueTypes":["Number"],"writeVia":[{"port":"direct","gated":false}],"readVia":["direct"],"deprecated":false},
+  {"name":"L:KLN90B_Disabled","direction":"read","valueTypes":["Bool"],"writeVia":[],"readVia":["direct"],"deprecated":false},
+  {"name":"L:KLN90B_ObsSource","direction":"both","valueTypes":["Number"],"writeVia":[{"port":"direct","gated":false}],"readVia":["direct"],"deprecated":false},
+  {"name":"L:KLN90B_WriteGpsSimvars","direction":"both","valueTypes":["Bool"],"writeVia":[{"port":"direct","gated":false}],"readVia":["direct"],"deprecated":false},
+  {"name":"L:KLN90B_AlertVolume","direction":"written","valueTypes":["Number"],"writeVia":[{"port":"altitudeAlertAudio","gated":false}],"readVia":[],"deprecated":false},
+  {"name":"L:KLN90B_AltAlert","direction":"written","valueTypes":["Bool"],"writeVia":[{"port":"altitudeAlertAnnunciator","gated":false}],"readVia":[],"deprecated":false},
+  {"name":"L:KLN90B_HeadingInput","direction":"both","valueTypes":["Bool"],"writeVia":[{"port":"direct","gated":false}],"readVia":["direct"],"deprecated":false},
+  {"name":"L:KLN90B_FcsLocEng","direction":"written","valueTypes":["Bool"],"writeVia":[{"port":"fcsLocEng","gated":false}],"readVia":[],"deprecated":false}
+]

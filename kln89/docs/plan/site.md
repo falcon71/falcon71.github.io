@@ -32,3 +32,5 @@ The knob demo of the Quickstart (package help-quickstart). The download buttons 
 
 - Check the README's sections "Writing a screen" and "Page links" for the KLN 89 and correct them where the site now
   differs.
+- `npm run drift` lists the home page and the glossary as "Not recorded": both are older than the drift check. This package
+  decides for each whether it was made from the KLN 90B's, and records it (house rules, section 3).

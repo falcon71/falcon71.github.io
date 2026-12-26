@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 // @ts-ignore: plain ES module without declarations
-import {addMissingEntries, checkAnnotations, generatedNames} from '../lib/annotations.mjs';
+import {addMissingEntries, checkAnnotations, generatedNames} from '../developer/annotations.mjs';
 
 const LISTS = {
 	hEvents: [{name: 'KLN90B_ENT_Push', group: 'MENU'}],

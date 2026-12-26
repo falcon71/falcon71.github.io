@@ -11,9 +11,10 @@
 import {existsSync, readFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {checkVendor, gatherVendorState} from "../../shared/generator/vendorCheck.mjs";
-import {addMissingEntries, checkAnnotations, generatedNames} from "./lib/annotations.mjs";
+import {addMissingEntries, checkAnnotations, generatedNames} from "../../shared/generator/developer/annotations.mjs";
+import {formatLists, writeGenerated} from "../../shared/generator/developer/listFiles.mjs";
 import {buildLists} from "./lib/developerLists.mjs";
-import {ANNOTATIONS_FILE, formatLists, writeGenerated} from "./lib/developerFiles.mjs";
+import {ANNOTATIONS_FILE, GENERATED} from "./lib/developerFiles.mjs";
 import {directorySource, gitSource} from "./lib/source.mjs";
 
 const REPO = join(import.meta.dirname, "..", "..");
@@ -56,7 +57,7 @@ function run() {
     const problem = checkVendor(gatherVendorState(SUBMODULE), SUBMODULE);
     if (problem !== null) fail(problem);
     const {lists, panelXml} = buildLists(directorySource(VENDOR));
-    writeGenerated(lists, panelXml);
+    writeGenerated(lists, panelXml, GENERATED);
     console.log(`Wrote ${Object.entries(lists).map(([name, list]) => `${list.length} ${name}`).join(", ")} and the copy of cfg/panel.xml`);
 
     const names = generatedNames(lists);

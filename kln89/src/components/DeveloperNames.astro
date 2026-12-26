@@ -1,0 +1,26 @@
+---
+/**
+ * A generated list of SimVar or K event names of this site as a plain bulleted list:
+ *
+ *   <DeveloperNames list="simVarsWritten" gated={true} />
+ *
+ * See @shared/components/DeveloperNames.astro.
+ */
+import DeveloperNames from '@shared/components/DeveloperNames.astro';
+import type { NamesFilter, NamesList } from '@shared/lib/developerNames';
+import type { Lists } from '@shared/lib/developerTable';
+import kEvents from '../data/developers/generated/k-events.json';
+import panelKeys from '../data/developers/generated/panel-keys.json';
+import simVarsRead from '../data/developers/generated/simvars-read.json';
+import simVarsWritten from '../data/developers/generated/simvars-written.json';
+import { PANEL_XML_PAGE, PARTLY_GATED } from '../lib/developerNames';
+
+interface Props extends NamesFilter {
+	list: NamesList;
+	marked?: string[];
+}
+
+const lists = { simVarsWritten, kEvents, simVarsRead, panelKeys } as Pick<Lists, NamesList | 'panelKeys'>;
+---
+
+<DeveloperNames {...Astro.props} lists={lists} panelXmlPage={PANEL_XML_PAGE} partlyGated={PARTLY_GATED} />

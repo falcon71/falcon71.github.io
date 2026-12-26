@@ -136,7 +136,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 
 | # | Package | Pages | Status |
 | --- | --- | --- | --- |
-| D1 | dev-tooling | no page: the generators of the lists for the KLN 89's code, the name check, the empty chapter, the drift check | not started |
+| D1 | dev-tooling | no page: the generators of the lists for the KLN 89's code, the name check, the empty chapter, the drift check | in review |
 | D2 | dev-setup | Adding the unit to an aircraft; Differences from the KLN 90B | not started |
 | D3 | dev-lists | panel.xml; Controls; Variables | not started |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
@@ -271,8 +271,5 @@ the KLN 89" at some point after that release (house rules, section 7); bundling 
 
 Not manual text; for the maintainer or a session that works on the site.
 
-- The update-pin skill has no text work for the KLN 89 "while the site is a placeholder". The package dev-tooling
-  extends the skill for the time after that: the developer lists and the pages of the section after a pin move of
-  the KLN 89, and the marks of pin differences in both directions (house rules, section 3, "Two pins").
 - The KLN 90B site's extraction of the developer lists will stop at the KLN 90B's next pin move, on forms of the
   code that the KLN 89's branch already has (`kln89/docs/plan/dev-tooling.md`).

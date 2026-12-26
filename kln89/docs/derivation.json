@@ -1,0 +1,35 @@
+{
+    "config": {
+        "site": "kln89",
+        "sourceSite": "kln90b",
+        "pairable": [
+            "src/content/docs/**/*.md*",
+            "screens/**/fields.mdx",
+            "src/components/drawings/**/*",
+            "src/data/glossary.ts",
+            "src/data/developers/annotations.json"
+        ]
+    },
+    "files": [
+        {
+            "file": "kln89/src/content/docs/developers/index.mdx",
+            "state": "2b8a886e23c2358d6546044e55d5a7010c936551",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/index.mdx",
+                    "state": "066e89fba82acf600f9dccf9fcae009b2fa7381c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/data/developers/annotations.json",
+            "state": "26ce7917ce0d3b905adc793fcd2bd71836825637",
+            "sources": [
+                {
+                    "file": "kln90b/src/data/developers/annotations.json",
+                    "state": "a595f5712a8a814d914a70edd97ebf5b35549796"
+                }
+            ]
+        }
+    ]
+}

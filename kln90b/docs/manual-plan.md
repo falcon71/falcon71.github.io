@@ -293,7 +293,12 @@ The KLN 89 manual is made from this one (`docs/kln89-house-rules.md`, section 3)
 here what it owes this manual and did not do itself: a rule of style that now holds for both, a correction that
 needs research on this side. Whoever works on this manual next takes the notes up and deletes them.
 
-- None yet.
+- **The extraction of the developer lists** (2026-12-26, package dev-tooling). `kln90b/generator/lib/` will stop at the next
+  pin, because the KLN 90B on the KLN 89's branch declares its LVars by a function with a prefix and reads its panel.xml keys
+  through a reader object, as the KLN 89 does. The KLN 89's extraction (`kln89/generator/lib/`: `hevents`, `lvars`, `sites`,
+  `panelKeys`, `project`) reads these forms and takes the unit's files and names as arguments. The pin move takes it over
+  into `shared/` for both sites instead of extending this one, and keeps the KLN 90B's own needs: the release tags
+  (`--tag`) and the keys left out by name.
 
 ## Open questions for the maintainer
 

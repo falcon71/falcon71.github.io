@@ -1,7 +1,7 @@
 import {join} from 'node:path';
 import {describe, expect, it} from 'vitest';
 // @ts-ignore: plain ES module without declarations
-import {checkControlsPage, checkLvarPage, checkSectionPages, expectedLvarLines} from '../lib/developerSections.mjs';
+import {checkControlsPage, checkLvarPage, checkSectionPages, expectedLvarLines} from '../developer/developerSections.mjs';
 
 const LVARS = [
 	{name: 'L:KLN90B_XTK', direction: 'written', valueTypes: ['NM'], deprecated: false},
@@ -18,8 +18,9 @@ const eventSection = (e: {name: string}, prose = 'Meaning.') => `### H:${e.name}
 const variables = (lvars = LVARS) => `# Variables\n\n## Output\n\n${lvars.map(l => lvarSection(l)).join('\n')}`;
 const controls = (events = EVENTS, lvars: LVar[] = []) =>
 	`# Controls\n\n## Menu\n\n${events.map(e => eventSection(e)).join('\n')}\n## Animation\n\n${lvars.map(l => lvarSection(l)).join('\n')}`;
-const checkV = (text: string, lvars = LVARS) => checkLvarPage('v.mdx', text, lvars);
-const checkC = (text: string) => checkControlsPage('c.mdx', text, EVENTS, LVARS);
+const PREFIX = 'KLN90B_';
+const checkV = (text: string, lvars = LVARS) => checkLvarPage('v.mdx', text, lvars, PREFIX);
+const checkC = (text: string) => checkControlsPage('c.mdx', text, EVENTS, LVARS, PREFIX);
 
 describe('expectedLvarLines', () => {
 	it('writes the unit as generated and who writes it, with the break on the second line only when a third follows', () => {
@@ -146,9 +147,9 @@ describe('the form of the lines', () => {
 	it('wants a blank line after the Deprecated line, and a replacement in it', () => {
 		const dep = (third: string, after = '\nProse.\n') => `# V\n\n### L:KLN90B_AnnunTest\n\n**Unit:** Bool<br />\n**Written by:** the unit<br />\n${third}\n${after}`;
 		const lvar = [LVARS[2]];
-		expect(checkLvarPage('v.mdx', dep('**Deprecated:** Use `L:KLN90B_MsgLight`.'), lvar)).toEqual([]);
-		expect(checkLvarPage('v.mdx', dep('**Deprecated:**'), lvar)).toEqual([expect.stringContaining('name the replacement')]);
-		expect(checkLvarPage('v.mdx', dep('**Deprecated:** Use `x`.', 'Prose.\n'), lvar)).toEqual([expect.stringContaining('v.mdx:8: a blank line must follow the last fixed line')]);
+		expect(checkLvarPage('v.mdx', dep('**Deprecated:** Use `L:KLN90B_MsgLight`.'), lvar, PREFIX)).toEqual([]);
+		expect(checkLvarPage('v.mdx', dep('**Deprecated:**'), lvar, PREFIX)).toEqual([expect.stringContaining('name the replacement')]);
+		expect(checkLvarPage('v.mdx', dep('**Deprecated:** Use `x`.', 'Prose.\n'), lvar, PREFIX)).toEqual([expect.stringContaining('v.mdx:8: a blank line must follow the last fixed line')]);
 	});
 
 	it('accepts no indentation or tab before a fixed line', () => {
@@ -160,6 +161,20 @@ describe('the form of the lines', () => {
 		const text = '# V\n\n### L:KLN90B_XTK\n\n### L:KLN90B_Brightness\n\n**Unit:** Number<br />\n**Written by:** the unit and your aircraft\n';
 		const errors = checkV(text, LVARS.slice(0, 2));
 		expect(errors).toContainEqual(expect.stringMatching(/the Unit line of L:KLN90B_XTK must be\n.*\n  and is\n    \(empty\)/));
+	});
+});
+
+describe('the prefix of the unit', () => {
+	it('decides which headings are sections of names, on both pages', () => {
+		const lvars = [{name: 'L:ABC_XTK', direction: 'written', valueTypes: ['NM'], deprecated: false}];
+		const text = '### L:ABC_XTK\n\n**Unit:** NM<br />\n**Written by:** the unit\n';
+		expect(checkLvarPage('v.mdx', `${text}\n### L:ABC_Gone\n\n### L:KLN90B_Gone\n`, lvars, 'ABC_')).toEqual([
+			'v.mdx:6: the section "L:ABC_Gone" is no LVar of the generated list',
+		]);
+		expect(checkControlsPage('c.mdx', `### H:ABC_ENT_Push\n\n### H:ABC_Gone\n\n### L:ABC_Gone\n\n### H:KLN90B_Gone\n`, [{name: 'ABC_ENT_Push'}], lvars, 'ABC_')).toEqual([
+			'c.mdx:3: the section "H:ABC_Gone" is no H event of the generated list',
+			'c.mdx:5: the section "L:ABC_Gone" is no LVar of the generated list',
+		]);
 	});
 });
 
@@ -183,7 +198,7 @@ describe('fences', () => {
 describe('checkSectionPages', () => {
 	const pages: Record<string, string> = {[join('/p', 'variables.mdx')]: variables(), [join('/p', 'controls.mdx')]: controls(EVENTS, [LVARS[1]])};
 	const run = (lists: {lvars: LVar[]; hEvents: {name: string}[]}, files = pages) =>
-		checkSectionPages('/p', '/', lists, (path: string) => path in files, (path: string) => files[path]);
+		checkSectionPages('/p', '/', lists, PREFIX, (path: string) => path in files, (path: string) => files[path]);
 
 	it('checks the Variables page against the LVars and the Controls page against the H events and LVars', () => {
 		expect(run({lvars: LVARS, hEvents: EVENTS})).toEqual({errors: [], notes: []});

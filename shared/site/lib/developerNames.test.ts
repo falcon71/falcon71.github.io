@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {buildNames} from '../../src/lib/developerNames.ts';
+import {buildNames as build, type NamesFilter, type NamesList} from './developerNames.ts';
 
 const LISTS = {
 	simVarsWritten: [
@@ -28,6 +28,9 @@ const LISTS = {
 	],
 };
 
+const SITE = {panelXmlPage: '/kln90b/developers/panel-xml/', partlyGated: {'GPS OVERRIDDEN': true}};
+const buildNames = (list: NamesList, lists: any, filter?: NamesFilter) => build(list, lists, SITE, filter);
+
 const names = (items: ReturnType<typeof buildNames>) => items.map(i => (i.kind === 'name' ? i.name : `key:${i.path}`));
 
 describe('buildNames', () => {
@@ -52,7 +55,14 @@ describe('buildNames', () => {
 		for (const gated of [true, false, undefined]) expect(() => buildNames('simVarsWritten', lists, {gated})).toThrow(/"GPS NEW" is written through gated and ungated ports/);
 		const kEvents = [{...partly, name: 'K:NEW'}];
 		expect(() => buildNames('kEvents', {...LISTS, kEvents}, {gated: true})).toThrow(/"K:NEW"/);
-		expect(() => buildNames('simVarsWritten', {...LISTS, simVarsWritten: [{...partly, name: 'GPS OVERRIDDEN'}]}, {gated: true})).not.toThrow();
+		expect(buildNames('simVarsWritten', {...LISTS, simVarsWritten: [{...partly, name: 'GPS OVERRIDDEN'}]}, {gated: true})).toHaveLength(1);
+	});
+
+	it('takes the exceptions and the page of the keys from the site', () => {
+		const no = {...SITE, partlyGated: {'GPS OVERRIDDEN': false}};
+		expect(names(build('simVarsWritten', LISTS as any, no, {gated: false}))).toEqual(['GPS OVERRIDDEN', 'GPS HEARTBEAT', 'NO PORTS']);
+		expect(() => build('simVarsWritten', LISTS as any, {...SITE, partlyGated: {}})).toThrow(/"GPS OVERRIDDEN" is written through gated and ungated ports/);
+		expect(build('simVarsRead', LISTS as any, {...SITE, panelXmlPage: '/x/'})[0]).toEqual({kind: 'key', path: 'Input.ElectricitySimVar', href: '/x/#inputelectricitysimvar'});
 	});
 
 	it('stops at a stale exception: GPS OVERRIDDEN no longer partly gated, or gone', () => {

@@ -32,7 +32,15 @@ export default defineConfig({
 				Hero: './src/components/Hero.astro',
 				SiteTitle: '../shared/site/components/SiteTitle.astro',
 			},
-			sidebar: [{ label: 'Home', link: '/' }],
+			sidebar: [
+				{ label: 'Home', link: '/' },
+				{
+					// The pages of this group are added here one by one, in the order of the overview page
+					// (developers/index.mdx lists them in sidebar order)
+					label: 'Aircraft developers',
+					items: [],
+				},
+			],
 		}),
 	],
 	vite: {

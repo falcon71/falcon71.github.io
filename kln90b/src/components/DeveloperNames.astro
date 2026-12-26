@@ -1,55 +1,26 @@
 ---
 /**
- * A generated list of SimVar or K event names as a plain bulleted list, in the order of the generated file, without the
- * annotations (see `NamesFilter` in src/lib/developerNames.ts):
+ * A generated list of SimVar or K event names of this site as a plain bulleted list:
  *
  *   <DeveloperNames list="simVarsWritten" gated={true} />
- *   <DeveloperNames list="simVarsWritten" gated={false} />
- *   <DeveloperNames list="kEvents" />
- *   <DeveloperNames list="simVarsRead" />
- *   <DeveloperNames list="simVarsRead" source="interface" />
  *
- * `gated` narrows a written list by whether Output.WriteGPSSimVars switches the write off. A SimVar written through both a
- * gated and an ungated port stops the build unless `PARTLY_GATED` in src/lib/developerNames.ts decides it (`GPS OVERRIDDEN`: gated).
- * `marked` puts an asterisk behind the names a note below the list is about; a name the list does not show stops the build.
- * An entry that stands for a SimVar named by a panel.xml key reads "the SimVar named in" and the key, linked.
+ * See @shared/components/DeveloperNames.astro.
  */
+import DeveloperNames from '@shared/components/DeveloperNames.astro';
+import type { NamesFilter, NamesList } from '@shared/lib/developerNames';
+import type { Lists } from '@shared/lib/developerTable';
 import kEvents from '../data/developers/generated/k-events.json';
 import panelKeys from '../data/developers/generated/panel-keys.json';
 import simVarsRead from '../data/developers/generated/simvars-read.json';
 import simVarsWritten from '../data/developers/generated/simvars-written.json';
-import { buildNames, type NamesFilter, type NamesList } from '../lib/developerNames';
-import type { Lists } from '../lib/developerTable';
+import { PANEL_XML_PAGE, PARTLY_GATED } from '../lib/developerNames';
 
 interface Props extends NamesFilter {
 	list: NamesList;
 	marked?: string[];
 }
 
-const { list, marked = [], ...filter } = Astro.props;
-const items = buildNames(list, { simVarsWritten, kEvents, simVarsRead, panelKeys } as Pick<Lists, NamesList | 'panelKeys'>, filter);
-for (const name of marked) {
-	if (!items.some((item) => item.kind === 'name' && item.name === name)) {
-		throw new Error(`DeveloperNames: the list ${list} shows no ${name} to mark`);
-	}
-}
+const lists = { simVarsWritten, kEvents, simVarsRead, panelKeys } as Pick<Lists, NamesList | 'panelKeys'>;
 ---
 
-<ul>
-	{
-		items.map((item) => (
-			<li>
-				{item.kind === 'name' ? (
-					<>
-						<code>{item.name}</code>
-						{marked.includes(item.name) && '*'}
-					</>
-				) : (
-					<>
-						the SimVar named in <a href={item.href}><code>{item.path}</code></a>
-					</>
-				)}
-			</li>
-		))
-	}
-</ul>
+<DeveloperNames {...Astro.props} lists={lists} panelXmlPage={PANEL_XML_PAGE} partlyGated={PARTLY_GATED} />

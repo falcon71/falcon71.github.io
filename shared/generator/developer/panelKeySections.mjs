@@ -11,9 +11,11 @@
 //   boolean-or-simvar  The same, with "a SimVar name" in plain text for the SimVar form, and, when the key has a
 //                      `trueSimVar`, "; `true` means `<SimVar>`" after the list.
 //   string             Values: Text
+//   number             Values: a number from `min` to `max`; "a whole number" when the key has `whole`
+//   name               Values: letters, digits and `_`
 //   any key            Default: the default in code formatting, or "empty" when it is empty.
 
-const KINDS = ["boolean", "choice", "boolean-or-simvar", "string"];
+const KINDS = ["boolean", "choice", "boolean-or-simvar", "string", "number", "name"];
 const SIMVAR_FORM = "a SimVar name";
 const code = text => `\`${text}\``;
 
@@ -23,11 +25,18 @@ export function valuesText(key) {
         throw new Error(`The panel.xml key ${key.path} has the kind "${key.kind}", for which the check has no fixed form of the Values line (${KINDS.join(", ")})`);
     }
     if (key.kind === "string") return "Text";
+    if (key.kind === "name") return `letters, digits and ${code("_")}`;
+    if (key.kind === "number") {
+        if (!Number.isFinite(key.min) || !Number.isFinite(key.max)) {
+            throw new Error(`The panel.xml key ${key.path} is a number without two limits (min ${key.min}, max ${key.max}), for which the check has no fixed form of the Values line`);
+        }
+        return `${key.whole ? "a whole number" : "a number"} from ${code(key.min)} to ${code(key.max)}`;
+    }
     const list = key.values.map(value => value === SIMVAR_FORM ? value : code(value)).join(", ");
     return key.trueSimVar ? `${list}; ${code("true")} means ${code(key.trueSimVar)}` : list;
 }
 
-/** @returns {string} The two lines the page must have under the heading of `key`, as they are written. */
+/** @returns {string[]} The two lines the page must have under the heading of `key`, as they are written. */
 export function expectedLines(key) {
     return [
         `**Values:** ${valuesText(key)}<br />`,
@@ -45,7 +54,7 @@ const H3 = /^###\s+(.*?)\s*$/;
 /**
  * @param {string} file Named in the messages
  * @param {string} text The page
- * @param {{path: string, kind: string, values: string[], default: string, trueSimVar?: string}[]} keys The generated list
+ * @param {{path: string, kind: string, values: string[], default: string, trueSimVar?: string, min?: number, max?: number, whole?: boolean}[]} keys The generated list
  * @returns {string[]} One message for each difference, with file and line
  */
 export function checkPanelKeySections(file, text, keys) {

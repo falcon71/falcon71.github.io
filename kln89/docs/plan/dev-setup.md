@@ -56,3 +56,16 @@ its site documents it, which is the released one.
   the constructor; `vendor/kln89/kln89/src/KLN89BCore.ts`, where the hot swap is set up). It belongs to Hot swapping
   (dev-features); the maintainer decides how it is filed.
 - The README of this repository says the KLN 89 site holds only a home page; correct it when the first page exists.
+
+## Notes from dev-tooling
+
+- **The lists of the differences page** are `<UnitDifferences list="..." only="kln89|kln90b" />` (`kln89/generator/README.md`). An
+  empty list stops the build. At the pin the KLN 89 has no H event, no written SimVar and no K event that the KLN 90B lacks, so
+  the page has no heading for these three. The entries link the sections of Controls, Variables and panel.xml on the site of the unit
+  that has them; those pages of the KLN 89 come with dev-lists, so the links are planned until then.
+- The reads of the fuel SimVars and the light sensor that only the KLN 89 has are in the computed list; what each needs of the
+  keys is in the annotations.
+- `GPS GSI SCALING`, `GPS VERTICAL ANGLE`, `GPS VERTICAL ANGLE ERROR`, `GPS VERTICAL ERROR` and `GPS HAS GLIDEPATH` are written, but only
+  as 0 or false (`vendor/kln89/kln89/src/data/NavOutputs.ts`).
+- `H:KLN90B_LeftLargeKnob_Left` and `H:KLN90B_LeftLargeKnob_Right` are the OBS and the NRST button (`EVT_OBS`, `EVT_NRST` in
+  `vendor/kln89/kln89/src/HEvents.ts`).

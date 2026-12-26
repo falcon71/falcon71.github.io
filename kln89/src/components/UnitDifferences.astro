@@ -1,0 +1,61 @@
+---
+/**
+ * The names only one of the two units has, as a plain bulleted list in the order of that unit's generated list:
+ *
+ *   <UnitDifferences list="lvars" only="kln89" />
+ *   <UnitDifferences list="hEvents" only="kln90b" />
+ *
+ * `list` is `hEvents`, `lvars`, `simVarsWritten`, `kEvents`, `simVarsRead` (without what only the receiver model reads) or
+ * `panelKeys`. An H event, an LVar and a panel.xml key link their section on the site of the unit that has them. A list with
+ * no such name stops the build. The logic is src/lib/unitDifferences.ts.
+ */
+import hEvents from '../data/developers/generated/h-events.json';
+import kEvents from '../data/developers/generated/k-events.json';
+import lvars from '../data/developers/generated/lvars.json';
+import panelKeys from '../data/developers/generated/panel-keys.json';
+import simVarsRead from '../data/developers/generated/simvars-read.json';
+import simVarsWritten from '../data/developers/generated/simvars-written.json';
+import hEvents90b from '../../../kln90b/src/data/developers/generated/h-events.json';
+import kEvents90b from '../../../kln90b/src/data/developers/generated/k-events.json';
+import lvars90b from '../../../kln90b/src/data/developers/generated/lvars.json';
+import panelKeys90b from '../../../kln90b/src/data/developers/generated/panel-keys.json';
+import simVarsRead90b from '../../../kln90b/src/data/developers/generated/simvars-read.json';
+import simVarsWritten90b from '../../../kln90b/src/data/developers/generated/simvars-written.json';
+import { unitDifferences, type DifferenceList, type Unit } from '../lib/unitDifferences';
+
+interface Props {
+	list: DifferenceList;
+	only: Unit;
+}
+
+const { list, only } = Astro.props;
+const items = unitDifferences(list, only, {
+	kln89: { hEvents, lvars, simVarsWritten, kEvents, simVarsRead, panelKeys },
+	kln90b: {
+		hEvents: hEvents90b,
+		lvars: lvars90b,
+		simVarsWritten: simVarsWritten90b,
+		kEvents: kEvents90b,
+		simVarsRead: simVarsRead90b,
+		panelKeys: panelKeys90b,
+	},
+});
+---
+
+<ul>
+	{
+		items.map((item) => (
+			<li>
+				{item.kind === 'key' ? (
+					<>
+						the SimVar named in <a href={item.href}><code>{item.path}</code></a>
+					</>
+				) : item.href ? (
+					<a href={item.href}><code>{item.name}</code></a>
+				) : (
+					<code>{item.name}</code>
+				)}
+			</li>
+		))
+	}
+</ul>
