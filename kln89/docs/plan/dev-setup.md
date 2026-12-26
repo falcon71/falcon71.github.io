@@ -49,6 +49,31 @@ its site documents it, which is the released one.
   computed lists by itself when a pin moves, and a hand-written row about it is found by the look at this page
   that every pin move includes.
 
+## The package plan (settled after the research, 2026-12-26)
+
+**Adding the unit to an aircraft.** The KLN 90B page's sections and sentences stay wherever the code bears them out. The
+instrument's name is `KLN89`. The section "Borrowed names" (`#borrowed-names`) stands after panel.xml and before Testing the
+integration. It is short: the unit answers to the KLN 90B's events, variables and files; what is its own (the instrument's
+name, the id of the flight planner, the stored data); only one of the two packages can be installed; an aircraft that has the
+KLN 90B integrated loads the KLN 89 with its panel.cfg as it is and needs a second `<Instrument>` in its panel.xml. The link
+to Differences goes there. One screen, `power-on/self-test`, the id of the KLN 90B's.
+
+**Differences from the KLN 90B.** For a developer whose aircraft has the KLN 90B. One or two sentences, then these sections, each
+with a table (subject with the link to the page that has the detail; KLN 90B; KLN 89 and what the aircraft does), then the
+computed lists that belong to it as `###` headings:
+
+| Section | Rows | Lists |
+| --- | --- | --- |
+| Package and screen | the instrument's name; the package's files; the part of the screen that is used; stored data; bundling | none |
+| panel.xml | the approval; the heading's dependency on the air data; dependent keys without their parent reported as an error; keys of the KLN 90B have no effect and no error shows | keys only one unit has, both ways |
+| Controls | the left outer knob's events are OBS and NRST; one cursor and one knob pair; keyboard mode; brightness; the external LEG/OBS switch | H events only the KLN 90B has |
+| Outputs | TO/FROM with -1; course output; roll steering; cross-track error; integrity warning; annunciators; the RS-232 variable in place of the ARINC 429 one; times | LVars both ways; SimVars and K events only the KLN 90B writes; SimVars read, both ways |
+| Flight plan | the id; the most waypoints; Direct-to; OBS mode; approaches from the EFB | none |
+| Altitude alert and failures | one sound; the lamp; no failures | none |
+
+Left out, because an integration does not go wrong without them: the variation the magnetic outputs follow near an
+approach, the status line messages on the MSG annunciator, the SDK's version, the timing.
+
 ## Notes from the planning session
 
 - The survey found that the unit claims the simulator's GPS variables once at load even when the aircraft has

@@ -1,0 +1,109 @@
+---
+title: Differences from the KLN 90B
+description: What an aircraft that has the KLN 90B integrated must do differently for the KLN 89.
+---
+
+import UnitDifferences from '../../../components/UnitDifferences.astro';
+
+For an aircraft that has the KLN 90B integrated. What is not listed here works as on the KLN 90B.
+
+## Package and screen
+
+| Subject | KLN 90B | KLN 89: what to do |
+| --- | --- | --- |
+| [Instrument name](/kln89/developers/adding-the-unit/#borrowed-names) | `KLN90B` | `KLN89`. Add a second `<Instrument>`. |
+| [Package files](/kln89/developers/adding-the-unit/#borrowed-names) | `falcon71-kln90b` | `falcon71-kln89`, same file paths. Only one can be installed. |
+| [Screen](/kln89/developers/adding-the-unit/) | Uses the panel of 860 x 388 | Uses 805 x 240 in the middle, black around it. Check the screen in your model. |
+| [Stored data](/kln89/developers/adding-the-unit/#borrowed-names) | Kept by the KLN 90B | Not read. The pilot starts with an empty unit. |
+| Bundling | `BasePath` | Not possible. |
+
+## panel.xml
+
+| Subject | KLN 90B | KLN 89: what to do |
+| --- | --- | --- |
+| [Approval](/kln89/developers/panel-xml/#approval) | `VFROnly`, `AppArmSwitchInstalled` | Set `Approval`. The default, `Approach`, includes approaches. |
+| [Heading](/kln89/developers/panel-xml/#inputheadinginput) | `Input.HeadingInput` | Also set `Input.Airdata.IsInterfaced` to `true`. This adds the air data pages and takes the altitude from the air data. |
+| [Keys without their `IsInterfaced`](/kln89/developers/panel-xml/#invalid-values) | Ignored | `BaroSource` and the fuel computer's keys show an error page. Remove them. |
+| [Keys only the KLN 90B has](/kln89/developers/panel-xml/) | Read | No effect and no error. |
+
+### Keys only the KLN 89 has
+
+<UnitDifferences list="panelKeys" only="kln89" />
+
+### Keys only the KLN 90B has
+
+<UnitDifferences list="panelKeys" only="kln90b" />
+
+## Controls
+
+| Subject | KLN 90B | KLN 89: what to do |
+| --- | --- | --- |
+| [`H:KLN90B_LeftLargeKnob_Left`](/kln89/developers/controls/) | Left outer knob | OBS button. Remove the knob binding. |
+| [`H:KLN90B_LeftLargeKnob_Right`](/kln89/developers/controls/) | Left outer knob | NRST button. Remove the knob binding. |
+| [Cursor and knobs](/kln89/developers/controls/) | Left and right | One CRSR button and one knob pair: the `Right` events. |
+| [Keyboard mode](/kln89/developers/controls/) | Left and right | One mode: the `Right` event. |
+| [Brightness](/kln89/developers/controls/) | Knob events, `L:KLN90B_Brightness` | Automatic. The LVar is never written. Remove it from your model. |
+| [LEG/OBS switch](/kln89/developers/external-annunciators/#switches) | `K:GPS_OBS` | No input. The unit overrides the switch. Bind the OBS button instead. |
+| [GPS APR switch](/kln89/developers/external-annunciators/#switches) | Needs `AppArmSwitchInstalled` | Same event, no key. |
+
+### H events only the KLN 90B has
+
+<UnitDifferences list="hEvents" only="kln90b" />
+
+## Outputs
+
+| Subject | KLN 90B | KLN 89: what to do |
+| --- | --- | --- |
+| [TO/FROM](/kln89/developers/cdi-hsi/#deviation-and-flags) | `0`, `1`, `2` | Also `-1`: neither TO nor FROM. Hide the TO/FROM flag, keep the deviation. |
+| [Course output](/kln89/developers/cdi-hsi/#course-input-and-output) | `Output.ObsTarget` | None. `GPS OBS VALUE` holds the course. |
+| [Roll steering](/kln89/developers/autopilot/#roll-steering) | `L:KLN90B_RollCommand`, `GPS COURSE TO STEER` | None. |
+| [Cross-track error](/kln89/developers/cdi-hsi/#deviation-and-flags) | `L:KLN90B_XTK`, NM, positive = fly left | `GPS WP CROSS TRK`, meters, positive = fly right. |
+| [Integrity warning](/kln89/developers/cdi-hsi/#deviation-and-flags) | `L:KLN90B_IntegrityWarn` | None. |
+| [Annunciator keys](/kln89/developers/external-annunciators/#annunciators) | `Output.ExternalAnnunciators` | No keys. Bind the lamps without them. |
+| [Lamp test](/kln89/developers/external-annunciators/#annunciators) | `L:KLN90B_AnnunTest` | Use the lamp outputs. They light on the Self Test page. |
+| [More lamps](/kln89/developers/external-annunciators/#annunciators) | None | `L:KLN90B_AltAlert`, `L:KLN90B_FcsLocEng`. |
+| [EFIS data](/kln89/developers/variables/#lkln90b_rs232outputtransmitted) | ARINC 429 LVar | Never written. Read `L:KLN90B_Rs232OutputTransmitted`. |
+| [Times](/kln89/developers/variables/) | `GPS ETE`, `GPS ETA`, `GPS WP ETE`, `GPS WP ETA` | Not written. |
+
+### LVars only the KLN 89 has
+
+<UnitDifferences list="lvars" only="kln89" />
+
+### LVars only the KLN 90B has
+
+<UnitDifferences list="lvars" only="kln90b" />
+
+### SimVars only the KLN 90B writes
+
+<UnitDifferences list="simVarsWritten" only="kln90b" />
+
+### K events only the KLN 90B sends
+
+<UnitDifferences list="kEvents" only="kln90b" />
+
+### SimVars only the KLN 89 reads
+
+<UnitDifferences list="simVarsRead" only="kln89" />
+
+### SimVars only the KLN 90B reads
+
+<UnitDifferences list="simVarsRead" only="kln90b" />
+
+## Flight plan
+
+| Subject | KLN 90B | KLN 89: what to do |
+| --- | --- | --- |
+| [Planner id](/kln89/developers/flight-plan/) | `kln90b` | `kln89`. Change your script, or set `FlightPlannerId` to `kln90b`. |
+| [Most waypoints](/kln89/developers/flight-plan/#plan-0) | No limit of its own | Plan 0 holds 25 at most. |
+| [Direct-to](/kln89/developers/flight-plan/#direct-to) | Plan 1 has two legs | Plan 1 can have more legs. |
+| [Direct-to outside FPL 0](/kln89/developers/flight-plan/#direct-to) | Plan 0 holds FPL 0 | Plan 0 is empty. |
+| [OBS mode](/kln89/developers/flight-plan/#direct-to) | Plan 1 holds the course line | Plan 0 is empty, no plan 1. |
+| [Approaches from the EFB](/kln89/developers/flight-plan/#efb) | Need `AppArmSwitchInstalled` | Need `Approval` `Approach`. |
+
+## Altitude alert and failures
+
+| Subject | KLN 90B | KLN 89: what to do |
+| --- | --- | --- |
+| [Sound](/kln89/developers/altitude-alert-sound/) | `kln_short_beep`, `kln_long_beep` | `kln_short_beep` alone. |
+| [Lamp](/kln89/developers/external-annunciators/#annunciators) | None | `L:KLN90B_AltAlert`, needs `Output.AltitudeAlertEnabled`. |
+| Failures | Simulated | None. Failure keys have no effect. |

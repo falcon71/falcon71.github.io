@@ -1,0 +1,61 @@
+---
+title: Adding the unit to an aircraft
+description: The panel.cfg entry, the panel.xml to adapt and how to test that the KLN 89 works in your aircraft.
+---
+
+import PanelXml from '../../../components/PanelXml.astro';
+import KlnScreen from '../../../components/KlnScreen.astro';
+
+Add this entry to your panel.cfg:
+
+```ini title="panel.cfg"
+[VcockpitXX]
+size_mm = 860,388
+pixel_size = 860,388
+texture=$KLN90B_Screen
+htmlgauge00=NavSystems/GPS/KLN90B/KLN90B.html, 0, 0, 860,388
+```
+
+`XX` is the number of the instrument in your panel.cfg. `$KLN90B_Screen` is the texture of the screen in your model.
+
+Bind the aircraft's power knob to `H:KLN90B_Power_Toggle`. The other events are on [Controls](/kln89/developers/controls/).
+
+:::caution
+The unit stores the pilot's data under the `ATC MODEL` of the aircraft. If you change the value in a released aircraft, the pilot gets an empty unit. Aircraft with the same value share one set of data.
+:::
+
+## panel.xml
+
+Copy the sample into your aircraft and adapt it. [panel.xml](/kln89/developers/panel-xml/) describes every key.
+
+<PanelXml />
+
+:::caution
+`<Name>` must read exactly `KLN89`. Any other spelling, or a space or line break around `KLN89`, gives the defaults for every key, and no error shows.
+:::
+
+## Borrowed names
+
+The KLN 89 answers to the events, variables and file names of the KLN 90B.
+
+These are its own:
+
+- The name of the instrument in panel.xml, `KLN89`.
+- The id of its flight planner, `kln89`.
+- The pilot's stored data. The unit does not read what the pilot stored on the KLN 90B.
+
+The two packages hold the same file paths, so only one of them can be installed.
+
+An aircraft that has the KLN 90B integrated loads the KLN 89 with its panel.cfg as it is. Its panel.xml needs a second `<Instrument>`, named `KLN89`. [Differences from the KLN 90B](/kln89/developers/differences/) lists what else changes.
+
+## Testing the integration
+
+The Self Test page drives the navigation outputs with test values.
+
+1. Load the aircraft cold and dark. If `ENG COMBUSTION:1` is true at load, the unit is already on and has skipped the Self Test page. Switch it off with `H:KLN90B_Power_Toggle` then, and go on with step 2.
+2. Switch the unit on with `H:KLN90B_Power_Toggle`.
+3. Wait for the Self Test page.
+4. Compare your instruments with the values on the pages for [CDI/HSI](/kln89/developers/cdi-hsi/), [RMI](/kln89/developers/rmi/), [Autopilot](/kln89/developers/autopilot/) and [External annunciators](/kln89/developers/external-annunciators/).
+5. Approve the page ([The Self Test page](/kln89/unit/power-on/#the-self-test-page)).
+
+<KlnScreen screen="power-on/self-test" />
