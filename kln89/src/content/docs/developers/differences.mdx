@@ -5,15 +5,12 @@ description: What an aircraft that has the KLN 90B integrated must do differentl
 
 import UnitDifferences from '../../../components/UnitDifferences.astro';
 
-If your aircraft is to keep the KLN 90B as well, keep its bindings, variables and keys. The KLN 90B still needs them.
-
 ## Package and screen
 
 | Subject | KLN 90B | KLN 89 |
 | --- | --- | --- |
 | [Instrument name](/kln89/developers/adding-the-unit/#names-shared-with-the-kln-90b) | `KLN90B` | `KLN89`. Add a second `<Instrument>`. |
 | [Package files](/kln89/developers/adding-the-unit/#names-shared-with-the-kln-90b) | `falcon71-kln90b` | `falcon71-kln89`, with the same file paths. Only one can be installed. |
-| [Package detection](/kln89/developers/package-detection/) | Finds the unit | Finds either unit. It cannot tell which one is installed. |
 | [Screen](/kln89/developers/adding-the-unit/) | Draws on the whole panel of 860 x 388 | Draws on 805 x 240 pixels in the middle. The rest is black. Check the screen in your model. |
 | [Stored data](/kln89/developers/adding-the-unit/#names-shared-with-the-kln-90b) | – | The KLN 90B's data is not read. The pilot starts with an empty unit. |
 | Bundling | `BasePath` | Not possible. If your aircraft bundles the KLN 90B, use the [panel.cfg entry of the installed unit](/kln89/developers/adding-the-unit/). |
@@ -25,7 +22,6 @@ If your aircraft is to keep the KLN 90B as well, keep its bindings, variables an
 | [Approval](/kln89/developers/panel-xml/#approval) | `VFROnly`, `AppArmSwitchInstalled` | Set `Approval`. `VFROnly` `true` becomes `VFR`. `AppArmSwitchInstalled` `true` becomes `Approach`. If both are `false`, set `EnRoute`. Without the key the unit takes `Approach`. |
 | [Heading](/kln89/developers/panel-xml/#inputheadinginput) | `Input.HeadingInput` | Used for the heading up map and the wind. It needs an air data computer. If your aircraft has one, also set `Input.Airdata.IsInterfaced` to `true`. If not, leave `HeadingInput` out of the `KLN89` block. |
 | [Air data and fuel computer keys](/kln89/developers/panel-xml/#invalid-values) | Ignored while `IsInterfaced` is `false` | While `IsInterfaced` is `false`, `BaroSource` and the fuel computer's other keys show an error page. The KLN 90B's sample holds these keys. Start from the KLN 89's sample. |
-| [`LVarPrefix`](/kln89/developers/panel-xml/#lvarprefix) | No such key | Renames every LVar of the unit. Keep `KLN90B_` if your aircraft reads both units by the same names. |
 
 ### Keys only the KLN 89 has
 
@@ -45,7 +41,7 @@ They have no effect and no error shows.
 | [Left outer knob, clockwise](/kln89/developers/controls/#hkln90b_leftlargeknob_right) | Left knob | `H:KLN90B_LeftLargeKnob_Right` is the NRST button. A knob bound to it opens and closes the NRST menu. |
 | [Cursor and knobs](/kln89/developers/controls/) | Left and right | One CRSR button and one knob pair. Bind `H:KLN90B_RightCursor_Toggle`, `H:KLN90B_RightLargeKnob_Left`, `H:KLN90B_RightLargeKnob_Right`, `H:KLN90B_RightSmallKnob_Left`, `H:KLN90B_RightSmallKnob_Right` and `H:KLN90B_RightScan_Toggle`. |
 | [Keyboard mode](/kln89/developers/controls/) | Left and right | One keyboard mode. Bind `H:KLN90B_RightKeyboard_Toggle`. |
-| [Brightness](/kln89/developers/controls/) | Knob events, `L:KLN90B_Brightness` | Automatic. The unit does not write or read the LVar. Do not light the screen in your model by it: the screen would stay dark. Neither unit needs that. |
+| [Brightness](/kln89/developers/controls/) | Knob events, `L:KLN90B_Brightness` | Automatic. The unit does not write or read the LVar. Do not light the screen in your model by it: the screen would stay dark. |
 | [LEG/OBS switch](/kln89/developers/external-annunciators/#switches) | `K:GPS_OBS` with `LegObsSwitchInstalled` | No input, the unit overrides the switch. A push button can send `H:KLN90B_LeftLargeKnob_Left`. A latching switch gets out of step. |
 | [GPS APR switch](/kln89/developers/external-annunciators/#switches) | `H:KLN90B_ApprArm_Push` with `AppArmSwitchInstalled` | Use the same event. The switch has no key of its own. `Approval` must be `Approach`. |
 
@@ -58,13 +54,13 @@ They have no effect and no error shows.
 | Subject | KLN 90B | KLN 89 |
 | --- | --- | --- |
 | [TO/FROM](/kln89/developers/cdi-hsi/#deviation-and-flags) | `0`, `1`, `2` | `L:KLN90B_HSI_TF_FLAGS` can also be `-1`: neither TO nor FROM. Hide the TO/FROM flag. Keep showing the deviation. |
-| [Cross-track error](/kln89/developers/cdi-hsi/#deviation-and-flags) | `L:KLN90B_XTK`, NM, positive = fly left | Use `GPS WP CROSS TRK`, meters, positive = fly right. It is smoothed and stops at twice `GPS CDI SCALING`. It needs `Output.WriteGPSSimVars` `true`. |
-| [Roll steering](/kln89/developers/autopilot/) | `L:KLN90B_RollCommand`, `GPS COURSE TO STEER` | Not written. An autopilot that follows the LVar flies wings level. Follow `GPS WP CROSS TRK` instead. |
+| [Cross-track error](/kln89/developers/cdi-hsi/#deviation-and-flags) | `GPS WP CROSS TRK`, the analog signal. Also `L:KLN90B_XTK`, an unsmoothed digital signal. | `GPS WP CROSS TRK` as on the KLN 90B. There is no digital signal. |
+| [Roll steering](/kln89/developers/autopilot/) | `L:KLN90B_RollCommand`, `GPS COURSE TO STEER` | None. Like the real unit, the KLN 89 has no ARINC 429 output and so no GPSS output for an autopilot. Let your autopilot follow `GPS WP CROSS TRK`. |
 | [Course output](/kln89/developers/cdi-hsi/#course-input-and-output) | `Output.ObsTarget` | The unit does not move the course pointer. `GPS OBS VALUE` holds the course. It needs `Output.WriteGPSSimVars` `true`. |
 | [Flight control output](/kln89/developers/autopilot/) | No such output | `L:KLN90B_FcsLocEng` is `true` while an approach is active, for a flight control system. |
 | [Altitude alert lamp](/kln89/developers/external-annunciators/#annunciators) | No such output | `L:KLN90B_AltAlert` is `true` while the alert sounds and on the Self Test page. It needs `Output.AltitudeAlertEnabled` `true`. |
 | [Lamp test](/kln89/developers/external-annunciators/#annunciators) | `L:KLN90B_AnnunTest` | No such LVar. On the Self Test page `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` are `true` and `GPS APPROACH MODE` is 3. `GPS APPROACH MODE` needs `Output.WriteGPSSimVars` `true`. |
-| [EFIS data](/kln89/developers/variables/#lkln90b_rs232outputtransmitted) | ARINC 429 or RS-232 | `L:KLN90B_Arinc429OutputTransmitted` is never written. Use `L:KLN90B_Rs232OutputTransmitted`, which needs no key. If your aircraft keeps the KLN 90B, show the data while either LVar is `true`. |
+| [EFIS data](/kln89/developers/variables/#lkln90b_rs232outputtransmitted) | ARINC 429 and RS-232 | RS-232 only. `L:KLN90B_Rs232OutputTransmitted` is `true` while the unit transmits. It needs no key. The unit never writes `L:KLN90B_Arinc429OutputTransmitted`. |
 
 ### LVars only the KLN 89 has
 
@@ -96,7 +92,7 @@ They have no effect and no error shows.
 
 | Subject | KLN 90B | KLN 89 |
 | --- | --- | --- |
-| [Planner id](/kln89/developers/flight-plan/) | `kln90b` | `kln89`. Set `FlightPlannerId` to `kln90b` in the `KLN89` block, and your script reads both units. For the KLN 89 alone you can change the id in your script instead: in the calculator and in `getPlanner`. |
+| [Planner id](/kln89/developers/flight-plan/) | `kln90b` | `kln89`. Change the id in your script: in the calculator and in `getPlanner`. Or set `FlightPlannerId` to `kln90b`. |
 | [Waypoint limit](/kln89/developers/flight-plan/#plan-0) | No limit set by the unit | Plan 0 holds 25 at most. A longer plan loses waypoints, at the front first. Index plan 0 with `activeLateralLeg`, not `GPS FLIGHT PLAN WP INDEX`. |
 | [Direct-to](/kln89/developers/flight-plan/#direct-to) | Plan 1 has two legs | Plan 1 can have more legs. Leg 1 is still the target and the active leg. The next waypoints of FPL 0 follow it. |
 | [Direct-to outside FPL 0](/kln89/developers/flight-plan/#direct-to) | Plan 0 holds FPL 0 | Plan 0 is empty. |

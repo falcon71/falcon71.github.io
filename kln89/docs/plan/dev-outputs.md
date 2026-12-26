@@ -25,6 +25,7 @@ Read in the code by its researcher and its facts reviewer; check before writing.
   leg and in OBS mode, `GPS WP DISTANCE` 34.5 NM in meters, `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` true and steady,
   `GPS APPROACH MODE` 3, `L:KLN90B_AltAlert` true with `Output.AltitudeAlertEnabled`, `L:KLN90B_FcsLocEng` false
   (`vendor/kln89/klncore/src/data/navdata/NavCalculator.ts`, `data/NavOutputs.ts`, `controls/StatusColumn.tsx`). There is no roll value.
+- **Why there is no roll steering:** the KLN 89 has no ARINC 429 output. Autopilot says so in a clause (house rules, section 7).
 - **A pin difference:** `GPS OBS VALUE` on the Self Test page in OBS mode; the released KLN 90B sends the selected course.
 - **`L:KLN90B_FcsLocEng`** is no lamp but an output for a flight control system. It belongs on Autopilot, where Differences links it.
 - **`L:KLN90B_MsgLight`** does not flash for a scratchpad message; the KLN 90B's flashes for a status line message.

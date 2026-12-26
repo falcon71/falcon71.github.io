@@ -69,7 +69,8 @@ Read in the code by its researcher and its facts reviewer; check before writing.
   `Input.HeadingInput` without the air data computer are listed on the error page; the KLN 90B ignores the first two in silence
   (`settings/KLN89BPlaneSettings.ts`). An unknown key is ignored without an entry (`vendor/kln89/klncore/src/settings/PanelXmlReader.ts`).
 - **`FOBTransmitted` and `FuelUsedTransmitted` both false:** no entry on the error page, and the entered fuel on board is not
-  counted down (`vendor/kln89/klncore/src/inputs/FuelComputer.ts`, `countDownEnteredFob`). The KLN 90B reports it.
+  counted down (`vendor/kln89/klncore/src/inputs/FuelComputer.ts`, `countDownEnteredFob`). The KLN 90B reports it. Filed as **kln90b#619** (2026-12-26);
+  the entries of the two keys describe the pin and carry the comment with the issue.
 - The KLN 90B's Troubleshooting entries on `BasePath`, MOD 1 and `Output.ObsTarget` go.
 - **The OBS event** toggles the mode at every event, and does nothing while a start-up page shows (`pages/MainPage.tsx`).
 - **`L:KLN90B_Rs232OutputTransmitted`** needs no key: it is true from the Self Test page on, or from the first page after a start with

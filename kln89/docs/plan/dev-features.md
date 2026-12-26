@@ -35,6 +35,5 @@ Read in the code by its researcher and its facts reviewer; check before writing.
 - **Direct-to:** the target is leg 1 of plan 1 and the legs after it follow. For a target outside FPL 0 plan 0 is empty.
 - **OBS mode:** plan 0 is empty and there is no plan 1, so `getFlightPlan(1)` throws, also in the KLN 90B page's script. `GPS WP PREV LAT`
   and `LON` still give the point 1,000 NM before the waypoint (`vendor/kln89/klncore/src/services/ModeController.ts`, `setObsTrue`).
-- **An aircraft that takes either unit** needs one script when the `KLN89` block sets `FlightPlannerId` to `kln90b`.
-- **Package detection:** the KLN 90B page's snippet sets `L:KLN90B_Installed` to true for the KLN 89 as well. An aircraft has no documented
-  way to tell which unit is loaded; see the open question in the index.
+- **Package detection:** the KLN 90B page's snippet sets `L:KLN90B_Installed` to true for the KLN 89 as well. The page
+  says that it cannot tell the units apart and gives no way around it (house rules, section 7, "One unit in an aircraft").

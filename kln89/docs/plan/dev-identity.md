@@ -35,3 +35,6 @@ KLN 89 (house rules, section 7).
 
 - The section "Names shared with the KLN 90B" of Adding the unit to an aircraft and the rows of Differences that rest on it (the package's files,
   the left outer knob events, package detection, bundling) are rewritten by this package.
+- The change of the names is kln90b issue 595. With it both units are supported together (maintainer, 2026-12-26). This package then adds
+  what an aircraft for both needs, which the pages leave out until then: Package detection, the keys `LVarPrefix` and `FlightPlannerId`
+  for reading both units by one set of names, and on Differences what such an aircraft keeps for the KLN 90B.

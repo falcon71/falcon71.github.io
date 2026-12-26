@@ -304,6 +304,13 @@ developer is integrating the unit now (maintainer, 2026-12-18).
   pin move of either unit can change it, and it is looked at after each. A page of its kind, "Differences from the
   KLN 89", is added to the KLN 90B site at some point after version 1.0 of the KLN 89 has been released
   (maintainer, 2026-12-18); until then the KLN 90B site links nothing of the KLN 89.
+  - **It compares like with like** (maintainer, 2026-12-26). A row starts from the signal that both units have and use first
+    and then names what only one has in addition: both drive the needle with `GPS WP CROSS TRK`, and the KLN 90B's digital LVar comes on top.
+  - **An output the KLN 89 lacks is explained by the interface it lacks,** in a clause, not only reported as "not written" (maintainer,
+    2026-12-26): it has no ARINC 429 output, and so no roll steering and no ARINC 429 data for an EFIS.
+- **One unit in an aircraft.** The KLN 89 is in development and no aircraft supports it yet. Both units are supported together once the
+  KLN 89 has names of its own (kln90b issue 595; maintainer, 2026-12-26). Until then no page advises an aircraft that is to take either
+  unit: how to tell them apart, which bindings to keep for the other, how to read both by one set of names.
 - **The interface may change until the first release.** The overview of the section says so in one caution box,
   because an integration then breaks without an error. No other page repeats it.
 - **Sources.** The code in `vendor/kln89/kln89` and `vendor/kln89/klncore`, as section 3 of the developer guide
