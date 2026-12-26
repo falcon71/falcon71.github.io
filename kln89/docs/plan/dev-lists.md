@@ -50,3 +50,8 @@ what is written whatever the key for the GPS SimVars says (`vendor/kln89/kln89/s
   comment. The page shows the sample unedited.
 - The groups of the generated H events are the headers of the code; `BUTTONS` holds the OBS and NRST events, whose names say
   "LeftLargeKnob".
+- **Bug candidate** (found 2026-12-26, presented to the maintainer; not filed yet): with `Input.AltimeterInterfaced` false and
+  `Input.Airdata.IsInterfaced` true, the unit has the altitude of the air data computer, but the condition of `Altitude Fail`
+  (`vendor/kln89/kln89/src/KLN89BCore.ts`, where `ModeMessages` is made) and the Self Test page
+  (`vendor/kln89/kln89/src/pages/startup/SelfTestPage.tsx`) test the first key alone. The entries of both keys on panel.xml describe
+  what the pin does and carry the issue's comment once it is filed.

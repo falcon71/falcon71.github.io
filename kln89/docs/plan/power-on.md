@@ -29,3 +29,8 @@ sequence has other pages.
 
 Planned by the session. The generator settles every boot until the first fix; a state before that is staged as the
 KLN 90B's screens stage it (`kln90b/docs/manual-plan.md`, "Site and generator notes").
+
+## Notes from other packages
+
+- From dev-tooling: a unit with an air data computer and without an encoding altimeter shows `No Altitude Input` on the Self Test
+  page and no baro field, although it has an altitude (bug candidate, `kln89/docs/plan/dev-lists.md`).
