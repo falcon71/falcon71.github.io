@@ -27,3 +27,13 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research of the package 
 - SET 2: the time shown stands still while the cursor is on date or time, and both are no fields while the unit has a position (`pages/Set2Page.tsx:60-75`).
 - SET 9 shows `Feature Disabled` without altitude alerting (`pages/Set9Page.tsx:124-127`).
 - `Elapsed` on CAL 3 is changed with CLR (reset to 0:00) without a `>` in front (`pages/Cal3Page.tsx:62`).
+
+## Notes from power-on
+
+Paths are below `vendor/kln89/`; found by the research and the review of the package power-on (2026-12-27).
+
+- SET 2 shows, with the zone `LCL`, its offset, and `Mag Var` is a field that CLR changes between `Auto` and a value of your own; the value and the choice are kept for up to five minutes off, the offset for any time (`kln89/src/data/VolatileMemory.ts`, setting `localTimeOffset`). An invalid date brings `Invald` / `Ent`.
+- The system time zone is also set on the Initialization page: Power-on and initialization has one sentence and links `/kln89/pages/set/#the-time-zone`, which this package creates. The zones are in `kln89/src/data/Timezones.ts`.
+- SET 12 is `SIM SETTINGS`, the acquisition setting; what it does is GPS reception and RAIM's.
+- Kept over any time off: the entries of CAL 1, 2 and 4 to 7; forgotten at every power-on: CAL 3 and CAL 8 (`kln89/src/settings/KLN89BUserSettings.ts`, `VolatileMemory.ts`). Power-on and initialization says so.
+- The screen `pages/set/set-2-date-entry` exists, with its explanations.

@@ -32,3 +32,13 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research of the package 
 - The scan speeds up when the knob is turned again within 350 ms (`pages/WaypointPage.tsx:36-39`); the database does not wrap, and the nearest list stands in front of its first entry.
 - With the cursor on the identifier of a waypoint page the pulled knob scans the waypoints that share the characters left of the cursor (`WaypointPage.tsx:544-561`). A screen of it stages: APT 1 of KSEA, cursor on the third character, knob pulled: `EA` flash together.
 - USR 0 with one stored user waypoint cannot scan back to it: the step starts at the last match and never shows it (`WaypointPage.tsx:658-669`). A minor bug candidate; check it before the page describes the scan of USR 0.
+
+## Notes from power-on
+
+Paths are below `vendor/kln89/`; found by the research and the review of the package power-on (2026-12-27).
+
+- `Recycle Power to Use` / `Valid Data Base Data` (`kln89/src/data/RecycleMessage.ts`) is posted only by a date entered on SET 2, and only when the entry moves the date across the day the cycle takes effect, compared with the date at the power-on (`kln89/src/pages/Set2Page.tsx:123-133`). An entry on the Initialization page never posts it.
+- `Data base Outdated` / `All Data Must Be` / `Confirmed Before Use` is posted when a current database expires while the unit is on, also by a date entered on the Initialization page (`kln89/src/KLN89BCore.ts:129,734`). A database that is already expired at the power-on posts nothing; the Database page says it.
+- A date before the cycle takes effect still shows `Expires` on the Database page (`klncore/src/data/navdata/Database.ts`).
+- On the Initialization page a waypoint is taken with one ENT, without approval, and an unknown identifier shows `NoSuch` / `Wpt` and opens no creation of a user waypoint. The Duplicate Waypoint page is the full-screen list there too (`kln89/src/pages/startup/StartupDuplicateWaypointPage.tsx`).
+- Power-on and initialization links the planned anchors `#recycle-power-to-use`, `#data-base-out-of-date` and `#entering-an-identifier`.

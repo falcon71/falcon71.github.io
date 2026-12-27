@@ -112,6 +112,16 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/set/set-2-date-entry/fields.mdx",
+            "state": "9ae98f9abab4b6e15b7961c494a7194ab9c4364d",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-2-date-entry/fields.mdx",
+                    "state": "bbaeb79f1319981613168fbf0aaffc49166c3906"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/set/set-6-cursor/fields.mdx",
             "state": "73eabd87010fc7054ef4d0ba170976c51e6d039f",
             "sources": [
@@ -122,12 +132,52 @@
             ]
         },
         {
+            "file": "kln89/screens/power-on/database-page-expired/fields.mdx",
+            "state": "ae84269081c8c2cc847db45cf6fefec90f351f07",
+            "sources": [
+                {
+                    "file": "kln90b/screens/power-on/database-page-expired/fields.mdx",
+                    "state": "a3f3506bba3822affb5bb4818849b232a31dee95"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/power-on/database-page/fields.mdx",
+            "state": "0972afaff6f54dfc57ca5ce5bba0b6d8c7b0a65d",
+            "sources": [
+                {
+                    "file": "kln90b/screens/power-on/database-page/fields.mdx",
+                    "state": "654fcc5e364bf4c8dae7fea2a4c27ee14cb083db"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/power-on/power-on-page/fields.mdx",
+            "state": "24cd7c78aa716fabe0656d02cde88af578986e39",
+            "sources": [
+                {
+                    "file": "kln90b/screens/power-on/turn-on-page/fields.mdx",
+                    "state": "8e03cd9cfb1ab8726c83e2b70924b6706c87b0ba"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/power-on/self-test/fields.mdx",
-            "state": "8dc47c9474b8eb818b49a76c137aebb6c5071dc7",
+            "state": "a7da57b087b5f88c056f28a6d4995e0fb2e0cf6f",
             "sources": [
                 {
                     "file": "kln90b/screens/power-on/self-test/fields.mdx",
                     "state": "fc4933b86dcdef3147ad057a1273f64d1de7a7dd"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/power-on/vfr-only-page/fields.mdx",
+            "state": "81e74fd29a0a2d34de5687511e6602a2e92ec3df",
+            "sources": [
+                {
+                    "file": "kln90b/screens/power-on/vfr-only-page/fields.mdx",
+                    "state": "ec27fa352fccb951f3e429d513af6c89b5598119"
                 }
             ]
         },
@@ -358,6 +408,16 @@
                 {
                     "file": "kln90b/src/content/docs/unit/keyboard-mode.mdx",
                     "state": "b98feca6843b5da2e75b821ba25cb66bb6db0faf"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/unit/power-on.mdx",
+            "state": "a59b0a7b8bdcc8de0a03049c0c0f890760a66ad8",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/unit/power-on.mdx",
+                    "state": "9051e82914ddffbfd72ef9deb383bf85999eede7"
                 }
             ]
         },

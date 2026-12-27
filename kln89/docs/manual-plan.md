@@ -103,6 +103,9 @@ that this table grows into the full one; **(planned)** marks an anchor as there.
 | The cursor and data entry | Controls and display, `#entering-data-with-the-cursor`, `#fields-the-knob-changes-directly`, `#entries-that-take-effect-with-ent`, `#questions-in-lists` | one sentence and the link |
 | Cyclic fields (changed with <kbd>CLR</kbd>, `>` in front) | Controls and display, `#fields-that-clr-changes` | a page with such a field: its choices, one sentence and the link |
 | The scan as a control | Controls and display, `#scanning` | Waypoints and the database: what the scan goes through |
+| The power-on sequence and its pages; an aircraft loaded with the engine running | Power-on and initialization: `#turning-the-unit-on` (`#an-aircraft-loaded-with-the-engine-running`), `#the-power-on-page`, `#the-self-test-page`, `#the-pages-after-the-self-test` (`#the-initialization-page`, `#the-vfr-only-warning-page`, `#the-database-page`, `#the-fuel-on-board-page`), `#the-first-page` | Quickstart: what to press; Tutorial flight 1 walks through it and links |
+| Initializing position, date and time (the task; the Initialization page, SET 1 and SET 2 are its pages); the first flight, whose search no entry shortens | Power-on and initialization, `#initializing-the-position-and-the-time` | SET chapter: the pages and fields; GPS reception and RAIM: the times, and the link |
+| What the unit keeps while it is off, and what it forgets after more than five minutes off | Power-on and initialization, `#what-the-unit-keeps-while-it-is-off` | owners of the single items: their own item in one sentence and the link |
 | Keyboard mode | Keyboard mode, `#entering-keyboard-mode`, `#the-keys`, `#leaving-keyboard-mode`, `#switching-keyboard-mode-on-and-off-with-hardware` | Quickstart and Controls and display: one sentence and the link |
 | The brightness of the display | Controls and display, `#the-front-panel` | SET chapter: the page of its setting |
 | Leg and OBS mode: the OBS button, the mode annunciation, the selected course and where it comes from, the CDI scale factor | Modes of operation (the KLN 90B's anchors where the section is the same) | NAV chapter: the fields; every page on which the mode annunciation is a stop of the cursor: nothing |
@@ -148,7 +151,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | D5 | dev-features | Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section | done (2026-12-27) |
 | 1 | site | no page: what the pilot's manual needs of the site before its first page | done (2026-12-27) |
 | 2 | controls | Controls and display; Keyboard mode | done (2026-12-27) |
-| 3 | power-on | Power-on and initialization | not started |
+| 3 | power-on | Power-on and initialization | in review (2026-12-27) |
 | 4 | waypoints | Waypoints and the database; User waypoints; USR chapter | not started |
 | 5 | waypoint-pages | APT, VOR, NDB, INT and ACT chapters | not started |
 | 6 | nearest-direct-to | Nearest; Direct-to | not started |

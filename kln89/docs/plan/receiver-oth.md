@@ -15,3 +15,16 @@ The RAIM prediction shows its result in another form than the KLN 90B's page; it
 ## Likely split
 
 The OTH chapter as a package of its own.
+
+## Notes from power-on
+
+Paths are below `vendor/kln89/`; found by the research and the review of the package power-on (2026-12-27).
+
+- The acquisition setting is `GPS Acq:` with `Real` and `Fast` on SET 12, headed `SIM SETTINGS`; the default is `Real` (`kln89/src/pages/Set12Page.tsx`). `Fast` sets the memory to the truth at every power-on, and at once when it is chosen while the unit has no position.
+- A unit that has never navigated in the aircraft has no almanac data. Staged with `Real`: `INIT` on OTH 1 and the first position after about 25 minutes (the KLN 90B page says about 20), against 8 seconds with `Fast`; each position, date or time entered starts that search over (`klncore/src/gps/Gps.ts` reinitializeSearch, `GpsSearch.ts` begin). Because `Real` is the default, every pilot meets this case on the first flight: Power-on and initialization has its Good to know box on it and links `#acquiring-satellites` for the times.
+- Staged: 10 to 25 seconds with current ephemeris data, 42 to 105 seconds without. `GpsSearch.ts` is the same at both pins.
+- The unit has no message for a first position far from the stored one and none for a corrected clock (`kln89/src/KLN89BCore.ts:454-459`), so those sections of the KLN 90B page go.
+- The states on OTH 1: `INIT`, `ACQ`, `TRAN`, `NAV`, `NAV A`, `NAV D`, `DEGRD`; `FAILR` never comes, because nothing fails (`kln89/src/pages/Oth1Page.tsx:13-22`).
+- The satellites deselected on OTH 2 are back after every power-on (`klncore/src/gps/Gps.ts` powerChanged).
+- OTH chapter: the Fuel on Board page of the power-on offers the amount the unit last had, `Full?` and `Ok?`, 0000 to 9999 in the installation's fuel unit (`kln89/src/pages/startup/FuelOnBoardPage.tsx`); a start with the engine running takes the fuel in the tanks instead. The amount is counted down only where the fuel management system sends the fuel used. OTH 7 takes the same entry; the page is explained on Power-on and initialization, which links the chapter.
+- Power-on and initialization links the KLN 90B's anchors `#acquiring-satellites`, `#the-gps-states` and `#real-and-fast-acquisition`.

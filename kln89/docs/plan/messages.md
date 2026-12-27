@@ -21,3 +21,11 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research of the package 
 - A scratchpad message is one or two words in inverse video over the lower two lines of the status column for 5 s; a message of one line stands in the bottom line (`controls/StatusColumn.tsx:15-23,209-220`).
 - The message prompt hides the enter prompt, also when it is steady; ENT works all the same (`StatusColumn.tsx:342-355`).
 - The message page: any knob step closes it and turns the page beneath as well; CRSR closes it and turns the cursor on beneath; Direct To, OBS, NRST and ALT close it and act; CLR and ENT do nothing (`pages/MainPage.tsx:786-832`).
+
+## Notes from power-on
+
+Paths are below `vendor/kln89/`; found by the research and the review of the package power-on (2026-12-27).
+
+- The message of a waypoint that left the database is `WPT  KSEA Deleted`, the identifier right-aligned in five cells (`kln89/src/settings/KLN89BUserFlightplans.ts:29`).
+- The unit posts no message about the first position or about a corrected clock. `Data base Error:Publ` / `Data Not Usable` / `Service Required` comes only when the simulator's data never arrives at a start (`kln89/src/KLN89BCore.ts:865-871,1008-1042`).
+- `NoSuch` / `Wpt` on the Initialization page is the page's own text and no scratchpad message.

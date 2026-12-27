@@ -1,0 +1,224 @@
+---
+title: Power-on and initialization
+description: What the KLN 89 shows at power-on, which pages you approve or acknowledge, how to give it a position and the time, and what it keeps while it is off.
+sidebar:
+  order: 3
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+
+Every power-on with the knob runs the same sequence. The Power-On page is shown first, you approve the self test on the Self Test page, check the position and the time on the Initialization page and acknowledge the Database page; depending on the installation, a VFR-only warning page and a Fuel on Board page come in as well. The unit finds its position by itself, and you correct the position, the date or the time only when what it remembers is wrong.
+
+## Turning the unit on
+
+You turn the unit on and off with the power knob. The avionics of the aircraft must have power. Turning the unit off takes effect at once and without a question, and the next power-on starts the sequence from the beginning, however short the time off.
+
+The screen is dark at first, then shows a logo and the [Power-On page](#the-power-on-page). The Self Test page follows about 25 seconds after you turn the unit on, and until then the knobs and buttons do nothing.
+
+A loss of electrical power to the unit of up to 1.5 seconds changes nothing: the unit carries on. A longer loss turns the unit off like the knob, and when the power returns with the power knob on, the unit starts the sequence from the beginning.
+
+### An aircraft loaded with the engine running
+
+<Callout kind="sim-only">
+The real unit always runs the whole sequence. The simulator skips it when you load an aircraft that is already running.
+</Callout>
+
+An aircraft that loads with its engine running, as when you start a flight on the runway or in the air, comes up with the unit fully ready: it shows the [first page](#the-first-page) as soon as its data has loaded, and it is NAV ready at once ([GPS reception and RAIM](/kln89/operation/gps-receiver/#acquiring-satellites)).
+
+Every later power-on, with the knob or after a longer power loss, runs the whole sequence.
+
+## The Power-On page
+
+The Power-On page shows `KLN 89B`, `GPS` and the ORS level, a flashing `Self-Test in Progress` and the copyright line. Nothing on it can be changed, and it leaves by itself for the Self Test page.
+
+<KlnScreen screen="power-on/power-on-page" />
+
+## The Self Test page
+
+The Self Test page lets you check the instruments of the aircraft against its test values, and the altitude against what you know; you correct the baro setting. It stays until you approve it.
+
+<KlnScreen screen="power-on/self-test" />
+
+The page holds fixed test values that the unit sends to the instruments of the aircraft that it drives, so that you can compare them with what the instruments show. `ANNUN ON` lights the remote mounted annunciators that the aircraft has. The live values are the baro setting, the altitude and `OBS`, the course of the OBS setting of the aircraft, which follows when you turn the OBS knob.
+
+The cursor is on `Ok?` when the page appears, and one step of the outer knob counterclockwise puts it on the baro setting ([Entering data with the cursor](/kln89/unit/controls-and-display/#entering-data-with-the-cursor)). The baro setting takes effect with every change, and the altitude follows ([The baro setting](/kln89/operation/alerts/#the-baro-setting)). Where the aircraft supplies the setting, the cursor does not stop on it.
+
+{/* kln90b#617: describes the current behavior; the fix makes the unit show the altitude of an air data computer without Input.AltimeterInterfaced */}
+Without an altitude input the page shows `No Altitude Input` in place of the baro setting and the altitude.
+
+To approve the self test:
+
+1. Compare the instruments of the aircraft with the page, and the altitude with what you know.
+2. Where the baro setting is wrong, turn the outer knob one step counterclockwise and set it with the inner knob.
+3. Turn the outer knob one step clockwise, back to `Ok?`.
+4. Press <kbd>ENT</kbd>. The unit approves the self test, the annunciators go off, and the [Initialization page](#the-initialization-page) appears.
+
+With the cursor off, <kbd>ENT</kbd> does not approve. Press <kbd>CRSR</kbd> to turn the cursor on again, on `Ok?`.
+
+<Callout kind="availability">
+The five short beeps that confirm the approval sound only in an aircraft that gives the unit a sound output and where the unit is installed with altitude alerting ([Altitude alerting](/kln89/operation/alerts/#altitude-alerting)).
+</Callout>
+
+## The pages after the self test
+
+The Initialization page, the VFR-only warning page, the Database page and the Fuel on Board page can follow the Self Test page, in this order. <kbd>ENT</kbd> on `Ok?` or `Acknowledge?` leaves each of them.
+
+### The Initialization page
+
+The Initialization page shows the date, the time and the position from which the unit searches for the satellites, with the nearest airport as a reference for the position. It appears at every power-on that runs the whole sequence.
+
+<KlnScreen screen="power-on/initialization-page" />
+
+The cursor is on `Ok?` when the page appears, so that one <kbd>ENT</kbd> leaves a page that needs no correction. To correct something, turn the outer knob counterclockwise to the field. Each entry takes effect at its own <kbd>ENT</kbd>, before you leave the page. Once the unit is NAV ready, the cursor skips the date and the time.
+
+With the cursor off, <kbd>ENT</kbd> does not leave the page. Press <kbd>CRSR</kbd>, which puts the cursor on the date, or on the time zone once the unit is NAV ready, and turn the outer knob clockwise to `Ok?`.
+
+You can choose the time zone at the end of the top line here: with the cursor on it, the inner knob steps through the zones, and the change needs no <kbd>ENT</kbd>. The system time zone ([The time zone](/kln89/pages/set/#the-time-zone)) changes how the unit shows the date and the time everywhere, and the unit keeps it.
+
+`WPT:` takes the position of a waypoint: enter its identifier ([Entering an identifier](/kln89/operation/waypoints/#entering-an-identifier)) and press <kbd>ENT</kbd> once. The unit shows no waypoint page to approve; it takes the position and moves the cursor to `Ok?`. When several waypoints have the identifier, you choose one on the Duplicate Waypoint page first.
+
+<KlnScreen screen="power-on/initialization-page-waypoint" />
+
+`NoSuch` `Wpt` in place of the latitude and the longitude means that the database has no waypoint with the identifier you entered. It goes away at your next turn of a knob or press of a button, and you can enter the identifier again.
+
+<KlnScreen screen="power-on/initialization-page-no-such-wpt" rows="2-4" />
+
+### The VFR-only warning page
+
+<Callout kind="availability">
+The VFR-only warning page appears only if the unit is installed for VFR flight only. Not every aircraft has such an installation.
+</Callout>
+
+The VFR-only warning page says `GPS For VFR Use Only` and `GPS Approaches Disabled`, with the cursor on `Acknowledge?`. Press <kbd>ENT</kbd> to leave it. The next page is the Database page.
+
+<KlnScreen screen="power-on/vfr-only-page" />
+
+### The Database page
+
+The Database page tells you how the navigation database stands. It appears at every power-on that runs the whole sequence. It shows `Expires` and the last day of the database cycle while the unit's date is not past it. Press <kbd>ENT</kbd> with the cursor on `Acknowledge?` to go on.
+
+<KlnScreen screen="power-on/database-page" />
+
+When the date of the unit is past the end of the cycle, the page says `Expired` in place of `Expires`. You can press <kbd>ENT</kbd> all the same: the unit works with the data it has.
+
+<KlnScreen screen="power-on/database-page-expired" rows="2" />
+
+<Callout kind="availability">
+Where the unit is installed for IFR flight without approaches, the Database page also says `GPS Approaches Disabled`.
+</Callout>
+
+The unit uses the navigation data of the simulator; [How do I update the database?](/kln89/help/faq/#how-do-i-update-the-database) says how to get a current cycle. `Expires` shows for every current database, however many days it has left. The unit judges the date on its clock at that moment, so a date entered on the Initialization page counts. [Waypoints and the database](/kln89/operation/waypoints/) explains the database and its cycle.
+
+### The Fuel on Board page
+
+<Callout kind="availability">
+The Fuel on Board page appears only in an aircraft with a fuel management system that leaves the fuel on board for you to enter.
+</Callout>
+
+The Fuel on Board page asks for the total fuel on board. It shows the amount the unit last had, with the cursor on `Ok?`: press <kbd>ENT</kbd> where it is right. Where it is not, turn the outer knob counterclockwise to the number and set it with the inner knob, or to `Full?` and press <kbd>ENT</kbd> for full tanks. Then press <kbd>ENT</kbd> on `Ok?`. [The OTH pages](/kln89/pages/oth/) show what the unit does with the fuel.
+
+<KlnScreen screen="power-on/fuel-on-board-page" />
+
+An aircraft loaded with the engine running skips the page, and the unit takes the fuel in the tanks as your entry.
+
+## The first page
+
+After the last of the power-on pages the unit shows APT 5 of the last active waypoint when that was an airport, and otherwise NAV 1. A waypoint that has left the database meanwhile brings a message such as `WPT  KSEA Deleted`, with its identifier.
+
+## Initializing the position and the time
+
+<Callout kind="info">
+On the first flight with the unit in an aircraft, the search takes far longer with the default setting `Real`, because the unit does not yet know where the satellites are. No entry shortens it, and each position, date or time that you enter makes it start over. Set the acquisition to `Fast` on SET 12 instead ([Acquiring satellites](/kln89/operation/gps-receiver/#acquiring-satellites) gives the times).
+</Callout>
+
+The unit finds its position from the satellites by itself, and you enter a position, a date or a time only to shorten the search when what the unit remembers is wrong. With the default setting `Real` on SET 12 the search starts at the power-on from the position and the clock that the unit stored, and it can still be going on when the Initialization page appears; with `Fast` the unit starts from the true position and time ([Real and fast acquisition](/kln89/operation/gps-receiver/#real-and-fast-acquisition)).
+
+What the unit remembers is wrong when you load the aircraft at another airport than the one where it was last turned off, or when someone entered a wrong date or time. The clock itself follows the date and time of the simulator while the unit is off.
+
+While the unit searches, OTH 1 shows the GPS state `ACQ` or `INIT` and the pages that need a position show dashes. The unit is NAV ready when the state reaches one of the navigation states; [The GPS states](/kln89/operation/gps-receiver/#the-gps-states) lists them, and [Acquiring satellites](/kln89/operation/gps-receiver/#acquiring-satellites) gives the times under `Real`. A correction restarts the search from the corrected values at once. It helps only while the unit is not NAV ready: once the unit is NAV ready, the satellites supply the position and the time and an entry changes nothing.
+
+To correct the position on the Initialization page:
+
+1. With the cursor on `Ok?`, turn the outer knob counterclockwise to `WPT:`.
+2. Enter the identifier of a waypoint close to the aircraft with the knobs.
+3. Press <kbd>ENT</kbd>. The unit takes the position and moves the cursor to `Ok?`.
+4. Press <kbd>ENT</kbd>. The unit goes on to the next power-on page.
+
+The closer the waypoint is to the aircraft, the shorter the search. You can enter the latitude and longitude instead, and <kbd>ENT</kbd> on each gives it to the unit.
+
+To correct the date and the time on the Initialization page:
+
+1. With the cursor on `Ok?`, turn the outer knob counterclockwise to the date.
+2. Turn the inner knob one step to open the date, and enter the day, the month and the two digits of the year, with the outer knob moving from cell to cell.
+3. Press <kbd>ENT</kbd>. The unit applies the date and moves the cursor to the time.
+4. Open the time with the inner knob and enter hours and minutes in the system time zone that the page shows, with the outer knob moving from cell to cell.
+5. Press <kbd>ENT</kbd>. The seconds start at 00.
+6. Turn the outer knob clockwise to `Ok?` and press <kbd>ENT</kbd>. The unit goes on to the next power-on page.
+
+Later, SET 1 takes the position and SET 2 the date and the time.
+
+To correct the position on SET 1:
+
+1. Turn the outer knob to the SET pages and the inner knob to SET 1. The page shows the position that the unit believes.
+2. Press <kbd>CRSR</kbd>. The cursor is on the identifier behind `INIT POS:`.
+3. Enter the identifier of a waypoint close to the aircraft with the knobs.
+4. Press <kbd>ENT</kbd>. The unit shows the waypoint page for you to approve.
+5. Press <kbd>ENT</kbd> again. The unit puts the latitude and longitude of the waypoint on SET 1 and moves the cursor to `Ok?`.
+6. Press <kbd>ENT</kbd>. The unit takes the position, and the cursor goes off.
+
+To drop the entry, turn the cursor off before the last <kbd>ENT</kbd>: the page forgets what you entered and shows the position of the unit again.
+
+You can enter the latitude and longitude instead of an identifier. The first step of the inner knob on either opens its entry, as here on the latitude:
+
+<KlnScreen screen="pages/set/set-1-latitude-entry" />
+
+[Entries that take effect with ENT](/kln89/unit/controls-and-display/#entries-that-take-effect-with-ent) gives the steps.
+
+To correct the date and the time on SET 2:
+
+1. Turn the outer knob to the SET pages and the inner knob to SET 2.
+2. Press <kbd>CRSR</kbd>. The cursor is on the date.
+3. Enter the date and the time as in steps 2 to 5 on the Initialization page above.
+4. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+<KlnScreen screen="pages/set/set-2-date-entry" />
+
+SET 2 takes no date and no time once the unit is NAV ready; the cursor skips them.
+
+A corrected date raises `Data base Outdated` when it turns a current database into an expired one ([Data base out of date](/kln89/operation/waypoints/#data-base-out-of-date)), and an entry on SET 2 that moves the date across the day the cycle takes effect raises `Recycle Power to Use` ([Recycle Power to Use](/kln89/operation/waypoints/#recycle-power-to-use)). Turn the unit off and on then.
+
+If the unit does not become NAV ready:
+
+1. Look at OTH 1. `ACQ` and `INIT` mean that the search goes on, and the time it takes under `Real` depends on what the unit remembers.
+2. Unless this is the first flight with the unit in the aircraft, correct the position, the date and the time as above where one of them is wrong.
+3. Set the acquisition to `Fast` on SET 12, which makes the unit start from the true position and time ([Real and fast acquisition](/kln89/operation/gps-receiver/#real-and-fast-acquisition)).
+
+## What the unit keeps while it is off
+
+The unit keeps its data while it is off, and it forgets some of it after more than five minutes. The time off counts from the turning off, or from 1.5 seconds after the electrical power was lost.
+
+**Kept for any time off:**
+
+- the system time zone and the offset of `LCL`, the baro setting and the units of SET 8;
+- the user waypoints, the flight plans and the waypoint remarks, and the waypoint that each waypoint page showed last;
+- the last position, the clock and the receiver's almanac and ephemeris data;
+- the settings of the pages: the first character of SET 5, the nearest airport criteria, the airspace and altitude alerts, turn anticipation, the bus voltage alert of SET 10, the minimum brightness of SET 11, the map of NAV 4, the entries on CAL 1, CAL 2 and CAL 4 to CAL 7, the groundspeed and the indicated altitude entered on ALT 2, the fuel reserve of OTH 7 and OTH 8, the fuel on board that you enter on the Fuel on Board page or OTH 7, and the acquisition setting on SET 12.
+
+**Kept for up to five minutes:** the procedures in FPL 0, the direct-to and the magnetic variation that you entered. After more than five minutes off the unit drops them. A restart of the simulator drops them too. After a longer time off, the unit makes the leg of FPL 0 closest to the aircraft active once it is NAV ready, where a direct-to or a leg of a procedure was active. With fewer than two waypoints in FPL 0 nothing is active then. An active leg of FPL 0 that is no leg of a procedure stays active for any time off while the simulator runs. After a restart of the simulator, the unit makes the closest leg active once it is NAV ready. [The first page](#the-first-page) still follows the waypoint that was active when you turned the unit off.
+
+**Forgotten at every power-on:**
+
+- the course mode, which starts in leg mode, with no selected course, and the [CDI scale factor](/kln89/operation/modes-of-operation/#the-cdi-scale-factor);
+- the approach arm mode, the other VNAV entries of ALT 2, including the selected altitude, and the SUA layer and the declutter of NAV 4;
+- the departure time and the flight time of NAV 3, the alarm and the elapsed time of CAL 3, the entries of CAL 8;
+- the page last shown in each page type;
+- the satellites that you deselected on OTH 2;
+- the choices made with <kbd>CLR</kbd>, which go back to the first, except those of SET 2, NAV 4, CAL 1 and CAL 2;
+- the messages ([Messages](/kln89/operation/messages/#messages-after-a-power-on) says how they come back).
+
+## Where to go next
+
+- [Controls and display](/kln89/unit/controls-and-display/): the knobs, the cursor and how entries work.
+- [GPS reception and RAIM](/kln89/operation/gps-receiver/): the search for satellites, the GPS states and the times to the first position.
+- [Waypoints and the database](/kln89/operation/waypoints/): the database, its cycle and the waypoint pages.

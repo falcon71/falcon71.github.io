@@ -243,6 +243,8 @@ term.
 | the photocell | light sensor |
 | the front panel | the faceplate |
 | the power knob | the power/brightness knob (the brightness is automatic) |
+| the pages of the power-on sequence: the Power-On page, the Self Test page, the Initialization page, the VFR-only warning page, the Database page, the Fuel on Board page | the Turn-On page, the VFR page, the Data Base page |
+| waypoint remarks (OTH 5, which lists those of airports and of user waypoints) | airport remarks (for the list of OTH 5) |
 | the altitude alert annunciator (one of the remote mounted annunciators) | |
 
 ## 5. Bugs

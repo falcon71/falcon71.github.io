@@ -16,3 +16,9 @@ power-on sequence, other controls, other pages for the same information.
 - The requirement on the aircraft and the note on which navigation data the flight was checked with are checked
   anew.
 - The maintainer flies the tutorial in the simulator before it is published.
+
+## Notes from power-on
+
+- On the first flight with the unit in an aircraft the search for satellites takes about 25 minutes, because the acquisition setting is `Real` by
+  default and the unit has no almanac data; no entry on the Initialization page shortens it. The page tells the pilot to set `Fast` on SET 12 before
+  anything else needs a position, unless the default has changed by then (found by the package power-on, 2026-12-27; the question is with the maintainer).

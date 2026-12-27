@@ -22,3 +22,9 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research of the package 
 
 - Any knob step on the message page also turns the page beneath.
 - External hardware: there is one keyboard toggle (`HEvents.ts:38`); it does nothing over the message page and on the start-up pages. On NAV 4 it starts keyboard mode although nothing on the screen shows it.
+
+## Notes from power-on
+
+- On the first flight with the unit in an aircraft the search for satellites takes about 25 minutes, because the acquisition setting is `Real` by
+  default and the unit has no almanac data; no entry on the Initialization page shortens it. The page tells the pilot to set `Fast` on SET 12 before
+  anything else needs a position, unless the default has changed by then (found by the package power-on, 2026-12-27; the question is with the maintainer).
