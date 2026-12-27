@@ -124,14 +124,17 @@ An aircraft loaded with the engine running skips the page, and the unit takes th
 
 ## The first page
 
+{/* kln90b#641: describes the current behavior; the maintainer checks in the trainer which page follows when the last active waypoint is no airport */}
 After the last of the power-on pages the unit shows APT 5 of the last active waypoint when that was an airport, and otherwise NAV 1. A waypoint that has left the database meanwhile brings a message such as `WPT  KSEA Deleted`, with its identifier.
 
 ## Initializing the position and the time
 
+{/* kln90b#640: describes the current behavior; the fix makes Fast the default of SET 12 */}
 <Callout kind="info">
 On the first flight with the unit in an aircraft, the search takes far longer with the default setting `Real`, because the unit does not yet know where the satellites are. No entry shortens it, and each position, date or time that you enter makes it start over. Set the acquisition to `Fast` on SET 12 instead ([Acquiring satellites](/kln89/operation/gps-receiver/#acquiring-satellites) gives the times).
 </Callout>
 
+{/* kln90b#640: describes the current behavior; the fix makes Fast the default of SET 12 */}
 The unit finds its position from the satellites by itself, and you enter a position, a date or a time only to shorten the search when what the unit remembers is wrong. With the default setting `Real` on SET 12 the search starts at the power-on from the position and the clock that the unit stored, and it can still be going on when the Initialization page appears; with `Fast` the unit starts from the true position and time ([Real and fast acquisition](/kln89/operation/gps-receiver/#real-and-fast-acquisition)).
 
 What the unit remembers is wrong when you load the aircraft at another airport than the one where it was last turned off, or when someone entered a wrong date or time. The clock itself follows the date and time of the simulator while the unit is off.

@@ -51,5 +51,10 @@ repeating them. The screen `power-on/initialization-page-no-such-wpt` was added 
 
 The page is largely new inside the KLN 90B's sections; read The Power-On page, The Self Test page, The Initialization page and The Fuel on Board page as new text.
 
-**Open for the maintainer:** the default `Real`; the reference airport of the Initialization page, which does not follow a first fix.
-When an issue is filed, the field `ref` of the three screens `power-on/initialization-page*` gets its comment.
+## Answers of the maintainer (2026-12-27)
+
+- The package was approved as written.
+- Filed: kln90b#639 (the reference airport of the Initialization page does not follow a first fix), with its comment at the field `ref` of the three screens
+  `power-on/initialization-page*`; kln90b#640 (the acquisition setting defaults to `Fast`, as on the KLN 90B), with its comment at the Good to know box and the
+  paragraph after it: with the fix the box goes or is written for `Real` as a choice; kln90b#641 (question: the first page when the last active waypoint is
+  no airport; the maintainer checks the trainer), with its comment at The first page.
