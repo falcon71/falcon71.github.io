@@ -2,7 +2,7 @@
 
 Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section. Written 2026-12-27 from the KLN 90B's
 pages of the same names and the code at the pin b123f9fa, by one writer without a separate researcher; reviewed in two passes, facts and
-cuts, and the fixes checked once more. No role read a real manual. In review with the maintainer.
+cuts, and the fixes checked once more. No role read a real manual. Approved by the maintainer 2026-12-27.
 
 ## As written
 
