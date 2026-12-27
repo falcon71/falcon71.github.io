@@ -1,0 +1,41 @@
+---
+title: CDI/HSI
+description: The SimVars and LVars that move the CDI or HSI of an aircraft, and how the KLN 89 reads the selected course.
+---
+
+## Deviation and flags
+
+The unit writes the SimVars only while [`Output.WriteGPSSimVars`](/kln89/developers/panel-xml/#switching-the-gps-simvars-off) is `true`. The `L:KLN90B_` outputs are always written, regardless of `Output.WriteGPSSimVars`.
+
+| Name | Type, unit | Values |
+| --- | --- | --- |
+| `GPS WP CROSS TRK` | Meters | Positive = fly right. Smoothed, written 16 times a second, at most twice `GPS CDI SCALING`. |
+| `GPS CDI SCALING` | Meters | Full-scale deflection, 556 to 9,260 m (0.3 to 5 NM); changes in flight. |
+| `GPS IS ACTIVE WAY POINT` | Bool | `false` = navigation is flagged: no active waypoint, no valid fix, or integrity lost on an active approach. The deviation is 0 then. |
+| [`L:KLN90B_HSI_TF_FLAGS`](/kln89/developers/variables/#lkln90b_hsi_tf_flags) | Enum | `0` = flagged, `1` = TO, `2` = FROM, `-1` = neither TO nor FROM. With `-1`, hide the TO/FROM flag and keep showing the deviation. |
+
+## Course
+
+| Name | Type, unit | Values |
+| --- | --- | --- |
+| `GPS WP DESIRED TRACK` | Radians | Magnetic. The desired track in leg mode, the selected course in OBS mode; 0 without one. |
+| `GPS OBS VALUE` | Degree | As `GPS WP DESIRED TRACK`; in OBS mode exactly the selected course. |
+
+The unit does not move the course pointer of your CDI or HSI. The course for the pointer is in `GPS OBS VALUE`.
+
+## Course input
+
+[`Input.ObsSource`](/kln89/developers/panel-xml/#inputobssource) `1` or `2`: the unit reads the selected course from `Nav OBS:1` or `Nav OBS:2`, in degrees, magnetic. `0`: it reads none. `L:KLN90B_ObsSource` takes the same values and changes the source while the unit runs.
+
+The course input works only while `GPS DRIVES NAV1` is `true`. The unit never sets it; toggle it in your aircraft with `K:TOGGLE_GPS_DRIVES_NAV1`.
+
+While the unit reads a course from the indicator, the pilot cannot set the selected course on the unit. If your indicator has no course knob, set `Input.ObsSource` to `0`.
+
+## Self Test
+
+Values on the [Self Test page](/kln89/developers/adding-the-unit/#testing-the-integration):
+
+- `GPS WP CROSS TRK` 4,630 m (fly right), `GPS CDI SCALING` 9,260 m.
+- `L:KLN90B_HSI_TF_FLAGS` 2 (FROM), `GPS IS ACTIVE WAY POINT` `true`.
+- `GPS WP DESIRED TRACK` 5.498 rad (315°), `GPS OBS VALUE` 315.
+- `OBS` on the page shows the course the unit reads.

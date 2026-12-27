@@ -1,0 +1,14 @@
+---
+title: RMI
+description: The bearing output that drives an RMI from the KLN 89.
+---
+
+Drive an RMI with [`L:KLN90B_GPS_WP_BEARING`](/kln89/developers/variables/#lkln90b_gps_wp_bearing): the magnetic bearing to the active waypoint in radians, 0 to 2π. It is 0 while navigation is flagged: without an active waypoint, without a valid fix, or when integrity is lost on an active approach. It is always written, regardless of `Output.WriteGPSSimVars`.
+
+:::caution
+Do not drive an RMI with `GPS WP BEARING`: on a DME arc it is the desired track.
+:::
+
+## Self Test
+
+Value on the [Self Test page](/kln89/developers/adding-the-unit/#testing-the-integration): `L:KLN90B_GPS_WP_BEARING` is 130° (2.269 rad).

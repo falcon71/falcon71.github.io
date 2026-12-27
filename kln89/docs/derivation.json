@@ -32,12 +32,42 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/developers/autopilot.mdx",
+            "state": "5d0f04006c14becfcc1442fbca7f15de6a6a3cbd",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/autopilot.mdx",
+                    "state": "c4c714c950c5cad93cf06d03739e12a7926dd5e9"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/developers/cdi-hsi.mdx",
+            "state": "d1c4475b5edb7c2019b53b5414cee511a0d645a1",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/cdi-hsi.mdx",
+                    "state": "117b8620bdea22ed12795ca65872c96c349ec570"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/developers/controls.mdx",
             "state": "5e7979956480a05c62446f02865f66d7c7920a46",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/developers/controls.mdx",
                     "state": "ec6112a7c9f2e111806e36b96bf785cb2c03f9ee"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/developers/external-annunciators.mdx",
+            "state": "f6e7aa8ac8b70b2a39274973746e64b333119aba",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/external-annunciators.mdx",
+                    "state": "5a435ef7be57e1409f2e12d3fe9a03ad860e6d46"
                 }
             ]
         },
@@ -58,6 +88,16 @@
                 {
                     "file": "kln90b/src/content/docs/developers/panel-xml.mdx",
                     "state": "f3d3af6afadc5c4a641a5611954540ab1b976d83"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/developers/rmi.mdx",
+            "state": "5044f506a354df5766ed6cf447b029f4d7af01bf",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/rmi.mdx",
+                    "state": "0b191696259133e055e0f1cd189b064f6d632b4f"
                 }
             ]
         },

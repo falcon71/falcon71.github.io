@@ -42,7 +42,7 @@ They have no effect and no error shows.
 | [Cursor and knobs](/kln89/developers/controls/) | Left and right | One CRSR button and one knob pair. Bind `H:KLN90B_RightCursor_Toggle`, `H:KLN90B_RightLargeKnob_Left`, `H:KLN90B_RightLargeKnob_Right`, `H:KLN90B_RightSmallKnob_Left`, `H:KLN90B_RightSmallKnob_Right` and `H:KLN90B_RightScan_Toggle`. |
 | [Keyboard mode](/kln89/developers/controls/) | Left and right | One keyboard mode. Bind `H:KLN90B_RightKeyboard_Toggle`. |
 | [Brightness](/kln89/developers/controls/) | Knob events, `L:KLN90B_Brightness` | Automatic. The unit does not write or read the LVar. Do not light the screen in your model by it: the screen would stay dark. |
-| [LEG/OBS switch](/kln89/developers/external-annunciators/#switches) | `K:GPS_OBS` with `LegObsSwitchInstalled` | No input, the unit overrides the switch. A push button can send `H:KLN90B_LeftLargeKnob_Left`. A latching switch gets out of step. |
+| [LEG/OBS switch](/kln89/developers/external-annunciators/#switches) | `K:GPS_OBS` with `LegObsSwitchInstalled` | No input. `K:GPS_OBS` does not change the course mode of the unit. A push button can send `H:KLN90B_LeftLargeKnob_Left`. A latching switch gets out of step. |
 | [GPS APR switch](/kln89/developers/external-annunciators/#switches) | `H:KLN90B_ApprArm_Push` with `AppArmSwitchInstalled` | Use the same event. The switch has no key of its own. `Approval` must be `Approach`. |
 
 ### H events only the KLN 90B has
@@ -56,8 +56,8 @@ They have no effect and no error shows.
 | [TO/FROM](/kln89/developers/cdi-hsi/#deviation-and-flags) | `0`, `1`, `2` | `L:KLN90B_HSI_TF_FLAGS` can also be `-1`: neither TO nor FROM. Hide the TO/FROM flag. Keep showing the deviation. |
 | [Cross-track error](/kln89/developers/cdi-hsi/#deviation-and-flags) | `GPS WP CROSS TRK`, the analog signal. Also `L:KLN90B_XTK`, an unsmoothed digital signal. | `GPS WP CROSS TRK` as on the KLN 90B. There is no digital signal. |
 | [Roll steering](/kln89/developers/autopilot/) | `L:KLN90B_RollCommand`, `GPS COURSE TO STEER` | None. Like the real unit, the KLN 89 has no ARINC 429 output and so no GPSS output for an autopilot. Let your autopilot follow `GPS WP CROSS TRK`. |
-| [Course output](/kln89/developers/cdi-hsi/#course-input-and-output) | `Output.ObsTarget` | The unit does not move the course pointer. `GPS OBS VALUE` holds the course. It needs `Output.WriteGPSSimVars` `true`. |
-| [Flight control output](/kln89/developers/autopilot/) | No such output | `L:KLN90B_FcsLocEng` is `true` while an approach is active, for a flight control system. |
+| [Course output](/kln89/developers/cdi-hsi/#course) | `Output.ObsTarget` | The unit does not move the course pointer. `GPS OBS VALUE` holds the course. It needs `Output.WriteGPSSimVars` `true`. |
+| [Flight control output](/kln89/developers/autopilot/#flight-control-system) | No such output | `L:KLN90B_FcsLocEng` is `true` while an approach is active, for a flight control system. |
 | [Altitude alert lamp](/kln89/developers/external-annunciators/#annunciators) | No such output | `L:KLN90B_AltAlert` is `true` while the alert sounds and on the Self Test page. It needs `Output.AltitudeAlertEnabled` `true`. |
 | [Lamp test](/kln89/developers/external-annunciators/#annunciators) | `L:KLN90B_AnnunTest` | No such LVar. On the Self Test page `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` are `true` and `GPS APPROACH MODE` is 3. `GPS APPROACH MODE` needs `Output.WriteGPSSimVars` `true`. |
 | [EFIS data](/kln89/developers/variables/#lkln90b_rs232outputtransmitted) | ARINC 429 and RS-232 | RS-232 only. `L:KLN90B_Rs232OutputTransmitted` is `true` while the unit transmits. It needs no key. The unit never writes `L:KLN90B_Arinc429OutputTransmitted`. |

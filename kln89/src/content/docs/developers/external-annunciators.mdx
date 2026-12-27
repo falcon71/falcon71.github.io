@@ -1,0 +1,48 @@
+---
+title: External annunciators
+description: How to bind the remote mounted annunciators and the GPS APR, GPS CRS and NAV/GPS switches of an aircraft to the KLN 89.
+---
+
+## Annunciators
+
+| Annunciator | Lit when |
+| --- | --- |
+| NAV | `GPS DRIVES NAV1` = 0 |
+| GPS | `GPS DRIVES NAV1` = 1 |
+| ARM | `GPS APPROACH MODE` = 1 or 3 |
+| ACTV | `GPS APPROACH MODE` = 2 or 3 |
+| OBS | `GPS OBS ACTIVE` = 1 |
+| LEG | `GPS OBS ACTIVE` = 0 |
+| MSG | [`L:KLN90B_MsgLight`](/kln89/developers/variables/#lkln90b_msglight) = 1 |
+| WPT | [`L:KLN90B_WptLight`](/kln89/developers/variables/#lkln90b_wptlight) = 1 |
+| Altitude alert | [`L:KLN90B_AltAlert`](/kln89/developers/variables/#lkln90b_altalert) = 1 |
+
+The unit drives ARM and ACTV only while [`Output.WriteGPSSimVars`](/kln89/developers/panel-xml/#outputwritegpssimvars) is `true`. The same applies to OBS and LEG.
+
+`L:KLN90B_MsgLight`, `L:KLN90B_WptLight` and `L:KLN90B_AltAlert` are always written, regardless of `Output.WriteGPSSimVars`. The unit makes MSG and WPT flash where needed, so add no flashing of your own.
+
+`L:KLN90B_AltAlert` needs [`Output.AltitudeAlertEnabled`](/kln89/developers/panel-xml/#outputaltitudealertenabled) `true`.
+
+## Switches
+
+| Switch | Bind to | Key |
+| --- | --- | --- |
+| GPS APR | `H:KLN90B_ApprArm_Push` | [`Approval`](/kln89/developers/panel-xml/#approval) `Approach` |
+| GPS CRS (LEG/OBS) | `H:KLN90B_LeftLargeKnob_Left` | None |
+| NAV/GPS | `K:TOGGLE_GPS_DRIVES_NAV1` | None |
+
+`H:KLN90B_LeftLargeKnob_Left` is the unit's OBS button, so bind a push button. A latching switch gets out of step with the unit.
+
+:::caution
+Do not bind the GPS CRS switch to `K:GPS_OBS`. That event does not change the course mode of the unit.
+:::
+
+## Self Test
+
+Values on the [Self Test page](/kln89/developers/adding-the-unit/#testing-the-integration):
+
+- `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` are `true` (steady).
+- `L:KLN90B_AltAlert` is `true` if `Output.AltitudeAlertEnabled` is `true`.
+- `GPS APPROACH MODE` is 3.
+- LEG is lit.
+- NAV and GPS are not tested.

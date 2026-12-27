@@ -139,7 +139,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | D1 | dev-tooling | no page: the generators of the lists for the KLN 89's code, the name check, the empty chapter, the drift check | done |
 | D2 | dev-setup | Adding the unit to an aircraft; Differences from the KLN 90B | done (2026-12-26) |
 | D3 | dev-lists | panel.xml; Controls; Variables | done (2026-12-27) |
-| D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | not started |
+| D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | in review (2026-12-27) |
 | D5 | dev-features | Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section | not started |
 | 1 | site | no page: what the pilot's manual needs of the site before its first page | not started |
 | 2 | controls | Controls and display; Keyboard mode | not started |
@@ -245,6 +245,8 @@ differs:
 | --- | --- | --- |
 | That the unit answers to names of the KLN 90B, and what follows for an aircraft: the entry in panel.cfg, the instrument's name in panel.xml, that only one of the two packages can be installed | Adding the unit to an aircraft, `#names-shared-with-the-kln-90b` | every page gives the names as they are; Differences: one row and the link |
 | That the interface may change until the first release | the overview, in its caution box | nothing |
+| The selected course: the input (`Input.ObsSource`), and that the unit does not move the course pointer | CDI/HSI (`#course-input`, `#course`; the KLN 90B's `#course-input-and-output` has no counterpart) | Differences: one row and the link |
+| The output for a flight control system (`L:KLN90B_FcsLocEng`) | Autopilot, `#flight-control-system` | Variables: its entry; Differences: one row and the link |
 | Everything that differs from the KLN 90B, as a list | Differences from the KLN 90B | each row links the page that has the detail; no other page compares |
 | The key, event or variable that only one unit has, as a name | Differences from the KLN 90B, in lists computed from the generated lists of both sites | the reference pages list what the KLN 89 has |
 | What the KLN 89 does with a key or an event of the KLN 90B that it does not know | Differences from the KLN 90B | panel.xml and Controls: nothing |

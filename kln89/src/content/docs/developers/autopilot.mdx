@@ -1,0 +1,28 @@
+---
+title: Autopilot
+description: "The outputs of the KLN 89 for an autopilot: the needle and the signal that an approach is active."
+---
+
+There are different ways to implement an autopilot. Your own autopilot can follow the needle of the unit, or you can use the simulator's default autopilot. The KLN 89 has no ARINC 429 output and so no roll steering.
+
+## Follow the needle
+
+Fly toward the needle with `GPS WP CROSS TRK`: meters, positive = fly right ([CDI/HSI](/kln89/developers/cdi-hsi/)). The unit writes it only while [`Output.WriteGPSSimVars`](/kln89/developers/panel-xml/#outputwritegpssimvars) is `true`.
+
+`GPS WP CROSS TRK` is 0 while navigation is flagged: without an active waypoint, without a valid fix, or when integrity is lost on an active approach. Disengage the autopilot then; `L:KLN90B_HSI_TF_FLAGS` is `0` while navigation is flagged.
+
+## Default autopilot
+
+The simulator's autopilot follows the GPS SimVars that the unit writes while `Output.WriteGPSSimVars` is `true`.
+
+## Flight control system
+
+| Name | Type, unit | Values |
+| --- | --- | --- |
+| [`L:KLN90B_FcsLocEng`](/kln89/developers/variables/#lkln90b_fcsloceng) | Bool | `true` = an approach is active. |
+
+`L:KLN90B_FcsLocEng` is always written, regardless of `Output.WriteGPSSimVars`.
+
+## Self Test
+
+Value on the [Self Test page](/kln89/developers/adding-the-unit/#testing-the-integration): `L:KLN90B_FcsLocEng` is `false`.
