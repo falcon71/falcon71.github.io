@@ -41,7 +41,7 @@ They have no effect and no error shows.
 | [Left outer knob, clockwise](/kln89/developers/controls/#hkln90b_leftlargeknob_right) | Left knob | `H:KLN90B_LeftLargeKnob_Right` is the NRST button. A knob bound to it opens and closes the NRST menu. |
 | [Cursor and knobs](/kln89/developers/controls/) | Left and right | One CRSR button and one knob pair. Bind `H:KLN90B_RightCursor_Toggle`, `H:KLN90B_RightLargeKnob_Left`, `H:KLN90B_RightLargeKnob_Right`, `H:KLN90B_RightSmallKnob_Left`, `H:KLN90B_RightSmallKnob_Right` and `H:KLN90B_RightScan_Toggle`. |
 | [Keyboard mode](/kln89/developers/controls/) | Left and right | One keyboard mode. Bind `H:KLN90B_RightKeyboard_Toggle`. |
-| [Brightness](/kln89/developers/controls/) | Knob events, `L:KLN90B_Brightness` | Automatic. The unit does not write or read the LVar. Do not light the screen in your model by it: the screen would stay dark. |
+| Brightness | Knob events, `L:KLN90B_Brightness` | Automatic. The unit does not write or read the LVar. Do not light the screen in your model by it: the screen would stay dark. |
 | [LEG/OBS switch](/kln89/developers/external-annunciators/#switches) | `K:GPS_OBS` with `LegObsSwitchInstalled` | No input. `K:GPS_OBS` does not change the course mode of the unit. A push button can send `H:KLN90B_LeftLargeKnob_Left`. A latching switch gets out of step. |
 | [GPS APR switch](/kln89/developers/external-annunciators/#switches) | `H:KLN90B_ApprArm_Push` with `AppArmSwitchInstalled` | Use the same event. The switch has no key of its own. `Approval` must be `Approach`. |
 
@@ -59,7 +59,7 @@ They have no effect and no error shows.
 | [Course output](/kln89/developers/cdi-hsi/#course) | `Output.ObsTarget` | The unit does not move the course pointer. `GPS OBS VALUE` holds the course. It needs `Output.WriteGPSSimVars` `true`. |
 | [Flight control output](/kln89/developers/autopilot/#flight-control-system) | No such output | `L:KLN90B_FcsLocEng` is `true` while an approach is active, for a flight control system. |
 | [Altitude alert lamp](/kln89/developers/external-annunciators/#annunciators) | No such output | `L:KLN90B_AltAlert` is `true` while the alert sounds and on the Self Test page. It needs `Output.AltitudeAlertEnabled` `true`. |
-| [Lamp test](/kln89/developers/external-annunciators/#annunciators) | `L:KLN90B_AnnunTest` | No such LVar. On the Self Test page `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` are `true` and `GPS APPROACH MODE` is 3. `GPS APPROACH MODE` needs `Output.WriteGPSSimVars` `true`. |
+| [Lamp test](/kln89/developers/external-annunciators/#self-test) | `L:KLN90B_AnnunTest` | No such LVar. On the Self Test page `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` are `true` and `GPS APPROACH MODE` is 3. `GPS APPROACH MODE` needs `Output.WriteGPSSimVars` `true`. |
 | [EFIS data](/kln89/developers/variables/#lkln90b_rs232outputtransmitted) | ARINC 429 and RS-232 | RS-232 only. `L:KLN90B_Rs232OutputTransmitted` is `true` while the unit transmits. It needs no key. The unit never writes `L:KLN90B_Arinc429OutputTransmitted`. |
 
 ### LVars only the KLN 89 has
@@ -95,9 +95,9 @@ They have no effect and no error shows.
 | [Planner id](/kln89/developers/flight-plan/) | `kln90b` | `kln89`. Change the id in your script: in the calculator and in `getPlanner`. Or set `FlightPlannerId` to `kln90b`. |
 | [Waypoint limit](/kln89/developers/flight-plan/#plan-0) | No limit set by the unit | Plan 0 holds 25 at most. A longer plan loses waypoints, at the front first. Index plan 0 with `activeLateralLeg`, not `GPS FLIGHT PLAN WP INDEX`. |
 | [Direct-to](/kln89/developers/flight-plan/#direct-to) | Plan 1 has two legs | Plan 1 can have more legs. Leg 1 is still the target and the active leg. The next waypoints of FPL 0 follow it. |
-| [Direct-to outside FPL 0](/kln89/developers/flight-plan/#direct-to) | Plan 0 holds FPL 0 | Plan 0 is empty. |
+| [Direct-to outside FPL 0](/kln89/developers/flight-plan/#plan-0) | Plan 0 holds FPL 0 | Plan 0 is empty. |
 | [OBS mode](/kln89/developers/flight-plan/#direct-to) | Plan 1 holds the course line | Plan 0 is empty. There is no plan 1. |
-| [Approaches from the EFB](/kln89/developers/flight-plan/#efb) | Need `AppArmSwitchInstalled` | Need `Approval` set to `Approach`. |
+| [Approaches from the EFB](/kln89/developers/panel-xml/#approval) | Need `AppArmSwitchInstalled` | Need `Approval` set to `Approach`. |
 
 ## Failures
 

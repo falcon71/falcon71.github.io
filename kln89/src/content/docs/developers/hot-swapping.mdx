@@ -1,0 +1,24 @@
+---
+title: Hot swapping
+description: Take the KLN 89 out of an aircraft that has several GPS units and put it back with L:KLN90B_Disabled.
+---
+
+Set [`L:KLN90B_Disabled`](/kln89/developers/variables/#lkln90b_disabled) to `1` to take the unit out of the aircraft and to `0` to put it back.
+
+## While the unit is disabled
+
+- It ignores every H event, `H:KLN90B_Power_Toggle` included.
+- It does not write the GPS SimVars.
+- It does not write the `kln89` flight planner.
+- With [`Output.WriteGPSSimVars`](/kln89/developers/panel-xml/#switching-the-gps-simvars-off) `true` it sets `GPS OVERRIDDEN` to `false`, so that another GPS unit can write the GPS SimVars.
+
+{/* kln90b#609: describes the current behavior; the fix makes a unit that is disabled at load claim and write nothing, and the paragraph goes; the `kln89` flight planner written at load has the same cause */}
+The unit reads `L:KLN90B_Disabled` only once it has finished loading. Until then it behaves as if it were not disabled. With `Output.WriteGPSSimVars` `true` it sets `GPS OVERRIDDEN` to `true`. It can then also write the GPS SimVars and the `kln89` flight planner. When it has loaded, it sets `GPS OVERRIDDEN` to `false`. Let the other unit write its GPS SimVars and `GPS OVERRIDDEN` after that.
+
+:::caution
+A disabled unit does not clear its outputs: a lit `L:KLN90B_MsgLight` stays lit and the last bearing stays on `L:KLN90B_GPS_WP_BEARING`. Read the `L:KLN90B_` outputs only while `L:KLN90B_Disabled` is `0`.
+:::
+
+## When the unit is put back
+
+It continues where it stopped. With `Output.WriteGPSSimVars` `true` it sets `GPS OVERRIDDEN` to `true`. If the unit is on, the GPS SimVars follow within about a second.

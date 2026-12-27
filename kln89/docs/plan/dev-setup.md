@@ -29,7 +29,7 @@ the computed lists below the table they belong to: Package and screen, panel.xml
 - **The page is looked at after every pin move of either unit.** The hand-written rows that rest on a pin difference are
   Planner id (`FlightPlannerId`) and `L:KLN90B_AltAlert`: the KLN 90B on the KLN 89's branch has both. When the KLN 90B's pin moves there,
   the computed lists lose them by themselves and these rows go by hand.
-- The links into the pages of dev-lists, dev-outputs and dev-features are planned. The seam check of dev-features goes through every row.
+- The seam check of dev-features went through every row (`dev-features.md`).
 
 ## The screen `power-on/self-test`
 

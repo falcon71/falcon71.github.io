@@ -32,6 +32,16 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/developers/altitude-alert-sound.mdx",
+            "state": "9ee76be5f25eed1ebc25b2355e52070a068b464a",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/altitude-alert-sound.mdx",
+                    "state": "9789aa6ddb9761eb80ed6411ee1471b52db1d200"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/developers/autopilot.mdx",
             "state": "13db3efe19adf27dc366c69a4dc4745ec0bd7d2d",
             "sources": [
@@ -72,12 +82,42 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/developers/flight-plan.mdx",
+            "state": "3c48acf85ccb0e8d4b1564c76a0bc04742708121",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/flight-plan.mdx",
+                    "state": "55a0b54eaa9a55b7976ea724e5a1fcd60807aeaa"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/developers/hot-swapping.mdx",
+            "state": "fa13e5d34f25a77ad8d0108568fdbfbb3adc814a",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/hot-swapping.mdx",
+                    "state": "24be9a69da764f5b801da0ed29875f9fa7b4fddc"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/developers/index.mdx",
             "state": "2b8a886e23c2358d6546044e55d5a7010c936551",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/developers/index.mdx",
                     "state": "066e89fba82acf600f9dccf9fcae009b2fa7381c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/developers/package-detection.mdx",
+            "state": "7bf77654da9d320a2f8b32248f3dfa14411b4870",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/package-detection.mdx",
+                    "state": "e8bd144590edda08c9038dc9bdb615f5e978d101"
                 }
             ]
         },

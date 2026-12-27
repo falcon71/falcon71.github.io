@@ -140,7 +140,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | D2 | dev-setup | Adding the unit to an aircraft; Differences from the KLN 90B | done (2026-12-26) |
 | D3 | dev-lists | panel.xml; Controls; Variables | done (2026-12-27) |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | done (2026-12-27) |
-| D5 | dev-features | Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section | not started |
+| D5 | dev-features | Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section | in review |
 | 1 | site | no page: what the pilot's manual needs of the site before its first page | not started |
 | 2 | controls | Controls and display; Keyboard mode | not started |
 | 3 | power-on | Power-on and initialization | not started |
