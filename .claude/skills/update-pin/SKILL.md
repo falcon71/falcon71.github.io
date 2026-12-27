@@ -172,7 +172,7 @@ the aircraft developer section and checks `src/data/developers/annotations.json`
 ### Commit
 
 Commit the screens, the generator changes and the unit's own files (the developer lists; KLN 90B: the download files;
-KLN 89: the fonts and the placeholder `fields.mdx` entries) before the text work starts, so that writers see the
+KLN 89: the fonts) before the text work starts, so that writers see the
 committed screens.
 
 ## 3. Update the manual
@@ -285,7 +285,7 @@ the committed tree: it must leave `git status` clean. Report to the maintainer w
 went, which pages were rewritten (or that none was), what changed in kln90b and was left out of the manual with the
 reason for each, so that the maintainer can overrule it, and what could not be checked (the tutorial flights are flown
 by the maintainer only). Name the marks removed and set, and the pairs the drift check still lists. For the KLN 89, report the changed
-screens and fonts and the placeholder fields added or removed as well.
+screens and fonts as well.
 Merge into main only after the maintainer approves, then delete the branch with `git branch -d`.
 
 ## Common mistakes

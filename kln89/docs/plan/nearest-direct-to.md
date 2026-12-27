@@ -1,5 +1,9 @@
 # Package nearest-direct-to (6)
 
+**Note from the package site:** the status column names the pages of the nearest special use airspaces, flight service stations and
+Center frequencies SUA 1, SUA 2, FSS 1 and CTR, and the Direct To page DIR. No page link reaches them; settle how
+their sections on Nearest are headed, so that other pages can link them by anchor.
+
 Nearest; Direct-to. Needs waypoint-pages. Writers: Sonnet. Reviewer: Opus. `kln90b/docs/plan/nearest-direct-to.md`
 says how the KLN 90B's pages are built; Direct-to there is the example of a task page.
 

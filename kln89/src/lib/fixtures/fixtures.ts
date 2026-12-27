@@ -1,4 +1,4 @@
-// Two generated screens as files of the tests' own, so that no test of the library depends on a screen of the manual:
+// Two generated screens as files of the tests' own, so that the tests of what the library draws depend on no screen of the manual:
 // NAV 1, and NAV 4 with its map, flying from KPDX to KSEA. They were written by the generator and stay as they are; a
 // change of the format of screen.txt changes them with it.
 import fs from 'node:fs';

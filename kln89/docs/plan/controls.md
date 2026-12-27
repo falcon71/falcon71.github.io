@@ -37,6 +37,10 @@ toggle instead of two (`vendor/kln89/kln89/src/HEvents.ts`). Simulator only box.
 
 Planned by the session after its research. Counterparts of the KLN 90B's screens keep their ids.
 
+`pages/nav/home-nav-1` exists: NAV 1 on the way from KPDX to KSEA, the screen in the drawing of the unit on the home page. It has
+no fields. If a page of this package shows it, as the KLN 90B's does, the package gives it its fields and `fields.mdx`; the
+fields the hello screen had are in `git show 0178d83:kln89/screens/hello/nav-1/screen.ts`.
+
 ## Likely split
 
 Keyboard mode as a package of its own.

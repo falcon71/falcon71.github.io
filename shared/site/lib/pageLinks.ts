@@ -87,10 +87,13 @@ export function createPageLinks({ docsDir, pageTypes, fullScreen = {}, Slugger }
 	// Full-screen pages: not in the page tree, because no knob reaches them; each is a page of a type shown on the whole
 	// screen ("Super NAV 1"). The scan runs left to right, so "Super" starts the match before its "NAV 1" could: the whole
 	// name is one link. The order of the alternatives does not matter. A line break may stand between the words, as in any
-	// wrapped text. Names are case-sensitive, as all page names are; the numbered branch skips a page after "super" in any
-	// case, so that "super NAV 5" is plain text and not a link to NAV 5.
+	// wrapped text. Names are case-sensitive, as all page names are; the numbered branch skips a page after the first word
+	// of a full-screen name with a small or a capital first letter, so that "super NAV 5" is plain text and not a link to
+	// NAV 5.
+	const firstWords = [...new Set(Object.keys(fullScreen).map((n) => n.split(' ')[0]))]
+		.map((w) => `[${w[0].toUpperCase()}${w[0].toLowerCase()}]${w.slice(1)}`);
 	const PATTERN = new RegExp(
-		`(?<![\\w/])(?:(${alt(Object.keys(fullScreen).map((n) => n.replace(' ', '\\s+')))})(?![\\w/])|(?<![Ss]uper\\s+)(${alt(numbered)}) ?(\\d{1,2})(?![\\w/])|(${alt(single)}) page(?!s)\\b|(${alt(groupNames)}) pages\\b)`,
+		`(?<![\\w/])(?:(${alt(Object.keys(fullScreen).map((n) => n.replace(' ', '\\s+')))})(?![\\w/])|(?<!(?:${alt(firstWords)})\\s+)(${alt(numbered)}) ?(\\d{1,2})(?![\\w/])|(${alt(single)}) page(?!s)\\b|(${alt(groupNames)}) pages\\b)`,
 		'g',
 	);
 

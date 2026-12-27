@@ -141,7 +141,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | D3 | dev-lists | panel.xml; Controls; Variables | done (2026-12-27) |
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | done (2026-12-27) |
 | D5 | dev-features | Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section | done (2026-12-27) |
-| 1 | site | no page: what the pilot's manual needs of the site before its first page | not started |
+| 1 | site | no page: what the pilot's manual needs of the site before its first page | in review (2026-12-27) |
 | 2 | controls | Controls and display; Keyboard mode | not started |
 | 3 | power-on | Power-on and initialization | not started |
 | 4 | waypoints | Waypoints and the database; User waypoints; USR chapter | not started |
@@ -199,8 +199,7 @@ by its session, as always, and the package files name the likely splits.
 
 The section of `docs/developer-style-guide.md` and of the house rules, section 7, planned from the survey of the
 interface code at the pin (2026-12-18). Its pages are in `kln89/src/content/docs/developers/`, a sidebar group
-"Aircraft developers" after Help, with the hidden overview `developers/index.mdx`. While the pilot's manual has no
-page, the group is the only one of the sidebar.
+"Aircraft developers" after Help, with the hidden overview `developers/index.mdx`.
 
 ### Outline
 
@@ -272,6 +271,24 @@ the KLN 89" at some point after that release (house rules, section 7); bundling 
 ## Site and generator notes
 
 Not manual text; for the maintainer or a session that works on the site.
+
+**For every package that adds a page** (from the package site):
+
+- **The sidebar.** The pages of The unit, Operation, Page reference and Reference lists enter it by themselves, in the order
+  of `sidebar.order` in their front matter; a copied KLN 90B page brings the KLN 90B's number, which is wrong in the page
+  reference, so set it to the order of the outline. The pages of Getting started and Help are added by hand to
+  `kln89/astro.config.mjs`.
+- **"The VOR page" does not link** on the KLN 89 and prints no warning, because every page has a number. A sentence copied from
+  the KLN 90B with "the VOR page", "the NDB page", "the INT page" or "the ACT page" says "VOR 1" or "the VOR pages".
+- **SUA 1, SUA 2, FSS 1, CTR, DIR and SAV** show in the status column but are in no chapter. They stay plain text without a
+  warning; the text links the Operation page that explains them.
+- **The first drawing** makes the folder `kln89/src/components/drawings/`; the drift check already covers it.
+- **The glossary is empty** until a page takes its first entry from the KLN 90B's.
+
+**Open:**
+
+- The type check of both generators (`tsc -p generator --noEmit`) reports two errors in `shared/site/lib/sidebarCheck.ts`,
+  because the generator does not find the module of Starlight that it imports (since 96d11d5; the builds are not affected).
 
 - The KLN 90B site's extraction of the developer lists will stop at the KLN 90B's next pin move, on forms of the
   code that the KLN 89's branch already has (`kln89/docs/plan/dev-tooling.md`).

@@ -23,3 +23,7 @@ they are not written here.
 
 The map is the costly part: an orientation each where the pilot must tell them apart, the menu, the map on an
 approach. Planned by the session.
+
+From the package site, which staged the map with the airports and VORs on and with its menu open: both work with the
+generator as it is. At 60 NM the labels of the airports and VORs overlap over western Washington, so a screen of the map
+needs a range or a place with fewer of them. A description of a map screen is in `git show 0178d83:kln89/screens/hello/nav-4/screen.ts`.

@@ -1,5 +1,5 @@
 // Holds the site's page tree (src/data/pageTree.ts), which the page links read, against the unit: the pages of its tree in
-// every kind of installation, and those the tree does not have.
+// every kind of installation, USR 0 and the pages of the ALT button.
 import {expect, it} from 'vitest';
 import {buildPageTree} from '../../../vendor/kln89/kln89/src/pages/PageTrees';
 import {PAGE_TYPES} from '../../../vendor/kln89/kln89/src/Screen';

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import {describe, expect, it} from 'vitest';
 import type {CellLook, ScreenCapture} from './screenFile';
 import {nestedScreen, screenIdOfFile} from '../../../shared/site/lib/screenIds.ts';
@@ -22,9 +24,10 @@ describe('loadCapture', () => {
 
 	it('reads the generated file of a screen of the manual', () => {
 		const {capture: c, map} = loadCapture('power-on/self-test');
-		expect(c.pageBar).toBeNull();
-		expect(c.text.join('\n')).toContain('RMI');
-		expect([...c.fields.keys()]).toContain('approve');
+		// Against the file itself, so that a rewritten screen changes no test
+		const file = fs.readFileSync(path.join(import.meta.dirname, '../../screens/power-on/self-test/screen.txt'), 'utf8');
+		expect(c.title).toBe(/^title (.*)$/m.exec(file)![1]);
+		expect([...c.fields.keys()]).toEqual([...new Set(Array.from(file.matchAll(/^field (\S+) /gm), m => m[1]))]);
 		expect(map).toBeUndefined();
 	});
 });

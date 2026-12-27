@@ -144,11 +144,10 @@ screens.
 Page names in the text of a manual ("NAV 1", "SET10", "the VOR page", "the APT pages") become links to the page
 reference when the site is built (`shared/site/lib/pageLinks.ts`, which each site's `src/plugins/remarkPageLinks.ts`
 gives its page tree, `src/data/pageTree.ts`). Not linked: the page the current section describes, a page already linked
-since the last heading, and anything in headings, links and code. "The VOR page" links only where the page has no
-number, which no page type of the KLN 89 is without.
-On the KLN 90B, the full-screen pages "Super NAV 1" and "Super NAV 5" are one link each, the whole name, to their own
-sections of the NAV chapter (a name written across a line break counts; "super NAV 5" in lower case is no page name and
-stays plain text).
+since the last heading, and anything in headings, links and code. "The VOR page" links on the KLN 90B only, where that
+page has no number; every page of the KLN 89 has one ("VOR 1", "the VOR pages"). On the KLN 90B, the full-screen pages
+"Super NAV 1" and "Super NAV 5" are one link each, the whole name, to their own sections of the NAV chapter (a name
+written across a line break counts; "super NAV 5" in lower case is no page name and stays plain text).
 A name whose chapter does not exist yet stays plain text; a name whose heading does not exist yet links the chapter.
 Either way the build prints a `[page links]` warning.
 

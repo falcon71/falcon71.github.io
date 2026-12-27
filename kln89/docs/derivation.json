@@ -152,12 +152,103 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/getting-started/index.mdx",
+            "state": "6fa00c94cd7273ea4111b9d9086aa860f2023a76",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/getting-started/index.mdx",
+                    "state": "07ed2977cce71f9687b91828e87d0523a9ed6e1a"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/help/index.mdx",
+            "state": "caf824382b1fc884273bfa959bb3c321099b6d89",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/help/index.mdx",
+                    "state": "e76b080c5d7a89ffe24f0f6f87524eef959f982b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/index.mdx",
+            "state": "e1b58c602696bdd8d6906fd514c58dc5137a801d",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/index.mdx",
+                    "state": "97a4f56a6a1ceb171459d53d3b7cfeff81eadf57"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/lists/glossary.mdx",
+            "state": "2b1e7d31f83d78b060e4f46661bc35bf52eaa379",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/lists/glossary.mdx",
+                    "state": "2b1e7d31f83d78b060e4f46661bc35bf52eaa379"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/lists/index.mdx",
+            "state": "cb286608a196871c5c64cc7919a476ff67a83d13",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/lists/index.mdx",
+                    "state": "c4b68f0ed4aa6ddd03e44da0ae9fc555777cb80c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/operation/index.mdx",
+            "state": "8606bf65b929af9803c879b5c35a23f03c2aaf0d",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/index.mdx",
+                    "state": "99c04fb494ef045ae463b3ad9701679f4ffa063b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/pages/index.mdx",
+            "state": "668906fafe890ea279405f389b9289ea82ee86d7",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/index.mdx",
+                    "state": "e15a340abbc228cdbc204fb01690e7597427174c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/unit/index.mdx",
+            "state": "13e95e67f87755172f5a300883769887799211f9",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/unit/index.mdx",
+                    "state": "16b6112b6456d307d5e4899e6921559240933fe3"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/data/developers/annotations.json",
             "state": "ba9ab51db1a3ac7e3836be00c2bf1c1aa2b6c4f6",
             "sources": [
                 {
                     "file": "kln90b/src/data/developers/annotations.json",
                     "state": "a595f5712a8a814d914a70edd97ebf5b35549796"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/data/glossary.ts",
+            "state": "f5d9317a8090a66716d06a1e00c676d89e8257c2",
+            "sources": [
+                {
+                    "file": "kln90b/src/data/glossary.ts",
+                    "state": "96d3077f564af4769fdc9f7acbc5f79d99915e38",
+                    "part": "the entries that a page of the KLN 89 needs"
                 }
             ]
         }

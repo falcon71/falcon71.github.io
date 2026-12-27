@@ -2,8 +2,8 @@
  * The page types of the unit in the order of the outer knob, which is that of their names below the display, and the
  * pages of each in the order of the inner knob. A page name is written as the manual writes it: "NAV 1", "SET 10".
  *
- * The page links read it, and so does the order of the chapters of the page reference. generator/test/pageTree.test.ts
- * holds it against the unit's PageTrees.ts.
+ * The page links read it. generator/test/pageTree.capture.test.ts holds it against the unit. The chapters of the page
+ * reference stand in this order in the sidebar, by the `sidebar.order` of each.
  */
 export interface PageGroup {
 	name: string;
@@ -33,5 +33,9 @@ export const pageTree: PageGroup[] = [
 	{ name: 'OTH', pages: numbered('OTH', 1, 12), optional: numbered('OTH', 7, 12) },
 ];
 
-/** Page types that no knob reaches: the ALT button opens the ALT pages */
+/**
+ * Page types that no knob reaches: the ALT button opens the ALT pages. The status column shows more names of pages outside
+ * the tree, which have no chapter and are not listed: SUA 1, SUA 2, FSS 1 and CTR of the nearest lists, DIR of the
+ * Direct To page and SAV of the page that saves the position. The text links the Operation page that explains them.
+ */
 export const offKnobTree: PageGroup[] = [{ name: 'ALT', pages: numbered('ALT', 1, 2) }];

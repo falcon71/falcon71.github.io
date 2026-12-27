@@ -58,7 +58,7 @@ describe('remarkPageLinks', () => {
 	});
 
 	it('leaves alone what is no page of the unit', () => {
-		expect(on('APT 9, OTH 13, ALT 3, NAV 5, Super NAV 5, D/T 2, the REF page and the MSG page')).toEqual([]);
+		expect(on('APT 9, OTH 13, ALT 3, NAV 5, D/T 2, the REF page and the MSG page')).toEqual([]);
 		expect(on('One page, two pages, the ALT button, a page of its own.')).toEqual([]);
 	});
 
