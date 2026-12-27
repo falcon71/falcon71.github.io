@@ -33,21 +33,21 @@
         },
         {
             "file": "kln89/src/content/docs/developers/autopilot.mdx",
-            "state": "5d0f04006c14becfcc1442fbca7f15de6a6a3cbd",
+            "state": "13db3efe19adf27dc366c69a4dc4745ec0bd7d2d",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/developers/autopilot.mdx",
-                    "state": "c4c714c950c5cad93cf06d03739e12a7926dd5e9"
+                    "state": "f27acfedf814407bd735e0f259fc88c02ef4d9f3"
                 }
             ]
         },
         {
             "file": "kln89/src/content/docs/developers/cdi-hsi.mdx",
-            "state": "d1c4475b5edb7c2019b53b5414cee511a0d645a1",
+            "state": "75c351c870f3dca93d0ae6b07104b82d5bdc5ee6",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/developers/cdi-hsi.mdx",
-                    "state": "117b8620bdea22ed12795ca65872c96c349ec570"
+                    "state": "cc4d89b9dce87d9ad47254cd10a6819d0dbafee4"
                 }
             ]
         },
@@ -107,7 +107,7 @@
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/developers/variables.mdx",
-                    "state": "94e9fa2adf31de554e01e532b73fcea6db3a71f4"
+                    "state": "4fe9314077b28c935a0bc15c7a1ccc5847804ce2"
                 }
             ]
         },

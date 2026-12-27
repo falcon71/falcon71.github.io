@@ -134,6 +134,11 @@ out.**
   be read twice, the longer one is right. Tables stay as terse as they are (maintainer, 2026-12-15).
 - **Say what is, in full.** "The `L:KLN90B_` outputs are always written, regardless of `Output.WriteGPSSimVars`", not
   "the `L:KLN90B_` outputs do not" (maintainer, 2026-12-15).
+- **A distance in meters has its value in NM behind it**, in parentheses: "4,630 m (2.5 NM)". The SimVar is in meters, and the
+  developer thinks in NM (maintainer, 2026-12-27).
+- **Say what the output does, not what the aircraft's system must do with it.** "`GPS WP CROSS TRK` is 0 while navigation is
+  flagged", without "disengage the autopilot then": that depends on the autopilot the aircraft simulates. What an output can be
+  used for may be said, because an output with an unfamiliar name is of no use without it (maintainer, 2026-12-27).
 - **An LVar that changes a key at runtime gets a sentence**: what the aircraft can do with it and what each value
   does, not "At runtime `L:KLN90B_HeadingInput`, `true` = on" (maintainer, 2026-12-15).
 - **Requirements are always stated** ("needs `Input.HeadingInput`"). **Defaults are stated on the panel.xml page only**:

@@ -9,6 +9,8 @@ There are different ways to implement an autopilot. Your own autopilot can follo
 
 Fly toward the needle with `GPS WP CROSS TRK`: meters, positive = fly right ([CDI/HSI](/kln90b/developers/cdi-hsi/)). The unit writes it only while [`Output.WriteGPSSimVars`](/kln90b/developers/panel-xml/#outputwritegpssimvars) is `true`.
 
+`GPS WP CROSS TRK` is 0 while navigation is flagged: without an active waypoint, without a valid fix, or when integrity is lost on an active approach.
+
 ## Roll steering
 
 Roll steering needs a heading: set [`Input.HeadingInput`](/kln90b/developers/panel-xml/#inputheadinginput) to `true` to use `PLANE HEADING DEGREES GYRO`, or to the name of another SimVar that gives the magnetic heading in degrees.
@@ -20,11 +22,11 @@ Your aircraft can also switch the heading input on and off while the unit runs. 
 | [`L:KLN90B_RollCommand`](/kln90b/developers/variables/#lkln90b_rollcommand) | Degree | -25 to 25, positive = bank left. Changes once a second; smooth it. |
 | `GPS COURSE TO STEER` | Radians | True course to steer. Written only while `Output.WriteGPSSimVars` is `true`. |
 
-Both are 0 without a heading input and below 5 kt groundspeed. They are also 0 while navigation is flagged: without an active waypoint, without a valid fix, or when integrity is lost on an active approach. Disengage the autopilot then; `L:KLN90B_HSI_TF_FLAGS` is `0` while navigation is flagged.
+Both are 0 without a heading input and below 5 kt groundspeed. They are also 0 while navigation is flagged: without an active waypoint, without a valid fix, or when integrity is lost on an active approach.
 
 ## Default autopilot
 
-The simulator's autopilot follows the GPS SimVars that the unit writes while `Output.WriteGPSSimVars` is `true`.
+The simulator's autopilot follows the GPS SimVars that the unit writes while `Output.WriteGPSSimVars` is `true`. It behaves roughly like roll steering (GPSS).
 
 ## Self Test
 

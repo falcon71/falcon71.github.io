@@ -13,8 +13,8 @@ No page has a version history or a troubleshooting section. Each gives its Self 
   the course pointer), Course input (`#course-input`), Self Test.
 - **RMI** (`developers/rmi`): the LVar, the caution about `GPS WP BEARING`, Self Test.
 - **Autopilot** (`developers/autopilot`): the opening sentences, with the reason why there is no roll steering; Follow the needle
-  (`#follow-the-needle`), which has the KLN 90B's sentences on flagged navigation from its Roll steering; Default autopilot
-  (`#default-autopilot`); Flight control system (`#flight-control-system`); Self Test.
+  (`#follow-the-needle`); Default autopilot
+  (`#default-autopilot`); Flight control system (`#flight-control-system`, with what the LVar can be used for); Self Test.
 - **External annunciators** (`developers/external-annunciators`): Annunciators (`#annunciators`, the altitude alert included), Switches
   (`#switches`), Self Test.
 
@@ -29,6 +29,10 @@ No page has a version history or a troubleshooting section. Each gives its Self 
 - That `K:GPS_OBS` is undone within a second holds only while `Output.WriteGPSSimVars` is `true`. The pages say that the event does not change
   the course mode, which is always true.
 
+- **Feedback of the maintainer (2026-12-27), applied to both sites:** NM behind the meters; Follow the needle says when the cross track is 0; no
+  advice on what an autopilot does while navigation is flagged; the default autopilot behaves roughly like roll steering, which on the KLN 89 is
+  fictional. The last statement is the maintainer's, not the code's.
+
 ## Changes to earlier pages
 
 - Differences: the links of Course output (`#course`) and Flight control output (`#flight-control-system`); the row LEG/OBS switch no longer
@@ -37,4 +41,4 @@ No page has a version history or a troubleshooting section. Each gives its Self 
 ## Notes
 
 - kln90b#632 at the paragraph on OBS and LEG of External annunciators (filed 2026-12-27).
-- Nothing was tried in the simulator. That the default autopilot follows the unit's GPS SimVars cannot be shown from the code.
+- Nothing was tried in the simulator.

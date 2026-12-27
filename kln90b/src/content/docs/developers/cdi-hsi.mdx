@@ -36,7 +36,7 @@ Set `Input.ObsSource` and `Output.ObsTarget` to the same NAV radio.
 
 Values on the [Self Test page](/kln90b/developers/adding-the-unit/#testing-the-integration):
 
-- `L:KLN90B_XTK` -2.5 (fly right), `GPS WP CROSS TRK` 4,630 m, `GPS CDI SCALING` 9,260 m.
+- `L:KLN90B_XTK` -2.5 (fly right), `GPS WP CROSS TRK` 4,630 m (2.5 NM), `GPS CDI SCALING` 9,260 m (5 NM).
 - `L:KLN90B_HSI_TF_FLAGS` 2 (FROM), `GPS IS ACTIVE WAY POINT` `true`.
 {/* kln90b#604: describes the current behavior; the fix makes the unit send 315 in OBS mode too */}
 - In leg mode: `GPS WP DESIRED TRACK` 5.498 rad (315°), `GPS OBS VALUE` 315, `K:VOR1_SET` or `K:VOR2_SET` 315.
@@ -55,7 +55,7 @@ Values on the [Self Test page](/kln90b/developers/adding-the-unit/#testing-the-i
   Changed: `L:KLN90B_IntegrityWarn` is also `true` while RAIM is unavailable or a range error is detected.<br />
   Fixed: with `Output.ObsTarget` the unit took its own course, echoed by the simulator, as a turn of the indicator.<br />
   Fixed: switching `L:KLN90B_ObsSource` to 0 at runtime kept the last course read.<br />
-  Fixed: the outputs kept their last values when the unit lost power; they go to 0 now, `GPS CDI SCALING` to 9,260 m.
+  Fixed: the outputs kept their last values when the unit lost power; they go to 0 now, `GPS CDI SCALING` to 9,260 m (5 NM).
 - **2.2.0**<br />
   Added: `L:KLN90B_IntegrityWarn`.<br />
   Fixed: the deviation moved back and forth in a turn of almost 180°.
