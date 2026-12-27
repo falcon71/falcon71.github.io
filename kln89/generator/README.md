@@ -28,10 +28,11 @@ is a dependency of `kln89/package.json`, and the site builds without the submodu
 Run them from `kln89/`:
 
 - `npm run screens` generates all screens (Vitest project `screens`) and, when that succeeds, records the submodule's
-  commit in `screens/kln89-commit.txt`. Extra arguments are Vitest filters, for example `npm run screens -- screens/hello/nav-1`
-  for one screen or `npm run screens -- screens/hello` for a package; such a run refuses to start while
-  `screens/kln89-commit.txt` is missing or names another commit than the submodule's, because the screens it does not
-  generate would stay at the old one. Run `npm run screens` without filters then.
+  commit in `screens/kln89-commit.txt`. Extra arguments are Vitest filters, for example
+  `npm run screens -- screens/power-on/self-test` for one screen or `npm run screens -- screens/power-on` for a
+  package; such a run refuses to start while `screens/kln89-commit.txt` is missing or names another commit than the
+  submodule's, because the screens it does not generate would stay at the old one. Run `npm run screens` without filters
+  then.
 - `npm run screens:test` runs the generator's own tests (projects `unit` and `capture`) and the tests of `shared/`
   (project `shared`). Neither the manifest nor its check concerns them.
 - `npm run fonts` writes the display's fonts (see "Fonts" below).
@@ -84,8 +85,8 @@ the generator writes and the site reads. Its parser and serializer reject what t
 `screens/<id>/screen.ts` calls `defineScreen(import.meta.url, {...})` from `generator/api.ts`. The id is the path of the
 folder below `screens/` (`lib/paths.ts`, `screenId`): a folder with a `screen.ts` is a screen, any other folder a
 package, nested to any depth, and every folder name of the id is lowercase letters, digits and hyphens. A screen folder
-holds no other screen. See `screens/hello/nav-1/` and `screens/hello/nav-4/`, which share their state through
-`screens/shared/kpdx-ksea.ts`.
+holds no other screen. See `screens/pages/nav/home-nav-1/`, whose state other screens can share through
+`screens/shared/kpdx-ksea.ts`, and `screens/power-on/self-test/`.
 
 - `boot.position`: `place('KSEA')` is an airport, VOR, NDB or fix of the FAA extract by the ident the unit shows;
   `pointFrom(place, bearingTrue, nm)`, `courseDeg(from, to)` and `distanceNm(from, to)` place the aircraft relative to
@@ -210,13 +211,13 @@ A pending message flashes the message prompt in the status column, in reverse vi
 screen shows it. Only the flashing prompt of an unread message fails it, as the flashing `msg` does on the KLN 90B; the
 steady prompt of a message that was read and is still valid does not. A step that raises a message answers it in the step, as a pilot does: `answerMessages(u)` presses MSG,
 reads every message, sets the course of the external indicator when the unit asks for one with `Adj Nav Crs to`,
-presses MSG until the page is back and waits two seconds, so that the unit reads the indicator. The flight plan of the
-hello world raises that message (`screens/shared/kpdx-ksea.ts`). A screen that is meant to show the prompt sets
+presses MSG until the page is back and waits two seconds, so that the unit reads the indicator. The flight plan of
+`screens/shared/kpdx-ksea.ts` raises that message. A screen that is meant to show the prompt sets
 `keepMessages: true`, which only turns that check off; the screen's steps stage a real pending message.
 
 ### Other pages
 
-The hello world shows NAV 1 and NAV 4; a screen of another page gets there with the steps. `api.ts` re-exports what
+A screen of another page than NAV 1 gets there with the steps. `api.ts` re-exports what
 that takes from the harness: `showPage(u, 'APT', 1)` turns the knobs to a page, `showNearest(u, 'APT')` shows the
 nearest airport on its page 1, and `ADJUST_COURSE_DELAY` is how long the unit waits before it asks for the course of
 the indicator.
@@ -227,9 +228,14 @@ the indicator.
 - The unit boots with the engine running, at NAV 1. The start-up pages are reached by a power cycle in the steps: the
   knob twice (`u.panel.power()`), then `u.advance(ms)`; `START_UP_MS` after the power-on the start-up has run out and
   the Self Test page shows. A capture during the start-up animation fails (see "The display and the capture").
-- The hello world's screens are also the fixtures of the site library's tests (`src/lib/screenHtml.test.ts`,
-  `src/lib/screens.test.ts`), and `hello/nav-1` is the screen in the drawing of the unit on the home page
-  (`src/components/Hero.astro`): when they go, those tests need fixtures of their own and the drawing another screen.
+- What the harness has beyond `api.ts` is imported from it (`vendor/kln89/kln89/test/harness/`): `typeIdent` of
+  `identEntry.ts` turns an identifier into an entry that has the cursor.
+- A state that the steps cannot reach by operating the unit is built from the unit's own objects: `u.props()` gives the
+  services the pages work with, and `loseFix(u.props())` of the harness's `pages.ts` takes the position away.
+- `pages/nav/home-nav-1` is the screen in the drawing of the unit on the home page (`src/components/Hero.astro`). The
+  drawing shows no fields, so the screen has none and no `fields.mdx`; a page that shows it with `<KlnScreen>` gives it
+  both, and the build fails until then. The site library's tests have generated screens of their own
+  (`src/lib/fixtures/`).
 
 ## Fonts
 

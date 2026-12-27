@@ -1,5 +1,5 @@
 // The generated screens (screens/<id>/screen.txt and map.svg), read at build time. The id is the path of the screen's
-// folder below screens/, packages included ("hello/nav-1"). The files come through import.meta.glob, which works in the
+// folder below screens/, packages included ("pages/nav/nav-1"). The files come through import.meta.glob, which works in the
 // Astro build and under Vitest alike.
 import {explanationMismatch, fieldIdsOf} from '../../../shared/site/lib/explanations.ts';
 import {nestedScreen, screenIdOfFile} from '../../../shared/site/lib/screenIds.ts';

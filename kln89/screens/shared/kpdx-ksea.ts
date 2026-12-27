@@ -1,4 +1,4 @@
-// The state of the unit that the hello world's screens share: flying the stored flight plan from KPDX to KSEA, halfway
+// A state of the unit that screens share: flying the stored flight plan from KPDX to KSEA, halfway
 // between them, at 123 kt.
 import {
 	ADJUST_COURSE_DELAY, answerMessages, courseDeg, facility, flyAircraft, place, savedFlightplan, wait, type HeadlessUnit,

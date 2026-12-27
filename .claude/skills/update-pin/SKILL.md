@@ -36,7 +36,7 @@ rows, and a step that names one unit is that unit's alone.
 | Type check, in `<site>` | `node ../vendor/kln90b/node_modules/typescript/bin/tsc -p generator --noEmit` | `node ../vendor/kln89/node_modules/typescript/bin/tsc -p generator --noEmit` |
 | Harness | `vendor/kln90b/test/harness/` | `vendor/kln89/kln89/test/harness/`, over `vendor/kln89/klncore/testing/` |
 | Own steps | hardware files, STA 3, developer lists, the footer's version | `npm run fonts`, developer lists |
-| Text work | section 3, with writers and reviewers | section 3, for the pages that are written; a field whose explanations are Lorem Ipsum gets placeholder text |
+| Text work | section 3, with writers and reviewers | section 3, for the pages that are written |
 | Rules | `docs/style-guide.md`, `docs/developer-style-guide.md` | the same, with `docs/kln89-house-rules.md` |
 
 ## Overview
@@ -51,8 +51,7 @@ a pin move does not change it. Much of kln90b's work is on details and edge case
 and should not start to describe. A pin move that changes no sentence of the manual is a valid result.
 
 **You are the coordinator for this work** (`docs/coordinator-prompt.md`). You move the pin, fix the generator and the
-screen descriptions, and commit. You write no manual text: writers and reviewers do, as subagents. The Lorem Ipsum of
-a KLN 89 screen that no page describes yet is no manual text; you write it yourself.
+screen descriptions, and commit. You write no manual text: writers and reviewers do, as subagents.
 
 ## 1. Move the pin
 
@@ -101,8 +100,8 @@ The errors of each generator are described in `<site>/generator/README.md`, "Des
 | KLN 90B: `cursorTo: no field "..."` | The unit skips or changed a step (a list it no longer shows) | Change the shared steps in `<site>/screens/shared/`; remove the screens of the vanished step (below) |
 | KLN 90B: `a message is pending`; KLN 89: `a message is unread` | A message now comes at another time, often later than the step that answered it | Wait for it before answering (`wait(...)` with the constant exported by the unit's code in `<submodule>`, not a literal); the answering helper (`adjustCourseIndicator` on the KLN 90B, `answerMessages` on the KLN 89) does nothing without the message |
 | `... matches no element of map X` (KLN 90B), `... of the map` (KLN 89) | The element is drawn but lights no pixel of its own (another element covers it), or its point is named differently | Drop the locator for a moment: the error `... belongs to no field` lists every element; compare with `git show <BASE>:kln90b/screens/<id>/map-X.svg` or `git show <BASE>:kln89/screens/<id>/map.svg` |
-| `matches ... more than once` / regex finds nothing | Layout or text of the page changed | Rewrite the regex to the new text; the field explanation then needs a writer, or keeps its placeholder where it is still Lorem Ipsum (KLN 89) |
-| `fields.mdx and the screen description disagree` | A field was added to or removed from the description | Give a new field a `<Field>` in the screen's `fields.mdx`, its text by a writer, or Lorem Ipsum where the screen's other explanations still are (KLN 89); remove the entry of a field that vanished |
+| `matches ... more than once` / regex finds nothing | Layout or text of the page changed | Rewrite the regex to the new text; the field explanation then needs a writer |
+| `fields.mdx and the screen description disagree` | A field was added to or removed from the description | Give a new field a `<Field>` in the screen's `fields.mdx`, its text by a writer; remove the entry of a field that vanished |
 
 While debugging, too, every run is a full `npm run screens`; the failures you are not looking at only add lines to the
 output. To see what the unit does inside the steps: `KLN_TEST_LOG=1 npm run screens` shows `console.log` (it is
@@ -119,7 +118,7 @@ to see. On the KLN 90B that is `await u.panel.readMessages()`, or `Screen.read()
   section 13): a new screen, with a writer for its `fields.mdx`.
 - KLN 89: `grep -rn "<id>" kln89/src kln89/screens kln89/docs/manual-plan.md`, and its entry in
   `kln89/docs/derivation.json`. A written page that still has the variant in another situation needs a new screen, as
-  above; a hello screen (Lorem Ipsum) just goes. Tell the maintainer in the report.
+  above. Tell the maintainer in the report.
 
 Then, in `<site>`: `npm run screens:test` and the table's type check. A generator test that staged the old
 behavior is changed to stage the new one, never loosened. A test that still passes after the pin moved may pass for
@@ -185,8 +184,7 @@ every page that exists, the developer section included, with the KLN 89's paths:
 `vendor/kln89/kln89/src/` for the unit's code and `vendor/kln89/klncore/src/` for the shared core, `kln89/docs/plan/` for the
 package files. A KLN 89 writer works under the house rules: its sources are named in
 `docs/kln89-house-rules.md`, section 1, and a sentence shared with the KLN 90B's page changes only for a reason in the
-unit (section 3). Screens that no page describes yet keep Lorem Ipsum: a new field gets a `<Field>` with it, a vanished
-field loses its entry (section 2). A move that touches no written page has no text work: no writers, no reviewers.
+unit (section 3). A move that touches no written page has no text work: no writers, no reviewers.
 
 ### The text work
 
@@ -305,5 +303,5 @@ Merge into main only after the maintainer approves, then delete the branch with 
 - Passing a writer the content of a commit message or an issue instead of the code to read.
 - Starting a writer for every file that changed. A large diff in edge-case handling is no reason for new text; the
   manual gets deeper with every pin move until it reads like the code.
-- Starting writers for a KLN 89 page that is not written yet, or for a screen that still has Lorem Ipsum.
+- Starting writers for a KLN 89 page that is not written yet.
 - Moving the KLN 90B's pin without building `kln89/`, whose comparison lists read the KLN 90B's generated files.

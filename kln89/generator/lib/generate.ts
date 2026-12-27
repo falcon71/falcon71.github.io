@@ -119,8 +119,10 @@ async function generate(dir: string, id: string, d: ScreenDescription): Promise<
 
 	const mdxFile = path.join(dir, 'fields.mdx');
 	const ids = d.fields.map(f => f.id);
-	if (!fs.existsSync(mdxFile)) throw new Error(`${mdxFile} is missing; it needs a <Field> for: ${ids.join(', ')}`);
-	const mismatch = explanationMismatch(ids, fieldIdsOf(fs.readFileSync(mdxFile, 'utf8')));
+	const explained = fs.existsSync(mdxFile);
+	// A screen that no page shows with its fields (the drawing of the unit on the home page) has none and needs no file
+	if (!explained && ids.length > 0) throw new Error(`${mdxFile} is missing; it needs a <Field> for: ${ids.join(', ')}`);
+	const mismatch = explanationMismatch(ids, explained ? fieldIdsOf(fs.readFileSync(mdxFile, 'utf8')) : []);
 	if (mismatch !== null) throw new Error(mismatch);
 
 	const file = serializeScreenFile({
@@ -140,7 +142,7 @@ async function generate(dir: string, id: string, d: ScreenDescription): Promise<
  * `dir`, and with NAV 4's map `map.svg` next to it.
  * @throws Error `screen <id>: ...` for anything that stops the screen from being generated; the files are written only
  * after every check has passed, among them that every element drawn on the map belongs to one map field. The id of the
- * screen is its path below `screens/` (`hello/nav-1`); a folder elsewhere is named by its basename.
+ * screen is its path below `screens/` (`pages/nav/nav-1`); a folder elsewhere is named by its basename.
  */
 export async function generateScreen(dir: string, d: ScreenDescription): Promise<void> {
 	const id = screenId(dir);

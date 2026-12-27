@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { unified } from '@astrojs/markdown-remark';
+import remarkPageLinks from './src/plugins/remarkPageLinks';
 
 // The manual is served from https://falcon71.github.io/kln89/, unlinked and kept out of search engines until the
 // KLN 89 is released
@@ -8,6 +10,10 @@ export default defineConfig({
 	site: 'https://falcon71.github.io',
 	base: '/kln89',
 	trailingSlash: 'always',
+	markdown: {
+		// The remark pipeline, for the plugin that links every page name in the text to the page reference
+		processor: unified({ remarkPlugins: [[remarkPageLinks, { base: '/kln89' }]] }),
+	},
 	integrations: [
 		starlight({
 			title: 'KLN 89 Simulator Manual',
@@ -35,7 +41,32 @@ export default defineConfig({
 			// Fails the build when a page is in no group of the sidebar below
 			routeMiddleware: '../shared/site/lib/sidebarCheck.ts',
 			sidebar: [
-				{ label: 'Home', link: '/' },
+				{
+					// Its pages are added here one by one, in the order of the plan's outline
+					label: 'Getting started',
+					items: [],
+				},
+				{
+					label: 'The unit',
+					items: [{ autogenerate: { directory: 'unit' } }],
+				},
+				{
+					label: 'Operation',
+					items: [{ autogenerate: { directory: 'operation' } }],
+				},
+				{
+					label: 'Page reference',
+					items: [{ autogenerate: { directory: 'pages' } }],
+				},
+				{
+					label: 'Reference lists',
+					items: [{ autogenerate: { directory: 'lists' } }],
+				},
+				{
+					// Its pages are added here one by one, in the order of the plan's outline
+					label: 'Help',
+					items: [],
+				},
 				{
 					// The pages of this group are added here one by one, in the order of the overview page
 					// (developers/index.mdx lists them in sidebar order)

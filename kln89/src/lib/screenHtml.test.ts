@@ -2,7 +2,7 @@ import {describe, expect, it} from 'vitest';
 import type {CellLook, FieldPart, ScreenCapture} from './screenFile';
 import {mapToSvg} from '../../../shared/generator/mapSvg.ts';
 import {checkScreenProps, excerptWindow, fieldsOnRows, hasFlash, parseRows, screenHtml} from './screenHtml';
-import {loadCapture} from './screens';
+import {fixture} from './fixtures/fixtures';
 
 const ROWS = 4;
 const COLUMNS = 23;
@@ -26,8 +26,8 @@ function rowsOf(html: string, layer: string): string[] {
 	return [...div.matchAll(/<span class="kln-row">((?:<span[^>]*>[^<]*<\/span>|[^<])*)<\/span>/g)].map(m => m[1]);
 }
 
-const nav1 = loadCapture('hello/nav-1').capture;
-const nav4 = loadCapture('hello/nav-4');
+const nav1 = fixture('nav-1').capture;
+const nav4 = fixture('nav-4');
 const withMap = nav4.capture;
 
 describe('screenHtml', () => {
@@ -194,27 +194,27 @@ describe('a screen with a map', () => {
 describe('an excerpt of some rows', () => {
 	describe('parseRows', () => {
 		it('reads one row and a range, numbered from 1, as rows from 0', () => {
-			expect(parseRows('1', nav1, 'hello/nav-1')).toEqual({first: 0, last: 0});
-			expect(parseRows('2-4', nav1, 'hello/nav-1')).toEqual({first: 1, last: 3});
-			expect(parseRows('3-3', nav1, 'hello/nav-1')).toEqual({first: 2, last: 2});
+			expect(parseRows('1', nav1, 'pages/nav/nav-1')).toEqual({first: 0, last: 0});
+			expect(parseRows('2-4', nav1, 'pages/nav/nav-1')).toEqual({first: 1, last: 3});
+			expect(parseRows('3-3', nav1, 'pages/nav/nav-1')).toEqual({first: 2, last: 2});
 		});
 
 		it('refuses rows on a screen with a map', () => {
-			expect(() => parseRows('1-2', withMap, 'hello/nav-4')).toThrow('screen hello/nav-4: rows="1-2" cannot be used on a screen with a map');
+			expect(() => parseRows('1-2', withMap, 'pages/nav/nav-4')).toThrow('screen pages/nav/nav-4: rows="1-2" cannot be used on a screen with a map');
 		});
 
 		it.each(['0', '5', '2-1', '1-5', 'x'])('refuses rows="%s"', value => {
-			expect(() => parseRows(value, nav1, 'hello/nav-1')).toThrow(`screen hello/nav-1: rows="${value}"`);
+			expect(() => parseRows(value, nav1, 'pages/nav/nav-1')).toThrow(`screen pages/nav/nav-1: rows="${value}"`);
 		});
 
 		it('says what is wrong', () => {
 			for (const value of ['', '01', '1-', '-2', '1,2', '1 - 2', ' 1', '1-2-3', '1.5']) {
-				expect(() => parseRows(value, nav1, 'hello/nav-1'), value)
-					.toThrow(`screen hello/nav-1: rows="${value}" takes one text row, e.g. "1", or consecutive rows`);
+				expect(() => parseRows(value, nav1, 'pages/nav/nav-1'), value)
+					.toThrow(`screen pages/nav/nav-1: rows="${value}" takes one text row, e.g. "1", or consecutive rows`);
 			}
-			expect(() => parseRows('2-1', nav1, 'hello/nav-1')).toThrow('a range runs from the upper row to the lower, e.g. "1-2"');
-			expect(() => parseRows('5', nav1, 'hello/nav-1')).toThrow('the screen has the text rows 1 to 4');
-			expect(() => parseRows('0', nav1, 'hello/nav-1')).toThrow('takes one text row');
+			expect(() => parseRows('2-1', nav1, 'pages/nav/nav-1')).toThrow('a range runs from the upper row to the lower, e.g. "1-2"');
+			expect(() => parseRows('5', nav1, 'pages/nav/nav-1')).toThrow('the screen has the text rows 1 to 4');
+			expect(() => parseRows('0', nav1, 'pages/nav/nav-1')).toThrow('takes one text row');
 		});
 	});
 
@@ -303,9 +303,9 @@ describe('an excerpt of some rows', () => {
 		});
 	});
 
-	it('draws only the fields on the rows as fields, against the committed screen hello/nav-1', () => {
+	it('draws only the fields on the rows as fields, against a generated screen', () => {
 		const documented = new Set(nav1.fields.keys());
-		const rows = parseRows('1', nav1, 'hello/nav-1');
+		const rows = parseRows('1', nav1, 'pages/nav/nav-1');
 		const shown = fieldsOnRows(nav1, documented, rows);
 		expect(shown).toEqual(new Set(['dis', 'from', 'arrow', 'to']));
 		const html = screenHtml(nav1, shown, undefined, rows);
@@ -317,15 +317,15 @@ describe('an excerpt of some rows', () => {
 
 describe('checkScreenProps', () => {
 	it('takes screen, title and rows', () => {
-		expect(checkScreenProps({screen: 'hello/nav-1', title: 'NAV 1', rows: '1'})).toBe('hello/nav-1');
-		expect(checkScreenProps({screen: 'hello/nav-4'})).toBe('hello/nav-4');
+		expect(checkScreenProps({screen: 'pages/nav/nav-1', title: 'NAV 1', rows: '1'})).toBe('pages/nav/nav-1');
+		expect(checkScreenProps({screen: 'pages/nav/nav-4'})).toBe('pages/nav/nav-4');
 	});
 
 	it('names the prop it does not take and the screen', () => {
-		expect(() => checkScreenProps({screen: 'hello/nav-1', left: 'x'}))
-			.toThrow('KlnScreen screen="hello/nav-1": it takes no prop "left", only screen, title and rows');
-		expect(() => checkScreenProps({screen: 'hello/nav-1', title: 'T', id: 'nav-1', status: 'NAV 1'}))
-			.toThrow('KlnScreen screen="hello/nav-1": it takes no prop "id", "status", only screen, title and rows');
+		expect(() => checkScreenProps({screen: 'pages/nav/nav-1', left: 'x'}))
+			.toThrow('KlnScreen screen="pages/nav/nav-1": it takes no prop "left", only screen, title and rows');
+		expect(() => checkScreenProps({screen: 'pages/nav/nav-1', title: 'T', id: 'nav-1', status: 'NAV 1'}))
+			.toThrow('KlnScreen screen="pages/nav/nav-1": it takes no prop "id", "status", only screen, title and rows');
 	});
 
 	it('refuses a screen without its id', () => {

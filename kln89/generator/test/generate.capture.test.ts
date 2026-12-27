@@ -110,6 +110,28 @@ describe('generateScreen', () => {
 		expect(fs.existsSync(path.join(dir, 'screen.txt'))).toBe(false);
 	});
 
+	it('generates a screen without fields that has no fields.mdx, and on NAV 4 still wants a field for the map', async () => {
+		const dir = copyFixture();
+		fs.rmSync(path.join(dir, 'fields.mdx'));
+		await generateScreen(dir, nav1({fields: []}));
+		expect(read(dir).text[3].slice(0, 6)).toBe('NAV 1 ');
+		expect(read(dir).fields.size).toBe(0);
+		fs.rmSync(path.join(dir, 'screen.txt'));
+		await expect(generateScreen(dir, nav1({
+			fields: [], steps: async u => {
+				u.panel.inner(3);
+				await u.ticks(2 * CALC_TICK);
+			},
+		}))).rejects.toThrow('belongs to no field');
+		expect(fs.existsSync(path.join(dir, 'screen.txt'))).toBe(false);
+	});
+
+	it('rejects the explanations of a screen without fields', async () => {
+		const dir = copyFixture();
+		await expect(generateScreen(dir, nav1({fields: []}))).rejects.toThrow('no field: page, dis');
+		expect(fs.existsSync(path.join(dir, 'screen.txt'))).toBe(false);
+	});
+
 	it('rejects explanations that differ from the fields, with the text of explanationMismatch', async () => {
 		const dir = copyFixture('<Field id="page" title="Lorem ipsum">x</Field>\n<Field id="gs" title="Lorem ipsum">x</Field>');
 		await expect(generateScreen(dir, nav1())).rejects.toThrow(

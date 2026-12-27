@@ -1,8 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import type {CellLook, ScreenCapture} from './screenFile';
 import {nestedScreen, screenIdOfFile} from '../../../shared/site/lib/screenIds.ts';
-import fs from 'node:fs';
-import path from 'node:path';
+import {fixture, fixtureText} from './fixtures/fixtures';
 import {checkExplanations, documentedFields, loadCapture, loadCaptureFrom} from './screens';
 
 function capture(fieldIds: string[], mapFieldIds: string[] = []): ScreenCapture {
@@ -18,11 +17,21 @@ function capture(fieldIds: string[], mapFieldIds: string[] = []): ScreenCapture 
 
 describe('loadCapture', () => {
 	it('names the command for a screen that was never generated', () => {
-		expect(() => loadCapture('hello/nav-9')).toThrow('no generated screen "hello/nav-9"; run npm run screens -- hello/nav-9');
+		expect(() => loadCapture('pages/nav/nav-9')).toThrow('no generated screen "pages/nav/nav-9"; run npm run screens -- pages/nav/nav-9');
 	});
 
-	it('reads the generated file of a screen without a map', () => {
-		const {capture: c, map} = loadCapture('hello/nav-1');
+	it('reads the generated file of a screen of the manual', () => {
+		const {capture: c, map} = loadCapture('power-on/self-test');
+		expect(c.pageBar).toBeNull();
+		expect(c.text.join('\n')).toContain('RMI');
+		expect([...c.fields.keys()]).toContain('approve');
+		expect(map).toBeUndefined();
+	});
+});
+
+describe('loadCaptureFrom', () => {
+	it('reads a screen without a map', () => {
+		const {capture: c, map} = fixture('nav-1');
 		expect(c.pageBar).toBe(91);
 		expect(c.text[0]).toContain('KPDX');
 		expect([...c.fields.keys()]).toContain('from');
@@ -30,51 +39,41 @@ describe('loadCapture', () => {
 	});
 
 	it('reads the map of a screen with one', () => {
-		const {capture: c, map} = loadCapture('hello/nav-4');
+		const {capture: c, map} = fixture('nav-4');
 		expect(c.map).toBeTruthy();
 		expect(c.mapFields).toEqual(['route', 'waypoints', 'labels', 'aircraft']);
 		expect(map!.startsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 40"')).toBe(true);
 	});
-});
-
-describe('loadCaptureFrom', () => {
-	const nav4 = fs.readFileSync(path.join(import.meta.dirname, '..', '..', 'screens', 'hello', 'nav-4', 'screen.txt'), 'utf8');
 
 	it('names the command for a screen with a map whose map.svg is missing', () => {
-		expect(() => loadCaptureFrom({'../../screens/hello/nav-4/screen.txt': nav4}, {}, 'hello/nav-4'))
-			.toThrow('screen hello/nav-4: map.svg is missing; run npm run screens -- hello/nav-4');
-	});
-
-	it('reads the screen and its map from the files it is given', () => {
-		const {capture: c, map} = loadCaptureFrom({'../../screens/x/screen.txt': nav4}, {'../../screens/x/map.svg': '<svg/>'}, 'x');
-		expect(c.mapFields).toEqual(['route', 'waypoints', 'labels', 'aircraft']);
-		expect(map).toBe('<svg/>');
+		expect(() => loadCaptureFrom(fixtureText('nav-4'), {}, 'nav-4'))
+			.toThrow('screen nav-4: map.svg is missing; run npm run screens -- nav-4');
 	});
 });
 
 describe('checkExplanations', () => {
 	it('accepts the explanations of every field', () => {
 		const mdx = '<Field id="from" title="From">x</Field>\n<Field id="to" title="To">y</Field>';
-		expect(checkExplanations('hello/nav-1', capture(['from', 'to']), mdx)).toBeUndefined();
+		expect(checkExplanations('pages/nav/nav-1', capture(['from', 'to']), mdx)).toBeUndefined();
 	});
 
 	it('names the screen and the field that has no explanation', () => {
 		const mdx = '<Field id="from" title="From">x</Field>';
-		expect(() => checkExplanations('hello/nav-1', capture(['from', 'to']), mdx))
-			.toThrow(/hello\/nav-1.*no explanation: to/);
+		expect(() => checkExplanations('pages/nav/nav-1', capture(['from', 'to']), mdx))
+			.toThrow(/pages\/nav\/nav-1.*no explanation: to/);
 	});
 
 	it('counts the map fields as fields', () => {
 		const mdx = '<Field id="range" title="Range">x</Field><Field id="route" title="Route">x</Field>';
-		expect(checkExplanations('hello/nav-4', capture(['range'], ['route']), mdx)).toBeUndefined();
-		expect(() => checkExplanations('hello/nav-4', capture(['range'], ['route']), '<Field id="range" title="R">x</Field>'))
+		expect(checkExplanations('pages/nav/nav-4', capture(['range'], ['route']), mdx)).toBeUndefined();
+		expect(() => checkExplanations('pages/nav/nav-4', capture(['range'], ['route']), '<Field id="range" title="R">x</Field>'))
 			.toThrow(/no explanation: route/);
 	});
 
 	it('names the explanation that has no field, and the command to run', () => {
 		const mdx = '<Field id="from" title="From">x</Field><Field id="extra" title="E">x</Field>';
-		expect(() => checkExplanations('hello/nav-1', capture(['from']), mdx))
-			.toThrow(/hello\/nav-1.*no field: extra.*npm run screens -- hello\/nav-1/);
+		expect(() => checkExplanations('pages/nav/nav-1', capture(['from']), mdx))
+			.toThrow(/pages\/nav\/nav-1.*no field: extra.*npm run screens -- pages\/nav\/nav-1/);
 	});
 });
 
@@ -97,7 +96,7 @@ describe('documentedFields', () => {
 describe('the screen folders', () => {
 	it('finds no screen inside a screen among the committed screens', () => {
 		const keys = Object.keys(import.meta.glob('../../screens/**/screen.ts'));
-		expect(keys).toContain('../../screens/hello/nav-4/screen.ts');
+		expect(keys).toContain('../../screens/power-on/self-test/screen.ts');
 		expect(nestedScreen(keys.map(key => screenIdOfFile(key, '../../screens/')))).toBeNull();
 	});
 });

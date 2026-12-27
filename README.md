@@ -2,8 +2,8 @@
 
 GitHub Pages site of falcon71. The KLN 90B manual lives in [`kln90b/`](kln90b/) and is published at
 https://falcon71.github.io/kln90b/. The KLN 89 manual lives in [`kln89/`](kln89/). The KLN 89 is not released yet:
-its site holds a home page, which says so, and the first pages for aircraft developers. It is published without a link
-from anywhere and tells search engines not to index it.
+its site holds a home page, which says so, the pages for aircraft developers, and the chapters of the manual, whose
+pages are being written. It is published without a link from anywhere and tells search engines not to index it.
 
 ## Structure
 
@@ -98,7 +98,7 @@ submodule's commit of all screens in `<site>/screens/<site>-commit.txt`; a run w
 is missing or names another commit. The build fails, naming the screen and the command to run, when a page names a
 screen that was never generated or when the explanations and the fields of the screen differ. `title="..."` replaces
 the title of the generated file. Pointing at a field shows its explanation, a click or tap keeps it open, and
-`#screen-<id>--<field>` links to it. On the KLN 90B, a page name in an explanation becomes a link like anywhere else.
+`#screen-<id>--<field>` links to it. A page name in an explanation becomes a link like anywhere else.
 
 `rows="1"` or `rows="1-2"` shows only those consecutive rows of a generated screen, for text about a single line. Only
 the fields on its rows are explained and listed; its figure is `#screen-<id>--rows-1-2` and a field
@@ -141,11 +141,14 @@ screens.
 
 ## Page links
 
-Page names in the text of the KLN 90B manual ("NAV 1", "SET10", "the VOR page", "the APT pages") become links to the
-page reference when the site is built (`kln90b/src/plugins/remarkPageLinks.ts`). Not linked: the page the current
-section describes, a page already linked since the last heading, and anything in headings, links and code. The
-full-screen pages "Super NAV 1" and "Super NAV 5" are one link each, the whole name, to their own sections of the NAV
-chapter (a name written across a line break counts; "super NAV 5" in lower case is no page name and stays plain text).
+Page names in the text of a manual ("NAV 1", "SET10", "the VOR page", "the APT pages") become links to the page
+reference when the site is built (`shared/site/lib/pageLinks.ts`, which each site's `src/plugins/remarkPageLinks.ts`
+gives its page tree, `src/data/pageTree.ts`). Not linked: the page the current section describes, a page already linked
+since the last heading, and anything in headings, links and code. "The VOR page" links only where the page has no
+number, which no page type of the KLN 89 is without.
+On the KLN 90B, the full-screen pages "Super NAV 1" and "Super NAV 5" are one link each, the whole name, to their own
+sections of the NAV chapter (a name written across a line break counts; "super NAV 5" in lower case is no page name and
+stays plain text).
 A name whose chapter does not exist yet stays plain text; a name whose heading does not exist yet links the chapter.
 Either way the build prints a `[page links]` warning.
 
