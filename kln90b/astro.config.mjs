@@ -36,6 +36,8 @@ export default defineConfig({
 				Hero: './src/components/Hero.astro',
 				SiteTitle: '../shared/site/components/SiteTitle.astro',
 			},
+			// Fails the build when a page is in no group of the sidebar below
+			routeMiddleware: '../shared/site/lib/sidebarCheck.ts',
 			sidebar: [
 				{
 					label: 'Getting started',

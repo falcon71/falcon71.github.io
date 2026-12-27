@@ -32,6 +32,8 @@ export default defineConfig({
 				Hero: './src/components/Hero.astro',
 				SiteTitle: '../shared/site/components/SiteTitle.astro',
 			},
+			// Fails the build when a page is in no group of the sidebar below
+			routeMiddleware: '../shared/site/lib/sidebarCheck.ts',
 			sidebar: [
 				{ label: 'Home', link: '/' },
 				{
@@ -43,6 +45,10 @@ export default defineConfig({
 						{ label: 'panel.xml', slug: 'developers/panel-xml' },
 						{ label: 'Controls', slug: 'developers/controls' },
 						{ label: 'Variables', slug: 'developers/variables' },
+						{ label: 'CDI/HSI', slug: 'developers/cdi-hsi' },
+						{ label: 'RMI', slug: 'developers/rmi' },
+						{ label: 'Autopilot', slug: 'developers/autopilot' },
+						{ label: 'External annunciators', slug: 'developers/external-annunciators' },
 						{ label: 'Differences from the KLN 90B', slug: 'developers/differences' },
 					],
 				},

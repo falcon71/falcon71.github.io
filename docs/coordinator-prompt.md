@@ -241,6 +241,9 @@ mechanical part and reports only what is wrong:
 ## Integrating and closing
 
 - Add the reported glossary entries and word forms yourself; you alone edit the shared files.
+- **Add every new page to the sidebar** of the site (`astro.config.mjs`), in the order of the plan's outline. The build
+  fails for a page that is in no group and not hidden on purpose (maintainer, 2026-12-27: four finished pages could
+  not be found in the menu). Then open the site and reach each new page through the menu, as the maintainer will.
 - File the reported bugs (style guide, section 5): search open and closed issues first. Then **show the maintainer a
   summary of the bugs you want to file** (for each: the title, what is wrong and the reproduction, in a line or two)
   and ask for permission; file only the approved ones, with the labels `bug` and `KLN 90B`, and add the `kln90b#NN` comment to the

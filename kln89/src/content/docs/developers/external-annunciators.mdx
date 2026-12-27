@@ -17,6 +17,7 @@ description: How to bind the remote mounted annunciators and the GPS APR, GPS CR
 | WPT | [`L:KLN90B_WptLight`](/kln89/developers/variables/#lkln90b_wptlight) = 1 |
 | Altitude alert | [`L:KLN90B_AltAlert`](/kln89/developers/variables/#lkln90b_altalert) = 1 |
 
+{/* kln90b#632: GPS OBS ACTIVE keeps its value when the unit is switched off in OBS mode, so OBS stays lit; the fix resets it */}
 The unit drives ARM and ACTV only while [`Output.WriteGPSSimVars`](/kln89/developers/panel-xml/#outputwritegpssimvars) is `true`. The same applies to OBS and LEG.
 
 `L:KLN90B_MsgLight`, `L:KLN90B_WptLight` and `L:KLN90B_AltAlert` are always written, regardless of `Output.WriteGPSSimVars`. The unit makes MSG and WPT flash where needed, so add no flashing of your own.

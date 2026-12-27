@@ -36,4 +36,5 @@ No page has a version history or a troubleshooting section. Each gives its Self 
 
 ## Notes
 
+- kln90b#632 at the paragraph on OBS and LEG of External annunciators (filed 2026-12-27).
 - Nothing was tried in the simulator. That the default autopilot follows the unit's GPS SimVars cannot be shown from the code.
