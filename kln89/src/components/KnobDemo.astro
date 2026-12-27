@@ -1,0 +1,146 @@
+---
+/**
+ * Interactive demo of page selection, drawn as the part of the front panel that shows it: the fourth line of the display
+ * with the page name, the page marker below it, the names of the page types on the faceplate, and the knobs. A click on
+ * the left half of a knob turns it one step counterclockwise, on the right half one step clockwise; the inner knob is the
+ * disc inside the outer one. The name of the selected page type lights up, and below the faceplate the page types form a
+ * tree that opens only the selected one. The pages behind a `+` are not modelled.
+ *
+ * The knobs stand to the right of the display, as on the unit, where the demo is wide enough, and below it, larger, where
+ * they would be too small to tap. They are drawn like those of `KlnUnit.astro`, in the units of its panel. What the demo
+ * has in common with the KLN 90B's is in shared/site: the state of the knobs, the script, the halves and the tree.
+ */
+import '../styles/kln-screen.css';
+import KnobHalves from '@shared/components/KnobHalves.astro';
+import KnobTree from '@shared/components/KnobTree.astro';
+import { PAGE_TYPES, pageBarColumn } from '../lib/display';
+import { demoTree, START, statusCells } from '../lib/knobDemo';
+
+/** The radii of the knobs */
+const OUTER = 59;
+const INNER = 37;
+---
+
+<div class="kln-knobdemo not-content">
+	<div class="kln-knobdemo-face">
+		<div class="kln-knobdemo-display" aria-hidden="true">
+			<div class="kln-screen">
+				<div class="kln-stage">
+					<div class="kln-lit">
+						<div class="kln-text kln-knobdemo-line"><span class="kln-row"><span data-status>{statusCells(demoTree[START].pages[0])}</span>|</span></div>
+						<span class="kln-page-bar" style={`--bar: ${pageBarColumn(PAGE_TYPES[START])}`}>{'\uE000'}</span>
+					</div>
+				</div>
+			</div>
+			<div class="kln-page-types">
+				{PAGE_TYPES.map((type, i) => <span class:list={{ 'is-current': i === START }} style={`--bar: ${pageBarColumn(type)}`} data-label>{type}</span>)}
+			</div>
+		</div>
+
+		<svg class="kln-knob-svg" viewBox="-61 -61 122 122" role="group" aria-label="Knobs">
+			<defs>
+				<radialGradient id="kln-knobdemo-knob" cx="0.4" cy="0.35" r="0.75">
+					<stop offset="0" stop-color="#3b3d40" />
+					<stop offset="0.7" stop-color="#101112" />
+					<stop offset="1" stop-color="#050505" />
+				</radialGradient>
+			</defs>
+			<circle r={OUTER} fill="#070708" />
+			{/* The shading stays put and only the grip turns, so the light keeps coming from the upper left */}
+			<circle r="55" fill="url(#kln-knobdemo-knob)" />
+			<circle data-grip="outer" r="55" fill="none" stroke="#2e3034" stroke-width="6" stroke-dasharray="1.8 2.2" />
+			<circle r={INNER} fill="#050505" />
+			<circle r="34" fill="url(#kln-knobdemo-knob)" />
+			<circle data-grip="inner" r="34" fill="none" stroke="#33363a" stroke-width="5" stroke-dasharray="1.5 1.9" />
+			<circle r="26" fill="url(#kln-knobdemo-knob)" stroke="#45484c" stroke-width="1" />
+			<KnobHalves outer={OUTER} inner={INNER} outerArrow={45} innerArrow={17} id="kln-knobdemo-head" />
+		</svg>
+	</div>
+
+	<KnobTree label="Page types" />
+	<p class="kln-knob-note">Dashed pages exist only in some installations.</p>
+</div>
+
+<style>
+	.kln-knobdemo {
+		/* kln-screen.css sets the color of a lit dot on .kln-figure, which the demo is not */
+		--kln-lit: #ff972f;
+		max-width: 40rem;
+		container-type: inline-size;
+	}
+
+	/* The faceplate, dark in both color schemes. On a narrow screen the knobs stand below the display */
+	.kln-knobdemo-face {
+		display: grid;
+		gap: 1rem;
+		padding: 1rem;
+		background: linear-gradient(#2c2e31, #1e2022);
+		border-radius: 8px;
+	}
+
+	.kln-knobdemo .kln-knob-svg {
+		width: 11rem;
+		margin-inline: auto;
+	}
+
+	@container (min-width: 30rem) {
+		.kln-knobdemo-face {
+			grid-template-columns: 1fr 9rem;
+			gap: 1.5rem;
+			align-items: center;
+		}
+
+		.kln-knobdemo .kln-knob-svg {
+			width: 9rem;
+		}
+	}
+
+	.kln-knobdemo-display {
+		container-type: inline-size;
+	}
+
+	/* The fourth text row and the page bar below it, out of the display of 200 units, in a window with a thin rim */
+	.kln-knobdemo .kln-screen {
+		--top: 135;
+		--h: 65;
+		box-shadow: 0 0 0 5px #000, 0 0 0 7px #4a4e53;
+		border-radius: 1px;
+	}
+
+	.kln-knobdemo-line {
+		top: calc(var(--u) * 135);
+	}
+
+	.kln-knobdemo .kln-page-types {
+		margin-top: 0.75rem;
+		color: #ececec;
+	}
+
+	.kln-knobdemo .kln-page-types span {
+		transition: color 0.15s;
+	}
+
+	/* The amber of the KLN 90B's demo */
+	.kln-knobdemo .kln-page-types .is-current {
+		color: #ffc233;
+	}
+</style>
+
+<script>
+	import { mountKnobDemo } from '@shared/scripts/knobDemo';
+	import { PAGE_TYPES, pageBarColumn } from '../lib/display';
+	import { demoTree, START, statusCells } from '../lib/knobDemo';
+
+	for (const demo of document.querySelectorAll<HTMLElement>('.kln-knobdemo')) {
+		const status = demo.querySelector<HTMLElement>('[data-status]')!;
+		const bar = demo.querySelector<HTMLElement>('.kln-page-bar')!;
+		mountKnobDemo(demo, {
+			tree: demoTree,
+			start: START,
+			show: (page, type) => {
+				status.textContent = statusCells(page);
+				bar.style.setProperty('--bar', String(pageBarColumn(PAGE_TYPES[type])));
+			},
+		});
+	}
+</script>

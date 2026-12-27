@@ -118,7 +118,8 @@ generator's README). Screens that share a state import it from `<site>/screens/s
 
 A screen that is no state of the unit is written by hand: an illustration of a status line alone, say, or one that shows
 nothing the unit would display. A page that a draft drew wrongly is generated in the nearest real state instead, not
-written by hand. The knob demo of the quickstart is not a `<KlnScreen>` at all. The KLN 89 site has no hand-built
+written by hand. The knob demo of the quickstart is not a `<KlnScreen>` at all: each site has a
+`KnobDemo.astro` that draws its own faceplate around the parts in `shared/`. The KLN 89 site has no hand-built
 screens.
 
 ```mdx

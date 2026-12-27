@@ -44,7 +44,7 @@ export default defineConfig({
 				{
 					// Its pages are added here one by one, in the order of the plan's outline
 					label: 'Getting started',
-					items: [],
+					items: [{ label: 'Quickstart', slug: 'getting-started/quickstart' }],
 				},
 				{
 					label: 'The unit',
