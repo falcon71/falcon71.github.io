@@ -2,11 +2,11 @@
 
 panel.xml; Controls; Variables: the three reference pages. Written 2026-12-27 from the KLN 90B's pages of the same names and the code at
 the pin b123f9fa. No role read a real manual. The forms are the KLN 90B's (`kln90b/docs/plan/dev-setup.md`, `kln90b/docs/plan/dev-lists.md`; developer guide,
-section 6). In review with the maintainer.
+section 6). Approved by the maintainer 2026-12-27.
 
 ## panel.xml (`developers/panel-xml`), as written
 
-The example of a developer page made from the KLN 90B's, once approved.
+The example of a developer page made from the KLN 90B's.
 
 - The sample; Keys (`#keys`), a section per generated key, the anchor its path without dots (`#approval`, `#inputheadinginput`); Invalid values
   (`#invalid-values`); Switching the GPS SimVars off (`#switching-the-gps-simvars-off`); Changing keys at runtime (`#changing-keys-at-runtime`);
