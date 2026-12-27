@@ -9,3 +9,10 @@ export const PANEL_XML_PAGE = '/kln90b/developers/panel-xml/';
  *   ungated write in SimVarSync is only a `false` release when the key is switched off at runtime. So the key silences it.
  */
 export const PARTLY_GATED: Record<string, boolean> = { 'GPS OVERRIDDEN': true };
+
+/**
+ * The SimVars the generated list has and the unit never reads:
+ * - `GROUND VELOCITY`: only ExactMeasurement (GpsMeasurement.ts) reads it; the unit in the simulator uses
+ *   SimulatedMeasurement (KLN90BPlatform.ts).
+ */
+export const NEVER_READ: string[] = ['GROUND VELOCITY'];

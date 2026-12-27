@@ -1,0 +1,92 @@
+---
+title: Controls
+description: The H events that operate the KLN 89.
+---
+
+import DirectToKey from '../../../components/DirectToKey.astro';
+
+## Power
+
+### H:KLN90B_Power_Toggle
+
+Turns the power knob on or off. Position in [`L:KLN90B_Power`](/kln89/developers/variables/#lkln90b_power).
+
+### H:KLN90B_Power_On
+
+Turns the power knob on; nothing changes if it is on already. Position in [`L:KLN90B_Power`](/kln89/developers/variables/#lkln90b_power).
+
+### H:KLN90B_Power_Off
+
+Turns the power knob off; nothing changes if it is off already. Position in [`L:KLN90B_Power`](/kln89/developers/variables/#lkln90b_power).
+
+## Buttons
+
+### H:KLN90B_MSG_Push
+
+Presses <kbd>MSG</kbd> ([Messages](/kln89/operation/messages/#reading-the-messages)).
+
+### H:KLN90B_LeftLargeKnob_Left
+
+Presses the <kbd>OBS</kbd> button, which switches between Leg and OBS mode ([OBS mode](/kln89/operation/modes-of-operation/#obs-mode)).
+
+### H:KLN90B_ALT_Push
+
+Presses <kbd>ALT</kbd> ([ALT pages](/kln89/pages/alt/)).
+
+### H:KLN90B_LeftLargeKnob_Right
+
+Presses the <kbd>NRST</kbd> button ([Nearest](/kln89/operation/nearest/)).
+
+### H:KLN90B_DCT_Push
+
+Presses the <DirectToKey /> button ([Direct-to](/kln89/operation/direct-to/)).
+
+### H:KLN90B_CLR_Push
+
+Presses <kbd>CLR</kbd>.
+
+### H:KLN90B_ENT_Push
+
+Presses <kbd>ENT</kbd>.
+
+## Knobs
+
+### H:KLN90B_RightCursor_Toggle
+
+Presses the <kbd>CRSR</kbd> button.
+
+### H:KLN90B_RightLargeKnob_Left
+
+Turns the outer knob one step counterclockwise.
+
+### H:KLN90B_RightLargeKnob_Right
+
+Turns the outer knob one step clockwise.
+
+### H:KLN90B_RightSmallKnob_Left
+
+Turns the inner knob one step counterclockwise.
+
+### H:KLN90B_RightSmallKnob_Right
+
+Turns the inner knob one step clockwise.
+
+### H:KLN90B_RightScan_Toggle
+
+Pulls the inner knob out for the [scan](/kln89/unit/controls-and-display/#scanning) or pushes it in ([`L:KLN90B_RightScan`](/kln89/developers/variables/#lkln90b_rightscan)). While it is out, `H:KLN90B_RightSmallKnob_Left` and `H:KLN90B_RightSmallKnob_Right` operate the scan.
+
+## GPS APR switch
+
+### H:KLN90B_ApprArm_Push
+
+Presses the GPS APR switch ([Arming the approach](/kln89/operation/approaches/#arming-the-approach)). Needs [`Approval`](/kln89/developers/panel-xml/#approval) `Approach`: without it the unit cannot load an approach, so there is none to arm. [External annunciators](/kln89/developers/external-annunciators/) describes the lamps of the switch.
+
+## Keyboard mode
+
+### H:KLN90B_RightKeyboard_Toggle
+
+Switches [keyboard mode](/kln89/unit/keyboard-mode/#switching-keyboard-mode-on-and-off-with-hardware) on or off.
+
+---
+
+Source: [HEvents.ts](https://github.com/falcon71/kln90b/blob/b123f9fa53037049be1b0fa7ed77892f3e3cc9f5/kln89/src/HEvents.ts).

@@ -32,6 +32,12 @@ export interface NamesSite {
 	 * build as well.
 	 */
 	partlyGated: Record<string, boolean>;
+	/**
+	 * The site's NEVER_READ (src/lib/developerNames.ts): the SimVars the code of the receiver names and the unit never reads,
+	 * because that code does not run in it. `simVarsRead` leaves them out. An entry the list does not have as a read of the
+	 * receiver stops the build.
+	 */
+	neverRead: string[];
 }
 
 /** An entry that is no SimVar but the place of one, named by a panel.xml key: `<Input.HeadingInput>`. */
@@ -61,7 +67,7 @@ function isGated(list: string, entry: { name: string; writeVia: { gated: boolean
 export function buildNames(
 	list: NamesList,
 	lists: Pick<Lists, NamesList | 'panelKeys'>,
-	{ panelXmlPage, partlyGated }: NamesSite,
+	{ panelXmlPage, partlyGated, neverRead }: NamesSite,
 	filter: NamesFilter = {},
 ): NameItem[] {
 	if (filter.gated !== undefined && list === 'simVarsRead') throw new Error('DeveloperNames: "gated" is for simVarsWritten and kEvents, not simVarsRead');
@@ -69,7 +75,10 @@ export function buildNames(
 
 	let names: string[];
 	if (list === 'simVarsRead') {
-		names = lists.simVarsRead.filter((e) => filter.source === undefined || e.source === filter.source).map((e) => e.name);
+		for (const name of neverRead) {
+			if (!lists.simVarsRead.some((e) => e.name === name && e.source === 'receiver')) throw new Error(`DeveloperNames: NEVER_READ names "${name}", which is no SimVar only the receiver reads; remove the entry`);
+		}
+		names = lists.simVarsRead.filter((e) => !neverRead.includes(e.name)).filter((e) => filter.source === undefined || e.source === filter.source).map((e) => e.name);
 	} else {
 		const written = lists[list];
 		if (list === 'simVarsWritten') {

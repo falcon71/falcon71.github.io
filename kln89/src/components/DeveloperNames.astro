@@ -13,7 +13,7 @@ import kEvents from '../data/developers/generated/k-events.json';
 import panelKeys from '../data/developers/generated/panel-keys.json';
 import simVarsRead from '../data/developers/generated/simvars-read.json';
 import simVarsWritten from '../data/developers/generated/simvars-written.json';
-import { PANEL_XML_PAGE, PARTLY_GATED } from '../lib/developerNames';
+import { NEVER_READ, PANEL_XML_PAGE, PARTLY_GATED } from '../lib/developerNames';
 
 interface Props extends NamesFilter {
 	list: NamesList;
@@ -23,4 +23,4 @@ interface Props extends NamesFilter {
 const lists = { simVarsWritten, kEvents, simVarsRead, panelKeys } as Pick<Lists, NamesList | 'panelKeys'>;
 ---
 
-<DeveloperNames {...Astro.props} lists={lists} panelXmlPage={PANEL_XML_PAGE} partlyGated={PARTLY_GATED} />
+<DeveloperNames {...Astro.props} lists={lists} panelXmlPage={PANEL_XML_PAGE} partlyGated={PARTLY_GATED} neverRead={NEVER_READ} />

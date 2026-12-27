@@ -34,3 +34,15 @@ Read in the code by its researcher and its facts reviewer; check before writing.
 - **A LEG/OBS switch of the aircraft** has no input: the unit reads no `GPS OBS ACTIVE` and sends `K:GPS_OBS_ON` or `K:GPS_OBS_OFF` every
   second (`data/NavOutputs.ts`).
 - Differences links `cdi-hsi/#course-input-and-output`. If the heading loses its second half, change the link with it.
+
+## Notes from dev-lists
+
+Read in the code by its researcher and its facts reviewer; check before writing. Paths below `vendor/kln89/kln89/src/`.
+
+- **The annunciators.** `L:KLN90B_MsgLight` and `L:KLN90B_WptLight` carry the flashing (750 ms on, 250 ms off) and are written every 250 ms. MSG is
+  steady while only read messages are listed, WPT during the turn; both are steady on the Self Test page (`controls/StatusColumn.tsx`).
+- **`L:KLN90B_AltAlert`** does not pulse with the tones: true from the first tone to the end of the last (`data/NavOutputs.ts`, the audio generator).
+- **`L:KLN90B_FcsLocEng`** is true only in approach active mode, not armed and not on the Self Test page (`data/NavOutputs.ts`, `setMode`).
+- **The TO/FROM value -1** covers 85 to 95 degrees between the desired course and the bearing and never occurs on a DME arc (`data/ToFromOutput.ts`).
+- **An external LEG/OBS switch** on `K:GPS_OBS` is overridden within a second, because the unit sends its mode every second while
+  `Output.WriteGPSSimVars` is `true`. panel.xml has it under Troubleshooting (`#troubleshooting`).

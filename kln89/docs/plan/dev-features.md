@@ -37,3 +37,5 @@ Read in the code by its researcher and its facts reviewer; check before writing.
   and `LON` still give the point 1,000 NM before the waypoint (`vendor/kln89/klncore/src/services/ModeController.ts`, `setObsTrue`).
 - **Package detection:** the KLN 90B page's snippet sets `L:KLN90B_Installed` to true for the KLN 89 as well. The page
   says that it cannot tell the units apart and gives no way around it (house rules, section 7, "One unit in an aircraft").
+- **Hot swapping** (from dev-lists): while `L:KLN90B_Disabled` is 1 the LVar outputs keep their last values, a lit lamp included, unless the
+  power changes (`SimVarSync.ts`, `setDisabled`).

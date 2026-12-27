@@ -28,7 +28,7 @@ const LISTS = {
 	],
 };
 
-const SITE = {panelXmlPage: '/kln90b/developers/panel-xml/', partlyGated: {'GPS OVERRIDDEN': true}};
+const SITE = {panelXmlPage: '/kln90b/developers/panel-xml/', partlyGated: {'GPS OVERRIDDEN': true}, neverRead: []};
 const buildNames = (list: NamesList, lists: any, filter?: NamesFilter) => build(list, lists, SITE, filter);
 
 const names = (items: ReturnType<typeof buildNames>) => items.map(i => (i.kind === 'name' ? i.name : `key:${i.path}`));
@@ -101,6 +101,16 @@ describe('buildNames', () => {
 		expect(names(buildNames('simVarsRead', LISTS, {source: 'receiver'}))).toEqual(['PLANE LATITUDE']);
 		expect(() => buildNames('simVarsRead', LISTS, {source: 'direct'})).toThrow();
 		expect(names(buildNames('simVarsRead', LISTS, {source: 'receiver'}))).toEqual(['PLANE LATITUDE']);
+	});
+
+	it('leaves out what the site says the receiver never reads, and stops at an entry that is no read of the receiver', () => {
+		const lists = {...LISTS, simVarsRead: [...LISTS.simVarsRead, {name: 'GROUND VELOCITY', valueTypes: ['Knots'], readVia: ['direct'], source: 'receiver'}]};
+		const without = {...SITE, neverRead: ['GROUND VELOCITY']};
+		expect(names(build('simVarsRead', lists as any, SITE, {source: 'receiver'}))).toEqual(['PLANE LATITUDE', 'GROUND VELOCITY']);
+		expect(names(build('simVarsRead', lists as any, without, {source: 'receiver'}))).toEqual(['PLANE LATITUDE']);
+		expect(names(build('simVarsRead', lists as any, without))).toEqual(names(buildNames('simVarsRead', LISTS)));
+		expect(() => build('simVarsRead', LISTS as any, without)).toThrow(/NEVER_READ names "GROUND VELOCITY"/);
+		expect(() => build('simVarsRead', LISTS as any, {...SITE, neverRead: ['AIRSPEED TRUE']})).toThrow(/NEVER_READ names "AIRSPEED TRUE"/);
 	});
 
 	it('stops at a placeholder whose key the list does not have', () => {

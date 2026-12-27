@@ -329,7 +329,8 @@ port stops the build unless `PARTLY_GATED` in `src/lib/developerNames.ts` decide
 gated: its only `true` write is gated, the ungated write only releases it). An entry that is no longer partly gated stops the build too. An entry that is the place of a SimVar named by a panel.xml key
 (`<Input.HeadingInput>`) reads "the SimVar named in" and the key, linked to its section on the panel.xml page; a key the list
 lacks stops the build. The logic is `shared/site/lib/developerNames.ts`; `src/lib/developerNames.ts` keeps what is this site's:
-`PARTLY_GATED` and the page of the panel.xml keys.
+`PARTLY_GATED`, the page of the panel.xml keys and `NEVER_READ`, the SimVars that the generated list has and the unit never reads,
+which the page leaves out. Its reasons are read again after a pin move.
 
 `DeveloperList` shows a generated list merged with the annotations as a table:
 `<DeveloperList list="simVarsWritten" names={['GPS WP CROSS TRK']} />`. `list` is `simVarsWritten`,

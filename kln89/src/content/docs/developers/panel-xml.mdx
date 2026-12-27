@@ -1,0 +1,189 @@
+---
+title: panel.xml
+description: The sample panel.xml of the KLN 89 and every key with its values, default and effect.
+---
+
+import PanelXml from '../../../components/PanelXml.astro';
+
+<PanelXml />
+
+## Keys
+
+Paths start at `<Instrument>`.
+
+### Approval
+
+**Values:** `VFR`, `EnRoute`, `Approach`<br />
+**Default:** `Approach`
+
+What the unit is approved for: `VFR` = VFR only, `EnRoute` = IFR en route and terminal, `Approach` = IFR with approaches. Only `Approach` has APT 8 and loads approaches.
+
+### LVarPrefix
+
+**Values:** letters, digits and `_`<br />
+**Default:** `KLN90B_`
+
+The prefix of every LVar of the unit: with `MYGPS_`, `L:KLN90B_Power` becomes `L:MYGPS_Power`. H events and SimVars keep their names.
+
+### FlightPlannerId
+
+**Values:** letters, digits and `_`<br />
+**Default:** `kln89`
+
+The id of the unit's [flight planner](/kln89/developers/flight-plan/).
+
+### Input.AltimeterInterfaced
+
+**Values:** `true`, `false`<br />
+**Default:** `true`
+
+{/* kln90b#617: describes the current behavior; the fix makes Altitude Fail and the Self Test page accept the altitude of the air data computer with this key false */}
+`true` = pressure altitude comes from `PRESSURE ALTITUDE`. Keep it `true` with [`Input.Airdata.IsInterfaced`](#inputairdataisinterfaced) `true`. For `Altitude Fail`, `false` still counts as no altitude input.
+
+### Input.ObsSource
+
+**Values:** `0`, `1`, `2`<br />
+**Default:** `1`
+
+`0` = the unit reads no selected course. `1` or `2` = it reads `Nav OBS:1` or `Nav OBS:2` while `GPS DRIVES NAV1` is `true` ([CDI/HSI](/kln89/developers/cdi-hsi/)). Switchable at runtime with `L:KLN90B_ObsSource`.
+
+### Input.ElectricitySimVar
+
+**Values:** Text<br />
+**Default:** empty
+
+The name of a boolean SimVar that says whether the unit has electricity; empty = always. An index after a colon (`CIRCUIT ON:1`) is switchable at runtime with `L:KLN90B_ElectricitySimVarIndex`.
+
+### Input.HeadingInput
+
+**Values:** `true`, `false`, a SimVar name; `true` means `PLANE HEADING DEGREES GYRO`<br />
+**Default:** `false`
+
+The heading source. A SimVar name reads that SimVar (degrees, magnetic heading, such as `L:MY_GYRO_HEADING`). Needs [`Input.Airdata.IsInterfaced`](#inputairdataisinterfaced) `true`. Needed for the heading up map and the wind pages. Switchable at runtime with `L:KLN90B_HeadingInput` ([Changing keys at runtime](#changing-keys-at-runtime)).
+
+### Input.BusVoltageSimVar
+
+**Values:** Text<br />
+**Default:** `ELECTRICAL MAIN BUS VOLTAGE`
+
+The SimVar of the bus voltage in volts, for SET 10 and the low bus voltage alert. It does not power the unit: [`Input.ElectricitySimVar`](#inputelectricitysimvar) does that.
+
+### Input.BusVoltageAlert
+
+**Values:** a number from `0` to `33`<br />
+**Default:** `10`
+
+The voltage below which the unit alerts, when the pilot has switched the alert on.
+
+### Input.BusVoltageAlertDelay
+
+**Values:** a whole number from `0` to `99`<br />
+**Default:** `15`
+
+The seconds the voltage must stay below [`Input.BusVoltageAlert`](#inputbusvoltagealert) before the alert.
+
+### Input.Airdata.IsInterfaced
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = an air data system provides pressure altitude, true airspeed, Mach and air temperatures, and the air data pages become available.
+
+### Input.Airdata.BaroSource
+
+**Values:** `0`, `1`, `2`<br />
+**Default:** `0`
+
+`0` = the pilot enters the baro setting. `1` or `2` = it reads `KOHLSMAN SETTING HG:1` or `KOHLSMAN SETTING HG:2`. Needs [`Input.Airdata.IsInterfaced`](#inputairdataisinterfaced) `true`.
+
+### Input.FuelComputer.IsInterfaced
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = a fuel management system provides fuel flow, fuel on board and fuel used, and the fuel management pages (OTH 7 to OTH 10) become available. The other `Input.FuelComputer` keys need it.
+
+### Input.FuelComputer.Unit
+
+**Values:** `GAL`, `IMP`, `L`, `KG`, `LB`<br />
+**Default:** `GAL`
+
+The fuel unit of the fuel management system.
+
+### Input.FuelComputer.Type
+
+**Values:** `Avgas`, `JetA1`, `JetB`<br />
+**Default:** `Avgas`
+
+The fuel type; used only with `GAL`, `IMP` and `L`.
+
+### Input.FuelComputer.FOBTransmitted
+
+**Values:** `true`, `false`<br />
+**Default:** `true`
+
+{/* kln90b#619: describes the current behavior; the fix makes the unit report this key and FuelUsedTransmitted both false */}
+`false` = the fuel management system sends no fuel on board; `FUEL TOTAL QUANTITY WEIGHT EX1` is read only at a start with the engine running. Needs [`Input.FuelComputer.IsInterfaced`](#inputfuelcomputerisinterfaced). Set at most one of this key and [`Input.FuelComputer.FuelUsedTransmitted`](#inputfuelcomputerfuelusedtransmitted) to `false`.
+
+### Input.FuelComputer.FuelUsedTransmitted
+
+**Values:** `true`, `false`<br />
+**Default:** `true`
+
+{/* kln90b#619: describes the current behavior; the fix makes the unit report this key and FOBTransmitted both false */}
+`false` = the fuel management system sends no fuel used; `GENERAL ENG FUEL USED SINCE START` is not read. Needs [`Input.FuelComputer.IsInterfaced`](#inputfuelcomputerisinterfaced). Set at most one of this key and [`Input.FuelComputer.FOBTransmitted`](#inputfuelcomputerfobtransmitted) to `false`.
+
+### Input.FuelComputer.FullFuel
+
+**Values:** a whole number from `0` to `9999`<br />
+**Default:** empty
+
+The full fuel quantity in [`Input.FuelComputer.Unit`](#inputfuelcomputerunit), offered to the pilot who enters the fuel on board. Without the key the unit takes the aircraft's fuel capacity. Used only with [`Input.FuelComputer.FOBTransmitted`](#inputfuelcomputerfobtransmitted) `false`.
+
+### Output.AltitudeAlertEnabled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`false` = no altitude alert. `true` needs an `AvionicSounds` entry for `kln_short_beep` in your sound.xml; the volume is in `L:KLN90B_AlertVolume` ([Altitude alert sound](/kln89/developers/altitude-alert-sound/)).
+
+### Output.WriteGPSSimVars
+
+**Values:** `true`, `false`<br />
+**Default:** `true`
+
+`true` = the unit writes the [GPS SimVars](/kln89/developers/variables/#gps-simvars) and the `kln89` flight planner ([Switching the GPS SimVars off](#switching-the-gps-simvars-off)). Switchable at runtime with `L:KLN90B_WriteGpsSimvars`.
+
+## Invalid values
+
+A boolean key takes `true` or `false` in lower case. A choice key takes exactly one of its listed values, in the case listed: `gal` and `01` are rejected. A SimVar name for `Input.HeadingInput` must start with a letter, contain a space or a colon and not end with a colon: `HEADING INDICATOR` and `L:MY_GYRO_HEADING` pass, `GYRO_HEADING` is rejected. A number takes digits, with or without decimals: `10` and `10.5` pass, `10.` and `.5` are rejected. A whole number takes digits only. A rejected value takes the default of its key.
+
+When the aircraft loads, the unit shows a page that lists each rejected value and each conflicting combination.
+
+## Switching the GPS SimVars off
+
+Set `Output.WriteGPSSimVars` to `false` when another GPS is the primary one in your aircraft. The unit then stops:
+
+- the SimVars listed under [GPS SimVars](/kln89/developers/variables/#gps-simvars)
+- `K:GPS_OBS_ON` and `K:GPS_OBS_OFF`
+- the `GPS OVERRIDDEN` claim
+- keeping the `kln89` flight planner (plans 0 and 1) in step with the unit
+- answering the EFB's request for the unit's route; a route the EFB sends is still loaded
+
+It keeps writing all `L:KLN90B_…` outputs.
+
+## Changing keys at runtime
+
+Only `Input.ObsSource`, `Input.HeadingInput`, `Output.WriteGPSSimVars` and the index of `Input.ElectricitySimVar` have an LVar; every other key is read once at load. When the aircraft loads, the unit writes the key's value into the LVar and replaces what your aircraft wrote earlier. From then on it reads the LVar every 100 ms. `L:KLN90B_HeadingInput` switches the heading input on and off. It works only if `Input.HeadingInput` is `true` or names a SimVar and `Input.Airdata.IsInterfaced` is `true`. The unit keeps reading the SimVar named in `Input.HeadingInput`.
+
+## Troubleshooting
+
+- Keys have no effect and no error page shows: `<Name>` is not exactly `KLN89`.
+- The unit never powers on: `Input.ElectricitySimVar` names a SimVar that does not exist or reads 0.
+- `Altitude Fail` message: `Input.AltimeterInterfaced` is false and `Approval` is not `VFR`; set `Input.AltimeterInterfaced` to true.
+  {/* kln90b#617: describes the current behavior; the fix lets Input.Airdata.IsInterfaced true clear the message as well */}
+- No APT 8: `Approval` is not `Approach`.
+- No altitude alert tone: `Output.AltitudeAlertEnabled` is false, sound.xml has no `kln_short_beep`, or the alert is off on SET 9. Off is the default.
+- An external LEG/OBS switch bound to `K:GPS_OBS` is undone within a second: the unit sends `K:GPS_OBS_ON` or `K:GPS_OBS_OFF` every second. Bind a push button to `H:KLN90B_LeftLargeKnob_Left`.
+- `Input.ObsSource` has no effect: `GPS DRIVES NAV1` is false. The unit never sets it.
+- The unit reads no selected course after your aircraft wrote `L:KLN90B_ObsSource`: the value is not `1` or `2`. The unit does not check it.

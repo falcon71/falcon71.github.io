@@ -1,0 +1,139 @@
+---
+title: Variables
+description: Every L:KLN90B variable of the KLN 89 with its unit, values and direction, and the SimVars and K events the unit writes and the SimVars it reads.
+---
+
+import DeveloperNames from '../../../components/DeveloperNames.astro';
+
+## LVars
+
+The names have the default prefix `KLN90B_`. [`LVarPrefix`](/kln89/developers/panel-xml/#lvarprefix) changes it.
+
+The unit writes its navigation outputs once a second. Every 100 ms it reads the LVars that your aircraft writes.
+
+While the unit is off, the LVars that only the unit writes are 0 or `false`. Three of them keep their meaning: `L:KLN90B_Power` and `L:KLN90B_RightScan` still give the position of their knob, and `L:KLN90B_AlertVolume` the volume.
+
+### L:KLN90B_Power
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+Position of the power knob: `true` = on, `false` = off. At load it is `false`, or `true` at a start with the engine running. The unit runs only when the knob is on and the unit has electricity ([`Input.ElectricitySimVar`](/kln89/developers/panel-xml/#inputelectricitysimvar)).
+
+### L:KLN90B_RightScan
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+Position of the inner knob: `true` = pulled out (scan), `false` = pushed in; `false` at load.
+
+### L:KLN90B_HSI_TF_FLAGS
+
+**Unit:** Enum<br />
+**Written by:** the unit
+
+TO/FROM flag of an HSI ([CDI/HSI](/kln89/developers/cdi-hsi/)): `0` = flagged, `1` = TO, `2` = FROM, `-1` = neither TO nor FROM. With `-1`, hide the TO/FROM flag and keep showing the deviation. `0` while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach).
+
+### L:KLN90B_GPS_WP_BEARING
+
+**Unit:** Radians<br />
+**Written by:** the unit
+
+Magnetic bearing to the active waypoint, for an [RMI](/kln89/developers/rmi/). Do not drive an RMI with `GPS WP BEARING`: on a DME arc it is the desired track. 0 while navigation is flagged (no active waypoint, no valid fix, or integrity lost on an active approach).
+
+### L:KLN90B_MsgLight
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+The message annunciator, remote mounted ([External annunciators](/kln89/developers/external-annunciators/)): `true` = lit. The unit writes the flashing itself, so add none of your own.
+
+### L:KLN90B_WptLight
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+The waypoint alert annunciator, remote mounted ([External annunciators](/kln89/developers/external-annunciators/)): `true` = lit. The unit writes the flashing itself, so add none of your own.
+
+### L:KLN90B_Rs232OutputTransmitted
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+For an EFIS that reads the navigation data over RS-232: `true` while the unit transmits them.
+
+### L:KLN90B_ElectricitySimVarIndex
+
+**Unit:** Number<br />
+**Written by:** the unit and your aircraft
+
+Changes the index of the SimVar in [`Input.ElectricitySimVar`](/kln89/developers/panel-xml/#inputelectricitysimvar) while the unit runs, for example to another circuit. It is a whole number: `CIRCUIT ON:1` has the index 1. Without an index in the key the LVar has no effect.
+
+### L:KLN90B_Disabled
+
+**Unit:** Bool<br />
+**Written by:** your aircraft
+
+`1` takes the unit out of the aircraft, `0` puts it back ([Hot swapping](/kln89/developers/hot-swapping/)).
+
+### L:KLN90B_ObsSource
+
+**Unit:** Number<br />
+**Written by:** the unit and your aircraft
+
+Changes the source of the selected course while the unit runs. It takes the values of [`Input.ObsSource`](/kln89/developers/panel-xml/#inputobssource): with `1` or `2` the unit reads the course from `Nav OBS:1` or `Nav OBS:2` while `GPS DRIVES NAV1` is `true`, with `0` it reads none ([Changing keys at runtime](/kln89/developers/panel-xml/#changing-keys-at-runtime)).
+
+### L:KLN90B_WriteGpsSimvars
+
+**Unit:** Bool<br />
+**Written by:** the unit and your aircraft
+
+Changes [`Output.WriteGPSSimVars`](/kln89/developers/panel-xml/#outputwritegpssimvars) while the unit runs, for an aircraft in which another GPS can become the primary one. With `true` the unit writes the GPS SimVars and the `kln89` flight planner. With `false` it stops writing them ([Switching the GPS SimVars off](/kln89/developers/panel-xml/#switching-the-gps-simvars-off)).
+
+### L:KLN90B_AlertVolume
+
+**Unit:** Number<br />
+**Written by:** the unit
+
+The altitude alert volume of SET 9, a whole number from 0 to 99 ([Altitude alert sound](/kln89/developers/altitude-alert-sound/)).
+
+### L:KLN90B_AltAlert
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+The altitude alert annunciator, remote mounted ([External annunciators](/kln89/developers/external-annunciators/#annunciators)): `true` while the alert tones sound and on the Self Test page. Needs [`Output.AltitudeAlertEnabled`](/kln89/developers/panel-xml/#outputaltitudealertenabled) `true`.
+
+### L:KLN90B_HeadingInput
+
+**Unit:** Bool<br />
+**Written by:** the unit and your aircraft
+
+Switches the heading input on (`true`) and off (`false`) while the unit runs, for an aircraft whose panels can be swapped. It works only if [`Input.HeadingInput`](/kln89/developers/panel-xml/#inputheadinginput) is `true` or names a SimVar and [`Input.Airdata.IsInterfaced`](/kln89/developers/panel-xml/#inputairdataisinterfaced) is `true`. The unit keeps reading the SimVar named in `Input.HeadingInput`; the LVar cannot select another one.
+
+### L:KLN90B_FcsLocEng
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+For a flight control system: `true` while an approach is active.
+
+## GPS SimVars
+
+The unit writes these SimVars only while [`Output.WriteGPSSimVars`](/kln89/developers/panel-xml/#switching-the-gps-simvars-off) is `true`. It writes `GPS WP CROSS TRK` 16 times a second.
+
+<DeveloperNames list="simVarsWritten" gated={true} marked={['GPS WP NEXT ID', 'GPS WP PREV ID']} />
+
+\* Microsoft Flight Simulator 2024 cannot set this SimVar from JavaScript, so it stays empty. The [bug report](https://devsupport.flightsimulator.com/t/gps-wp-next-id-variable-cannot-be-set/16759) shows whether that has been fixed.
+
+## K events
+
+<DeveloperNames list="kEvents" />
+
+## SimVars the unit reads
+
+<DeveloperNames list="simVarsRead" />
+
+---
+
+Source: [LVars.ts](https://github.com/falcon71/kln90b/blob/b123f9fa53037049be1b0fa7ed77892f3e3cc9f5/kln89/src/LVars.ts) and [NavOutputs.ts](https://github.com/falcon71/kln90b/blob/b123f9fa53037049be1b0fa7ed77892f3e3cc9f5/kln89/src/data/NavOutputs.ts).

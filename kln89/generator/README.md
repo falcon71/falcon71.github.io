@@ -354,7 +354,7 @@ site, with what differs:
 `DeveloperNames`, `DeveloperList`, `PanelXml` and `ChapterContents` are used as in the KLN 90B site (its README). All
 but `PanelXml` render through components of the same name in `shared/site/components/`; the files here hand in this
 site's lists. `PARTLY_GATED` in `src/lib/developerNames.ts` decides the SimVars written through a gated and an ungated
-port.
+port; `NEVER_READ` there names the SimVars that the generated list has and the unit never reads, which the page leaves out. Its reasons are read again after a pin move.
 
 `UnitDifferences` shows the names only one of the two units has, for the page "Differences from the KLN 90B":
 `<UnitDifferences list="lvars" only="kln89" />`. `list` is `hEvents`, `lvars`, `simVarsWritten`, `kEvents`,

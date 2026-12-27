@@ -32,12 +32,42 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/developers/controls.mdx",
+            "state": "5e7979956480a05c62446f02865f66d7c7920a46",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/controls.mdx",
+                    "state": "ec6112a7c9f2e111806e36b96bf785cb2c03f9ee"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/developers/index.mdx",
             "state": "2b8a886e23c2358d6546044e55d5a7010c936551",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/developers/index.mdx",
                     "state": "066e89fba82acf600f9dccf9fcae009b2fa7381c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/developers/panel-xml.mdx",
+            "state": "b62d60d6ffa304dea56c57806139564795ca5005",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/panel-xml.mdx",
+                    "state": "f3d3af6afadc5c4a641a5611954540ab1b976d83"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/developers/variables.mdx",
+            "state": "724f174d218c65750086ba8b3525584b97975bbb",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/developers/variables.mdx",
+                    "state": "1887179c838811e4e5a34c9e4a7a588ec477b3a6"
                 }
             ]
         },
