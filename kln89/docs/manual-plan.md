@@ -147,7 +147,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | done (2026-12-27) |
 | D5 | dev-features | Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section | done (2026-12-27) |
 | 1 | site | no page: what the pilot's manual needs of the site before its first page | done (2026-12-27) |
-| 2 | controls | Controls and display; Keyboard mode | in review (2026-12-27) |
+| 2 | controls | Controls and display; Keyboard mode | done (2026-12-27) |
 | 3 | power-on | Power-on and initialization | not started |
 | 4 | waypoints | Waypoints and the database; User waypoints; USR chapter | not started |
 | 5 | waypoint-pages | APT, VOR, NDB, INT and ACT chapters | not started |

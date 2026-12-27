@@ -25,7 +25,7 @@ The USR chapter with User waypoints as a package of its own.
 
 Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
 
-- The approval: CRSR leaves it on the page shown, with the cursor on, and the waypoint becomes the current one of its type (`pages/WaypointConfirmPage.tsx:78-83`). An airport is shown on APT 1 to APT 6 only (`:57-59`); of several APT 4 or APT 5 pages only the first shows (`:118-121`). A step of the outer knob drops the entry and shows the next page type.
+- The approval: CRSR leaves it on the page shown, with the cursor on, and the waypoint becomes the current one of its type (`pages/WaypointConfirmPage.tsx:78-83`). An airport is shown on APT 1 to APT 6 only (`:57-59`); of several APT 4 or APT 5 pages only the first shows, although the page identification has the `+` (`:118-121`; kln90b#638, the maintainer checks the trainer): the paragraph gets the comment with the issue, unless the check finds the behavior right. A step of the outer knob drops the entry and shows the next page type.
 - The duplicate list stands nearest first (`controls/editors/WaypointEditor.tsx:401-409`). On a waypoint page the nearest of two waypoints with one identifier shows with `Dup` / `Ident`; the scan finds the other.
 - An unknown identifier opens the page with the ways to create a user waypoint at once, without a question; on OTH 3 it shows `Invald` / `Ent`. Newer commits of the branch let `Ref` of USR 2 refuse it with `NoSuch` / `Wpt` (kln90b issue 635); check the pin.
 - CLR on an open identifier closes the entry and the old value returns; only on the Direct To page it blanks the field (`WaypointEditor.tsx:461-467`).

@@ -58,6 +58,8 @@ To enter a flight plan in keyboard mode:
 
 After each typed character the cursor moves on to the next one. A number or an identifier on the Direct To page or in a flight plan takes effect only when you press <kbd>Enter</kbd>.
 
+{/* kln90b#637: describes the current behavior; the fix makes Backspace go back to the entry like Delete, or do nothing */}
+
 On a waypoint page shown for approval, <kbd>Backspace</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> act as the outer knob does there: they drop the entry, show another page type and end keyboard mode. To go back to the page where you typed, press <kbd>Delete</kbd>.
 
 ## Leaving keyboard mode
@@ -65,5 +67,7 @@ On a waypoint page shown for approval, <kbd>Backspace</kbd>, <kbd>Home</kbd> and
 Keyboard mode ends with a right click anywhere on the screen, with <kbd>Esc</kbd>, and when the cursor goes off. The cursor goes off when you press the <kbd>CRSR</kbd> button, and also when an <kbd>Enter</kbd> completes the task and takes the page away, as when you approve the waypoint page of a direct-to. Otherwise the cursor stays on and the `*CRSR*` annunciation returns.
 
 ## Switching keyboard mode on and off with hardware
+
+{/* kln90b#636: describes the current behavior; the fix shows *KYBD* on NAV 4 or does not start keyboard mode there */}
 
 An aircraft or a controller such as a Stream Deck can switch keyboard mode on and off, with one toggle. It works like the left click on the `*CRSR*` annunciation, and in addition it turns the cursor on if it is off and ends keyboard mode if it is already on. While the MSG page is shown, it does nothing. It also starts keyboard mode on NAV 4, where nothing on the screen shows that the mode is on. [External hardware](/kln89/help/external-hardware/#the-events) lists the name of the event and explains how to bind it.

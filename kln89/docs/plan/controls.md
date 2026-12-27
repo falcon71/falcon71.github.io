@@ -67,12 +67,9 @@ Made from `kln90b/src/content/docs/unit/keyboard-mode.mdx`, with its sections an
 
 `display/page-pair-fpl-0-dt-1` and `display/status-line-crsr-both-sides` have no counterpart.
 
-## Left with the maintainer (2026-12-27)
+## Answers of the maintainer (2026-12-27)
 
-- The sentence of Keyboard mode that the simulator ignores joysticks while keyboard mode is on is carried over from the KLN 90B
-  page; the unit's code does not show it.
-- Two bug candidates wait for the approval to be filed: keyboard mode started by the hardware toggle on NAV 4 has no sign on
-  the screen; <kbd>Backspace</kbd> on a waypoint page shown for approval drops the entry. The paragraphs are in `#the-keys` and
-  `#switching-keyboard-mode-on-and-off-with-hardware`; they get the comment with the issue.
-- A question: the waypoint page shown for approval shows `APT+4` and `APT+5`, but the inner knob does not step through the
-  further runways and frequencies. Waypoints and the database describes it.
+- The package was approved as written.
+- In keyboard mode the simulator blocks all input devices, on the KLN 89 as on the KLN 90B; the sentence on joysticks holds.
+- Filed: kln90b#636 (keyboard mode on NAV 4 has no sign) and kln90b#637 (<kbd>Backspace</kbd> on a waypoint page shown for approval);
+  both have their comment on Keyboard mode. kln90b#638 (the `+` on the approval) is in the notes of the package waypoints.
