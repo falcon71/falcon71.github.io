@@ -298,7 +298,9 @@ needs research on this side. Whoever works on this manual next takes the notes u
   through a reader object, as the KLN 89 does. The KLN 89's extraction (`kln89/generator/lib/`: `hevents`, `lvars`, `sites`,
   `panelKeys`, `project`) reads these forms and takes the unit's files and names as arguments. The pin move takes it over
   into `shared/` for both sites instead of extending this one, and keeps the KLN 90B's own needs: the release tags
-  (`--tag`) and the keys left out by name.
+  (`--tag`) and the keys left out by name. Since the KLN 89's pin b123f9fa (2026-12-27) it reads the source with the API of
+  TypeScript 7 (`kln89/generator/lib/typescript.mjs`), which TypeScript 6 lacks. Check which of the two the new pin of the
+  KLN 90B installs.
 
 ## Open questions for the maintainer
 

@@ -84,14 +84,8 @@
       "values": "",
       "sign": ""
     },
-    "FUEL TOTAL QUANTITY WEIGHT": {
-      "meaning": "Read once at load: the fuel on board the unit starts with. Read only with Input.FuelComputer.IsInterfaced, Input.FuelComputer.FOBTransmitted false and ENG COMBUSTION:1 true.",
-      "unit": "",
-      "values": "",
-      "sign": ""
-    },
     "FUEL TOTAL QUANTITY WEIGHT EX1": {
-      "meaning": "Total fuel on board. Read only with Input.FuelComputer.IsInterfaced and Input.FuelComputer.FOBTransmitted true.",
+      "meaning": "Total fuel on board. Read only with Input.FuelComputer.IsInterfaced. With Input.FuelComputer.FOBTransmitted false, read once at load, and only if ENG COMBUSTION:1 is true.",
       "unit": "",
       "values": "",
       "sign": ""

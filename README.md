@@ -28,7 +28,7 @@ How the manual is written, and who may read which sources, is in the [style guid
 
 ## Working on a manual locally
 
-Needs Node.js 22.18 or newer. The commands are the same for both sites; run them in the site's folder, `kln90b/` or
+Needs Node.js 22.22 or newer. The commands are the same for both sites; run them in the site's folder, `kln90b/` or
 `kln89/`.
 
 ```bash

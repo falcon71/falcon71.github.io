@@ -12,7 +12,7 @@ submodule or knows the display.
 
 ## Setup
 
-Needs Node.js 22.18 or newer. From the repository root:
+Needs Node.js 22.22 or newer. From the repository root:
 
 ```bash
 git submodule update --init vendor/kln89

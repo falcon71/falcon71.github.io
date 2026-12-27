@@ -55,9 +55,9 @@ what is written whatever the key for the GPS SimVars says (`vendor/kln89/kln89/s
   (`vendor/kln89/kln89/src/KLN89BCore.ts`, where `ModeMessages` is made) and the Self Test page
   (`vendor/kln89/kln89/src/pages/startup/SelfTestPage.tsx`) test the first key alone. The entries of both keys on panel.xml describe
   what the pin does and carry the comment with the issue.
-- **kln90b#618** (filed 2026-12-26): at a start with the engine running the unit reads `FUEL TOTAL QUANTITY WEIGHT` instead of
-  the `EX1` variable. The annotation of that SimVar describes the pin. JSON holds no comment, so the page that shows or names the
-  SimVar carries `{/* kln90b#618: ... */}`, and the annotation goes when the fix lands.
+- **kln90b#618** is fixed at the pin b123f9fa (2026-12-27): the unit reads the fuel on board only from
+  `FUEL TOTAL QUANTITY WEIGHT EX1`, also at a start with the engine running. The annotation of the old SimVar is gone, and no
+  page needs a comment for it.
 
 ## Notes from dev-setup
 
