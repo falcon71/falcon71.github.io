@@ -11,8 +11,10 @@ own Astro project, lockfile, generator and submodule, and imports what lies here
   ids of the generated screens (`lib/screenIds.ts`), the table and the plain lists of names of the aircraft developer
   pages (`DeveloperList` and `DeveloperNames` in `components/`, `lib/developerTable.ts`, `lib/developerNames.ts`), which take a
   site's generated lists as props, the table of contents of a chapter (`ChapterContents`), the plugin that links the page names
-  in the text (`lib/pageLinks.ts`, given the page types of the unit and the slugger of the site), and the check that every page is in
-  the sidebar (`lib/sidebarCheck.ts`, the `routeMiddleware` of both Astro configs). A site imports them through the alias `@shared/…`, which its
+  in the text (`lib/pageLinks.ts`, given the page types of the unit and the slugger of the site), the check that every page is in
+  the sidebar (`lib/sidebarCheck.ts`, the `routeMiddleware` of both Astro configs), and what the knob demos have in common: the
+  state of the knobs (`lib/knobDemo.ts`), the script (`scripts/knobDemo.ts`), the clickable halves of the knobs and the page
+  tree (`KnobHalves` and `KnobTree`), around which a site draws its own faceplate. A site imports them through the alias `@shared/…`, which its
   `tsconfig.json` maps to `../shared/site/…`; its Astro config lists the theme and the `SiteTitle` override by
   relative path and lets Vite serve files from the folder above the site. `site/lib/explanations.ts` is the check of
   a screen's explanations against its fields, which the site and the generator both run; both import it by relative

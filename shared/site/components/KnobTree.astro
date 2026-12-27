@@ -1,0 +1,17 @@
+---
+/**
+ * The page tree of the knob demo, which scripts/knobDemo.ts fills: the page types in the order of the outer knob, with the
+ * pages of the selected one. A screen reader hears the name of the page that a turn has selected.
+ */
+import '../styles/knob-demo.css';
+
+interface Props {
+	/** What the list holds, for a screen reader: "Left page types" */
+	label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<ul class="kln-tree" aria-label={label}></ul>
+<p class="sr-only" aria-live="polite" data-live></p>

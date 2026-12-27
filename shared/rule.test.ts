@@ -29,7 +29,8 @@ const SPECIFIERS = [
 	/(?<!@)\bimport\s*['"]([^'"]+)['"]/g,
 	/\bimport\s*\(\s*['"]([^'"]+)['"]/g,
 	/@import\s+['"]([^'"]+)['"]/g,
-	/\burl\(\s*['"]?([^'")\s]+)/g,
+	// Not `url(#id)`, an element of the same page
+	/\burl\(\s*['"]?(?!#)([^'")\s]+)/g,
 ];
 const FOREIGN = /(^|\/)(kln90b|kln89|vendor)(\/|$)/;
 /** The packages code may import; a test may import Vitest as well. */
@@ -85,6 +86,12 @@ describe('the shared code', () => {
 });
 
 describe('the check of a file', () => {
+	it('takes a reference to an element of the same page for no import, but reads every other url', () => {
+		expect(check('site/components/A.astro', "<path marker-end={`url(#${id})`} fill=\"url('#face')\" />")).toEqual([]);
+		expect(check('site/styles/a.css', "src: url('../../../vendor/a.ttf#x')")).toHaveLength(1);
+		expect(check('site/lib/a.ts', "import x from '#x';")).toHaveLength(1);
+	});
+
 	it('finds a unit named in each kind of code, with or without a space or a hyphen', () => {
 		expect(check('generator/a.ts', '// the KLN 90B')).toEqual(['generator/a.ts:1: names a unit: // the KLN 90B']);
 		expect(check('generator/a.mts', 'x\nconst u = "kln89";')).toEqual(['generator/a.mts:2: names a unit: const u = "kln89";']);

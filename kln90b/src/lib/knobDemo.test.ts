@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {initialState, statusName, treeView, turn, type Knob, type KnobState} from './knobDemo';
+import {initialState, statusName, treeView, turn, type Knob, type KnobState} from '../../../shared/site/lib/knobDemo';
 import {leftTree, rightTree} from '../data/pageTree';
 
 /** Turns the left knobs through a list of steps, from NAV 1 */

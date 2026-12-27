@@ -1,0 +1,66 @@
+---
+/**
+ * The clickable halves of a pair of concentric knobs, for the knob demo: a click on the left half of a knob turns it one
+ * step counterclockwise, on the right half one step clockwise. The inner knob is the disc, the outer knob the ring around
+ * it. An arrow appears on the half under the pointer or in the focus. The script is scripts/knobDemo.ts.
+ *
+ * It stands in a site's drawing of the knobs, in a group translated to their center, over everything drawn there:
+ *
+ *   <KnobHalves outer={53} inner={29} outerArrow={37} innerArrow={14} id="kln-knobdemo-left-halves" side="Left" />
+ */
+import '../styles/knob-demo.css';
+
+interface Props {
+	/** The radii of the two knobs, in the units of the drawing */
+	outer: number;
+	inner: number;
+	/** The radii of the arrows on them */
+	outerArrow: number;
+	innerArrow: number;
+	/** The id of the head of the arrows, unique on the page */
+	id: string;
+	/** Which pair of knobs it is, on a unit with more than one: "Left" */
+	side?: string;
+}
+
+const { outer, inner, outerArrow, innerArrow, id, side } = Astro.props;
+
+/** A half of a disc (r1 = 0) or of a ring, as a path relative to the center */
+const half = (r2: number, r1: number, cw: boolean) => {
+	const sweep = cw ? 1 : 0;
+	const rim = `M0 ${-r2}A${r2} ${r2} 0 0 ${sweep} 0 ${r2}`;
+	return r1 === 0 ? `${rim}Z` : `${rim}L0 ${r1}A${r1} ${r1} 0 0 ${1 - sweep} 0 ${-r1}Z`;
+};
+
+/** A curved arrow along one half at radius r, from upper to lower, as a knob turns there */
+const arrow = (r: number, cw: boolean) => {
+	const x = (cw ? 1 : -1) * 0.643 * r;
+	const y = 0.766 * r;
+	return `M${x.toFixed(1)} ${(-y).toFixed(1)}A${r} ${r} 0 0 ${cw ? 1 : 0} ${x.toFixed(1)} ${y.toFixed(1)}`;
+};
+
+const label = (knob: string, direction: string) =>
+	side === undefined ? `${knob[0].toUpperCase()}${knob.slice(1)} knob, ${direction}` : `${side} ${knob} knob, ${direction}`;
+
+const halves = [
+	{ knob: 'outer', r2: outer, r1: inner, r: outerArrow },
+	{ knob: 'inner', r2: inner, r1: 0, r: innerArrow },
+].flatMap(({ knob, r2, r1, r }) => [
+	{ knob, dir: -1, d: half(r2, r1, false), arrow: arrow(r, false), label: label(knob, 'counterclockwise') },
+	{ knob, dir: 1, d: half(r2, r1, true), arrow: arrow(r, true), label: label(knob, 'clockwise') },
+]);
+---
+
+<defs>
+	<marker id={id} viewBox="0 0 4 4" refX="2" refY="2" markerWidth="3" markerHeight="3" orient="auto">
+		<path d="M0 0L4 2L0 4Z" fill="#ffc233"></path>
+	</marker>
+</defs>
+{
+	halves.map((h) => (
+		<g class="kln-knob-half">
+			<path class="kln-knob-hit" d={h.d} role="button" tabindex="0" aria-label={h.label} data-knob={h.knob} data-dir={h.dir} />
+			<path class="kln-knob-arrow" d={h.arrow} marker-end={`url(#${id})`} aria-hidden="true" />
+		</g>
+	))
+}

@@ -1,0 +1,132 @@
+/*
+ * The parts of the knob demo that the sites have in common: the knobs that turn (components/KnobHalves.astro) and the
+ * page tree (components/KnobTree.astro). The script is shared/site/scripts/knobDemo.ts; it builds the list of the tree.
+ */
+
+.kln-knob-svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	user-select: none;
+	-webkit-user-select: none;
+	touch-action: manipulation;
+}
+
+/* The grips sit in a group translated to the knob center, so the default origin (0, 0) is the center of the knob */
+[data-grip] {
+	transition: transform 0.12s ease-out;
+}
+
+.kln-knob-hit {
+	fill: transparent;
+	cursor: pointer;
+	outline: none;
+}
+
+.kln-knob-hit:focus-visible {
+	stroke: #ffc233;
+	stroke-width: 2;
+}
+
+.kln-knob-arrow {
+	fill: none;
+	stroke: #ffc233;
+	stroke-width: 2.2;
+	stroke-linecap: round;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.12s;
+}
+
+.kln-knob-hit:hover + .kln-knob-arrow,
+.kln-knob-hit:focus-visible + .kln-knob-arrow {
+	opacity: 0.85;
+}
+
+/* The page tree: page types flush left, the pages of the selected one as leaves joined by lines */
+.kln-tree,
+.kln-tree ul {
+	margin: 0 !important;
+	padding: 0;
+	list-style: none;
+	font-family: var(--kln-font-heading);
+	font-size: var(--sl-text-sm);
+	line-height: 1.6;
+}
+
+.kln-tree {
+	margin-top: 0.75rem !important;
+}
+
+.kln-tree li {
+	margin: 0 !important;
+	color: var(--sl-color-gray-3);
+}
+
+.kln-tree .kln-tree-name {
+	display: inline-block;
+	padding: 0 0.35rem;
+	border: 1px solid transparent;
+	border-radius: 3px;
+	white-space: pre;
+}
+
+.kln-tree li.is-current > .kln-tree-name {
+	color: var(--sl-color-white);
+	font-weight: 600;
+}
+
+.kln-tree .kln-tree-pages {
+	margin-left: 0.75rem !important;
+}
+
+.kln-tree .kln-tree-pages li {
+	position: relative;
+	padding-left: 1rem;
+}
+
+/* The vertical line along the leaves, and the tick to each leaf; the last leaf ends the line */
+.kln-tree .kln-tree-pages li::before,
+.kln-tree .kln-tree-pages li::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	border-color: var(--sl-color-gray-4);
+}
+
+.kln-tree .kln-tree-pages li::before {
+	top: 0;
+	bottom: 0;
+	border-left: 1px solid;
+}
+
+.kln-tree .kln-tree-pages li:last-child::before {
+	bottom: auto;
+	height: 0.8em;
+}
+
+.kln-tree .kln-tree-pages li::after {
+	top: 0.8em;
+	width: 0.75rem;
+	border-top: 1px solid;
+}
+
+.kln-tree .kln-tree-pages li.is-current > .kln-tree-name {
+	border-color: var(--kln-affordance);
+	background: var(--kln-affordance-bg);
+}
+
+.kln-tree .kln-tree-pages li.is-optional > .kln-tree-name {
+	border-color: var(--sl-color-gray-4);
+	border-style: dashed;
+}
+
+.kln-tree .kln-tree-pages li.is-optional.is-current > .kln-tree-name {
+	border-color: var(--kln-affordance);
+}
+
+.kln-knob-note {
+	margin-top: 0.75rem;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
