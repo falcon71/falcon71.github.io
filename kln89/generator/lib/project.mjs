@@ -24,15 +24,7 @@ export function createProject(source, aliases = {}) {
 
     const file = (path) => {
         if (!parsed.has(path)) {
-            const kind = path.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
-            const result = ts.createSourceFile(path, text(path), ts.ScriptTarget.Latest, true, kind);
-            // The parser repairs what it cannot read, and a repaired file may lack a site
-            const [error] = result.parseDiagnostics ?? [];
-            if (error !== undefined) {
-                const line = result.getLineAndCharacterOfPosition(error.start).line + 1;
-                throw new Error(`${path}:${line}: does not parse: ${ts.flattenDiagnosticMessageText(error.messageText, " ")}`);
-            }
-            parsed.set(path, result);
+            parsed.set(path, ts.parse(path, text(path)));
         }
         return parsed.get(path);
     };
@@ -76,7 +68,7 @@ export function createProject(source, aliases = {}) {
                 }
                 const target = specifier === undefined ? null : resolve(specifier);
                 if (target !== null) reached.add(target);
-                ts.forEachChild(node, visit);
+                node.forEachChild(visit);
             };
             visit(file(path));
         }

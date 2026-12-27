@@ -32,7 +32,7 @@ describe('the constants of the display', () => {
 		expect(CELL_DOTS.w * DOT_PX.w).toBe(unit.CELL_WIDTH_PX);
 		expect(CELL_DOTS.h * DOT_PX.h).toBe(unit.CELL_HEIGHT_PX);
 		expect(unit.CELL_WIDTH_PX).toBe(35);
-		expect(unit.CELL_HEIGHT_PX).toBe(54);
+		expect(unit.CELL_HEIGHT_PX).toBe(45);
 		expect(MAP.width).toBe(NAV4_WIDTH);
 		expect(MAP.height).toBe(NAV4_HEIGHT);
 	});

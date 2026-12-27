@@ -13,7 +13,7 @@ export const PAGE_AREA_COLUMN = 7;
 /** The size of a cell in dots */
 export const CELL_DOTS = {w: 7, h: 9} as const;
 /** The size of a dot on the panel in pixels */
-export const DOT_PX = {w: 5, h: 6} as const;
+export const DOT_PX = {w: 5, h: 5} as const;
 /** The size of the display in dots: 23 cells wide, 4 text rows and the page bar below them */
 export const DISPLAY_DOTS = {w: 161, h: 40} as const;
 

@@ -1,17 +1,17 @@
 /*
  * The KLN 89's display, drawn as text in the unit's four fonts on its dot grid.
  *
- * The display is a dot matrix of 161 by 40 dots, and a dot is 5 by 6 pixels of the unit's panel, as in the unit's
- * stylesheet (vendor/kln89/kln89/KLN89B.scss): 805 by 240 of them in all. One such pixel is --u, derived from the width
+ * The display is a dot matrix of 161 by 40 dots, and a dot is 5 by 5 pixels of the unit's panel, as in the unit's
+ * stylesheet (vendor/kln89/kln89/KLN89B.scss): 805 by 200 of them in all. One such pixel is --u, derived from the width
  * of the container, so the display scales from a phone to a desktop without images and its dots keep the unit's
- * proportion. The fonts are made so that one em is one text row of 9 dot rows: the font size is 54 units, and a cell of
+ * proportion. The fonts are made so that one em is one text row of 9 dot rows: the font size is 45 units, and a cell of
  * 7 dot columns is 35 units wide.
  *
  * The font size is rounded down to whole pixels, and --u with it: a browser puts the baseline of a line a whole number
  * of pixels below its top, so at a font size between pixels the text would stand up to a pixel above the dot grid of
- * the map. The display is then up to 805 / 54 pixels narrower than the container and stands in its middle.
+ * the map. The display is then up to 805 / 45 pixels narrower than the container and stands in its middle.
  *
- * The text rows start at 54 r units from the top; the text of NAV 4 stands on rows shifted 4 dot rows down (24 units),
+ * The text rows start at 45 r units from the top; the text of NAV 4 stands on rows shifted 4 dot rows down (20 units),
  * beside its map. The map is an SVG of one unit per dot, stretched over the page area. The page bar is a glyph of the
  * font in the cell that starts at dot row 36, at its dot column. An excerpt of some rows is a window of --h units from
  * y = --top, which KlnScreen sets on the .kln-screen element.
@@ -78,12 +78,12 @@
 @supports (width: round(down, 1px, 1px)) {
 	.kln-screen,
 	.kln-page-types {
-		--u: calc(round(down, 100cqi * 54 / 805, 1px) / 54);
+		--u: calc(round(down, 100cqi * 45 / 805, 1px) / 45);
 	}
 }
 
 .kln-screen {
-	--h: 240;
+	--h: 200;
 	--top: 0;
 	position: relative;
 	height: calc(var(--u) * var(--h));
@@ -96,7 +96,7 @@
 	top: calc(var(--u) * var(--top) * -1);
 	left: var(--left);
 	width: calc(var(--u) * 805);
-	height: calc(var(--u) * 240);
+	height: calc(var(--u) * 200);
 }
 
 /* Everything that is lit: the text rows, the page bar and the map, in the one color of a lit dot */
@@ -111,8 +111,8 @@
 	position: absolute;
 	margin: 0;
 	font-family: 'KLN89B', monospace;
-	font-size: calc(var(--u) * 54);
-	line-height: calc(var(--u) * 54);
+	font-size: calc(var(--u) * 45);
+	line-height: calc(var(--u) * 45);
 	white-space: pre;
 }
 
@@ -129,12 +129,12 @@
 
 /* The text of NAV 4, on text rows shifted 4 dot rows down */
 .kln-text-shifted {
-	top: calc(var(--u) * 24);
+	top: calc(var(--u) * 20);
 }
 
 .kln-row {
 	display: block;
-	height: calc(var(--u) * 54);
+	height: calc(var(--u) * 45);
 }
 
 .kln89-reverse {
@@ -151,7 +151,7 @@
 
 /* The bar over the name of the page type on the bezel, in the cell from dot row 36, at its dot column */
 .kln-page-bar {
-	top: calc(var(--u) * 216);
+	top: calc(var(--u) * 180);
 	left: calc(var(--u) * 5 * var(--bar));
 }
 
@@ -161,7 +161,7 @@
 	top: 0;
 	left: calc(var(--u) * 245);
 	width: calc(var(--u) * 560);
-	height: calc(var(--u) * 240);
+	height: calc(var(--u) * 200);
 }
 
 .kln-map svg {

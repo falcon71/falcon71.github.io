@@ -94,7 +94,7 @@ export function publicHEvents(events) {
  * Stops at a string that starts like an event anywhere but in the file that declares them: it would be an event the list
  * does not have.
  * @param {import("./project.mjs").Project} project
- * @param {import("typescript").SourceFile[]} files The files the unit reaches
+ * @param {import("typescript/ast").SourceFile[]} files The files the unit reaches
  * @param {{file: string, publicPrefix: string, internalPrefix: string, prefixFiles?: string[]}} config `prefixFiles`:
  * files that may hold the public prefix alone, which the LVars share
  */
@@ -103,14 +103,14 @@ export function checkNoOtherEvents(project, files, {file, publicPrefix, internal
     for (const own of files) {
         if (own.fileName === file) continue;
         const visit = node => {
-            if (ts.isStringLiteralLike(node) || ts.isTemplateHead(node)) {
+            if (ts.isStringLiteralLikeNode(node) || ts.isTemplateHead(node)) {
                 const isPrefix = node.text === publicPrefix && prefixFiles.includes(own.fileName);
                 const name = node.text.replace(/^H:/, "");
                 if (!isPrefix && (name.startsWith(publicPrefix) || name.startsWith(internalPrefix) || name !== node.text)) {
                     throw new Error(`${at(node)}: "${node.text}" looks like an H event that ${file} does not declare`);
                 }
             }
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(own);
     }

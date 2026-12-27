@@ -51,7 +51,7 @@ export function extractPanelKeys(project, sample, config) {
         const found = [];
         const visit = node => {
             if (test(node)) found.push(node);
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(root);
         return found;
@@ -155,7 +155,7 @@ export function extractPanelKeys(project, sample, config) {
                 keys.push(describe(method, node));
             }
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(parse.body);
 
@@ -231,7 +231,7 @@ function inSampleOrder(keys, samplePaths) {
 /**
  * Stops when a file other than the parser and the reader itself reads the configuration: its keys would be missing.
  * @param {import("./project.mjs").Project} project
- * @param {import("typescript").SourceFile[]} files The files the unit reaches
+ * @param {import("typescript/ast").SourceFile[]} files The files the unit reaches
  * @param {{file: string, readerClass: string, readerFile: string, document: string}} config `document`: the name the code
  * gives the document of panel.xml
  */
@@ -243,12 +243,12 @@ export function checkNoOtherReader(project, files, {file, readerClass, readerFil
             // The document may be handed on to a function, under its name
             const isHandedOn = () => {
                 const used = ts.isPropertyAccessExpression(node.parent) && node.parent.name === node ? node.parent : node;
-                return ts.isParameter(used.parent) || used.parent.arguments?.includes(used);
+                return ts.isParameterDeclaration(used.parent) || used.parent.arguments?.includes(used);
             };
             if (ts.isIdentifier(node) && ([readerClass, "getElementsByTagName", "instrumentXmlConfig"].includes(node.text) || node.text === document && !isHandedOn())) {
                 throw new Error(`${at(node)}: ${node.getText()} is used outside ${file}, where it could read a key of panel.xml that the list does not have`);
             }
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(own);
     }

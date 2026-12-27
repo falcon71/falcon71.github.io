@@ -267,9 +267,9 @@ describe('an excerpt of some rows', () => {
 	});
 
 	describe('excerptWindow', () => {
-		it('shows the text rows, 54 units each', () => {
-			expect(excerptWindow({first: 0, last: 0})).toEqual({top: 0, height: 54});
-			expect(excerptWindow({first: 2, last: 3})).toEqual({top: 108, height: 108});
+		it('shows the text rows, 45 units each', () => {
+			expect(excerptWindow({first: 0, last: 0})).toEqual({top: 0, height: 45});
+			expect(excerptWindow({first: 2, last: 3})).toEqual({top: 90, height: 90});
 		});
 	});
 

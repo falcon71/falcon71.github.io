@@ -9,14 +9,14 @@ export interface RowRange {
 	last: number;
 }
 
-/** The part of the display that an excerpt shows, in units of kln-screen.css (a text row is 54 units high). */
+/** The part of the display that an excerpt shows, in units of kln-screen.css (a text row is 45 units high). */
 export interface ExcerptWindow {
 	top: number;
 	height: number;
 }
 
 // The height of a text row in units: 9 dot rows of 6
-const ROW_UNITS = 54;
+const ROW_UNITS = 45;
 
 /** The page bar's glyph in the font of the cells */
 const PAGE_BAR_GLYPH = '\uE000';

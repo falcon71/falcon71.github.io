@@ -71,14 +71,14 @@ export function interconnectPorts(project, {file, class: className, choosing = [
     const ports = new Map();
     for (const member of own.members) {
         if (ts.getCombinedModifierFlags(member) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected)) continue;
-        if (!(ts.isPropertyDeclaration(member) || ts.isGetAccessor(member))) continue;
+        if (!(ts.isPropertyDeclaration(member) || ts.isGetAccessorDeclaration(member))) continue;
         if (member.type === undefined) throw new Error(`${at(member)}: ${member.name.getText()} has no type, so it is not known whether it is a port`);
         if (!/^(Input|Output)Port$/.test(member.type.getText())) continue;
-        const [statement] = ts.isGetAccessor(member) ? member.body.statements : [];
+        const [statement] = ts.isGetAccessorDeclaration(member) ? member.body.statements : [];
         const returned = statement !== undefined && ts.isReturnStatement(statement) ? statement.expression : undefined;
         const isSecondName = returned !== undefined && ts.isPropertyAccessExpression(returned)
             && returned.expression.kind === ts.SyntaxKind.ThisKeyword;
-        if (ts.isGetAccessor(member) && !isSecondName && !choosing.includes(member.name.getText())) {
+        if (ts.isGetAccessorDeclaration(member) && !isSecondName && !choosing.includes(member.name.getText())) {
             throw new Error(`${at(member)}: the port ${member.name.getText()} is chosen in a form this extraction does not know`);
         }
         ports.set(member.name.getText(), isSecondName ? returned.name.text : member.name.getText());
@@ -92,7 +92,7 @@ export function interconnectPorts(project, {file, class: className, choosing = [
 
 /**
  * @param {import("./project.mjs").Project} project
- * @param {import("typescript").SourceFile[]} files The files the unit reaches
+ * @param {import("typescript/ast").SourceFile[]} files The files the unit reaches
  * @param {{constant: string, name: string}[]} lvars
  * @param {SitesConfig} config
  * @returns {{access: "read" | "write", name: string, kind: "lvar" | "simvar" | "kevent", valueType: string, port: string,
@@ -116,7 +116,7 @@ export function extractSites(project, files, lvars, config) {
                 // The names themselves, which extractLVars has read
                 if (file.fileName === config.lvars.file && ts.isFunctionDeclaration(node) && node.name.text === config.lvars.function) return;
                 visit(node);
-                ts.forEachChild(node, step);
+                node.forEachChild(step);
             };
             step(file);
         }
@@ -196,7 +196,7 @@ export function extractSites(project, files, lvars, config) {
     const namesOf = (expression) => {
         const node = inner(expression);
         if (ts.isConditionalExpression(node)) return [...namesOf(node.whenTrue), ...namesOf(node.whenFalse)];
-        if (ts.isStringLiteralLike(node)) {
+        if (ts.isStringLiteralLikeNode(node)) {
             consumed.add(node);
             return [{name: node.text, dynamic: false}];
         }
@@ -306,10 +306,10 @@ export function extractSites(project, files, lvars, config) {
             if (node.text === "SimVar" && !(call !== null && ["SetSimVarValue", "GetSimVarValue"].includes(access.name.text))
                 || node.text === "Coherent" && !(call !== null && config.coherentCalls.includes(call.arguments[0]?.text))
                 // A function that is handed a port may read any name through it
-                || ts.isParameter(access.parent) && /^(Input|Output)Port$/.test(node.text) && !config.portFiles.includes(node.getSourceFile().fileName)
+                || ts.isParameterDeclaration(access.parent) && /^(Input|Output)Port$/.test(node.text) && !config.portFiles.includes(node.getSourceFile().fileName)
                 || UNKNOWN_GLOBALS.includes(node.text)) throw unknown(node.text);
         }
-        if ((ts.isStringLiteralLike(node) || ts.isTemplateHead(node) || ts.isTemplateMiddleOrTemplateTail(node))
+        if ((ts.isStringLiteralLikeNode(node) || ts.isTemplateHead(node) || ts.isTemplateMiddleOrTemplateTail(node))
             && NAME_IN_TEXT.test(node.text) && !consumed.has(node)) {
             throw new Error(`${at(node)}: "${node.text}" is an LVar or a K event in a form this extraction does not know`);
         }
