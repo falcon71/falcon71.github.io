@@ -40,6 +40,8 @@ describe('turn', () => {
 		const before = walk(initialState(tree, B), ['inner', 1]);
 		const copy = structuredClone(before);
 		turn(before, tree, 'outer', 1);
+		// Compared after each turn: the two would undo each other's change
+		expect(before).toEqual(copy);
 		turn(before, tree, 'inner', 1);
 		expect(before).toEqual(copy);
 	});
