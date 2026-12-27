@@ -6,10 +6,10 @@
  *   <KlnUnit screen="hello/nav-1" label="The KLN 89, showing the NAV 1 page" />
  *
  * The panel is drawn in a 912 x 289 box, the proportion of the real unit (6.312 by 2.00 inches), which is also that of
- * the drawing of the KLN 90B. The display is at 192, 41 and 513 wide, which makes it 153 high (805 x 240 units of
- * kln-screen.css): it ends with the window, so that the page bar stands at the very bottom of it, right above the names
- * of the page types. The names are HTML placed by the rule of kln-screen.css, so that each stands under the place of
- * its page bar at every size.
+ * the drawing of the KLN 90B. The display is at 176, 51.6 and 573 wide, which makes it 142.4 high (805 x 200 units of
+ * kln-screen.css). It fills the window as on the real unit and ends with it, so that the page bar stands at the very
+ * bottom, right above the names of the page types. The names are HTML placed by the rule of kln-screen.css, so that
+ * each stands under the place of its page bar at every size.
  */
 import '../styles/kln-screen.css';
 import { PAGE_TYPES, pageBarColumn } from '../lib/display';
@@ -187,10 +187,10 @@ const keys = ['MSG', 'OBS', 'ALT', 'NRST', '', 'CLR', 'ENT'].map((text, i) => ({
 	/* The box of the display, in percent of the 912 x 289 panel */
 	.kln-unit-window {
 		position: absolute;
-		left: calc(192 / 912 * 100%);
-		top: calc(41 / 289 * 100%);
-		width: calc(513 / 912 * 100%);
-		height: calc(153 / 289 * 100%);
+		left: calc(176 / 912 * 100%);
+		top: calc(51.6 / 289 * 100%);
+		width: calc(573 / 912 * 100%);
+		height: calc(142.4 / 289 * 100%);
 		/* Inside a page's text, Starlight puts a top margin on every element after the first; it would push the
 		   display down out of its window */
 		margin: 0;
@@ -208,7 +208,7 @@ const keys = ['MSG', 'OBS', 'ALT', 'NRST', '', 'CLR', 'ENT'].map((text, i) => ({
 	.kln-unit-window .kln-page-types {
 		position: absolute;
 		inset: 100% 0 auto;
-		margin-top: calc(var(--u) * 21);
+		margin-top: calc(var(--u) * 17);
 		color: #ececec;
 	}
 </style>
