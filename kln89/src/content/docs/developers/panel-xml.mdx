@@ -66,6 +66,7 @@ The heading source. A SimVar name reads that SimVar (degrees, magnetic heading, 
 **Values:** Text<br />
 **Default:** `ELECTRICAL MAIN BUS VOLTAGE`
 
+{/* kln90b#630: an empty element does not give the default at the pin and is not reported; the fix rejects it or takes the default */}
 The SimVar of the bus voltage in volts, for SET 10 and the low bus voltage alert. It does not power the unit: [`Input.ElectricitySimVar`](#inputelectricitysimvar) does that.
 
 ### Input.BusVoltageAlert

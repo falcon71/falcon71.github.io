@@ -53,7 +53,7 @@
         },
         {
             "file": "kln89/src/content/docs/developers/panel-xml.mdx",
-            "state": "b62d60d6ffa304dea56c57806139564795ca5005",
+            "state": "07478c1191e04f7555442a6445b1a71804e212a2",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/developers/panel-xml.mdx",
@@ -63,11 +63,11 @@
         },
         {
             "file": "kln89/src/content/docs/developers/variables.mdx",
-            "state": "724f174d218c65750086ba8b3525584b97975bbb",
+            "state": "150914457472350d27ab817e6fd07039703f8460",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/developers/variables.mdx",
-                    "state": "1887179c838811e4e5a34c9e4a7a588ec477b3a6"
+                    "state": "94e9fa2adf31de554e01e532b73fcea6db3a71f4"
                 }
             ]
         },

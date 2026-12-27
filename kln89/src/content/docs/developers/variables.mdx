@@ -67,6 +67,7 @@ For an EFIS that reads the navigation data over RS-232: `true` while the unit tr
 **Unit:** Number<br />
 **Written by:** the unit and your aircraft
 
+{/* kln90b#629: describes the current behavior; the fix makes the unit read the LVar again after a value that is not a whole number of 0 or more */}
 Changes the index of the SimVar in [`Input.ElectricitySimVar`](/kln89/developers/panel-xml/#inputelectricitysimvar) while the unit runs, for example to another circuit. It is a whole number: `CIRCUIT ON:1` has the index 1. Without an index in the key the LVar has no effect.
 
 ### L:KLN90B_Disabled

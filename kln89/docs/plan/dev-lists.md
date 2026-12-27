@@ -17,6 +17,7 @@ The example of a developer page made from the KLN 90B's, once approved.
 - Comments: kln90b#617 at `Input.AltimeterInterfaced` and at the `Altitude Fail` entry of Troubleshooting; kln90b#619 at `FOBTransmitted` and
   `FuelUsedTransmitted`. The sample's comment on `AltimeterInterfaced` ("Irrelevant when Airdata.IsInterfaced is true") contradicts the entry
   until #617 is fixed; the sample is shown unedited.
+- kln90b#630 at `Input.BusVoltageSimVar`; kln90b#629 at `L:KLN90B_ElectricitySimVarIndex` on the Variables page of both sites (both filed 2026-12-27).
 
 ## Controls (`developers/controls`), as written
 
