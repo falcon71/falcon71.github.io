@@ -11,36 +11,68 @@ package closes. The reviewer checks each against the official term. The develope
 named the controls from the code, unchecked: a name this package changes is changed on the developer pages in the
 same commit (`grep -rn` over `kln89/src/content/docs/developers/` and the annotations).
 
+## Names
+
+Settled, and checked by the review (2026-12-27). The **status column** (left, four lines), the **page divider**, the page
+(right, 16 characters on four lines), the **annunciator bar** (the bar under the page that stands over the page type printed on the
+front panel). In the status column, top to bottom: the distance to the active waypoint; the identifier of the active waypoint
+or the groundspeed; the **enter prompt** or the **message prompt**, and the **mode annunciation** (`Leg` or the selected course); the
+**page identification**, in whose place the **CRSR annunciation** `*CRSR*` stands. **Scratchpad messages.** The power knob, the
+outer knob, the inner knob, the photocell; a **cyclic field** (a field that CLR changes, `>` in front); the **scanning window** of NAV 4; <kbd>CRSR</kbd>, <kbd>MSG</kbd>, <kbd>OBS</kbd>, <kbd>ALT</kbd>, <kbd>NRST</kbd>, Direct To, <kbd>CLR</kbd>,
+<kbd>ENT</kbd> buttons.
+
 ## Controls and display (`unit/controls-and-display`)
 
-Made from `kln90b/src/content/docs/unit/controls-and-display.mdx`. Largely written anew inside the KLN 90B page's
-sections: the unit has one pair of knobs, one cursor button and other buttons, and its screen is one page area
-beside a column of status lines.
+Made from `kln90b/src/content/docs/unit/controls-and-display.mdx`. Sections, with their anchors:
 
-| Section of the KLN 90B page | For the KLN 89 |
-| --- | --- |
-| `#the-front-panel` | every control and its name (`vendor/kln89/kln89/src/HEvents.ts`; the drawing `kln89/src/components/KlnUnit.astro` of this repository) |
-| `#the-screen`, `#the-status-line`, `#what-flashes` | the page area, the status column and what each of its lines shows, the page bar, the prompts, the place of the scratchpad messages (`vendor/kln89/kln89/src/Screen.ts`, `vendor/kln89/kln89/src/controls/StatusColumn.tsx`, `vendor/kln89/kln89/src/pages/MainPage.tsx`); the brightness that follows the light (`vendor/kln89/kln89/src/services/BrightnessManager.ts`) |
-| `#selecting-a-page` with the page tree, pages with a plus sign, pages no knob reaches, pages that use the whole screen | one row of page types (`vendor/kln89/kln89/src/pages/PageTrees.ts`, `PageTreeController.ts`); the pages a button opens |
-| `#page-pairs` | goes: there is one page |
-| `#entering-data-with-the-cursor` and its subsections | the cursor and its look by the kind of field (`vendor/kln89/kln89/src/pages/CursorController.ts`, `vendor/kln89/kln89/src/controls/FieldLook.ts`); fields the knob changes at once and entries that take effect with ENT; **new:** fields that are changed with CLR; the mode field as a stop of the cursor is Modes of operation's, one sentence and the link |
-| `#scanning` | the control; what the scan goes through is Waypoints and the database's |
-| `#using-the-controls-in-the-simulator` | to check anew |
+1. Summary.
+2. `#the-front-panel`: the drawing with numbered markers (`KlnUnit.astro` gets the KLN 90B's `markers` prop; the hero is
+   unchanged) and the table. The automatic brightness takes the place of the paragraph on the brightness knob: one sentence on
+   the minimum of SET 11.
+3. `#the-screen`: the status column, the page divider, the page, the annunciator bar. `#the-status-column` (the KLN 90B's
+   `#the-status-line`): each line, the `+`, scratchpad messages; the message prompt hides the enter prompt.
+   `#what-flashes`: the three looks of the cursor.
+4. `#selecting-a-page` with the box; ACT comes back on ACT 1. `#the-page-tree` (one table), `#pages-with-a-plus-sign`,
+   `#pages-that-no-knob-reaches`: the general rule, then only what surprises (the menu of NRST, whose cursor stays on; ALT 1
+   and ALT 2; the waypoint page shown for approval; the message page, where a knob step also turns the page beneath), each with
+   the link to its owner. No table of every way to close every page (style guide, section 8).
+5. `#page-pairs` and `#pages-that-use-the-whole-screen` go: there is one page, and only the message page and the power-on
+   pages use the whole screen, which one sentence of `#the-screen` says.
+6. `#entering-data-with-the-cursor`: the cursor, its start field, `Leg` as a stop in one sentence with the link to Modes of
+   operation. `#fields-the-knob-changes-directly`, `#entries-that-take-effect-with-ent` (the procedure for SET 1),
+   **new** `#fields-that-clr-changes` (the `>` in front; examples, not a list of every field), `#questions-in-lists`.
+7. `#scanning`: with the cursor on an identifier too; NAV 4 in place of Super NAV 5. What the scan goes through is Waypoints
+   and the database's.
+8. `#using-the-controls-in-the-simulator`: keyboard mode only. The mouse on the knobs is the aircraft's, and no aircraft
+   carries the unit yet.
+9. Where to go next.
 
 ## Keyboard mode (`unit/keyboard-mode`)
 
-Made from `kln90b/src/content/docs/unit/keyboard-mode.mdx`. Same function, other details: how it is entered and
-shown (`vendor/kln89/kln89/src/services/KeyboardService.ts`, `vendor/kln89/kln89/src/controls/PageContainer.tsx`, `StatusColumn.tsx`), one
-toggle instead of two (`vendor/kln89/kln89/src/HEvents.ts`). Simulator only box.
+Made from `kln90b/src/content/docs/unit/keyboard-mode.mdx`, with its sections and anchors: `#entering-keyboard-mode`, `#the-keys`,
+`#leaving-keyboard-mode`, `#switching-keyboard-mode-on-and-off-with-hardware`.
 
 ## Screens
 
-Planned by the session after its research. Counterparts of the KLN 90B's screens keep their ids.
+| Screen | Page |
+| --- | --- |
+| `pages/nav/home-nav-1` gets its fields | Controls (also in the drawing) |
+| `pages/nav/nav-2`: the identifier of the active waypoint in the status column | Controls |
+| `display/scratchpad-invalid-entry`: `Invald` / `Ent` on SET 2 | Controls |
+| `pages/set/set-6-cursor` (the KLN 90B's `set-3-cursor`), `pages/apt/apt-1-ksea-cursor` | Controls |
+| `direct-to/ident-entry`, `pages/set/set-1-latitude-entry` | Controls |
+| `pages/nav/nav-1-fly-left`: a field that CLR changes | Controls |
+| `pages/fpl/fpl-0-delete-question` | Controls |
+| `display/keyboard-mode-fpl-0` | Keyboard mode |
 
-`pages/nav/home-nav-1` exists: NAV 1 on the way from KPDX to KSEA, the screen in the drawing of the unit on the home page. It has
-no fields. If a page of this package shows it, as the KLN 90B's does, the package gives it its fields and `fields.mdx`; the
-fields the hello screen had are in `git show 0178d83:kln89/screens/hello/nav-1/screen.ts`.
+`display/page-pair-fpl-0-dt-1` and `display/status-line-crsr-both-sides` have no counterpart.
 
-## Likely split
+## Left with the maintainer (2026-12-27)
 
-Keyboard mode as a package of its own.
+- The sentence of Keyboard mode that the simulator ignores joysticks while keyboard mode is on is carried over from the KLN 90B
+  page; the unit's code does not show it.
+- Two bug candidates wait for the approval to be filed: keyboard mode started by the hardware toggle on NAV 4 has no sign on
+  the screen; <kbd>Backspace</kbd> on a waypoint page shown for approval drops the entry. The paragraphs are in `#the-keys` and
+  `#switching-keyboard-mode-on-and-off-with-hardware`; they get the comment with the issue.
+- A question: the waypoint page shown for approval shows `APT+4` and `APT+5`, but the inner knob does not step through the
+  further runways and frequencies. Waypoints and the database describes it.

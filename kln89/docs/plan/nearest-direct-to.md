@@ -27,3 +27,12 @@ Made from `kln90b/src/content/docs/operation/direct-to.mdx`. Same logic (`vendor
 page appears, the order of the sources of the default waypoint, canceling, recentering, the direct-to in OBS mode.
 **New:** the page that asks which use of a waypoint is meant when an approach uses it more than once
 (`ApproachWaypointUsePage.tsx`); Non-precision approaches links here.
+
+## Notes from controls
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+
+- The default of the Direct To page: CLR blanks it, a second CLR closes the page (`pages/DirectToPage.tsx:85-107`). After CRSR on that page the identifier is blank and stays so (`:370-377`). The page shows `DIR` only with its cursor off.
+- In OBS mode the Direct To button on the page changes the title between `DIRECT TO:` and `ACTIVATE:` (`:108-117,351-359`).
+- The menu of NRST: its cursor cannot be turned off, and the knobs never close it; NRST or CLR does. On SUA, FSS and CTR a step of the outer knob returns to the page from before NRST without turning the page type (`pages/NearestResultPage.tsx:83-91`); NRST returns to the menu.
+- Halfway between KPDX and KSEA `FSS?` gives `No` / `Nrst` with the extract; a screen of FSS needs another position.

@@ -1,0 +1,234 @@
+---
+title: Controls and display
+description: The controls of the KLN 89 by name, the parts of the screen and the status column, how you select pages, and how the cursor, ENT, CLR and the scan enter data.
+sidebar:
+  order: 1
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import KlnUnit from '../../../components/KlnUnit.astro';
+import Callout from '@shared/components/Callout.astro';
+import DirectToKey from '../../../components/DirectToKey.astro';
+import Term from '../../../components/Term.astro';
+
+The KLN 89 shows one page at a time, with the status column to its left, and has one pair of knobs and one <kbd>CRSR</kbd> button. You select a page with the knobs, turn the cursor on to change a field, and accept most entries with <kbd>ENT</kbd>.
+
+## The front panel
+
+The front panel has the power knob on the left, seven buttons under the screen, and a <kbd>CRSR</kbd> button and two knobs on the right. The drawing numbers the controls, and the table names each one and says what it does.
+
+<figure>
+	<div style={{ overflowX: 'auto' }}>
+		<div style={{ minWidth: '36rem' }}>
+			<KlnUnit screen="pages/nav/home-nav-1" label="The front panel of the KLN 89 with its controls numbered 1 to 11, as in the table below" markers />
+		</div>
+	</div>
+	<figcaption>The front panel. The numbers lead from the left side over the buttons under the screen to the right side.</figcaption>
+</figure>
+
+| No. | Control | What it does |
+| --- | --- | --- |
+| 1 | Power knob | Turns the unit on and off. |
+| 2 | <kbd>MSG</kbd> button | Shows the message page. [Messages](/kln89/operation/messages/#reading-the-messages) explains it. |
+| 3 | <kbd>OBS</kbd> button | Changes between leg mode and OBS mode. [Modes of operation](/kln89/operation/modes-of-operation/) explains them. |
+| 4 | <kbd>ALT</kbd> button | Shows ALT 1, pressed again ALT 2, and pressed once more the page you came from. [The ALT pages](/kln89/pages/alt/) explains them. |
+| 5 | <kbd>NRST</kbd> button | Shows the menu of the nearest lists. [Nearest](/kln89/operation/nearest/) explains it. |
+| 6 | <DirectToKey /> button | Shows the Direct To page, with the cursor on the waypoint identifier. [Direct-to](/kln89/operation/direct-to/) explains it. |
+| 7 | <kbd>CLR</kbd> button | Takes back an entry, withdraws a question, or asks to delete. It also steps through the choices of a [cyclic field](#fields-that-clr-changes). |
+| 8 | <kbd>ENT</kbd> button | Accepts an entry or a question. |
+| 9 | <kbd>CRSR</kbd> button | Turns the cursor on and off. |
+| 10 | Outer knob | Selects the page type. With the cursor on, it moves the cursor from field to field. |
+| 11 | Inner knob | Selects the page within the page type. With the cursor on, it changes the field. You pull it out for the [scan](#scanning) and push it in again. |
+
+The screen sets its brightness by itself, from the light that falls on the photocell at the upper left of the front panel. SET 11 sets the minimum to which it dims in the dark. [Power-on and initialization](/kln89/unit/power-on/) describes the pages that follow when you turn the unit on.
+
+## The screen
+
+The screen holds the status column on the left and the page on the right, each of four lines, with the page divider, a vertical line, between them. The annunciator bar, a short bar at the bottom of the screen, stands above the name of the page type that the front panel prints there. NAV 4 has no bar, and neither has a page that belongs to no page type, such as the Direct To page. Only the message page and the pages of the power-on sequence use the whole screen.
+
+<KlnScreen screen="pages/nav/home-nav-1" />
+
+### The status column
+
+The status column has four lines, from top to bottom:
+
+- **The distance to the active waypoint.**
+- **The identifier of the active waypoint.** A page that shows the active waypoint itself, such as NAV 1 above, has your groundspeed here instead.
+- **The prompts and the mode annunciation.** The first two cells hold the enter prompt or the message prompt. The mode annunciation behind them shows the course mode of the unit: `Leg` in leg mode, or the selected course in OBS mode ([Modes of operation](/kln89/operation/modes-of-operation/) explains them).
+- **The page identification,** the name of the page, such as `NAV 1`. A `+` in place of the space (`APT+4`) shows that the page name belongs to more than one page ([Selecting a page](#selecting-a-page)). NAV 4 shows a field of its own in this line, also while the cursor is on.
+
+NAV 2 does not show the active waypoint, so its identifier stands in the status column:
+
+<KlnScreen screen="pages/nav/nav-2" />
+
+While the cursor is on, the page identification shows **the CRSR annunciation**: <Term t="CRSR">`*CRSR*`</Term>. It reminds you that the knobs no longer select pages. In keyboard mode a flashing `*KYBD*` takes its place ([Keyboard mode](/kln89/unit/keyboard-mode/)).
+
+The <Term t="ENT">enter prompt</Term> flashes when <kbd>ENT</kbd> would accept something: an entry that is open, a question, a choice in a list, or a waypoint page shown for approval. The <Term t="MSG">message prompt</Term> shows in inverse video while the unit holds messages ([The message prompt](/kln89/operation/messages/#the-message-prompt) says what its flashing means). The enter prompt and the message prompt share their two cells, so the message prompt hides the enter prompt for as long as it shows. <kbd>ENT</kbd> works all the same.
+
+A short message of the unit, a **scratchpad message** such as `Invald` `Ent`, replaces the lower two lines of the status column for a few seconds ([Scratchpad messages](/kln89/operation/messages/#scratchpad-messages)).
+
+<KlnScreen screen="display/scratchpad-invalid-entry" />
+
+### What flashes
+
+Flashing text appears and disappears once a second. This manual shows flashing text with a dashed box and says under each screen what flashes. On the unit these flash:
+
+- The enter prompt; the message prompt while the unit holds a message you have not read; `*KYBD*`.
+- The field under the cursor. It is underlined, and the underline stays while the characters flash.
+- The cell under the cursor in an open entry, in inverse video. The other cells of the entry flash like a field under the cursor.
+- All cells of an identifier that waits for you to approve it with <kbd>ENT</kbd>, in inverse video.
+- A question, such as `Del KOLM  ?` or `Ok?`, together with its underline.
+
+## Selecting a page
+
+With the cursor off, the outer knob selects the page type and the inner knob the page within the page type. Both wrap around: clockwise goes to the next, counterclockwise to the previous, and from the last the outer knob comes back to the first page type. The inner knob wraps within the page type and never moves on to the next one.
+
+The outer knob selects, in each page type, the page you last used there. The unit remembers this for each page type until you turn it off. A page that has more than one page of its own comes back on its first one, and the ACT pages always come back on ACT 1 of the active waypoint.
+
+<Callout kind="info">
+If a knob does not select pages, look at the status column. `*CRSR*` in place of a page name means that the cursor is on: press the <kbd>CRSR</kbd> button to turn it off. On NAV 4 the sign is `Menu?` on the map. If the inner knob scans instead of selecting pages, it is pulled out: push it in.
+</Callout>
+
+### The page tree
+
+The front panel prints the page types under the screen in the order of the outer knob, clockwise from left to right, and the annunciator bar stands above the one you are on. A glance at the front panel tells you which way to turn and how far.
+
+The table lists the page types in the order of the outer knob and the pages in the order of the inner knob:
+
+| Page type | Pages |
+| --- | --- |
+| APT | APT 1 to APT 8 |
+| VOR | VOR 1 and VOR 2 |
+| NDB | NDB 1 and NDB 2 |
+| INT | INT 1 and INT 2 |
+| USR | USR 1 to USR 3, or USR 0 while there is no user waypoint to show |
+| ACT | the ACT pages, which turn through the pages of the active waypoint |
+| NAV | NAV 1 to NAV 4 |
+| FPL | FPL 0 to FPL 25 |
+| CAL | CAL 1 to CAL 8 |
+| SET | SET 1 to SET 12 |
+| OTH | OTH 1 to OTH 12 |
+
+Inside the ACT pages, the inner knob turns through the pages of the type of the active waypoint: for an airport ACT 1 to ACT 7, or ACT 8 where APT 8 exists; for a user waypoint ACT 1 to ACT 3; for any other waypoint ACT 1 and ACT 2.
+
+<Callout kind="availability">
+Some pages depend on how the unit is installed in the aircraft, and a page the installation lacks is not in the tree at all. [The OTH pages: which pages your unit has](/kln89/pages/oth/#the-oth-pages-which-pages-your-unit-has) and [APT 8](/kln89/pages/apt/#apt-8-approaches) say which ones.
+</Callout>
+
+### Pages with a plus sign
+
+A page number shows a `+` in the page identification when the page has more than one page of its own, as in `APT+4`. The inner knob steps through those pages first and then goes on to the next page number. Turned back from the first of them, it lands on the last page of the previous page number. No page with a two-digit number has more than one page, so none of them shows it.
+
+The `+` follows the data, so the same page number shows it at one time and not at another (`OTH 2` and `OTH+2`, `APT 4` and `APT+4`). It can appear on APT 4, APT 5, APT 7, OTH 2, OTH 3, OTH 7, the ACT pages and the page of the nearest flight service stations (`FSS+1`), but never on an FPL page.
+
+### Pages that no knob reaches
+
+The unit opens some pages by a button or a function. The Direct To page, the ALT pages, the menu of the nearest lists and the message page come from buttons. The menu opens the pages of the nearest special use airspaces, flight service stations and Centers (`SUA 1`, `FSS 1` and `CTR` in the status column). The unit also opens the waypoint page shown for approval, the pages that ask a question (duplicate waypoints, a full flight plan, the use of a waypoint) and the steps inside APT 7 and APT 8. They are pushed over the page tree and leave the tree as it is.
+
+With the cursor off, a step of the outer knob closes most of these pages and passes the same step on to the page beneath. The inner knob does the same, except on a page that has pages of its own to turn through, as the ALT pages have. With the cursor on, the knobs work the cursor and do not close the page.
+
+- **The Direct To page** opens with its cursor on and shows `DIR` in the status column when the cursor is off. [Leaving the Direct To page](/kln89/operation/direct-to/#leaving-the-direct-to-page) says how to close it without a direct-to.
+- **The ALT pages** open with the cursor on. With the cursor off, the inner knob changes between ALT 1 and ALT 2.
+- **The menu of the nearest lists** keeps its cursor on, so no knob closes it. Press <kbd>NRST</kbd> again or <kbd>CLR</kbd> to leave it. A step of the outer knob closes the pages of the airspaces, flight service stations and Centers without turning the page beneath ([Nearest](/kln89/operation/nearest/)).
+- **The waypoint page shown for approval** has its cursor off, so a step of the outer knob leaves it, and the entry is lost ([Approving the waypoint page](/kln89/operation/waypoints/#approving-the-waypoint-page)).
+- **The message page** covers the whole screen, and <kbd>MSG</kbd> pages through it and closes it ([Reading the messages](/kln89/operation/messages/#reading-the-messages)). A step of either knob closes it too, and the same step also turns the page beneath.
+
+## Entering data with the cursor
+
+The cursor marks one field of a page: the field is underlined and its characters flash. Press the <kbd>CRSR</kbd> button to turn it on and press it again to turn it off. The CRSR annunciation shows while it is on.
+
+The cursor starts on the start field of the page every time you turn it on, usually the first field and never where it was last. On a list of OTH 4 or OTH 5 that has scrolled it starts on the top entry shown, and in FPL 0 with waypoints on the title of the column at the top right. On a page with no field, such as OTH 1, the button does nothing and gives no sign. While the unit does not read the selected course from the external indicator, the mode annunciation is a field as well, in front of the first one ([Modes of operation](/kln89/operation/modes-of-operation/#the-selected-course)).
+
+With the cursor on, the knobs no longer select pages. The inner knob changes the field and the outer knob moves the cursor to the next or the previous field. It stops at the first and the last field and does not wrap around.
+
+Turning the cursor off leaves the page as it is, but an entry that is open returns to its old value, and a question is withdrawn.
+
+### Fields the knob changes directly
+
+On many fields the inner knob steps through the values of the field, and each step takes effect at once. Most fields wrap from the last value to the first. The field needs no <kbd>ENT</kbd>. Many settings work this way, such as the minimum runway length on SET 6, and so does the range scale of NAV 4.
+
+<KlnScreen screen="pages/set/set-6-cursor" />
+
+The identifier on the waypoint pages is such a field too. The first step of the inner knob starts from the character shown (from `0` to `1`, from `K` to `L`), and the unit searches the database for the characters up to the one you turned and fills in the characters to the right of the cursor with the first waypoint that matches. The outer knob moves from character to character.
+
+<KlnScreen screen="pages/apt/apt-1-ksea-cursor" />
+
+[Waypoints and the database](/kln89/operation/waypoints/) explains what the unit does with an identifier you enter.
+
+### Entries that take effect with ENT
+
+Other fields open an entry that takes effect only when you press <kbd>ENT</kbd>: a waypoint on the Direct To page or in a flight plan, a latitude, a time, a date. The first step of the inner knob opens it. In an identifier the step shows `A` clockwise or `9` counterclockwise, unless you chose another first character on SET 5, and the unit fills in the rest at once, as for the waypoint pages. An identifier open on the Direct To page:
+
+<KlnScreen screen="direct-to/ident-entry" />
+
+In a number, a time or a date the old value gives way to underscores, and the first cell shows its first value clockwise and its last value counterclockwise (`01` or `31` for a day). A latitude opens with `N` and a longitude with `W` in either direction.
+
+<KlnScreen screen="pages/set/set-1-latitude-entry" />
+
+The entry stays underlined, the cell under the cursor flashes in inverse video, and the enter prompt flashes in the status column. The inner knob changes the cell, wrapping around, and the outer knob moves between its cells and stops at the first and the last. It does not leave the entry.
+
+To give the unit a position on SET 1, for example the latitude `N 47°26.99'`, while the unit is not yet NAV ready:
+
+1. Turn the outer knob to the SET pages and the inner knob to SET 1.
+2. Press the <kbd>CRSR</kbd> button.
+3. Turn the outer knob clockwise until the cursor is on the latitude.
+4. Turn the inner knob one step. The entry opens with `N` in the first cell and underscores in the others. Turn the inner knob once more if you need `S`.
+5. Turn the outer knob one step clockwise to the next cell, and turn the inner knob to the digit you want. Repeat for each cell. If you made a mistake, press <kbd>CLR</kbd> to take the whole entry back and start again with step 4.
+6. Press <kbd>ENT</kbd>. The unit accepts the latitude and moves the cursor to the longitude.
+7. Enter the longitude the same way, with <kbd>ENT</kbd> at its end. The unit moves the cursor to `Ok?`.
+8. Press <kbd>ENT</kbd>. The unit takes the position you entered, and the cursor goes off.
+
+If you turn the cursor off before you confirm with `Ok?`, the position you entered is lost.
+
+- <kbd>ENT</kbd> on a number, a time or a date applies the entry, closes it and moves the cursor to the next field. A value that does not exist, such as 31 FEB, is not taken: the old value returns and the cursor stays on the field. On SET 2 and CAL 8 the scratchpad message `Invald` `Ent` tells you so.
+- <kbd>ENT</kbd> on an identifier shows the waypoint page for approval (below). An identifier that the database lacks brings up the choices to create a user waypoint where the page offers them ([Creating a user waypoint](/kln89/operation/user-waypoints/#creating-a-user-waypoint)).
+- Cells that are still underscores count as their lowest value, so <kbd>ENT</kbd> on `N __°__.__'` stores `N  0°00.00'`. Fill every cell before you press it.
+- <kbd>CLR</kbd> takes an entry back to its old value and closes it, and the cursor stays on the field. The identifier of the Direct To page is the exception: <kbd>CLR</kbd> blanks it, and <kbd>ENT</kbd> on the blank identifier then cancels the direct-to ([Canceling a direct-to](/kln89/operation/direct-to/#canceling-a-direct-to)).
+- If you turn the cursor off before <kbd>ENT</kbd>, the entry is lost and the old value returns.
+
+After <kbd>ENT</kbd> on an identifier, the unit shows the waypoint page of that waypoint in place of the page, with the enter prompt flashing, and a second <kbd>ENT</kbd> approves it. [Approving the waypoint page](/kln89/operation/waypoints/#approving-the-waypoint-page) describes the approval.
+
+### Fields that CLR changes
+
+Some fields show one of several values, and <kbd>CLR</kbd> selects which one. Such a field is a cyclic field, and a `>` stands in front of it. With the cursor on it, each press of <kbd>CLR</kbd> steps to the next choice, and from the last back to the first. The change takes effect at once and needs no <kbd>ENT</kbd>.
+
+On the second line of NAV 1, <kbd>CLR</kbd> steps from the D-bar to the direction to fly with the <Term t="XTK">cross-track error</Term>, then to the CDI scale factor. After the first press:
+
+<KlnScreen screen="pages/nav/nav-1-fly-left" />
+
+The title of NAV 2, the bearing on the waypoint pages (`To` or `Fr`) and the title of the column on an FPL page work the same way. On a few of these fields the inner knob changes the value shown, such as the CDI scale factor on NAV 1.
+
+### Questions in lists
+
+A list entry that can be deleted asks first. With the cursor on the entry, <kbd>CLR</kbd> turns it into a question that flashes (`Del KOLM  ?`), and <kbd>ENT</kbd> deletes the entry.
+
+<KlnScreen screen="pages/fpl/fpl-0-delete-question" />
+
+<kbd>CLR</kbd> again withdraws the question, and so does moving the cursor with the outer knob or turning the cursor off. Nothing tells you that it went. Flight plan waypoints, the user waypoints on OTH 4 and the waypoint remarks on OTH 5 ask this way. An entry can refuse the deletion with a message instead (`Active` `Wpt`, `Used` `In Fpl`).
+
+On an FPL page, <kbd>CLR</kbd> with the cursor off asks `Delete FPL?` ([`Delete FPL?`](/kln89/operation/flight-plans/#delete-fpl)).
+
+## Scanning
+
+The scan steps through waypoints with the inner knob, which you pull out for it. Push the knob in to return to selecting pages. The knob keeps its position when you turn the unit off, and nothing on most screens shows that it is pulled out, so a pilot who forgets it finds that the inner knob no longer selects pages.
+
+With the cursor on, a pulled knob works as an ordinary inner knob and changes the field. The identifier on the APT, VOR, NDB, INT and USR pages is the exception: there the pulled knob scans the waypoints that share the characters to the left of the cursor. With the cursor on the third character of `KSEA`, it scans the airports that begin with `KS`.
+
+With the cursor off, the page takes the scan, and only some pages do anything with it:
+
+- The APT, VOR, NDB, INT and USR pages step through the waypoints of that page's waypoint type.
+- The ACT pages step through the waypoints of the active flight plan instead of the database.
+- NAV 4 steps through the waypoints of the active flight plan as well, in the scanning window at the lower right of the map.
+- The pages of the nearest special use airspaces step through [their nearest list](/kln89/operation/nearest/).
+
+On every other page of the page tree the pulled knob does nothing. [Waypoints and the database](/kln89/operation/waypoints/) explains the scan through the database, and [Nearest](/kln89/operation/nearest/) the nearest lists that it leads into.
+
+## Using the controls in the simulator
+
+Keyboard mode lets you type identifiers and numbers with the keys of your PC while the cursor is on; [Keyboard mode](/kln89/unit/keyboard-mode/) explains how to start it and how to leave it.
+
+## Where to go next
+
+- [Quickstart](/kln89/getting-started/quickstart/) walks through the unit with the least reading.
+- [Waypoints and the database](/kln89/operation/waypoints/) explains identifiers, the scan and approving the waypoint page.
+- [Direct-to](/kln89/operation/direct-to/) uses the Direct To page.

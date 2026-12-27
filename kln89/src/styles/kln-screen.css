@@ -185,6 +185,8 @@
 
 .kln-page-types span {
 	position: absolute;
+	/* Starlight lets the text of a page break anywhere, which would break the last name in a list */
+	white-space: nowrap;
 	left: calc(var(--left) + var(--u) * 5 * (var(--bar) + 3.5));
 	transform: translateX(-50%);
 }

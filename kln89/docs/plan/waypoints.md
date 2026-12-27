@@ -20,3 +20,15 @@ waypoint-pages creates them.
 ## Likely split
 
 The USR chapter with User waypoints as a package of its own.
+
+## Notes from controls
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+
+- The approval: CRSR leaves it on the page shown, with the cursor on, and the waypoint becomes the current one of its type (`pages/WaypointConfirmPage.tsx:78-83`). An airport is shown on APT 1 to APT 6 only (`:57-59`); of several APT 4 or APT 5 pages only the first shows (`:118-121`). A step of the outer knob drops the entry and shows the next page type.
+- The duplicate list stands nearest first (`controls/editors/WaypointEditor.tsx:401-409`). On a waypoint page the nearest of two waypoints with one identifier shows with `Dup` / `Ident`; the scan finds the other.
+- An unknown identifier opens the page with the ways to create a user waypoint at once, without a question; on OTH 3 it shows `Invald` / `Ent`. Newer commits of the branch let `Ref` of USR 2 refuse it with `NoSuch` / `Wpt` (kln90b issue 635); check the pin.
+- CLR on an open identifier closes the entry and the old value returns; only on the Direct To page it blanks the field (`WaypointEditor.tsx:461-467`).
+- The scan speeds up when the knob is turned again within 350 ms (`pages/WaypointPage.tsx:36-39`); the database does not wrap, and the nearest list stands in front of its first entry.
+- With the cursor on the identifier of a waypoint page the pulled knob scans the waypoints that share the characters left of the cursor (`WaypointPage.tsx:544-561`). A screen of it stages: APT 1 of KSEA, cursor on the third character, knob pulled: `EA` flash together.
+- USR 0 with one stored user waypoint cannot scan back to it: the step starts at the last match and never shows it (`WaypointPage.tsx:658-669`). A minor bug candidate; check it before the page describes the scan of USR 0.

@@ -20,7 +20,7 @@ No page has a version history or a troubleshooting section. Each gives its Self 
 
 ## Decisions
 
-- **`Input.ObsSource` `0` for an indicator without a course knob** is on CDI/HSI only: while the unit reads a course, its own mode field is
+- **`Input.ObsSource` `0` for an indicator without a course knob** is on CDI/HSI only: while the unit reads a course, its own mode annunciation is
   read-only, and there is no `Output.ObsTarget` that would keep it working as on the KLN 90B.
 - **No `panel.xml` fragment** on External annunciators: no key says which switch or annunciator is installed.
 - **The Self Test course carries no mark of a pin difference** (kln90b issue 604): OBS mode cannot be reached on the KLN 89's Self Test page, so

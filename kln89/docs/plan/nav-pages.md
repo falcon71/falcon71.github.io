@@ -27,3 +27,13 @@ approach. Planned by the session.
 From the package site, which staged the map with the airports and VORs on and with its menu open: both work with the
 generator as it is. At 60 NM the labels of the airports and VORs overlap over western Washington, so a screen of the map
 needs a range or a place with fewer of them. A description of a map screen is in `git show 0178d83:kln89/screens/hello/nav-4/screen.ts`.
+
+## Notes from controls
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+
+- NAV 4 shows no page identification, no `*CRSR*` and no `*KYBD*`: the bottom line of its status column is a field that CLR steps through groundspeed, ETE, cross-track error and desired track (`controls/Nav4Row3Field.tsx:51-78`). It has no annunciator bar. While its cursor is on, `Menu?` shows on the map.
+- CLR closes the menu of the map and also toggles the declutter (`pages/Nav4Page.tsx:344-365`). The layer of the special use airspaces is off after every power-on (`VolatileMemory.ts:86-91`).
+- The scan of NAV 4: pulling the knob turns the cursor off and shows a field at the lower right with the active waypoint; each step shows the next waypoint of FPL 0; the Direct To button takes it (`pages/Nav4Page.tsx:138-158,288-318`). A screen of it stages.
+- The knobs pass over NAV 4 while it is set to track up and there is no track (`PageTreeController.ts:43-62`, `Nav4Page.tsx:169-176`); with NAV 4 as the last NAV page the outer knob passes over the whole NAV type. Newer commits of the branch change this (kln90b issue 626: NAV 4 is always selectable, its map is empty without a direction); check the pin before writing about it.
+- `pages/nav/home-nav-1`, `pages/nav/nav-1-fly-left` and `pages/nav/nav-2` have their fields and explanations since the package controls.

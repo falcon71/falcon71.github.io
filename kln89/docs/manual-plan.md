@@ -97,10 +97,15 @@ that this table grows into the full one; **(planned)** marks an anchor as there.
 
 | Topic | Owner | What other pages may say |
 | --- | --- | --- |
-| The screen: the page area, the status column and what each of its lines shows, the page bar, the prompts, where the scratchpad messages appear, what flashes | Controls and display, `#the-screen` (planned) | Quickstart: a few sentences; others: nothing |
-| Fields that are changed with <kbd>CLR</kbd> | Controls and display, in `#entering-data-with-the-cursor` (planned) | a page with such a field: one sentence and the link |
-| The brightness of the display | Controls and display | SET chapter: the page of its setting |
-| Leg and OBS mode: the OBS button, the mode field, the selected course and where it comes from, the CDI scale factor | Modes of operation (the KLN 90B's anchors where the section is the same) | NAV chapter: the fields; every page on which the mode field is a stop of the cursor: nothing |
+| The front panel and the names of its controls | Controls and display, `#the-front-panel` | every other page uses the names and explains none |
+| The screen: the status column and what each of its lines shows, the page divider, the annunciator bar, the prompts, where the scratchpad messages appear, what flashes | Controls and display, `#the-screen`, `#the-status-column`, `#what-flashes` | Quickstart: a few sentences; others: nothing |
+| Selecting a page, the page tree, the `+`, the pages no knob reaches | Controls and display, `#selecting-a-page`, `#the-page-tree`, `#pages-with-a-plus-sign`, `#pages-that-no-knob-reaches` | a page no knob reaches says how it is left; nothing on the rule |
+| The cursor and data entry | Controls and display, `#entering-data-with-the-cursor`, `#fields-the-knob-changes-directly`, `#entries-that-take-effect-with-ent`, `#questions-in-lists` | one sentence and the link |
+| Cyclic fields (changed with <kbd>CLR</kbd>, `>` in front) | Controls and display, `#fields-that-clr-changes` | a page with such a field: its choices, one sentence and the link |
+| The scan as a control | Controls and display, `#scanning` | Waypoints and the database: what the scan goes through |
+| Keyboard mode | Keyboard mode, `#entering-keyboard-mode`, `#the-keys`, `#leaving-keyboard-mode`, `#switching-keyboard-mode-on-and-off-with-hardware` | Quickstart and Controls and display: one sentence and the link |
+| The brightness of the display | Controls and display, `#the-front-panel` | SET chapter: the page of its setting |
+| Leg and OBS mode: the OBS button, the mode annunciation, the selected course and where it comes from, the CDI scale factor | Modes of operation (the KLN 90B's anchors where the section is the same) | NAV chapter: the fields; every page on which the mode annunciation is a stop of the cursor: nothing |
 | The figures beside the waypoints of a flight plan (distance, times, desired track) | FPL chapter | Flight plans and Trip planning: in use, with the link |
 | The flight times and the flight timer with its rule | NAV chapter, the section of the page that shows them | Trip planning links |
 | The system time zone and the pages that share it | SET chapter, `#the-time-zone` (planned), in the section of the page that sets it | a page that shows the zone names it and links |
@@ -142,7 +147,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | D4 | dev-outputs | CDI/HSI; RMI; Autopilot; External annunciators | done (2026-12-27) |
 | D5 | dev-features | Flight plan; Altitude alert sound; Hot swapping; Package detection; the seam check of the section | done (2026-12-27) |
 | 1 | site | no page: what the pilot's manual needs of the site before its first page | done (2026-12-27) |
-| 2 | controls | Controls and display; Keyboard mode | not started |
+| 2 | controls | Controls and display; Keyboard mode | in review (2026-12-27) |
 | 3 | power-on | Power-on and initialization | not started |
 | 4 | waypoints | Waypoints and the database; User waypoints; USR chapter | not started |
 | 5 | waypoint-pages | APT, VOR, NDB, INT and ACT chapters | not started |

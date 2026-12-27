@@ -1,0 +1,69 @@
+---
+title: Keyboard mode
+description: How to enter identifiers and numbers with the keys of your PC instead of the knobs, which keys do what, and how to leave keyboard mode.
+sidebar:
+  order: 2
+---
+
+import Callout from '@shared/components/Callout.astro';
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Term from '../../../components/Term.astro';
+
+<Callout kind="sim-only">
+The real KLN 89 has no keyboard. Keyboard mode exists only in the simulation, so that you can type an identifier instead of turning the knobs for every character.
+</Callout>
+
+Keyboard mode lets the keys of your PC do what the knobs, <kbd>ENT</kbd> and <kbd>CLR</kbd> do. You turn it on with the cursor on, and `*KYBD*` flashes in the status column in place of the <Term t="CRSR">`*CRSR*`</Term> annunciation while it lasts. A right click on the screen or <kbd>Esc</kbd> ends it. It is the fast way to enter a flight plan: you type one identifier after the other.
+
+<Callout kind="info">
+While `*KYBD*` flashes, the simulator passes all keyboard input to the unit and ignores everything else, joysticks included. Before you take the controls again, leave keyboard mode with a right click or <kbd>Esc</kbd>.
+</Callout>
+
+## Entering keyboard mode
+
+Keyboard mode needs the cursor ([Entering data with the cursor](/kln89/unit/controls-and-display/#entering-data-with-the-cursor)). Left click on the `*CRSR*` annunciation at the bottom of the status column, or, while the cursor is off, on the page name there: that click turns the cursor on as well. NAV 4 shows a field in place of its page name, so a click does not start keyboard mode there.
+
+Typing on a waypoint [inserts the new waypoint in front of it](/kln89/operation/flight-plans/#inserting-in-front-of-a-waypoint). With waypoints in FPL 0, the cursor starts on `>Dis` at the top right, where typing does nothing, so first turn the outer knob clockwise until the cursor stands on the blank waypoint position after the last one.
+
+To enter a flight plan in keyboard mode:
+
+1. Turn the outer knob to the FPL pages and the inner knob to FPL 0.
+2. Press the <kbd>CRSR</kbd> button. The cursor stands on the blank waypoint position.
+3. Left click on the `*CRSR*` annunciation at the bottom of the status column. `*KYBD*` flashes in its place.
+4. Type the identifier of the first waypoint, for example <kbd>K</kbd>, <kbd>P</kbd>, <kbd>D</kbd>, <kbd>X</kbd>.
+5. Press <kbd>Enter</kbd>. The waypoint page of KPDX appears in place of the flight plan, so that you can check the waypoint.
+6. Press <kbd>Enter</kbd> again to approve it. The cursor stands on the next entry, ready for the next identifier.
+7. Repeat steps 4 to 6 for every waypoint. After KSEA the screen looks like this:
+
+   <KlnScreen screen="display/keyboard-mode-fpl-0" />
+
+8. Right click anywhere on the screen to leave keyboard mode.
+9. Press the <kbd>CRSR</kbd> button to turn the cursor off.
+
+## The keys
+
+| Key | Does |
+| --- | --- |
+| <kbd>Home</kbd> | Moves the cursor to the right |
+| <kbd>End</kbd> | Moves the cursor to the left |
+| <kbd>Backspace</kbd> | Brings the cursor back to the previous character, so that you can correct it |
+| <kbd>Page Up</kbd> | Turns the inner knob one step clockwise |
+| <kbd>Page Down</kbd> | Turns the inner knob one step counterclockwise |
+| <kbd>Enter</kbd> | The same as <kbd>ENT</kbd> |
+| <kbd>Delete</kbd> | The same as <kbd>CLR</kbd> |
+| <kbd>A</kbd> to <kbd>Z</kbd>, <kbd>0</kbd> to <kbd>9</kbd> and the digits of the numeric keypad | Type that character |
+| <kbd>+</kbd> and <kbd>-</kbd>, also those of the numeric keypad | Type the sign of the time offset on SET 2; <kbd>-</kbd> also types a hyphen in a remark |
+| <kbd>Space</kbd> | Types a blank |
+| <kbd>Esc</kbd> | Leaves keyboard mode |
+
+After each typed character the cursor moves on to the next one. A number or an identifier on the Direct To page or in a flight plan takes effect only when you press <kbd>Enter</kbd>.
+
+On a waypoint page shown for approval, <kbd>Backspace</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> act as the outer knob does there: they drop the entry, show another page type and end keyboard mode. To go back to the page where you typed, press <kbd>Delete</kbd>.
+
+## Leaving keyboard mode
+
+Keyboard mode ends with a right click anywhere on the screen, with <kbd>Esc</kbd>, and when the cursor goes off. The cursor goes off when you press the <kbd>CRSR</kbd> button, and also when an <kbd>Enter</kbd> completes the task and takes the page away, as when you approve the waypoint page of a direct-to. Otherwise the cursor stays on and the `*CRSR*` annunciation returns.
+
+## Switching keyboard mode on and off with hardware
+
+An aircraft or a controller such as a Stream Deck can switch keyboard mode on and off, with one toggle. It works like the left click on the `*CRSR*` annunciation, and in addition it turns the cursor on if it is off and ends keyboard mode if it is already on. While the MSG page is shown, it does nothing. It also starts keyboard mode on NAV 4, where nothing on the screen shows that the mode is on. [External hardware](/kln89/help/external-hardware/#the-events) lists the name of the event and explains how to bind it.

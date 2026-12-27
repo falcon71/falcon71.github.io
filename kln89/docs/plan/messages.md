@@ -13,3 +13,11 @@ says how the KLN 90B's pages are built.
 
 The researcher makes the list of all texts from the code first; a text found in no source file is a question, not
 an entry.
+
+## Notes from controls
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+
+- A scratchpad message is one or two words in inverse video over the lower two lines of the status column for 5 s; a message of one line stands in the bottom line (`controls/StatusColumn.tsx:15-23,209-220`).
+- The message prompt hides the enter prompt, also when it is steady; ENT works all the same (`StatusColumn.tsx:342-355`).
+- The message page: any knob step closes it and turns the page beneath as well; CRSR closes it and turns the cursor on beneath; Direct To, OBS, NRST and ALT close it and act; CLR and ENT do nothing (`pages/MainPage.tsx:786-832`).

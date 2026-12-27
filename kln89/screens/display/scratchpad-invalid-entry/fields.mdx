@@ -1,0 +1,35 @@
+<Field id="scratchpad" title="Scratchpad message">
+	`Invald` `Ent`, invalid entry: the date that <kbd>ENT</kbd> was pressed on does not exist, and the unit has kept the old one. A [scratchpad message](/kln89/operation/messages/#scratchpad-messages) covers the prompts, the mode annunciation and the last line of the status column for a few seconds.
+</Field>
+
+<Field id="date" title="Date">
+	The date of the unit: day, month and year in two digits, in the time zone of the page. While the unit is not NAV ready, the cursor can change it, and the new date takes effect with <kbd>ENT</kbd>. Once the unit is NAV ready, the cursor skips the date, because the satellites supply it.
+</Field>
+
+<Field id="time" title="Time">
+	The time of the unit in hours and minutes, 00:00 to 23:59, in the time zone beside it. It works like the date: the cursor can change it while the unit is not NAV ready, and the seconds start at 00 after <kbd>ENT</kbd>.
+</Field>
+
+<Field id="seconds" title="Seconds">
+	The seconds of the time. They count on by themselves and cannot be entered. The date and the time stand still while the cursor is on one of them.
+</Field>
+
+<Field id="zone" title="Time zone">
+	The code of the [system time zone](/kln89/pages/set/#the-time-zone), in which the unit shows the date and the time. With the cursor on it, the inner knob steps through the zones, and the change takes effect at once.
+</Field>
+
+<Field id="zonename" title="Name of the time zone">
+	The name of the time zone in words: `Cord Univers/Z` for `UTC`.
+</Field>
+
+<Field id="magvar" title="Magnetic variation">
+	`Auto` means that the unit takes the [magnetic variation](/kln89/operation/modes-of-operation/#magnetic-variation) from its own model. The field is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> changes to a variation that you enter, and back.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>

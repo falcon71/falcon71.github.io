@@ -231,9 +231,19 @@ term.
 | Use | Not |
 | --- | --- |
 | the KLN 89 (never with the B in the site's text) | the KLN 89B |
-| the OBS button, the NRST button, the CRSR button; the outer knob, the inner knob (one pair, no side) (from the code, unchecked) | the left or right knob |
-| the power knob (from the code, unchecked) | the power/brightness knob (the brightness is automatic) |
-| the altitude alert annunciator (one of the remote mounted annunciators; from the code, unchecked) | |
+| the OBS button, the NRST button, the CRSR button; the outer knob, the inner knob (one pair, no side) | the left or right knob |
+| the status column (the four lines left of the page divider; the manual's own name); the page divider | the status line, the left page |
+| the annunciator bar (the bar at the bottom of the screen above the name of the page type) | the page bar |
+| the mode annunciation (`Leg` or the selected course, in the third line of the status column) | the mode field |
+| the page identification (the bottom line of the status column); the CRSR annunciation (`*CRSR*`) | |
+| the enter prompt, the message prompt (each a sign of two cells, named in words and not quoted) | `ENT`, `MSG` as screen text |
+| scratchpad message (a short message over the lower two lines of the status column) | status line message |
+| cyclic field (a field that <kbd>CLR</kbd> changes, with a `>` in front) | CLR field |
+| scanning window (of NAV 4) | scan field |
+| the photocell | light sensor |
+| the front panel | the faceplate |
+| the power knob | the power/brightness knob (the brightness is automatic) |
+| the altitude alert annunciator (one of the remote mounted annunciators) | |
 
 ## 5. Bugs
 

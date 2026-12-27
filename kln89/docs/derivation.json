@@ -12,6 +12,116 @@
     },
     "files": [
         {
+            "file": "kln89/screens/direct-to/ident-entry/fields.mdx",
+            "state": "0a9bd1d6165cf79fee7b25dd266e10170ccb39c4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/direct-to/ident-entry/fields.mdx",
+                    "state": "5196c8f7da0868bf7093859c9c16d834487030a7"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/display/keyboard-mode-fpl-0/fields.mdx",
+            "state": "365229320f1ff9561182b7b0101f773c183bb433",
+            "sources": [
+                {
+                    "file": "kln90b/screens/display/keyboard-mode-fpl-0/fields.mdx",
+                    "state": "054872c95289c62182fb3b219b12608c05cbaffc"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/display/scratchpad-invalid-entry/fields.mdx",
+            "state": "891eb61aa4946b0cce007a944702a74143b6554f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-2/fields.mdx",
+                    "state": "91e3b500a0135cab67b10ddb6c51adb432603283"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-1-ksea-cursor/fields.mdx",
+            "state": "baf01900a17e3afb8314e86db9c0718a39641203",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-1-ksea-cursor/fields.mdx",
+                    "state": "0d0236443f8c136dd45188e77f2807e36e24b4d4"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-delete-question/fields.mdx",
+            "state": "d6899c302bfb3b0ebf6828bc785252547e715d20",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-0-delete-question/fields.mdx",
+                    "state": "2ed1f28ab959bc44291bdef1d60be3d235859246"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/home-nav-1/fields.mdx",
+            "state": "8a4a4883530674d8e37326bf55e2337c9d78a0f1",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-1/fields.mdx",
+                    "state": "89ec4e067792c05f9c53fb5b2b1a2f3e34e4b9cb"
+                },
+                {
+                    "file": "kln90b/screens/pages/nav/nav-3/fields.mdx",
+                    "state": "2f32d9c9eebeadc0373f25d4eebaae881b2186cc",
+                    "part": "the desired track and the actual track"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-1-fly-left/fields.mdx",
+            "state": "d424d9791d99f3478c42fd428c48b9cbb47be022",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-1/fields.mdx",
+                    "state": "89ec4e067792c05f9c53fb5b2b1a2f3e34e4b9cb"
+                },
+                {
+                    "file": "kln90b/screens/pages/nav/nav-3/fields.mdx",
+                    "state": "2f32d9c9eebeadc0373f25d4eebaae881b2186cc",
+                    "part": "the desired track, the actual track and the FLY line"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-2/fields.mdx",
+            "state": "a3f58646def8003530444b53bd5c3ee44c0b1407",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-2/fields.mdx",
+                    "state": "8a4162e3449cd743ed3f872d102edaba1b92f6cb"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-1-latitude-entry/fields.mdx",
+            "state": "0dcaada7782784cfe776de041832077b48f1d96b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-1-latitude-entry/fields.mdx",
+                    "state": "8ed634496f0ef68fbd2d7514f33a525b8779e605"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-6-cursor/fields.mdx",
+            "state": "73eabd87010fc7054ef4d0ba170976c51e6d039f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-3-cursor/fields.mdx",
+                    "state": "d4a52d3d62628abf8df675e440cfa572d7a1038f"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/power-on/self-test/fields.mdx",
             "state": "8dc47c9474b8eb818b49a76c137aebb6c5071dc7",
             "sources": [
@@ -222,12 +332,32 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/unit/controls-and-display.mdx",
+            "state": "413f6bf4e7578874d9035414d37227c7dddfde7d",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/unit/controls-and-display.mdx",
+                    "state": "123c2c7a6a56e971a3a2f7080b0011ddf12a62aa"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/unit/index.mdx",
             "state": "13e95e67f87755172f5a300883769887799211f9",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/unit/index.mdx",
                     "state": "16b6112b6456d307d5e4899e6921559240933fe3"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/unit/keyboard-mode.mdx",
+            "state": "57a18347fecbaaf33c8f0c50962b5c672c6802c1",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/unit/keyboard-mode.mdx",
+                    "state": "b98feca6843b5da2e75b821ba25cb66bb6db0faf"
                 }
             ]
         },
@@ -243,7 +373,7 @@
         },
         {
             "file": "kln89/src/data/glossary.ts",
-            "state": "f5d9317a8090a66716d06a1e00c676d89e8257c2",
+            "state": "a52e6bd266993a14d3944512ebb12d1fb4216270",
             "sources": [
                 {
                     "file": "kln90b/src/data/glossary.ts",

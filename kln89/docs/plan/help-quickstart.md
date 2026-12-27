@@ -15,3 +15,10 @@ summarize the others. Writers: Sonnet. Reviewer: Opus. `kln90b/docs/plan/getting
 ## Likely split
 
 The Quickstart with its knob demo as a package of its own.
+
+## Notes from controls
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+
+- Any knob step on the message page also turns the page beneath.
+- External hardware: there is one keyboard toggle (`HEvents.ts:38`); it does nothing over the message page and on the start-up pages. On NAV 4 it starts keyboard mode although nothing on the screen shows it.

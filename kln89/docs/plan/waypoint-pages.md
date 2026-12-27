@@ -16,3 +16,12 @@ The nearest variant of each page is this package's; the lists themselves are Nea
 ## Likely split
 
 APT alone, as in the KLN 90B's plan.
+
+## Notes from controls
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+
+- ACT does not follow a sequencing while it is shown; it shows ACT 1 of the active waypoint when it is selected again (`pages/ActPage.tsx:107-120`). The identifier of an ACT page takes no cursor (`WaypointPage.tsx:287-290`).
+- The cursor on rank 1 of APT 1 or APT 2 follows the nearest airport (`pages/WaypointPage.tsx:370-399`).
+- The `+`: APT 4 with more than two runways, APT 5 with more than three frequencies, APT 7 with SIDs and STARs, the same ACT pages. APT 4 of KSEA shows `APT+4`.
+- Which ACT pages have no field for the cursor was not checked page by page.

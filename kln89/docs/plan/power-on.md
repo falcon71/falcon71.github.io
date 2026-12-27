@@ -41,3 +41,15 @@ KLN 90B's screens stage it (`kln90b/docs/manual-plan.md`, "Site and generator no
   owns it from here on: check its terms against the official ones ("D-bar", "TO/FROM indicator"), take the glossary terms and the link to
   the baro setting back in, and keep the `kln90b#617` comment until the fix.
 - The developer page links `/kln89/unit/power-on/#the-self-test-page`.
+
+## Notes from controls
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+
+- The self test page: `Baro` is a field in front of `Ok?` (the outer knob counterclockwise), only with an altitude input (`pages/startup/SelfTestPage.tsx`).
+- After the start the unit shows NAV 1, or APT 5 of the last active waypoint when that was an airport (`pages/PageManager.ts:132-150`).
+- CRSR does nothing on the Data Base page and the VFR page (`DataBasePage.tsx:61`, `VfrPage.tsx:50`). On the Initialization page the cursor starts on `Ok?`; turned off and on again it stands on the date (`InitializationPage.tsx:162-164`).
+- Initialization `WPT:` takes one ENT, without approval; `NoSuch` / `Wpt` stays until the next input (`InitializationPage.tsx:66-78`).
+- A loss of aircraft power shorter than 1.5 s does not turn the unit off (`vendor/kln89/klncore/src/PowerSupply.ts:26,71-109`).
+- During the start-up pages MSG, OBS, ALT, NRST, Direct To and CLR do nothing (`pages/MainPage.tsx:554-609`).
+- At power-off the pulled inner knob stays pulled, and the choices made with CLR go back to their first (`VolatileMemory.ts:210-257`); kept are the choice in the status column of NAV 4 and that of CAL 1 and CAL 2.

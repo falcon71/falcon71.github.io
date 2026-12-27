@@ -11,7 +11,7 @@ Made from `kln90b/src/content/docs/operation/modes-of-operation.mdx` and `pages/
 reads them is the unit's own.
 
 - The KLN 90B page's sections on the external switch and on the pages of the modes become the OBS button and the
-  mode field (`vendor/kln89/kln89/src/controls/ModeField.tsx`, `vendor/kln89/kln89/src/pages/MainPage.tsx`).
+  mode annunciation (`vendor/kln89/kln89/src/controls/ModeField.tsx`, `vendor/kln89/kln89/src/pages/MainPage.tsx`).
 - The selected course: read from the indicator or set on the unit (`vendor/kln89/klncore/src/inputs/IndicatorInputs.ts`); the
   course messages (`vendor/kln89/kln89/src/data/ModeMessages.ts`, `CourseMessage.ts`).
 - The mode annunciations of the KLN 90B have no counterpart as a list; what the unit shows of the approach modes is
@@ -33,3 +33,11 @@ setting. The drawing of the KLN 90B page is copied.
 
 The KLN 89's pin has fixes in this code that the KLN 90B's pin lacks (`git -C vendor/kln89 log` on the files above).
 The coordinator sorts each difference the writer reports (house rules, section 3).
+
+## Notes from controls
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+
+- The mode annunciation is a stop of the cursor only while the unit does not read the course from the indicator, in leg mode as in OBS mode (`controls/ModeField.tsx:21-27`). On `Leg` neither knob nor button does anything; on the course the inner knob changes it by 1°. In OBS mode the cursor then starts on the course (`pages/FourLinePage.tsx:90-94`). Controls and display says one sentence and links `#obs-mode`.
+- OBS mode without an active waypoint shows `No Act` / `Wpt`, and the mode annunciation keeps `Leg` (`KLN89BCore.ts:666-675`).
+- A screen with the course set on the unit needs `boot.panelXml` with `<Input><ObsSource>0</ObsSource></Input>`.

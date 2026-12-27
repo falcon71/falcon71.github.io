@@ -233,8 +233,8 @@ the indicator.
 - A state that the steps cannot reach by operating the unit is built from the unit's own objects: `u.props()` gives the
   services the pages work with, and `loseFix(u.props())` of the harness's `pages.ts` takes the position away.
 - `pages/nav/home-nav-1` is the screen in the drawing of the unit on the home page (`src/components/Hero.astro`). The
-  drawing shows no fields, so the screen has none and no `fields.mdx`; a page that shows it with `<KlnScreen>` gives it
-  both, and the build fails until then. The site library's tests have generated screens of their own
+  drawing shows it without its fields; Controls and display shows it with them. A screen that only a drawing shows needs
+  no fields and no `fields.mdx`. The site library's tests have generated screens of their own
   (`src/lib/fixtures/`).
 
 ## Fonts

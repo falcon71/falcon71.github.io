@@ -17,3 +17,13 @@ chapter and the flight timer by the NAV chapter (`kln89/docs/manual-plan.md`, "T
 ## Likely split
 
 The SET chapter as a package of its own, as in the KLN 90B's plan.
+
+## Notes from controls
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+
+- SET 11: 0 to 9, `Default` behind the factory value 4, stops at both ends; at 9 the screen does not dim at all, at 0 it still shows (`pages/Set11Page.tsx:32-63`, `services/BrightnessManager.ts`).
+- SET 1: `Ok?` shows only with the cursor on; with a position the measured one returns within a second (`pages/Set1Page.tsx:35-41,113-122`).
+- SET 2: the time shown stands still while the cursor is on date or time, and both are no fields while the unit has a position (`pages/Set2Page.tsx:60-75`).
+- SET 9 shows `Feature Disabled` without altitude alerting (`pages/Set9Page.tsx:124-127`).
+- `Elapsed` on CAL 3 is changed with CLR (reset to 0:00) without a `>` in front (`pages/Cal3Page.tsx:62`).

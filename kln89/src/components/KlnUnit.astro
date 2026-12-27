@@ -5,6 +5,12 @@
  *
  *   <KlnUnit screen="pages/nav/home-nav-1" label="The KLN 89, showing the NAV 1 page" />
  *
+ * `markers` adds a number to each control, for a page that names them in a legend next to the drawing (the names stay
+ * in HTML, because the drawing is one image to screen readers and to the search). The numbers run from the power knob
+ * over the buttons under the display to CRSR and the knobs, in the order of MARKERS below:
+ *
+ *   <KlnUnit screen="pages/nav/home-nav-1" label="..." markers />
+ *
  * The panel is drawn in a 912 x 289 box, the proportion of the real unit (6.312 by 2.00 inches), which is also that of
  * the drawing of the KLN 90B. The display is at 176, 51.6 and 573 wide, which makes it 142.4 high (805 x 200 units of
  * kln-screen.css). It fills the window as on the real unit and ends with it, so that the page bar stands at the very
@@ -19,14 +25,28 @@ import { loadCapture } from '../lib/screens';
 interface Props {
 	screen: string;
 	label: string;
+	/** Draw a numbered marker on each control */
+	markers?: boolean;
 }
 
-const { screen, label } = Astro.props;
+const { screen, label, markers = false } = Astro.props;
 const { capture, map } = loadCapture(screen);
 const stageHtml = screenHtml(capture, new Set<string>(), map);
 
 /** The buttons under the display, left to right; the one without a text is Direct To */
 const keys = ['MSG', 'OBS', 'ALT', 'NRST', '', 'CLR', 'ENT'].map((text, i) => ({ x: 201 + 85 * i, text }));
+/**
+ * The numbered markers: the circle at (x, y) and the point of the control it names, which a leader line joins when it
+ * is not under the circle. In the order of the legend: power knob, the buttons under the display, CRSR, outer knob,
+ * inner knob.
+ */
+const MARKERS = [
+	{ x: 104, y: 244, tx: 104, ty: 244 },
+	...keys.map(({ x }) => ({ x: x + 27, y: 273, tx: x + 27, ty: 273 })),
+	{ x: 780, y: 73, tx: 806, ty: 85 },
+	{ x: 803, y: 151, tx: 803, ty: 151 },
+	{ x: 836, y: 184, tx: 836, ty: 184 },
+];
 ---
 
 <div class="kln-unit" role="img" aria-label={label} data-pagefind-ignore>
@@ -120,6 +140,20 @@ const keys = ['MSG', 'OBS', 'ALT', 'NRST', '', 'CLR', 'ENT'].map((text, i) => ({
 				</g>
 			))
 		}
+
+		{
+			markers && (
+				<g class="kln-unit-markers">
+					{MARKERS.map(({ x, y, tx, ty }, i) => (
+						<g>
+							{(x !== tx || y !== ty) && <line x1={x} y1={y} x2={tx} y2={ty} />}
+							<circle cx={x} cy={y} r="10" />
+							<text x={x} y={y + 5}>{i + 1}</text>
+						</g>
+					))}
+				</g>
+			)
+		}
 	</svg>
 	<div class="kln-unit-window">
 		<div class="kln-screen">
@@ -182,6 +216,26 @@ const keys = ['MSG', 'OBS', 'ALT', 'NRST', '', 'CLR', 'ENT'].map((text, i) => ({
 		text-anchor: middle;
 		fill: #151515;
 		font-size: 19px;
+	}
+
+	/* The numbers of the controls: amber discs that read on the dark panel */
+	.kln-unit-markers line {
+		stroke: #ffc233;
+		stroke-width: 2;
+	}
+
+	.kln-unit-markers circle {
+		fill: #ffc233;
+		stroke: #151515;
+		stroke-width: 1.5;
+	}
+
+	.kln-unit-markers text {
+		font-family: var(--kln-font-heading);
+		font-weight: 700;
+		font-size: 13px;
+		text-anchor: middle;
+		fill: #151515;
 	}
 
 	/* The box of the display, in percent of the 912 x 289 panel */

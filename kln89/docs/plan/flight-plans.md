@@ -25,3 +25,12 @@ and the row states keep their sections and anchors.
 ## Likely split
 
 The FPL chapter as a package of its own.
+
+## Notes from controls
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+
+- The cursor of FPL 0 with waypoints starts on the column label (`>Dis`); clockwise follows line 2, counterclockwise line 1. An empty flight plan starts on its blank line. A numbered flight plan with waypoints starts on `Use?`, then `Use? Inverted?` (`pages/FplPage.tsx:301-361,477,518`).
+- While an entry is open the lines after it show `----` (`controls/FlightplanList.tsx:585-588`). CLR on the entry removes the new line (`:1029`).
+- While a line asks `Del KOLM  ?`, a step of the inner knob withdraws the question and at once opens an entry in front of the waypoint. Approach waypoints and fixes of a DME arc refuse with `Invald` / `Del`, and an entry in front of an approach waypoint with `Invald` / `Add`.
+- `Delete FPL?` (CLR with the cursor off) moves the list down; CLR, any knob step and CRSR withdraw it, and the knob does nothing else (`FplPage.tsx:77-89,403-421`).
