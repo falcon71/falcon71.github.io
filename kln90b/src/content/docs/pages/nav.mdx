@@ -178,6 +178,7 @@ The map orientation says which direction points to the top of the map. With the 
 
 <KlnScreen screen="pages/nav/nav-5-cursor" />
 
+{/* kln90b#627: describes the current behavior; the fix draws no map in desired track up without a desired track */}
 With the cursor off, the field shows `N^` for north up and otherwise the direction that is up, as a magnetic course in whole degrees, so that you can read your actual track from it. It shows `---°` where the unit does not know that direction: in desired track up while there is no active waypoint, and in actual track up while the unit shows no actual track. Desired track up without an active waypoint draws the map pointing north.
 
 In the example the aircraft flies the first leg of a route in actual track up. The active leg runs up the map, and the waypoints show their numbers.
@@ -248,7 +249,7 @@ The range scales are those of NAV 5 and one more, `AUTO`, the range scale that t
 
 <KlnScreen screen="pages/nav/super-nav-5-cursor" />
 
-The `AUTO` range scale is the smallest one that holds the active waypoint. Where a waypoint follows the active one, the larger distance decides: the distance to the active waypoint or the aircraft's distance to the next one, so that both waypoints show. Without an active waypoint it is 40 NM, and beyond 1,000 NM it is 1,000 NM. When the active waypoint is the missed approach point, the missed approach does not count.
+The `AUTO` range scale is the smallest one that holds the active waypoint. Where a waypoint follows the active one, the larger distance decides: the distance to the active waypoint or the aircraft's distance to the next one, so that both waypoints show. Except in north up, a waypoint behind you can lie off the map all the same. Without an active waypoint it is 40 NM, and beyond 1,000 NM it is 1,000 NM. When the active waypoint is the missed approach point, the missed approach does not count.
 
 ### The pop-up menu
 

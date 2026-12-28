@@ -59,3 +59,12 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
   `pages/set/set-4-cursor` exist. SET 6 on this unit is the nearest airport criteria.
 - SET 2, `Mag Var`: the task and the messages are Modes of operation, `#entering-a-magnetic-variation`; the screen `navigation/set-2-magvar` shows the open entry. After more than five minutes off the unit is back on `Auto`.
 - The distance unit of SET 8 changes the line `CDI Scale:` of NAV 1 (`9.3km`, `1.9km`, `.56km`) and the message `OBS Waypoint > 370km`.
+
+## Notes from nav-pages
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- The flight timer has no setting: it counts above 30 kt with a position, and each power-on clears it (`data/FlightTimer.ts`). NAV chapter, `#the-flight-timer`, owns it; Trip planning links there. CAL 8 and OTH 3 take their destination from
+  the same function as NAV 3.
+- The NAV chapter links `/kln89/pages/set/#the-time-zone` (planned): NAV 3 changes the system time zone with the cursor on it.
+- With SET 8 in kilometers, the ranges of NAV 4 read 2, 4, 6, 9, 13 and so on; the map keeps the scale it has in NM (`data/MapRanges.ts`). The NAV chapter says nothing about it.

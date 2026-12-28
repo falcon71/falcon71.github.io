@@ -39,3 +39,14 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
   Sequencing does not mention it: DME arcs owns it, with the mark.
 - OBS mode on an arc: the course line runs straight through the end of the arc. Modes of operation links `/kln89/operation/dme-arcs/#an-arc-in-obs-mode`.
 - `If Required Select OBS`: Modes of operation links `/kln89/operation/departures-arrivals/#if-required-select-obs`; Sequencing links `#what-the-unit-keeps-of-a-procedure`.
+
+## Notes from nav-pages
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- The NAV chapter links `/kln89/operation/dme-arcs/#nav-4-on-an-arc` (planned): NAV 4 shows `ARC` and the present radial from the VOR of the arc at the lower right, in leg mode, while the active waypoint is the end of the arc, the one after
+  it, or the DME arc waypoint within 30 NM of the arc (`data/ArcRadial.ts`); not while the scanning window shows. The bottom field of its status column is then the desired track, and stays so afterwards (`controls/Nav4Row3Field.tsx`).
+- With the DME arc waypoint in the scanning window, <kbd>CLR</kbd> asks `MOVE?` above 30 kt; at 30 kt or less the unit answers `No Intcpt`. Only an arc that begins an approach or a STAR asks it (klncore `data/flightplan/ArcEntryMove.ts`,
+  `SidStar.ts` `movable`). Both rules are a pin difference, issue 603: the KLN 90B's pin lacks them, so the paragraph gets the mark. The NAV chapter links `#moving-the-dme-arc-waypoint` and says neither. NAV 2 has no reference VOR of the arc.
+- Staging, which worked: the VOR-B approach of KELN via ICEBE, from 20 NM on the radial 300 of ELN at 120 kt, FPL 0 KSEA KELN, range 20. APT 8 of KELN: CRSR, outer knob 3, ENT, outer knob 1, ENT, ENT; then FPL 0 and NAV 4
+  (`nav4Range: 20` in the storage; the screens `pages/nav/nav-4-*` show the form). `MOVE?`: pull the inner knob, CLR.

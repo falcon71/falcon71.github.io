@@ -622,7 +622,7 @@
         },
         {
             "file": "kln89/screens/pages/nav/home-nav-1/fields.mdx",
-            "state": "8a4a4883530674d8e37326bf55e2337c9d78a0f1",
+            "state": "c45d346cc4b76e08d78b95974c4479eff6333848",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/nav/nav-1/fields.mdx",
@@ -637,7 +637,7 @@
         },
         {
             "file": "kln89/screens/pages/nav/nav-1-fly-left/fields.mdx",
-            "state": "d424d9791d99f3478c42fd428c48b9cbb47be022",
+            "state": "2d73eb155f656719ed600f8baa5ef4b489b44381",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/nav/nav-1/fields.mdx",
@@ -651,12 +651,239 @@
             ]
         },
         {
-            "file": "kln89/screens/pages/nav/nav-2/fields.mdx",
-            "state": "a3f58646def8003530444b53bd5c3ee44c0b1407",
+            "file": "kln89/screens/pages/nav/nav-1-no-gps/fields.mdx",
+            "state": "c45d346cc4b76e08d78b95974c4479eff6333848",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-1-no-gps/fields.mdx",
+                    "state": "89ec4e067792c05f9c53fb5b2b1a2f3e34e4b9cb"
+                },
+                {
+                    "file": "kln90b/screens/pages/nav/nav-3-no-gps/fields.mdx",
+                    "state": "2f32d9c9eebeadc0373f25d4eebaae881b2186cc",
+                    "part": "the desired track and the actual track"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-1-no-wpt/fields.mdx",
+            "state": "daff341c80a623e3078339731916e57118adebaa",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-1-no-wpt/fields.mdx",
+                    "state": "153b6f8a170809e3c65f3c719a0abf8a78d20d53"
+                },
+                {
+                    "file": "kln90b/screens/pages/nav/nav-3-no-wpt/fields.mdx",
+                    "state": "1bddbf17aa0c4f8903028692a5623fd41314414d",
+                    "part": "the desired track and the actual track"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-1-radial/fields.mdx",
+            "state": "a2e240ffedf28b6a944e9b829b7cbb3fcc7abfc2",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-1/fields.mdx",
+                    "state": "89ec4e067792c05f9c53fb5b2b1a2f3e34e4b9cb"
+                },
+                {
+                    "file": "kln90b/screens/pages/nav/nav-3/fields.mdx",
+                    "state": "2f32d9c9eebeadc0373f25d4eebaae881b2186cc",
+                    "part": "the desired track and the actual track"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-2-lat-lon/fields.mdx",
+            "state": "b5f9ac5aef96d0182e8f3e715f84e655aa60d086",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/nav/nav-2/fields.mdx",
                     "state": "8a4162e3449cd743ed3f872d102edaba1b92f6cb"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-2-no-gps/fields.mdx",
+            "state": "607c840474eff87b72fefdfb86a09f070987fb14",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-2-no-gps/fields.mdx",
+                    "state": "8a4162e3449cd743ed3f872d102edaba1b92f6cb"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-2-reference/fields.mdx",
+            "state": "e65e04b647d547b04b08e6106d01d4fb861150e1",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-2/fields.mdx",
+                    "state": "8a4162e3449cd743ed3f872d102edaba1b92f6cb"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-2/fields.mdx",
+            "state": "a1edce67645858d1abcab78d1d06c2f35a07133c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-2/fields.mdx",
+                    "state": "8a4162e3449cd743ed3f872d102edaba1b92f6cb"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-3-before-takeoff/fields.mdx",
+            "state": "6726df3eaf30930cd933650fe912f6e078969884",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/dt/dt-4/fields.mdx",
+                    "state": "b7741105895887f0ce7a056831354160a29bbcd6"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-3/fields.mdx",
+            "state": "6726df3eaf30930cd933650fe912f6e078969884",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/dt/dt-4/fields.mdx",
+                    "state": "b7741105895887f0ce7a056831354160a29bbcd6"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-approach/fields.mdx",
+            "state": "482ae08d1815f358cffd64c6218e55caa421b38e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5/fields.mdx",
+                    "state": "03247e2737350c9cb9ddbb0ab47e747dea3c7eaf",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-bottom-field/fields.mdx",
+            "state": "f6c4bf8ee727a5d7e03337f7af53332ea34f2e93",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5-fields/fields.mdx",
+                    "state": "46b80224e4ab440d377160d86f9de30fdb1b6c9f",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-cursor/fields.mdx",
+            "state": "a722c80dbe1059f2cd36c3a4dcd723d9761efd0f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5-cursor/fields.mdx",
+                    "state": "b9bee7be8ae8dab95f97f9021702b59df5129e72",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-declutter/fields.mdx",
+            "state": "de79192b9f192b37035dea07a79fb809cade02cc",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5-declutter/fields.mdx",
+                    "state": "03247e2737350c9cb9ddbb0ab47e747dea3c7eaf",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-layers/fields.mdx",
+            "state": "32371a3773098d541f6351fc15f9407eca10b506",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5-layers/fields.mdx",
+                    "state": "8f570ffeced010415675a95b63c17a4c64249c67",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-menu/fields.mdx",
+            "state": "181171b34429c41b0320342c188b97dd14dc912b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5-menu/fields.mdx",
+                    "state": "28e3081bc55c50f0bef6e171c6461cfaaf41e865",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-obs/fields.mdx",
+            "state": "59ce81cea05ee6241c08605382b384d14c5c6b07",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5-obs/fields.mdx",
+                    "state": "9d64698c4ce05d06f01224c8bec062bc1c5bdf44",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-sua/fields.mdx",
+            "state": "a0833b84989478a112342747b01105cf8988e76a",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5/fields.mdx",
+                    "state": "03247e2737350c9cb9ddbb0ab47e747dea3c7eaf",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-tk-up-stopped/fields.mdx",
+            "state": "30617b860ee564843375f00f35672c6b12a6d4fe",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-5-tk-up-stopped/fields.mdx",
+                    "state": "5b0639bbcad2d13d9b85ae70be2b3bd7c489183f",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-tk-up/fields.mdx",
+            "state": "df683330825f79b7df2d084d3ae469a8294708d3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-5-tk-up/fields.mdx",
+                    "state": "08eeffcd11215b461e2862c12c39f0b51d910b37",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4-window/fields.mdx",
+            "state": "8958a39bed235548c85c92fc63c4813b80ca98e2",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5-window/fields.mdx",
+                    "state": "ab62d83777fbc6b85375e3edd32c9293c8e540be",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/nav/nav-4/fields.mdx",
+            "state": "de79192b9f192b37035dea07a79fb809cade02cc",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5/fields.mdx",
+                    "state": "03247e2737350c9cb9ddbb0ab47e747dea3c7eaf",
+                    "part": "the map and the fields NAV 4 has"
                 }
             ]
         },
@@ -1313,6 +1540,27 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/pages/nav.mdx",
+            "state": "5a17ff5f955813103cfc569005009157efaaebab",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/nav.mdx",
+                    "state": "4b05f70e59d304f3730830d9161272362dbfd3ba",
+                    "part": "NAV 1, NAV 2, NAV 5 and Super NAV 5; without the sections on both sides, Super NAV 1, NAV 3, NAV 4, the plus of a waypoint page and the runway diagrams"
+                },
+                {
+                    "file": "kln90b/src/content/docs/pages/dt.mdx",
+                    "state": "14c5cd38097519e962f98c62bb2047fca5ceeec2",
+                    "part": "D/T 4 and the dashes that concern it"
+                },
+                {
+                    "file": "kln90b/src/content/docs/operation/trip-planning.mdx",
+                    "state": "82252e6ebbd883e8e8420bb59390532e957499e8",
+                    "part": "The flight timer"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/pages/ndb.mdx",
             "state": "cf42e058d46490d9b5f32e5d9dafde3df6a1e4a2",
             "sources": [
@@ -1359,7 +1607,7 @@
         },
         {
             "file": "kln89/src/content/docs/unit/controls-and-display.mdx",
-            "state": "1e34ae61969b0129bfb4ac077d5a8c1b4000018c",
+            "state": "bfbda34b3f76c7d801b85c54811491d792ea5415",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/unit/controls-and-display.mdx",
@@ -1389,7 +1637,7 @@
         },
         {
             "file": "kln89/src/content/docs/unit/power-on.mdx",
-            "state": "b190e67e4ca086c611f51e334ce842aeefec5ae8",
+            "state": "315ddbf4cf19b07231d44738e11df12273922aea",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/unit/power-on.mdx",

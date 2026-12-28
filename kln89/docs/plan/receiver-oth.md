@@ -42,3 +42,9 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research and the review 
 Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
 
 - OTH 5 lists the airports and the user waypoints with remarks, those with blanked lines too, and is the only place to delete them; the rules are the APT chapter's, `#apt-6-airport-remarks`.
+
+## Notes from nav-pages
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- The NAV chapter links `/kln89/operation/gps-receiver/#losing-the-position-in-flight` (planned). Without a position the map of NAV 4 is blank, the aircraft included, NAV 2 shows no nearby VOR and only dashes, and the flight timer of NAV 3 stops.

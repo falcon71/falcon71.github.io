@@ -1,0 +1,35 @@
+<Field id="title" title="Title">
+	The title of the page. The rows below give the position of the aircraft as a radial and a distance from a waypoint. The title is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> changes them to latitude and longitude, and back.
+</Field>
+
+<Field id="ref" title="Reference waypoint">
+	The place of the waypoint that the position is related to. Without a position the unit shows no nearest VOR here; a waypoint you entered stays.
+</Field>
+
+<Field id="radial" title="Radial from the reference waypoint">
+	The magnetic radial from the reference waypoint to the aircraft, in whole degrees (`Fr` is from). For a VOR it is measured with the published magnetic variation of the VOR. It shows `---°` without a position or a reference waypoint, and while an identifier is being entered.
+</Field>
+
+<Field id="dist" title="Distance to the reference waypoint">
+	The direct distance from the aircraft to the reference waypoint, with one decimal below 100 NM and in whole NM from 100 NM. It shows dashes where the radial does.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). A waypoint of an approach shows with its suffix. It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="prompt" title="Message and enter prompt">
+	The two cells in front of the mode annunciation are blank while the unit holds no message and nothing waits for <kbd>ENT</kbd>. The <Term t="MSG">message prompt</Term> in inverse video means that the unit holds a message; it flashes while you have not read all of them. A flashing <Term t="ENT">enter prompt</Term> means that <kbd>ENT</kbd> accepts what you have entered. While the message prompt shows, it hides the enter prompt.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `NAV 2`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

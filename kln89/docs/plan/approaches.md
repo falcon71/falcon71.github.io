@@ -50,3 +50,12 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 - GPS APR switch without an approach in FPL 0: `No Apr` / `In Fpl` (`KLN89BCore.ts:175,672-673`). `If Required Select OBS` comes 4 NM and `Arm GPS Approach` 3 NM before (`data/ApproachMessages.ts:33-42,66-74`).
 - One variation for the whole approach, the one at its airport, in leg and OBS mode, also over a user-defined one. Modes of operation says so and links the page without an anchor.
 - Anchors linked: `#arming-the-approach`, `#activating-the-approach`, `#the-cdi-scale-factor-along-the-approach`, `#course-reversals-and-holds-in-an-approach`, `#raim-in-an-approach`, `#the-missed-approach`.
+
+## Notes from nav-pages
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- The NAV chapter links `/kln89/operation/approaches/#the-approach-in-fpl-0` and `#raim-in-an-approach` (both planned).
+- NAV 4 never draws a leg from the missed approach point on (`controls/map/Nav4Map.tsx`, `drawLines`). On NAV 1 only the active waypoint carries the approach suffix, the waypoint in front of the arrow does not (`pages/Nav1Page.tsx`, `line1`).
+  A screen of the map along the RNAV approach to 34L at KSEA exists: `pages/nav/nav-4-approach`.
+- The destination of NAV 3 is the missed approach point while it lies ahead; CAL 8, OTH 3 and the fuel pages take theirs from the same function (`getDestination`, klncore `data/flightplan/ActiveWaypoint.ts`).

@@ -19,50 +19,48 @@ that has its content.
 The safe altitudes and the altitude fields of the KLN 90B chapter belong to the ALT chapter (package vnav-alerts);
 they are not written here.
 
+### Sections (`sidebar.order` 7)
+
+Headings and anchors are the KLN 90B's where the section is the same. "The NAV pages on both sides", Super NAV 1, NAV 3's tracks and
+safe altitudes, the runway diagrams, the plus of a waypoint page and heading "Super NAV 5" have no counterpart.
+
+1. Summary; title `NAV pages`.
+2. `## NAV 1: the navigation situation` (screen `pages/nav/home-nav-1`), with
+   - `### The lines that CLR changes` (new; screens `pages/nav/nav-1-fly-left` and `pages/nav/nav-1-radial`): what the second and the last line offer, that the choice stays until the next power-on;
+     `CDI Scale:` links Modes of operation, `Vnv` links VNAV.
+   - `### NAV 1 after a direct-to` (screen `direct-to/nav-1`), `### NAV 1 in OBS mode` (screen `navigation/obs`), `### NAV 1 without an active waypoint` (`pages/nav/nav-1-no-wpt`),
+     `### NAV 1 without a position` (`pages/nav/nav-1-no-gps`), `### NAV 1 in the approach modes` (text only).
+3. `## NAV 2: the present position` (screens `pages/nav/nav-2`, `pages/nav/nav-2-lat-lon`), with `### Another reference waypoint` (new; a procedure and screen `pages/nav/nav-2-reference`). Saving the position is one
+   sentence and the link. The screen without a position: `pages/nav/nav-2-no-gps`.
+4. `## NAV 3: flight times` (screens `pages/nav/nav-3`, `pages/nav/nav-3-before-takeoff`), from D/T 4, with `### The flight timer`, from `operation/trip-planning`, which is owned here. The time zone links `/kln89/pages/set/#the-time-zone` (planned).
+5. `## NAV 4: the map` (screen `pages/nav/nav-4`), with
+   - `### What NAV 4 draws` (screens `pages/nav/nav-4-approach`, `pages/nav/nav-4-obs`); a DME arc is one sentence and the link `/kln89/operation/dme-arcs/#nav-4-on-an-arc` (planned; the KLN 90B's `#nav-2-and-super-nav-5-on-an-arc`).
+   - `### The status column of NAV 4` (from "The left side of Super NAV 5"; screen `pages/nav/nav-4-bottom-field`).
+   - `### The range scale and AUTO` (screen `pages/nav/nav-4-cursor`).
+   - `### The pop-up menu` (screen `pages/nav/nav-4-menu`).
+   - `### The map orientation` (screen `pages/nav/nav-4-tk-up`; the Availability box for heading up).
+   - `### The map is blank in actual track up` (the Good to know box; screen `pages/nav/nav-4-tk-up-stopped`): here the knobs also pass over NAV 4 (kln90b#626, fixed after the pin).
+   - `### The SUA, VOR and APT selections` (screens `pages/nav/nav-4-layers`, `pages/nav/nav-4-sua`).
+   - `### Decluttering` (screen `pages/nav/nav-4-declutter`, the counterpart of `nav-4-layers`).
+   - `### The scanning window` (from "The window"; screen `pages/nav/nav-4-window`).
+6. `## Where the NAV pages are used`.
+
+**The depth.** Left out: the hysteresis of `AUTO` and the numbers of its box, the ranges in kilometers, the order in which labels give way, what the first knob step does when it leaves `AUTO`, the search intervals.
+
 ## Screens
 
-The map is the costly part: an orientation each where the pilot must tell them apart, the menu, the map on an
-approach. Planned by the session.
+The ids are above. The map on a DME arc (`ARC` and the radial, `MOVE?`) is staged by the package sid-star.
 
-From the package site, which staged the map with the airports and VORs on and with its menu open: both work with the
-generator as it is. At 60 NM the labels of the airports and VORs overlap over western Washington, so a screen of the map
-needs a range or a place with fewer of them. A description of a map screen is in `git show 0178d83:kln89/screens/hello/nav-4/screen.ts`.
+## As written (2026-12-28)
 
-## Notes from controls
+Reviewed in two rounds. Sections, anchors and screens are the ones planned above. The sections on NAV 1, NAV 2 and the map compare well with their sources; "The lines that CLR changes", "Another reference waypoint" and "The status column of NAV 4" are
+largely new, and NAV 3 comes from D/T 4 and Trip planning.
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
-
-- NAV 4 shows no page identification, no `*CRSR*` and no `*KYBD*`: the bottom line of its status column is a field that CLR steps through groundspeed, ETE, cross-track error and desired track (`controls/Nav4Row3Field.tsx:51-78`). It has no annunciator bar. While its cursor is on, `Menu?` shows on the map.
-- CLR closes the menu of the map and also toggles the declutter (`pages/Nav4Page.tsx:344-365`). The layer of the special use airspaces is off after every power-on (`VolatileMemory.ts:86-91`).
-- The scan of NAV 4: pulling the knob turns the cursor off and shows a field at the lower right with the active waypoint; each step shows the next waypoint of FPL 0; the Direct To button takes it (`pages/Nav4Page.tsx:138-158,288-318`). A screen of it stages.
-- The knobs pass over NAV 4 while it is set to track up and there is no track (`PageTreeController.ts:43-62`, `Nav4Page.tsx:169-176`); with NAV 4 as the last NAV page the outer knob passes over the whole NAV type. Newer commits of the branch change this (kln90b issue 626: NAV 4 is always selectable, its map is empty without a direction); check the pin before writing about it.
-- `pages/nav/home-nav-1`, `pages/nav/nav-1-fly-left` and `pages/nav/nav-2` have their fields and explanations since the package controls.
-
-## Notes from waypoints
-
-Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoints (2026-12-28).
-
-- NAV 2: ENT with the cursor off and a position opens the page `Save WPT at`; the task is User waypoints, `/kln89/operation/user-waypoints/#saving-the-present-position`. The NAV 2 section says it in one sentence with the link. Its screens are `waypoint/save-position` and `waypoint/save-position-overwrite`.
-- `Ref` of NAV 2 takes any waypoint, with the approval; an unknown identifier opens the creation of a user waypoint, and the cursor stays on `Ref` after the approval.
-
-## Notes from nearest-direct-to
-
-Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
-
-- NAV 4 draws the outlines of the five nearest special use airspaces, the ones of SUA 1 (`data/navdata/NearestSuaList.ts`), and only the airports that meet the nearest airport criteria
-  (`controls/map/Nav4Map.tsx:281,416-427`). Nearest explains both.
-- NAV 2 takes the nearest VOR, VOR/DME or VORTAC of every class, terminal ones included, unlike the KLN 90B's, which looks for low and high altitude VORs (`data/navdata/NearestVor.ts:5-13,41-47`).
-- With the inner knob pulled out, the waypoint of the scanning window is the default waypoint of the Direct To page (Direct-to, `#the-default-waypoint`). Once the missed approach point is passed, NAV 4 with the knob pushed in
-  still offers that point, kln90b#653 (`pages/Nav4Page.tsx:321-328`); Direct-to describes it with the comment.
-
-## Notes from navigation
-
-Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
-
-- Modes of operation links `/kln89/pages/nav/#nav-1-in-obs-mode` and `#nav-1-without-an-active-waypoint`: the chapter creates both.
-- NAV 1: the second line steps with CLR through the D-bar, `Fly` and `CDI Scale:`, keeps the choice when the page is left, and shows the D-bar again after a power-on (`data/VolatileMemory.ts:134-139,221`); with the
-  cursor off CLR does nothing there (`pages/Nav1Page.tsx:171-173`). The CDI scale factor as a task is Modes of operation, `#the-cdi-scale-factor`. `Fly` has two decimals below 10 and one below 100 (`:46-60`).
-- OBS mode: the place of `DTK` is blank on NAV 1; the bottom field of NAV 4 skips the desired track, and that choice is lost when NAV 4 is shown in OBS mode (`controls/Nav4Row3Field.tsx:132-139`). NAV 4 draws the course
-  line from edge to edge without the legs of the plan (`controls/map/Nav4Map.tsx:391-413`) and shows no waypoint alert on the map.
-- The explanations of the fields `tk` and `brg` give the variation of the active waypoint in OBS mode without the exceptions: an approach (the variation at its airport) and a user-defined variation (Modes of operation,
-  `#magnetic-variation`). Decide with the chapter whether the explanations need them.
+- **kln90b#626** (closed, fixed after the pin in e5f4c6cc): the comment stands on "The map is blank in actual track up", on the paragraph of the map orientation (desired track up without an active waypoint) and in Controls and display,
+  "Selecting a page". With the next pin the knobs stop at NAV 4 at all times, so the Good to know box, the paragraph after it and that sentence change.
+- **`AUTO` and a waypoint beside or behind the aircraft:** outside north up the unit's range scale can leave the active waypoint off the map (`data/Nav4Geometry.ts`, one box for every orientation). The page says so in one sentence.
+- **`MOVE?` in the scanning window** is the KLN 90B's sentence and the link. Which arcs ask it and above what speed belongs to DME arcs (`sid-star.md`).
+- **Changes for both, made in the KLN 90B manual:** a waypoint behind you can lie off the map with `AUTO` (staged there); the power-on resets `FLT` (dt-4). Its paragraph on desired track up got the comment kln90b#627.
+- **Earlier KLN 89 pages corrected:** Controls and display (the knobs and NAV 4), Power-on ("SUA selection").
+- **Left as they are:** the explanations of `tk` and `brg` in OBS mode; `dtk` beside them links Magnetic variation, which has the exceptions.
+- **Not staged:** heading up (it looks like actual track up), NAV 1 after the loss of integrity on an approach, the arc on the map (package sid-star).

@@ -1,0 +1,35 @@
+<Field id="time" title="Present time">
+	`Time` is the present time in the system time zone, as hours and minutes of a 24-hour clock.
+</Field>
+
+<Field id="zone" title="System time zone">
+	The system time zone, the zone of the present time, the departure time and the ETA. It is the one field of the page: with the cursor on it, the inner knob chooses another zone, which applies at once. It is the zone of SET 2 ([The time zone](/kln89/pages/set/#the-time-zone)).
+</Field>
+
+<Field id="depart" title="Departure time">
+	`Depart` is the time at which the [flight timer](/kln89/pages/nav/#the-flight-timer) started. It shows dashes until then, and the unit keeps the time until it is turned off.
+</Field>
+
+<Field id="eta" title="ETA at the destination waypoint">
+	`ETA` shows the destination waypoint, the last waypoint of the active flight plan or, with an approach in FPL 0, its <Term t="MAP">missed approach point</Term> while that lies ahead, and the estimated time of arrival there: the present time plus the estimated time en route. With a direct-to outside the flight plan, the destination waypoint is the direct-to waypoint. The time shows dashes while the unit has no estimated time en route, and without a destination waypoint the identifier shows dashes too.
+</Field>
+
+<Field id="flight" title="Flight time">
+	`Flight` is the time the [flight timer](/kln89/pages/nav/#the-flight-timer) has counted, as hours and minutes; `0:01` is one minute. It shows `--:--` before the departure. Nothing on the unit resets it, but every power-on clears it.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). A waypoint of an approach shows with its suffix. It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `NAV 3`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

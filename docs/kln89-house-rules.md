@@ -240,6 +240,9 @@ term.
 | scratchpad message (a short message over the lower two lines of the status column) | status line message |
 | cyclic field (a field that <kbd>CLR</kbd> changes, with a `>` in front) | CLR field |
 | scanning window (of NAV 4) | scan field |
+| the pop-up menu (of NAV 4, opened with `Menu?`); the SUA, VOR and APT selections (its entries) | the menu, the layers |
+| the bottom field of the status column on NAV 4 (without a name of its own on the unit) | field 1 |
+| reference waypoint (also the waypoint of the `Ref` field of NAV 2; without an entry it is the nearby VOR) | |
 | the photocell | light sensor |
 | the front panel | the faceplate |
 | the power knob | the power/brightness knob (the brightness is automatic) |

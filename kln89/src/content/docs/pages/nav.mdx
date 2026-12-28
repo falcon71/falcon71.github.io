@@ -1,0 +1,257 @@
+---
+title: NAV pages
+description: What NAV 1 to NAV 4 show (the active leg, the present position, the times of the flight and the map) and what each field means.
+sidebar:
+  order: 7
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+import Term from '../../../components/Term.astro';
+
+The NAV pages of the KLN 89 show where you are and where the unit takes you. NAV 1 shows the active leg with the D-bar, the distance, the groundspeed, the time and the bearing, NAV 2 the present position, NAV 3 the times of the flight, and NAV 4 the map.
+
+## NAV 1: the navigation situation
+
+NAV 1 shows the active leg and how you fly it: the waypoints of the leg, the D-bar, the <Term t="DTK">desired track</Term> and your actual track, and the distance, the groundspeed, the time and the bearing to the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It is the page you fly with.
+
+<KlnScreen screen="pages/nav/home-nav-1" />
+
+### The lines that CLR changes
+
+The second and the last line of NAV 1 are [cyclic fields](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on one of them, <kbd>CLR</kbd> changes what it shows. The cursor comes on at the second line, and the outer knob moves it to the last one. Your choice stays when you leave the page, until the next power-on. With the cursor off, <kbd>CLR</kbd> does nothing on NAV 1.
+
+The second line shows the D-bar, the direction to fly with the <Term t="XTK">cross-track error</Term> (`Fly`), or the [CDI scale factor](/kln89/operation/modes-of-operation/#the-cdi-scale-factor) (`CDI Scale:`), which the inner knob changes.
+
+<KlnScreen screen="pages/nav/nav-1-fly-left" />
+
+The last line shows the bearing to the active waypoint (`To`), the radial from it (`Fr`), or the state of [VNAV](/kln89/operation/vnav/) (`Vnv`). The time to the active waypoint stays at its right end.
+
+<KlnScreen screen="pages/nav/nav-1-radial" />
+
+### NAV 1 after a direct-to
+
+After a [direct-to](/kln89/operation/direct-to/) the Direct To symbol takes the place of the first waypoint, right in front of the arrow: the leg starts where you made the direct-to, not at a waypoint.
+
+<KlnScreen screen="direct-to/nav-1" />
+
+### NAV 1 in OBS mode
+
+In OBS mode NAV 1 shows the active waypoint after the arrow and leaves the place in front of the arrow blank, because the course line starts at no waypoint. The D-bar measures from the selected course through the active waypoint, which stays active when you pass it ([OBS mode](/kln89/operation/modes-of-operation/#obs-mode)). The bearing is the course to the waypoint as measured at the waypoint, so that it equals the [selected course](/kln89/operation/modes-of-operation/#the-selected-course), which the mode annunciation shows, while you are on the course line. The place of `DTK` is blank.
+
+<KlnScreen screen="navigation/obs" />
+
+### NAV 1 without an active waypoint
+
+With no active waypoint the top line is blank, `FLAG` replaces the middle of the D-bar, and the distance, the desired track, your actual track, the time and the bearing show dashes. The groundspeed still shows. [No active waypoint](/kln89/operation/modes-of-operation/#no-active-waypoint) says when this happens.
+
+<KlnScreen screen="pages/nav/nav-1-no-wpt" />
+
+### NAV 1 without a position
+
+Without a position the unit flags its navigation: `FLAG`, the NAV flag, shows in the D-bar, and the distance, the groundspeed, the desired track, your actual track, the time and the bearing show dashes. The waypoints of the leg stay on the top line, because the unit still knows the leg. The unit has no position before it is NAV ready, and in flight while it has lost the satellites ([Losing the position in flight](/kln89/operation/gps-receiver/#losing-the-position-in-flight)).
+
+<KlnScreen screen="pages/nav/nav-1-no-gps" />
+
+### NAV 1 in the approach modes
+
+In approach arm mode and approach active mode NAV 1 shows what it shows en route, with one difference: the scale of the D-bar goes down by itself ([The CDI scale factor](/kln89/operation/modes-of-operation/#the-cdi-scale-factor)). The active waypoint of an approach shows with its suffix, the waypoint in front of the arrow without ([The approach in FPL 0](/kln89/operation/approaches/#the-approach-in-fpl-0)). In approach active mode the page goes to `FLAG` and dashes when the unit has lost its integrity, as it does without a position, while your actual track and the groundspeed stay ([Non-precision approaches](/kln89/operation/approaches/#raim-in-an-approach)). [The mode annunciations](/kln89/operation/modes-of-operation/#the-mode-annunciations) say how you tell which mode is active.
+
+## NAV 2: the present position
+
+NAV 2 shows where you are, as a radial and a distance from the nearby VOR or as latitude and longitude.
+
+<KlnScreen screen="pages/nav/nav-2" />
+
+The title is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> changes between the two. The unit starts with the radial and the distance at every power-on and keeps your choice while it is on.
+
+<KlnScreen screen="pages/nav/nav-2-lat-lon" />
+
+The nearby VOR is the nearest VOR, VOR/DME or VORTAC within 1,000 NM, terminal VORs included. NAV 2 makes this search by itself, far beyond the reach of the [nearest list](/kln89/operation/nearest/) for VORs. The page searches when you select it, so the VOR shows a few seconds after the page opens, and again while it is shown. Fly past the middle between two VORs and the page changes to the nearer one. Where no VOR is in range, the VOR stays blank, the radial and the distance show dashes, and the latitude and longitude still show.
+
+Without a position the page shows no VOR and only dashes, never the last position. A waypoint you entered in place of the VOR stays.
+
+<KlnScreen screen="pages/nav/nav-2-no-gps" />
+
+With the cursor off, <kbd>ENT</kbd> saves the present position as a user waypoint ([Saving the present position](/kln89/operation/user-waypoints/#saving-the-present-position)).
+
+### Another reference waypoint
+
+You can measure the radial and the distance from any waypoint in place of the nearby VOR, such as your departure airport. NAV 2 must show the radial and the distance.
+
+To measure from another waypoint:
+
+1. Turn the outer knob to the NAV pages and the inner knob to NAV 2.
+2. Press <kbd>CRSR</kbd>. The cursor is on the title.
+3. Turn the outer knob one step clockwise. The cursor moves to `Ref`. In OBS mode, where the cursor starts on the course when you set it on the unit, turn two steps.
+4. Enter the identifier with the knobs ([Entering an identifier](/kln89/operation/waypoints/#in-a-field-of-another-page)).
+5. Press <kbd>ENT</kbd>. The unit shows the waypoint page of the identifier you entered. Check that it is the right place.
+6. Press <kbd>ENT</kbd> again to approve it. NAV 2 shows the radial and the distance from that waypoint.
+7. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+<KlnScreen screen="pages/nav/nav-2-reference" />
+
+The waypoint stays until you leave the page; the next time you select NAV 2, it measures from the nearby VOR again. For an identifier that no waypoint has, the unit offers to create a user waypoint ([Creating a user waypoint](/kln89/operation/user-waypoints/#creating-a-user-waypoint)).
+
+## NAV 3: flight times
+
+NAV 3 shows the times of the flight: the present time, when you departed, when you arrive and how long you have flown.
+
+<KlnScreen screen="pages/nav/nav-3" />
+
+The line with `ETA` names the destination waypoint. It is the last waypoint of FPL 0 or, with an approach in FPL 0, its <Term t="MAP">missed approach point</Term> while that lies ahead ([The approach in FPL 0](/kln89/operation/approaches/#the-approach-in-fpl-0)); after a direct-to to a waypoint of the missed approach, it is the last waypoint of FPL 0. During a direct-to to a waypoint outside the flight plan it is that waypoint. The time zone is the one field of the page: with the cursor on it, the inner knob chooses another zone, which applies at once ([The time zone](/kln89/pages/set/#the-time-zone)).
+
+`ETA` shows dashes while the unit has no estimated time en route: at a groundspeed of 2 kt or less, without an active waypoint and while the unit flags its navigation. `Depart` and `Flight` show dashes until the flight timer starts, and an aircraft that stands still shows no `ETA` either.
+
+<KlnScreen screen="pages/nav/nav-3-before-takeoff" />
+
+### The flight timer
+
+The flight timer counts the time of your flight. NAV 3 shows the time at which it began to count as `Depart` and what it has counted as `Flight`.
+
+The timer counts while the groundspeed is above 30 kt and the unit has a position. At that speed or below, or without a position, it stops and keeps its count, and it goes on from there when it can count again, so a stop on the way does not reset it.
+
+Every power-on clears the count and the departure time, however short the time off was, so a power cycle in flight starts them anew. You cannot reset them in any other way.
+
+## NAV 4: the map
+
+NAV 4 draws a map around the aircraft: your position, FPL 0 and the active waypoint. The field at the lower left sets how far the map reaches, and the pop-up menu which way is up on it.
+
+<KlnScreen screen="pages/nav/nav-4" />
+
+The range scale takes effect at once, without <kbd>ENT</kbd> ([Entering data with the cursor](/kln89/unit/controls-and-display/#entering-data-with-the-cursor)). The cursor comes on at the range scale, and `Menu?` appears above it. The outer knob moves the cursor counterclockwise to `Menu?` and on to the last line of the status column, and it stops at both ends. NAV 4 keeps its range scale while the unit is off.
+
+### What NAV 4 draws
+
+NAV 4 draws what belongs to your route: a waypoint of FPL 0 carries a small square and its identifier. The [SUA, VOR and APT selections](#the-sua-vor-and-apt-selections) add special use airspaces and the nearest VORs and airports.
+
+- **The legs of FPL 0.** While the active waypoint is a waypoint of FPL 0 and the unit is in leg mode, every leg is a plain line, the legs you have flown included. After a direct-to to a waypoint of FPL 0, the line starts where you made the direct-to, and the legs before that waypoint are not drawn. The legs after the missed approach point of an approach are never drawn. A DME arc is drawn as an arc, and where you join it after its beginning, the part from the beginning of the arc to where you join it is dashed ([NAV 4 on an arc](/kln89/operation/dme-arcs/#nav-4-on-an-arc)).
+- **A direct-to to another waypoint.** The line runs from where you made the direct-to to the active waypoint, which carries a square and its identifier. The unit then draws no legs of FPL 0, and it draws none while there is no active waypoint.
+- **OBS mode.** The unit draws no legs. It draws the course line instead: a straight line through the active waypoint along the [selected course](/kln89/operation/modes-of-operation/#the-selected-course), across the whole map in both directions. An active waypoint that FPL 0 does not hold carries a square and its identifier here as well.
+- **The waypoints.** Every waypoint of FPL 0 that lies on the map carries its square and identifier, also where the unit draws no legs and while the map is decluttered. A waypoint that FPL 0 holds twice is drawn once.
+- **The aircraft.** A diamond or an aircraft symbol, as the map orientation decides ([The map orientation](#the-map-orientation)).
+
+In the example an approach is in FPL 0: the line ends at its missed approach point, the runway `RW34L`, and the missed approach has no leg.
+
+<KlnScreen screen="pages/nav/nav-4-approach" />
+
+Without a position the map is blank, the aircraft included, while the range scale still shows and works ([Losing the position in flight](/kln89/operation/gps-receiver/#losing-the-position-in-flight)).
+
+In the example the selected course is about 45° off the line between the two waypoints of FPL 0: the course line runs through the active waypoint along the selected course, independent of the route.
+
+<KlnScreen screen="pages/nav/nav-4-obs" />
+
+### The status column of NAV 4
+
+The status column of NAV 4 holds the distance to the active waypoint, its identifier, the mode annunciation and, in place of the page identification, one field. NAV 4 shows neither its page identification nor `*CRSR*`. With the cursor on, the outer knob reaches the field counterclockwise from the range scale, two steps, and <kbd>CLR</kbd> chooses the value, which takes effect at once. The unit starts with the groundspeed and keeps your choice while it is off.
+
+The field offers these choices, each press of <kbd>CLR</kbd> stepping to the next:
+
+- the groundspeed;
+- the estimated time en route to the active waypoint;
+- cross-track error, with an arrow that points to the side you must fly to;
+- the desired track, marked `DTK`.
+
+<KlnScreen screen="pages/nav/nav-4-bottom-field" />
+
+In OBS mode the mode annunciation shows the selected course, and the field skips the desired track; a field that showed it shows the groundspeed instead, and stays on the groundspeed when you go back to leg mode.
+
+On a DME arc the field changes to the desired track by itself and stays on it ([NAV 4 on an arc](/kln89/operation/dme-arcs/#nav-4-on-an-arc)).
+
+### The range scale and AUTO
+
+The range scale is the distance from the aircraft to the top of the map. The range scales are 1, 2, 3, 5, 7, 10, 12, 15, 17, 20, 25, 30, 40, 60, 80, 100, 120, 160, 240, 320 and 500 NM, and one more, `AUTO`, the range scale that the unit chooses itself. The unit starts with `AUTO`. With the cursor on the range scale, the inner knob steps through them and wraps; the field shows no unit. `AUTO` stands between 500 NM and 1 NM: the inner knob reaches it counterclockwise from 1 NM and clockwise from 500 NM. With `AUTO` chosen and the cursor off, the field shows the range scale the unit uses at the moment; with the cursor on it shows `AUTO`.
+
+<KlnScreen screen="pages/nav/nav-4-cursor" />
+
+In north up the aircraft is in the middle of the map, so the map reaches as far below it as above it. In the other map orientations the aircraft is three quarters of the way down: the map reaches as far ahead as the range scale and a third of that distance behind.
+
+The `AUTO` range scale is the smallest one that holds the active waypoint. Where a waypoint follows the active one, it holds that one too. Except in north up, a waypoint beside you or behind you can lie off the map all the same. Without an active waypoint it stays as it was, and beyond 500 NM it is 500 NM. When the active waypoint is the missed approach point, the missed approach does not count.
+
+### The pop-up menu
+
+To open the pop-up menu, press <kbd>CRSR</kbd>, turn the outer knob one step counterclockwise to `Menu?` and press <kbd>ENT</kbd>. The pop-up menu opens at the left edge of the map, with the cursor on its first entry. It covers the map beneath it. The outer knob moves the cursor down, clockwise, to the next entry and stops at the last, the inner knob changes the entry at once, and there is no <kbd>ENT</kbd>. <kbd>CRSR</kbd> closes the pop-up menu, and so does pulling the inner knob, which opens the scanning window; <kbd>ENT</kbd> does not close it. <kbd>CLR</kbd> closes it back to `Menu?` and also [declutters](#decluttering) the map, which hides a selection you have just turned on; close the menu with <kbd>CRSR</kbd> to see it. The unit keeps the VOR and APT entries and the map orientation while it is off; `SUA:` is off again after every power-on.
+
+<KlnScreen screen="pages/nav/nav-4-menu" />
+
+The entries, top to bottom:
+
+- **SUA:** `off` or `on`.
+- **VOR:** `off` or `on`.
+- **APT:** `off` or `on`.
+- **The map orientation:** the choice or the direction that is up ([The map orientation](#the-map-orientation)).
+
+### The map orientation
+
+<Callout kind="availability">
+Heading up is available only if the unit is installed so that it receives the heading of the aircraft. Not every aircraft has such an installation, and where it has none, the unit does not offer `HDG^`.
+</Callout>
+
+The map orientation says which direction points to the top of the map. With the cursor on its entry in the pop-up menu, the inner knob chooses between these, and the map follows at once. The unit draws the `^` as an arrow that points up.
+
+- `N^`: north up. North is up, and the aircraft is a diamond in the middle of the map.
+- `DTK^`: desired track up, in OBS mode the selected course. The aircraft is a diamond.
+- `TK^`: actual track up. Your actual track is up, and the aircraft is an aircraft symbol.
+- `HDG^`: heading up. Your heading is up, and the aircraft is an aircraft symbol.
+
+{/* kln90b#626: describes the current behavior; the fix draws no map in desired track up without a desired track */}
+With the cursor on another entry, the entry shows `N^` for north up and otherwise the direction that is up, as a magnetic course in whole degrees, so that you can read your actual track from it. It shows `---°` where the unit does not know that direction: in desired track up while there is no active waypoint, and in actual track up while the unit shows no actual track. Desired track up without an active waypoint draws the map pointing north.
+
+In the example the aircraft flies the first leg of a route in actual track up. The active leg runs up the map, and the waypoints show their identifiers.
+
+<KlnScreen screen="pages/nav/nav-4-tk-up" />
+
+### The map is blank in actual track up
+
+{/* kln90b#626: describes the current behavior; the fix makes NAV 4 selectable at all times, with an empty map while the direction is unknown */}
+
+<Callout kind="info">
+With actual track up chosen and a groundspeed below 2 kt, NAV 4 draws no map, and the knobs pass over NAV 4, so you cannot select it while the aircraft stands still. This is no failure; the page and its map are back at 2 kt or more.
+</Callout>
+
+An aircraft that stands on the ground has no track, and the map cannot be turned to it. The inner knob then goes from NAV 3 to NAV 1. If NAV 4 was the NAV page you left last, the outer knob passes over the NAV pages altogether. The same holds without a position. A NAV 4 that already shows stays, with a blank map; to keep the map on the ground, choose another map orientation in its pop-up menu while NAV 4 is still there.
+
+<KlnScreen screen="pages/nav/nav-4-tk-up-stopped" />
+
+### The SUA, VOR and APT selections
+
+The three selections start `off`, so a unit that comes up for the first time shows no airspaces, VORs or airports.
+
+With `SUA:` on, the map draws the outlines of the five nearest special use airspaces, those of [SUA 1](/kln89/operation/nearest/#sua-1-and-sua-2-nearest-special-use-airspaces), at range scales up to 160 NM. The map draws an airspace whatever your altitude, and an airspace of several sectors, such as a Class B, only as the outer edge of the whole.
+
+<KlnScreen screen="pages/nav/nav-4-sua" />
+
+With `VOR:` or `APT:` on, the map draws the nearest list of that type: a VOR as a small box and an airport as a plus, each with its identifier ([The nearest lists](/kln89/operation/nearest/#the-nearest-lists) says what they hold). A larger range scale shows no more waypoints, because a list holds only its nearest waypoints. The symbol of a waypoint that has just come into range shows a few seconds late.
+
+<KlnScreen screen="pages/nav/nav-4-layers" />
+
+The airports follow the nearest airport criteria of SET 6 ([Setting the nearest airport criteria](/kln89/operation/nearest/#setting-the-nearest-airport-criteria)). A waypoint of FPL 0 is drawn once, as part of the flight plan, with its square and not with the symbol of a selection.
+
+### Decluttering
+
+<kbd>CLR</kbd> hides the SUA, VOR and APT selections from the map, with the cursor off, on the range scale, on `Menu?` or in the pop-up menu, and <kbd>CLR</kbd> again brings them back. The flight plan with its names, the aircraft, the course line and the direct-to line stay. The pop-up menu entries do not change, and nothing on the screen says that the map is decluttered. Opening the pop-up menu brings the selections back. Every time you select NAV 4 it starts with the selections shown, because the unit forgets the decluttering when you leave the page.
+
+<KlnScreen screen="pages/nav/nav-4-declutter" />
+
+### The scanning window
+
+The scanning window shows a waypoint of FPL 0 at the lower right while the inner knob is pulled out ([Scanning](/kln89/unit/controls-and-display/#scanning)). It starts on the active waypoint, and the knob steps through FPL 0 and wraps from the last waypoint to the first and back. A direct-to to a waypoint outside FPL 0 adds that waypoint as a step between the last and the first. A waypoint of an approach shows with its suffix ([The approach in FPL 0](/kln89/operation/approaches/#the-approach-in-fpl-0)). While FPL 0 is empty and there is no direct-to, the window is a blank underlined field, and pushing the knob in removes it.
+
+<KlnScreen screen="pages/nav/nav-4-window" />
+
+Pulling the knob while the cursor is on turns the cursor off, closes the pop-up menu and shows the window; pushing the knob in again leaves the pop-up menu closed. With the knob pulled, <kbd>CRSR</kbd> turns the cursor on, and the pulled knob then changes the field under the cursor, not the waypoint of the window.
+
+The Direct To page offers the waypoint of the window as its default waypoint ([The default waypoint](/kln89/operation/direct-to/#the-default-waypoint)).
+
+While the window shows the DME arc waypoint, where a DME arc begins, <kbd>CLR</kbd> does not declutter: it shows `MOVE?` in the window, and <kbd>ENT</kbd> then moves the start of the arc to where your actual track meets it ([Moving the DME arc waypoint](/kln89/operation/dme-arcs/#moving-the-dme-arc-waypoint)). <kbd>CLR</kbd> again or a step of the knob cancels it.
+
+## Where the NAV pages are used
+
+- [Modes of operation](/kln89/operation/modes-of-operation/): the active waypoint, leg mode and OBS mode, the selected course and the CDI scale factor.
+- [Sequencing and turn anticipation](/kln89/operation/sequencing/): waypoint alerting and the transitions that the D-bar and `Fly` follow.
+- [Direct-to](/kln89/operation/direct-to/): the Direct To symbol and the default waypoint.
+- [DME arcs](/kln89/operation/dme-arcs/#nav-4-on-an-arc): NAV 4 on an arc.
+- [Non-precision approaches](/kln89/operation/approaches/): the D-bar and the modes on NAV 1 and the map of NAV 4 along an approach.
+- [GPS reception and RAIM](/kln89/operation/gps-receiver/): why the unit has no position.
+- [VNAV](/kln89/operation/vnav/): the `Vnv` line of NAV 1.
+- [User waypoints](/kln89/operation/user-waypoints/#saving-the-present-position): saving the present position from NAV 2.

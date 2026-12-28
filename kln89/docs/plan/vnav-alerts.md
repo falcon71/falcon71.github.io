@@ -28,3 +28,10 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 
 - `ESA` on ALT 1 covers in OBS mode the way to the active waypoint only (`data/navdata/AltitudeMinimums.ts:84-89`); Modes of operation says so and links the ALT chapter without an anchor.
 - A change to OBS mode sets VNAV back to the active waypoint (`data/Vnav.ts:109,335-342`; read in part, to be checked).
+
+## Notes from nav-pages
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- The last line of NAV 1 shows VNAV as `Vnv Off`; `Vnv Armed`; `Vnv --:--` (armed, no time); `Vnv` and minutes and seconds (the countdown); `Vnv` and the advisory altitude without a unit; `Vnv -----` (active, no value)
+  (`pages/Nav1Page.tsx:282-307`). The NAV chapter names the choice, shows no screen of it and links `/kln89/operation/vnav/`.
