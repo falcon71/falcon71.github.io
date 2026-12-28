@@ -1,9 +1,5 @@
 # Package nearest-direct-to (6)
 
-**Note from the package site:** the status column names the pages of the nearest special use airspaces, flight service stations and
-Center frequencies SUA 1, SUA 2, FSS 1 and CTR, and the Direct To page DIR. No page link reaches them; settle how
-their sections on Nearest are headed, so that other pages can link them by anchor.
-
 Nearest; Direct-to. Needs waypoint-pages. Writers: Sonnet. Reviewer: Opus. `kln90b/docs/plan/nearest-direct-to.md`
 says how the KLN 90B's pages are built; Direct-to there is the example of a task page.
 
@@ -28,34 +24,70 @@ page appears, the order of the sources of the default waypoint, canceling, recen
 **New:** the page that asks which use of a waypoint is meant when an approach uses it more than once
 (`ApproachWaypointUsePage.tsx`); Non-precision approaches links here.
 
-## Notes from controls
+## Sections (as written, 2026-12-28)
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+### Nearest (`operation/nearest`, `sidebar.order` 3)
 
-- The default of the Direct To page: CLR blanks it, a second CLR closes the page (`pages/DirectToPage.tsx:85-107`). After CRSR on that page the identifier is blank and stays so (`:370-377`). The page shows `DIR` only with its cursor off.
-- In OBS mode the Direct To button on the page changes the title between `DIRECT TO:` and `ACTIVATE:` (`:108-117,351-359`).
-- The menu of NRST: its cursor cannot be turned off, and the knobs never close it; NRST or CLR does. On SUA, FSS and CTR a step of the outer knob returns to the page from before NRST without turning the page type (`pages/NearestResultPage.tsx:83-91`); NRST returns to the menu.
-- Halfway between KPDX and KSEA `FSS?` gives `No` / `Nrst` with the extract; a screen of FSS needs another position.
+The button is the way in; the shortcut over the message page does not exist. The user waypoints have a list of their own, so nothing is said about
+mixing them into the others.
 
-## Notes from waypoints
+1. Summary: the lists, <kbd>NRST</kbd>, and <kbd>NRST</kbd> <kbd>ENT</kbd> for the nearest airport.
+2. `## The nearest lists` (`#the-nearest-lists`, linked already): the five lists, what each holds, the position they measure from, the renewal.
+3. `## Showing a nearest list` (`#showing-a-nearest-list`, linked already): the menu (screen `nearest/menu`), the procedure with the button, what a nearest page
+   shows (screens `pages/apt/apt-1-nearest`, `pages/vor/vor-1-nearest`); then `### Scanning into a nearest list` (the KLN 90B's way), `### The page keeps its waypoint`,
+   `### The cursor on the rank` (linked already; screen `pages/apt/apt-1-nearest-cursor`), `### Leaving a nearest list`.
+   "Finding the nearest airport quickly" goes: the cursor of the menu starts on `APT?`, so the procedure says it.
+4. `## No airport in the nearest list`: `No` `Nrst` (screen `nearest/no-nearest-apt`) and its causes.
+5. `## Setting the nearest airport criteria`: SET 6 (screen `pages/set/set-6-cursor`).
+6. `## Flying to a nearest waypoint`.
+7. `## The nearest airspaces, flight service stations and Center`: the pages of the menu's last choices, how they are left, Direct To there. With
+   `### SUA 1 and SUA 2: nearest special use airspaces` (screens `pages/sua/sua-1`, `pages/sua/sua-1-inside`), `### FSS 1: flight service stations` (from OTH 1 of the
+   KLN 90B; screen `pages/fss/fss-1`, with the synthetic frequency of KSEA the maintainer approved for the KLN 90B's `oth-1-seattle`) and
+   `### CTR: the Center at your position` (from its OTH 2; screen `pages/ctr/ctr`).
+8. `## Where to go next`.
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoints (2026-12-28).
+SUA 2 repeats the first two lines of SUA 1 and shows nothing else: one sentence, no screen.
 
-- All five waypoint types have a nearest list, intersections and user waypoints included, in front of the first entry of the complete list; that of the user waypoints reaches 200 NM (`data/navdata/NearestLists.ts`). In it one click of the scan is one rank. The nearest VOR list takes VOR, VOR/DME and VORTAC only, while the complete list also holds DME-only stations (`klncore/src/data/navdata/NearestList.ts`).
-- The Direct To button takes the waypoint a page shows (a waypoint page, an ACT page, the cursor row of FPL 0, the scan of NAV 4) as the default waypoint, else the active waypoint; ENT on the default flies at once without an approval (`pages/DirectToPage.tsx:140-165`). Waypoints and the database links `#the-default-waypoint` for it. Pressed on a page shown for approval, the button offers the active waypoint or a blank field, not the waypoint shown.
-- CLR on the approval, on the Duplicate Waypoint page or on the choices to create a waypoint returns to the Direct To page with a blank field.
-- An unknown identifier brings up the creation of a user waypoint in place of the page (User waypoints, `#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan`).
+### Direct-to (`operation/direct-to`, `sidebar.order` 4)
 
-## Notes from waypoint-pages
+The KLN 90B's sections and anchors in its order. What changes nearly every section: the unit shows one page at a time, a default waypoint is flown with one
+<kbd>ENT</kbd> without its waypoint page, NAV 1 shows after every direct-to, and the unit never turns the external indicator.
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
+1. Summary.
+2. `## Flying direct to a waypoint` (screens `direct-to/ident-entry` and `pages/apt/apt-confirm`, which exist), with `### What the unit does` (screen `direct-to/nav-1`;
+   the messages `Adj Nav Crs` `to nnn°` and `GPS Course is nnn°`, owned by Modes of operation).
+3. `## The default waypoint` (screen `direct-to/default-waypoint`, the counterpart of the KLN 90B's `direct-to/approval`; nothing is approved here).
+4. `## Leaving the Direct To page`: <kbd>CLR</kbd> twice first, then <kbd>CRSR</kbd> and a knob.
+5. `## Flying direct to a waypoint of the flight plan` (screen `direct-to/fpl-0`), with the new `### Used as: a waypoint of the approach that FPL 0 holds more than once` (screen
+   `direct-to/used-as`; the approach VOR-A of KYKM and its fix YKM). Non-precision approaches links here.
+6. `## Recentering the D-bar`.
+7. `## Canceling a direct-to`.
+8. `## Flying a direct-to in OBS mode` (screen `direct-to/obs-activate`), with `### CRS nnn° in the status column` (screen `direct-to/obs-crs-message`), which appears only where
+   the unit reads the external indicator.
+9. `## Where to go next`.
 
-- The rank is one digit behind the identifier, without `NR`, on every page of APT, VOR, NDB, INT and USR. The waypoint chapters show it.
-- The cursor stops on the rank on APT 1 and APT 2 only, and only at rank 1; the page then follows the nearest airport. VOR, NDB, INT and USR
-  have no such stop (`pages/AptPage.tsx:167-169`, `controls/RankField.tsx`). The APT chapter links `/kln89/operation/nearest/#the-cursor-on-the-rank`.
-- What changes on a nearest page: APT 1 shows the longest runway and the bearing in place of the city and the state, APT 2 the city and the state in place of
-  the position, VOR 1 and NDB 1 the bearing in place of the position; the second pages, INT and USR only add the rank.
-- The list holds nine waypoints; airports are searched every 16 s and heliports are left out. The scan counterclockwise from the first entry of the complete list shows
-  the last rank and goes on to rank 1, where it stops (`pages/WaypointPage.tsx:598-645`).
-- The Direct To button on an ACT page offers the waypoint shown and flies the copy of FPL 0 that is shown (`pages/ActPage.tsx:338`, `DirectToPage.tsx:145-151`); otherwise
-  a waypoint that FPL 0 holds twice is flown at its first copy.
+## Anchors
+
+- Nearest: `#the-nearest-lists`, `#showing-a-nearest-list` (`#scanning-into-a-nearest-list`, `#the-page-keeps-its-waypoint`, `#the-cursor-on-the-rank`,
+  `#leaving-a-nearest-list`), `#no-airport-in-the-nearest-list`, `#setting-the-nearest-airport-criteria`, `#flying-to-a-nearest-waypoint`,
+  `#the-nearest-airspaces-flight-service-stations-and-center` (`#sua-1-and-sua-2-nearest-special-use-airspaces`, `#fss-1-flight-service-stations`,
+  `#ctr-the-center-at-your-position`).
+- Direct-to: the KLN 90B's, with `#used-as-a-waypoint-of-the-approach-that-fpl-0-holds-more-than-once` added and `#crs-nnn-in-the-status-column` in place of
+  `#crs-nnn-in-the-status-line`.
+
+## As written (2026-12-28)
+
+Reviewed in two rounds. Both pages compare well with their sources, except the menu, the airspaces and `Used as:`, which are new text.
+
+- **Screens not staged:** `*A/C BELOW SUA*` and an MOA or a restricted area (the extract holds only Class B, Class C and the Centers), and SUA 2, which adds nothing. `fss-1` uses the
+  synthetic frequency of KSEA. The screen `direct-to/used-as` starts 40 NM from KYKM, because the approach arms within 30 NM and raises a message.
+- **The renewal of the lists** is given as about 15 seconds: the period in the code is a measurement.
+- **Every difference is a unit difference;** no pin difference was found.
+- **A change for both:** in Leaving the Direct To page, the step of the outer knob acts on the cursor of the page beneath when that is on.
+- **Corrected on earlier pages:** the inner knob on the airspace, flight service and Center pages (Controls and display); "the shortcut to it" in the APT, VOR and NDB chapters.
+
+## Bug candidates (2026-12-28, waiting for the maintainer)
+
+- NAV 4 with the inner knob pushed in, past the missed approach point: the Direct To button offers the missed approach point instead of the first waypoint of the missed approach (`vendor/kln89/kln89/src/pages/Nav4Page.tsx:321-328`,
+  `DirectToPage.tsx:145-152`; reproduced on a screen; the newest commit e1ca525d has it too). Direct-to describes it in `#the-default-waypoint`; its comment still says `kln90b#NNN`.
+- `CTR?` outside every Center opens a blank page instead of answering `No` `Nrst` (`NearestMenuPage.tsx`, `choose`). Nearest describes the blank page, without a comment until the issue is filed.

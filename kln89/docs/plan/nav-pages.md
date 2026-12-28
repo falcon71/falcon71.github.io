@@ -44,3 +44,13 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research and the review 
 
 - NAV 2: ENT with the cursor off and a position opens the page `Save WPT at`; the task is User waypoints, `/kln89/operation/user-waypoints/#saving-the-present-position`. The NAV 2 section says it in one sentence with the link. Its screens are `waypoint/save-position` and `waypoint/save-position-overwrite`.
 - `Ref` of NAV 2 takes any waypoint, with the approval; an unknown identifier opens the creation of a user waypoint, and the cursor stays on `Ref` after the approval.
+
+## Notes from nearest-direct-to
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- NAV 4 draws the outlines of the five nearest special use airspaces, the ones of SUA 1 (`data/navdata/NearestSuaList.ts`), and only the airports that meet the nearest airport criteria
+  (`controls/map/Nav4Map.tsx:281,416-427`). Nearest explains both.
+- NAV 2 takes the nearest VOR, VOR/DME or VORTAC of every class, terminal ones included, unlike the KLN 90B's, which looks for low and high altitude VORs (`data/navdata/NearestVor.ts:5-13,41-47`).
+- With the inner knob pulled out, the waypoint of the scanning window is the default waypoint of the Direct To page (Direct-to, `#the-default-waypoint`). Once the missed approach point is passed, NAV 4 with the knob pushed in
+  still offers that point, a suspected bug (`pages/Nav4Page.tsx:321-328`); Direct-to describes it with the comment.

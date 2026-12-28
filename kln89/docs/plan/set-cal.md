@@ -44,3 +44,9 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research and the review 
 
 - SET 5, the first character: A to Z, then 0 to 9; default `A`; changed at once, kept while off (`pages/Set5Page.tsx`). It acts on the first step in every field of a page that takes a waypoint with ENT, the `Ref` fields included, and not on the identifier of a waypoint page, which goes on from the character shown. Waypoints and the database, `#in-a-field-of-another-page`, says what it does; the chapter has the page and the link.
 - SET 1, CAL 1, CAL 2 and CAL 8: an unknown identifier opens the creation of a user waypoint. After the approval the cursor of SET 1 is on `Ok?`, on the CAL pages on the next field. CAL 1, CAL 2 and CAL 8 are emptied when their user waypoint is deleted and follow it when it is moved (`data/Trip.ts`, `pages/Cal8Page.tsx:183-195`).
+
+## Notes from nearest-direct-to
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- SET 6 is explained as a task in Nearest, `#setting-the-nearest-airport-criteria`; the chapter shows it as a page and links. The screen `pages/set/set-6-cursor` exists.

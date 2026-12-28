@@ -1,0 +1,35 @@
+<Field id="name" title="Name of the airspace">
+	The name of the special use airspace, cut to 16 characters. A word at the end that only repeats the type, such as `MOA`, is left out.
+</Field>
+
+<Field id="type" title="Type of the airspace">
+	`CL B` and `CL C` for Class B and Class C airspace, `CTA` and `TMA` for control areas and terminal areas, `MOA` for a military operation area, `REST` restricted, `PROH` prohibited, `WARN` warning, `ALRT` alert, `DNGR` danger and `TRNG` training.
+</Field>
+
+<Field id="rank" title="Rank in the nearest list">
+	The rank of the airspace among the five nearest, 1 for the nearest. It flashes. It is blank once the airspace is no longer among them.
+</Field>
+
+<Field id="limits" title="Altitude limits">
+	The limits of the airspace in the altitude unit of SET 8: `Below` the ceiling, `Above` the floor, or floor and ceiling (`1000ft-17999ft`). The line is blank for an airspace from the surface to unlimited. Class B, Class C, CTA and TMA show only `Below` their highest ceiling.
+</Field>
+
+<Field id="inside" title="Aircraft against the airspace">
+	`*A/C INSIDE SUA*` takes the place of the bearing and distance while you are within the edge of the airspace and within its altitude limits. `*A/C ABOVE SUA*` and `*A/C BELOW SUA*` say that you are over or under it, judged by the altitude from the altitude input; without an altitude input the line reads `INSIDE` at every altitude.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `SUA 1`. While the cursor is on the mode annunciation, `*CRSR*` takes its place.
+</Field>

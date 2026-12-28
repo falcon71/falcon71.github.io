@@ -1,0 +1,23 @@
+<Field id="center" title="Name of the Center">
+	The name of the Center whose airspace contains the present position, followed by `CTR`. A long name is cut so that `CTR` stays. Where the airspace of several Centers overlaps, the name is the one that goes with the lowest of the frequencies.
+</Field>
+
+<Field id="frequency" title="Center frequency">
+	A frequency of the Center in MHz, with two decimals. The page lists the frequencies of every Center airspace that contains the present position, lowest first and each only once, up to three. The altitude plays no part. The unit renews the Center every few seconds while the page is shown.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The page identification, `CTR`. While the cursor is on the mode annunciation, `*CRSR*` takes its place.
+</Field>

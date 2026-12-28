@@ -1,0 +1,183 @@
+---
+title: Nearest
+description: How the KLN 89 keeps its lists of the nearest airports, VORs, NDBs, intersections and user waypoints, how NRST shows them and the nearest special use airspaces, flight service stations and Center, and which airports SET 6 lets in.
+sidebar:
+  order: 3
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+import DirectToKey from '../../../components/DirectToKey.astro';
+
+The KLN 89 keeps a list of the nearest airports, VORs, NDBs, intersections and user waypoints: up to nine of each within 200 NM, nearest first. You show a list with the <kbd>NRST</kbd> button, and <kbd>NRST</kbd> followed by <kbd>ENT</kbd> shows the nearest airport at once. The same button leads to the nearest special use airspaces, flight service stations and Center.
+
+## The nearest lists
+
+The airports, VORs, NDBs, intersections and user waypoints each have a nearest list. A list holds up to nine waypoints that lie within 200 NM of the aircraft, ordered by distance. The waypoint page of an entry shows its rank behind the identifier in the top line, as a single digit: 1 is the nearest waypoint of the list, 9 the ninth.
+
+What a list holds depends on the waypoint type:
+
+- **Airports** that meet the nearest airport criteria of SET 6 ([Setting the nearest airport criteria](#setting-the-nearest-airport-criteria)). A heliport never counts, nor does a closed airport.
+- **VORs** of the types VOR, VOR/DME and VORTAC, whatever their class, terminal VORs included. A DME without a VOR, a localizer, a VOT and a TACAN-only station are not in the list.
+- **NDBs** of every kind.
+- **Intersections,** the named fixes of procedures included, but not the terminal waypoints (CF12).
+- **User waypoints,** your own.
+
+The lists measure from the position of the unit. Before the unit is NAV ready, or while it flags its navigation, the unit keeps the last position it knew, so that the lists stay where the last fix left them. The bearing and distance of a nearest page and of SUA 1 show dashes then.
+
+The distance and the bearing follow your position continuously. The order and the waypoints of a list change only when the unit renews the list, about every 15 seconds, so a rank changes, and a waypoint enters or leaves the list, with that delay. A list can be empty for a few seconds only when you load an aircraft with the unit already running, which shows its pages as soon as its data has loaded.
+
+## Showing a nearest list
+
+<kbd>NRST</kbd> shows the menu of the nearest lists, and <kbd>ENT</kbd> on one of its choices shows the nearest waypoint of that list. The first five choices are the waypoint lists. [The other three](#the-nearest-airspaces-flight-service-stations-and-center) lead to airspaces and frequencies.
+
+<KlnScreen screen="nearest/menu" />
+
+To show the nearest list of a waypoint type:
+
+1. Press <kbd>NRST</kbd>. The menu appears with the cursor on `APT?`.
+2. For another waypoint type than airports, turn the outer knob clockwise to `VOR?`, `NDB?`, `INT?` or `USR?`.
+3. Press <kbd>ENT</kbd>. The unit shows APT 1, VOR 1, NDB 1, INT 1 or USR 1 of the nearest waypoint of the list, with the cursor off.
+
+The cursor starts on `APT?`, so <kbd>NRST</kbd> <kbd>ENT</kbd> shows the nearest airport whatever page you were on. <kbd>NRST</kbd> again or <kbd>CLR</kbd> closes the menu without a choice, and the page from before shows.
+
+The page is an ordinary page of the page tree: with the inner knob pulled out, one step clockwise shows the waypoint of rank 2 ([Scanning into a nearest list](#scanning-into-a-nearest-list)).
+
+APT 1, VOR 1 and NDB 1 of a nearest waypoint show the bearing and the distance from the aircraft to the waypoint: APT 1 shows them with the longest runway in place of the city and the state or country, VOR 1 and NDB 1 in place of the position. APT 2 shows the city and the state or country in place of the position. The rank flashes.
+
+<KlnScreen screen="pages/apt/apt-1-nearest" />
+
+<KlnScreen screen="pages/vor/vor-1-nearest" />
+
+The other pages of a waypoint type keep the rank in their top line while they show their own content. The fields are explained in [A nearest airport](/kln89/pages/apt/#a-nearest-airport), [A nearest VOR](/kln89/pages/vor/#a-nearest-vor), [A nearest NDB](/kln89/pages/ndb/#a-nearest-ndb), [A nearest intersection](/kln89/pages/int/#a-nearest-intersection) and [A nearest user waypoint](/kln89/pages/usr/#a-nearest-user-waypoint).
+
+### Scanning into a nearest list
+
+The nearest list lies in front of the complete list on the APT, VOR, NDB, INT and USR pages: the scan counterclockwise from the first waypoint of the complete list leads into it, to its last entry. [Scanning through the database](/kln89/operation/waypoints/#scanning-through-the-database) explains the scan and the complete list, and [Scanning](/kln89/unit/controls-and-display/#scanning) how you pull the knob out.
+
+The cursor must be off.
+
+To show the nearest list of a waypoint type:
+
+1. Turn the outer knob to the APT, VOR, NDB, INT or USR pages. For airports, turn the inner knob to APT 1, which shows the bearing and distance of a nearest airport.
+2. Pull the inner knob.
+3. Turn the inner knob counterclockwise. At the first waypoint of the complete list, one more step counterclockwise leads into the nearest list: the page shows the last entry, rank 9 in a full list.
+4. Keep turning counterclockwise. The rank counts down to 1, the nearest waypoint, where another step does nothing.
+5. Push the inner knob in to select pages again.
+
+The way back is a turn clockwise: the rank counts up, and one step clockwise from the last entry leads to the first waypoint of the complete list.
+
+### The page keeps its waypoint
+
+The page keeps the waypoint it shows, not its rank, so the rank changes while you look when the aircraft moves and another waypoint comes nearer. When the waypoint drops out of the list, which shows when the list is renewed, its rank disappears and the page becomes the plain waypoint page, which shows the position of the waypoint (on APT 1, the city and the state or country) again. A scan then goes on in the complete list from that waypoint.
+
+### The cursor on the rank
+
+With the cursor on, the cursor can stop on the rank 1 on APT 1 and APT 2; other ranks and the other waypoint types have no such stop. While it stays there, the page does the opposite and keeps the rank: it shows whichever airport is the nearest and changes by itself as the order changes. A page whose waypoint has dropped out has no rank, and the cursor skips the place. The inner knob does nothing on the rank.
+
+<KlnScreen screen="pages/apt/apt-1-nearest-cursor" />
+
+Turn the outer knob to move the cursor away from the rank, and the page keeps the waypoint it shows then.
+
+### Leaving a nearest list
+
+A nearest page becomes a plain waypoint page, without a rank, in these cases:
+
+- You scan clockwise past the last entry, which leads to the complete list.
+- You enter an identifier, even that of the nearest waypoint.
+- You turn the unit off and on again. The page keeps its waypoint, but the rank is gone.
+
+If you select another page type with the outer knob, the waypoint and its rank wait with the page, and they are there when you return to it.
+
+## No airport in the nearest list
+
+When no airport meets the criteria within the range of the list, <kbd>ENT</kbd> on `APT?` shows no airport: the scratchpad message [`No` `Nrst`](/kln89/lists/scratchpad-messages/#no-nrst) appears for a few seconds, and the menu stays with the cursor on the choice.
+
+<KlnScreen screen="nearest/no-nearest-apt" />
+
+An empty list has three causes: a position far from any airport, criteria on SET 6 that no airport nearby meets, and an aircraft loaded with the unit already running. The VOR, NDB, INT and USR lists can be empty as well, whatever the criteria say, and the USR list is empty as long as you have no user waypoint within the range. With an empty list, the scan counterclockwise from the first waypoint of the complete list does nothing, and the page keeps showing the waypoint it shows.
+
+## Setting the nearest airport criteria
+
+SET 6 sets what an airport needs to be in the nearest list: a minimum runway length and a runway surface. The unit starts with 1,000 ft and `ANY`.
+
+<KlnScreen screen="pages/set/set-6-cursor" />
+
+To set the nearest airport criteria:
+
+1. Turn the outer knob to the SET pages and the inner knob to SET 6.
+2. Press <kbd>CRSR</kbd>. The cursor is on the minimum length.
+3. Turn the inner knob to the length you want.
+4. Turn the outer knob one step clockwise. The cursor moves to the surface.
+5. Turn the inner knob to `HRD` or `ANY`.
+6. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+The two criteria work like this:
+
+- **`Length`** goes from 1,000 ft to 5,000 ft in steps of 100 ft, or from 300 m to 1,500 m in steps of 100 m with SET 8 set to meters. A runway of exactly that length qualifies. The inner knob wraps around: one step counterclockwise from 1,000 ft gives 5,000 ft.
+- **`Surface`** is `HRD` or `ANY`. `ANY` accepts hard and soft runways, `HRD` only hard ones. Hard runways are concrete, asphalt and similar paved surfaces; soft ones are grass, turf, gravel, dirt, sand and the like. A water runway never counts.
+
+One runway must meet both together. An airport with a long grass runway and a short paved one does not qualify for 3,000 ft and `HRD`.
+
+A change takes effect as the knob turns, without <kbd>ENT</kbd>, and the list follows within a few seconds. The unit keeps the nearest airport criteria while it is off ([What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off)). They filter the nearest airport list and everything that uses it: `APT?` on the menu, the rank on the APT pages, the airports NAV 4 draws and the flight service stations. The entry of an identifier and the scan through the complete list ignore them.
+
+## Flying to a nearest waypoint
+
+On a nearest page, the Direct To page offers the waypoint that page shows ([The default waypoint](/kln89/operation/direct-to/#the-default-waypoint)). With the cursor on the rank, the waypoint can change under you, and the Direct To page takes the one the page shows at that moment. The waypoint becomes a plain waypoint, and its rank does not carry over.
+
+To fly direct to the nearest airport:
+
+1. Press <kbd>NRST</kbd>.
+2. Press <kbd>ENT</kbd>. The unit shows APT 1 of the nearest airport.
+3. Press <DirectToKey />. The Direct To page appears with the identifier of the airport.
+4. Press <kbd>ENT</kbd>. The direct-to is active, the Direct To page closes and NAV 1 shows ([Flying direct to a waypoint](/kln89/operation/direct-to/#flying-direct-to-a-waypoint) explains the direct-to).
+
+## The nearest airspaces, flight service stations and Center
+
+The last three choices of the menu, `SUA?`, `FSS?` and `CTR?`, show pages of their own, which belong to no page type. The status column names them SUA 1, FSS 1 and CTR. With no airspace or no flight service station to show, `SUA?` and `FSS?` answer with `No` `Nrst` and the menu stays.
+
+To leave these pages, turn the outer knob either way: the page you came from before <kbd>NRST</kbd> shows again, and the knob does not turn it ([Pages that no knob reaches](/kln89/unit/controls-and-display/#pages-that-no-knob-reaches)). <DirectToKey /> opens the Direct To page over them with the active waypoint as [the default waypoint](/kln89/operation/direct-to/#the-default-waypoint), because they show no waypoint of their own.
+
+### SUA 1 and SUA 2: nearest special use airspaces
+
+SUA 1 shows one of the five nearest special use airspaces within 200 NM, so that you see how close you are to it and on which side. MOAs, restricted, prohibited, warning, alert, danger and training areas count, as do Class B and Class C airspace and terminal and control areas (TMA and CTA), the last four only with a ceiling of 19,500 ft or lower. They are ordered by the distance to their edge, an airspace you are inside first, and the list is renewed like the waypoint lists.
+
+<Callout kind="availability">
+Telling you that you are above or below an airspace needs an altitude input, which not every aircraft has. Without it, the unit counts you as inside at every altitude.
+</Callout>
+
+<KlnScreen screen="pages/sua/sua-1" />
+
+The inner knob, pushed in, changes between SUA 1 and SUA 2, which repeats the name, the type and the rank and nothing else. Pulled out, it steps to the next or the previous airspace, on either page, and stops at the first and the last.
+
+Within the edge of an airspace, the bearing line gives way to where you are vertically: `*A/C INSIDE SUA*`, `*A/C ABOVE SUA*` or `*A/C BELOW SUA*`. The unit judges this by your altitude, from the altitude input and the baro setting.
+
+<KlnScreen screen="pages/sua/sua-1-inside" />
+
+The unit takes a Class B, Class C, TMA or CTA as one cylinder below its highest ceiling, so under an outer shelf it reports you inside.
+
+The page keeps its airspace as the list is renewed: the rank changes with the order, and an airspace that is no longer among the five loses its rank.
+
+SUA 1 only shows what is near. The [special use airspace alert](/kln89/operation/alerts/#the-airspace-alert) warns you of an airspace ahead.
+
+### FSS 1: flight service stations
+
+FSS 1 gives the two nearest points of contact with a flight service station, one per page, so that you know whom to call for weather and flight plan services. Each page names the station and its service type (`FSS`, `RDO` or `INF`) at the top and lists up to three frequencies below. At KSEA, for example, it shows the station SEATTLE and its frequency:
+
+<KlnScreen screen="pages/fss/fss-1" />
+
+The simulator's data has no flight service stations at VORs, so the unit reads them only from the frequencies of the airports of [the nearest airport list](#the-nearest-lists), the ones that APT 5 lists as `RDO` or `AFIS`. The page follows your position and the nearest airport criteria of SET 6. With two contacts the page identification shows `FSS+1` ([Pages with a plus sign](/kln89/unit/controls-and-display/#pages-with-a-plus-sign)), and the inner knob changes between them. Where no airport of the list has a contact, `FSS?` gives `No` `Nrst`.
+
+### CTR: the Center at your position
+
+CTR shows the frequencies of the area control center (ACC or ARTCC) whose airspace contains your present position, the Center. Use it to find the frequency to call while you are en route; you tune the radio yourself.
+
+<KlnScreen screen="pages/ctr/ctr" />
+
+Outside every Center, over the ocean for example, the page is blank.
+
+## Where to go next
+
+- [Waypoints and the database](/kln89/operation/waypoints/): entering an identifier, the scan and approving a waypoint page.
+- [Direct-to](/kln89/operation/direct-to/): flying to the waypoint of a nearest page.
+- [User waypoints](/kln89/operation/user-waypoints/): your own waypoints, which have a nearest list of their own.

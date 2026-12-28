@@ -112,7 +112,8 @@ that this table grows into the full one; **(planned)** marks an anchor as there.
 | The figures beside the waypoints of a flight plan (distance, times, desired track) | FPL chapter | Flight plans and Trip planning: in use, with the link |
 | The flight times and the flight timer with its rule | NAV chapter, the section of the page that shows them | Trip planning links |
 | The system time zone and the pages that share it | SET chapter, `#the-time-zone` (planned), in the section of the page that sets it | a page that shows the zone names it and links |
-| The nearest lists of every kind, the menu of the NRST button, the nearest special use airspaces, flight service stations and Center frequencies | Nearest | OTH chapter: nothing; waypoint chapters: the nearest variant of their page |
+| The nearest lists: the menu of the NRST button, what each list holds, the renewal, the nearest airport criteria, `No` `Nrst`; the nearest special use airspaces, flight service stations and Center frequencies with their pages SUA 1, SUA 2, FSS 1 and CTR | Nearest: `#the-nearest-lists`, `#showing-a-nearest-list` (`#scanning-into-a-nearest-list`, `#the-page-keeps-its-waypoint`, `#the-cursor-on-the-rank`, `#leaving-a-nearest-list`), `#no-airport-in-the-nearest-list`, `#setting-the-nearest-airport-criteria`, `#flying-to-a-nearest-waypoint`, `#the-nearest-airspaces-flight-service-stations-and-center` (`#sua-1-and-sua-2-nearest-special-use-airspaces`, `#fss-1-flight-service-stations`, `#ctr-the-center-at-your-position`) | OTH chapter: nothing; waypoint chapters: the nearest variant of their page; SET chapter: SET 6 as a page and the link |
+| Direct-to: the Direct To page, the default waypoint, leaving the page, recentering, canceling, `Used as:`, direct-to in OBS mode and its course message | Direct-to: `#flying-direct-to-a-waypoint` (`#what-the-unit-does`), `#the-default-waypoint`, `#leaving-the-direct-to-page`, `#flying-direct-to-a-waypoint-of-the-flight-plan` (`#used-as-a-waypoint-of-the-approach-that-fpl-0-holds-more-than-once`), `#recentering-the-d-bar`, `#canceling-a-direct-to`, `#flying-a-direct-to-in-obs-mode` (`#crs-nnn-in-the-status-column`) | Flight plans: one paragraph and the link; Non-precision approaches: `Used as:` in one sentence and the link; Controls and display: one sentence on leaving the page and the link |
 | Minimum safe altitudes (`MSA`, `ESA`) | ALT chapter | CAL chapter and Trip planning link |
 | The baro setting; altitude alerting | Airspace and altitude alerting | ALT chapter: the fields; SET chapter: the page of the alert's settings; Power-on: the field of the Self Test page |
 | VNAV | VNAV | ALT chapter: the fields; NAV chapter: the line of NAV 1 |
@@ -160,7 +161,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 3 | power-on | Power-on and initialization | done (2026-12-27) |
 | 4 | waypoints | Waypoints and the database; User waypoints; USR chapter | done (2026-12-28) |
 | 5 | waypoint-pages | APT, VOR, NDB, INT and ACT chapters | done (2026-12-28) |
-| 6 | nearest-direct-to | Nearest; Direct-to | not started |
+| 6 | nearest-direct-to | Nearest; Direct-to | in review (2026-12-28) |
 | 7 | navigation | Modes of operation; Sequencing and turn anticipation | not started |
 | 8 | nav-pages | NAV chapter | not started |
 | 9 | flight-plans | Flight plans; FPL chapter | not started |

@@ -44,3 +44,11 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research and the review 
 
 - Scratchpad messages of the waypoint pages: `Dup` / `Ident`, `Remrks` / `Full`, `D Base` / `Expire`, `Fpl Is` / `Full`. Message page messages: `All Wpt Remarks Used` / `Delete on OTH 5 Page`,
   `XXXXX Deleted` / `From FPL 0`, `Redundant WPTs In FPL` / `Edit Enroute WPTs` / `As Necessary`.
+
+## Notes from nearest-direct-to
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- ENT on the message page does nothing; the KLN 90B's section on showing the nearest airport from the MSG page has no counterpart (`pages/MainPage.tsx:826-828`).
+- Planned anchors that Nearest and Direct-to link on Scratchpad messages: `#no-nrst` (`No` `Nrst`, from the menu of the nearest lists) and `#the-direct-to-symbol-and-crs-nnn` (the Direct To symbol and `CRS`, with the course below; about 5
+  seconds; `pages/DirectToPage.tsx:46,326-337`).

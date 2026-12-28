@@ -41,3 +41,13 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research of the package 
 - The mode annunciation is a stop of the cursor only while the unit does not read the course from the indicator, in leg mode as in OBS mode (`controls/ModeField.tsx:21-27`). On `Leg` neither knob nor button does anything; on the course the inner knob changes it by 1°. In OBS mode the cursor then starts on the course (`pages/FourLinePage.tsx:90-94`). Controls and display says one sentence and links `#obs-mode`.
 - OBS mode without an active waypoint shows `No Act` / `Wpt`, and the mode annunciation keeps `Leg` (`KLN89BCore.ts:666-675`).
 - A screen with the course set on the unit needs `boot.panelXml` with `<Input><ObsSource>0</ObsSource></Input>`.
+
+## Notes from nearest-direct-to
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- Direct-to links two planned anchors on Modes of operation: `#adj-nav-crs-to-nnn` and `#gps-course-is-nnn`. The messages are one line each, `Adj Nav Crs to nnn°` (the unit reads the external
+  indicator; off by more than 5°, at once at a change of the leg and otherwise after 12 s; `data/ModeMessages.ts:19,88-118`) and `GPS Course is nnn°` (the unit does not read
+  it; the desired track changes by more than 5° or nothing was active before; one-time message; `data/CourseMessage.ts:19-35`). Both come in leg mode only.
+- The unit never turns the course on the external indicator (`settings/KLN89BPlaneSettings.ts:183`). It reads it, or the pilot sets the course on the unit.
+- Direct-to also links `#the-active-waypoint`, `#obs-mode` and `#changing-between-the-modes` there, and `#waypoint-alerting` on Sequencing.

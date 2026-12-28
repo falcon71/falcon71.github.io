@@ -13,3 +13,11 @@ at the KLN 90B's size: VNAV is the unit's own.
 ## Pin differences to expect
 
 The safe altitudes: the KLN 89's pin has another grid and another reach than the KLN 90B's pin.
+
+## Notes from nearest-direct-to
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- Which airspaces the airspace alert takes: Class B, Class C, TMA and CTA only with a ceiling of 19,500 ft or lower (`vendor/kln89/klncore/src/data/navdata/TerminalAirspace.ts:4-21`, `SuaRules.ts`). The KLN 90B's Airspace and altitude
+  alerting lists Class B and Class C without a limit; check it there too when the page is made.
+- Nearest links `/kln89/operation/alerts/#the-airspace-alert`.

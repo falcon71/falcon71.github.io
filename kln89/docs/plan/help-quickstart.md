@@ -36,3 +36,10 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research and the review 
 
 - Known limitations: VOR 1 and NDB 1 have no search by the name of the station, as airports have none (the KLN 90B's entry on the search by name; `pages/VorPage.tsx`, `pages/NdbPage.tsx`).
 - FAQ: a transition must be selected, an approach starts only at an IAF (style guide, section 17).
+
+## Notes from nearest-direct-to
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- Candidate for Known limitations: SUA 2 has only the name, the type and the rank of the airspace, because the simulator's data names no controlling facility for it.
+- FAQ: a KLN 90B pilot's MSG, ENT for the nearest airport is NRST, ENT here; no comparison in the text, the question is how to find the nearest airport.
