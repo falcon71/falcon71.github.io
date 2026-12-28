@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import type {Facility} from '@microsoft/msfs-sdk';
 import {it} from 'vitest';
 import {bootUnit, type HeadlessUnit} from '../../../vendor/kln89/kln89/test/harness/boot';
 import {DEFAULT_START} from '../../../vendor/kln89/klncore/testing/sim/clock';
@@ -21,6 +22,11 @@ export interface ScreenDescription {
 	title: string;
 	/** Where and when the unit starts, and what an earlier session stored; default: the harness's start time and seed 1 */
 	boot?: {position?: {lat: number; lon: number}; start?: Date; seed?: number; storage?: Record<string, unknown>; panelXml?: string};
+	/**
+	 * Facilities that only this screen has, next to those of the extract, for a case no place of the extract shows. A
+	 * function, because the SDK's globals exist only once the harness has set them up.
+	 */
+	extraFacilities?: () => Facility[];
 	/**
 	 * Lets the status column flash its message prompt on this screen, which is otherwise an error: a message is unread
 	 * then, and a pilot would have read it. Answer it in the steps instead, with `answerMessages(u)` after whatever raised
@@ -76,7 +82,7 @@ async function generate(dir: string, id: string, d: ScreenDescription): Promise<
 	coreSimEnv().magvar = (lat, lon) => declination(screenModel(), lat, lon, year, 0, SCREEN_DEGREE);
 	const unit = await bootUnit({
 		...d.boot, storage: screenStorage(d.boot?.storage), engineRunning: true, almanac: true,
-		facilities: facilitiesOf(extract, loadProcedures()), airspaces: airspacesOf(loadAirspaces(), extract),
+		facilities: [...facilitiesOf(extract, loadProcedures()), ...d.extraFacilities?.() ?? []], airspaces: airspacesOf(loadAirspaces(), extract),
 	});
 	// The receiver's forced fix of the engine-running start, as poweredUnit waits for it
 	await unit.ticks();

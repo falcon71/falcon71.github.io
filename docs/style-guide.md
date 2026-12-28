@@ -699,6 +699,9 @@ general; the screen shows one concrete case.
   goes into the package of that topic and drops the prefix the package already says (`direct-to/ident-entry`,
   `power-on/self-test`, `tutorial-2/apt-7-sid-load`).
 - **Real places.** Screens show real, well-known US places from the FAA data (section 18). Never invent identifiers.
+  The one exception is a case that no US place of the data shows: with the maintainer's approval, one screen may show
+  an invented airport under a name nobody takes for a real one, and its explanation says that it is invented (`HOME` on
+  APT 5, an airport without frequencies; maintainer, 2026-12-28).
 - **No message prompt** unless the message is what the text explains. A screen shows no flashing `MSG` and no pending
   message; a step that raises one answers it before the screen is captured. For the same reason the screens run with the
   airspace alert off, unless a screen is about the airspace alert and turns it on.
@@ -1200,7 +1203,8 @@ Before a writer hands in a page:
 - [ ] Screens shown by id, generated, every field explained, explanations free of context; an excerpt where the text
       describes a single line.
 - [ ] Installation-dependent and simulator-only features in their boxes; no configuration keys.
-- [ ] No code or configuration (outside External hardware), no manual page numbers, no invented identifiers outside drawings.
+- [ ] No code or configuration (outside External hardware), no manual page numbers, no invented identifiers outside drawings
+      (section 13 has the one exception).
 - [ ] Bugs found are reported to the coordinator, with the paragraph that describes the current behavior; it adds
       the `kln90b#NN` comment once the issue is filed.
 - [ ] `npm run build` in `kln90b/` passes without new `[page links]` warnings.

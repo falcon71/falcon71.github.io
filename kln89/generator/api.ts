@@ -9,6 +9,7 @@ export {defineScreen, setting, type ScreenDescription} from './lib/generate.ts';
 export type {FieldDef, Locator} from './lib/fields.ts';
 export type {HeadlessUnit};
 export {facility, place} from './lib/navdata.ts';
+export {airport} from './harness-lgpl/builders.ts';
 export {savedFlightplan} from '../../vendor/kln89/kln89/test/harness/flightplan';
 export {moveAircraft, showNearest, CALC_TICK} from '../../vendor/kln89/kln89/test/harness/nearest';
 export {showPage} from '../../vendor/kln89/kln89/test/harness/waypointPages';

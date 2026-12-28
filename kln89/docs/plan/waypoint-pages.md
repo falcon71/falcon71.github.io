@@ -64,7 +64,7 @@ KSEA, KPDX, KYKM, KTIW, PAE, FHR, LOFAL, OLM, CAKPU as on the KLN 90B's screens.
 | `pages/apt/apt-1-ksea`, `pages/apt/apt-1-nearest`, `pages/apt/apt-2-nearest` | APT 1, APT 2 |
 | `pages/apt/apt-2-ksea`, `pages/apt/apt-3-ksea` | APT 2, APT 3 |
 | `pages/apt/apt-4-ksea` | APT 4, the two longest runways |
-| `pages/apt/apt-5-kykm` | APT 5 |
+| `pages/apt/apt-5-kykm`, `pages/apt/apt-5-no-data` (the invented airport `HOME`, on this screen only; maintainer, 2026-12-28) | APT 5 |
 | `pages/apt/apt-6-ktiw`, `pages/apt/apt-6-no-remarks` | APT 6 |
 | `pages/apt/apt-7-sids-ksea`, `apt-7-stars-ksea`, `apt-7-none`, `apt-7-runway`, `apt-7-transition`, `apt-7-load`, `apt-7-add-airport`, `apt-7-replace` | APT 7 |
 | `pages/apt/apt-8-approaches-ksea`, `apt-8-iaf`, `apt-8-load`, `apt-8-load-scrolled`, `apt-8-none` | APT 8 |
@@ -73,13 +73,11 @@ KSEA, KPDX, KYKM, KTIW, PAE, FHR, LOFAL, OLM, CAKPU as on the KLN 90B's screens.
 | `pages/int/int-1-lofal`, `pages/int/int-1-nearest`, `pages/int/int-2-lofal`, `pages/int/int-2-reference` (another reference entered) | INT |
 | `pages/act/act-vor-olm`, `act-terminal-fix` (CAKPU), `act-direct-to`, `act-no-active` | ACT |
 
-Not staged: the notice of an airport without frequencies on APT 5 (no US airport of the extract lacks them; the text quotes it).
-
 No counterpart: every screen of a waypoint defined by the pilot, the runway diagram, APT 6 of the services.
 
 ## As written (2026-12-28)
 
-The sections and anchors above are the pages', reviewed in two rounds; all planned screens but the one named above were staged. The notes of
+The sections and anchors above are the pages', reviewed in two rounds; all planned screens were staged. The notes of
 the packages controls and waypoints are used. APT 4, INT 2 and the paragraph on the top line of the ACT pages hold the most new text; the rest compares well with
 its source.
 
@@ -87,8 +85,8 @@ its source.
 - **Changes for both:** the stations that the search for the reference waypoint takes (INT), and the example of an identifier that the unit completes (`KSE` shows `KSEA`; the old
   one held only in the extract of the screens). The site keeps runs of blanks in quoted screen text (`shared/site/styles/theme.css`), which the names of approaches need.
 - **kln90b#635** concerns `Ref` of USR 2 alone: INT 2 is right to open the creation. The USR chapter has a comment for it now.
-- **Open:** APT 4 of an airport whose helipad stands among its runways shows `NaN` with the extract (2S1). Whether the simulator delivers such entries is not known (kln90b#476 left it open
-  too); one look at such an airport in the simulator decides whether it is a bug of both units.
+- **Filed:** kln90b#649 (the ACT page of the KLN 90B shows `I` for a runway fix); the ACT chapter of the KLN 90B has the comment.
+- **No bug:** the `NaN` on APT 4 of 2S1 comes from the extract, which has the helipad among the runways; the simulator's data codes no runway for a helipad (maintainer, 2026-12-28).
 - Nothing on these pages is said about an airport that the approval leaves behind, a DME-only station as the reference, or an ACT page that keeps its waypoint when nothing is active: a pilot
   hardly ever meets them.
 - The helpers for the screens of APT 7 and APT 8 are `kln89/screens/shared/apt-pages.ts` and `apt-7-8.ts`; the procedure packages can use them.
