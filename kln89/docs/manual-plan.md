@@ -165,7 +165,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 4 | waypoints | Waypoints and the database; User waypoints; USR chapter | done (2026-12-28) |
 | 5 | waypoint-pages | APT, VOR, NDB, INT and ACT chapters | done (2026-12-28) |
 | 6 | nearest-direct-to | Nearest; Direct-to | done (2026-12-28) |
-| 7 | navigation | Modes of operation; Sequencing and turn anticipation | in review (2026-12-28) |
+| 7 | navigation | Modes of operation; Sequencing and turn anticipation | done (2026-12-28) |
 | 8 | nav-pages | NAV chapter | not started |
 | 9 | flight-plans | Flight plans; FPL chapter | not started |
 | 10 | sid-star | SID and STAR procedures; DME arcs | not started |

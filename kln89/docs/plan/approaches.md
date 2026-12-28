@@ -45,7 +45,7 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
 Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 
 - The mode annunciation reads `Leg` or the course in every approach mode; only the ARM and the ACTV annunciators tell the approach mode, and the state on OTH 1 (Modes of operation, `#the-mode-annunciations`).
-- While the scale narrows, the line `CDI Scale:` of NAV 1 already shows the end value, `1.0nm` or `.30nm` (klncore `data/navdata/CdiScale.ts:25-30`).
+- While the scale narrows, the line `CDI Scale:` of NAV 1 already shows the end value, `1.0nm` or `.30nm` (klncore `data/navdata/CdiScale.ts:25-30`). A knob step on it in approach active mode ends the narrowing at once, kln90b#660; if the page says that the scale narrows until the FAF whatever the pilot does, it needs the comment.
 - In approach arm and approach active mode the limits of Sequencing's `#far-off-the-leg` are 1 NM instead of 4 NM (issue 614, a pin difference).
 - GPS APR switch without an approach in FPL 0: `No Apr` / `In Fpl` (`KLN89BCore.ts:175,672-673`). `If Required Select OBS` comes 4 NM and `Arm GPS Approach` 3 NM before (`data/ApproachMessages.ts:33-42,66-74`).
 - One variation for the whole approach, the one at its airport, in leg and OBS mode, also over a user-defined one. Modes of operation says so and links the page without an anchor.

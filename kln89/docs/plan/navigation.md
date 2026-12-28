@@ -71,6 +71,7 @@ Reviewed in two rounds. The sections, anchors and screens are the ones planned a
   selected course changes with `ACTIVATE` only where the course is set on the unit; the course message comes with the desired track, not with the next active waypoint; "a little" is gone in Direct-to.
 - **Earlier KLN 89 pages corrected:** the start of the cursor in OBS mode (Controls and display); the variation of the radial `Fr` (the bearing field of the VOR screens).
 - **kln90b#658** (open): the head of the active leg symbol on FPL 0 does not flash during the alert; both pages describe that, with the comment.
+- **Filed: kln90b#660** (both units): a knob step on the CDI scale in approach active mode ends the narrowing before the FAF. No sentence of the page describes it, so it carries no comment.
 
 ## Notes from controls
 
