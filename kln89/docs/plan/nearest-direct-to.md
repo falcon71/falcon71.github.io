@@ -86,8 +86,8 @@ Reviewed in two rounds. Both pages compare well with their sources, except the m
 - **A change for both:** in Leaving the Direct To page, the step of the outer knob acts on the cursor of the page beneath when that is on.
 - **Corrected on earlier pages:** the inner knob on the airspace, flight service and Center pages (Controls and display); "the shortcut to it" in the APT, VOR and NDB chapters.
 
-## Bug candidates (2026-12-28, waiting for the maintainer)
+## Bugs filed (2026-12-28)
 
-- NAV 4 with the inner knob pushed in, past the missed approach point: the Direct To button offers the missed approach point instead of the first waypoint of the missed approach (`vendor/kln89/kln89/src/pages/Nav4Page.tsx:321-328`,
-  `DirectToPage.tsx:145-152`; reproduced on a screen; the newest commit e1ca525d has it too). Direct-to describes it in `#the-default-waypoint`; its comment still says `kln90b#NNN`.
-- `CTR?` outside every Center opens a blank page instead of answering `No` `Nrst` (`NearestMenuPage.tsx`, `choose`). Nearest describes the blank page, without a comment until the issue is filed.
+- kln90b#653: NAV 4 with the inner knob pushed in, past the missed approach point: the Direct To button offers the missed approach point instead of the first waypoint of the missed approach (`vendor/kln89/kln89/src/pages/Nav4Page.tsx:321-328`,
+  `DirectToPage.tsx:145-152`; reproduced on a screen; the newest commit e1ca525d has it too). Direct-to describes it in `#the-default-waypoint`, with the comment.
+- kln90b#654: `CTR?` outside every Center opens a blank page instead of answering `No` `Nrst` (`NearestMenuPage.tsx`, `choose`). Nearest describes the blank page, with the comment.

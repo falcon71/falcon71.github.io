@@ -38,4 +38,4 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
 - `Used as:`, the question that a direct-to asks when the approach uses the waypoint and FPL 0 holds it more than once, is explained in Direct-to, `#used-as-a-waypoint-of-the-approach-that-fpl-0-holds-more-than-once`: one
   sentence and the link. Its screen is VOR-A of KYKM with the fix YKM.
 - Past the missed approach point the Direct To page offers the first waypoint of the missed approach, except from NAV 4 with the inner knob pushed in, which still offers the missed approach point (`pages/Nav4Page.tsx:321-328`). The
-  section on the missed approach should say what to check, with the same bug comment as Direct-to, while the pin has it.
+  section on the missed approach should say what to check, with the same bug comment as Direct-to (kln90b#653), while the pin has it.

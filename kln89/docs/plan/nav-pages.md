@@ -53,4 +53,4 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
   (`controls/map/Nav4Map.tsx:281,416-427`). Nearest explains both.
 - NAV 2 takes the nearest VOR, VOR/DME or VORTAC of every class, terminal ones included, unlike the KLN 90B's, which looks for low and high altitude VORs (`data/navdata/NearestVor.ts:5-13,41-47`).
 - With the inner knob pulled out, the waypoint of the scanning window is the default waypoint of the Direct To page (Direct-to, `#the-default-waypoint`). Once the missed approach point is passed, NAV 4 with the knob pushed in
-  still offers that point, a suspected bug (`pages/Nav4Page.tsx:321-328`); Direct-to describes it with the comment.
+  still offers that point, kln90b#653 (`pages/Nav4Page.tsx:321-328`); Direct-to describes it with the comment.
