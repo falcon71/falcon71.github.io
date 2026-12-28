@@ -1,0 +1,35 @@
+<Field id="first" title="Waypoint before the active waypoint">
+	A waypoint of FPL 0 in front of the active waypoint. In OBS mode no waypoint has a tail, because the selected course passes through the active waypoint from no waypoint in particular.
+</Field>
+
+<Field id="to" title="Active waypoint in OBS mode">
+	The [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint), with the arrow in front of it in place of the head of the active leg symbol. The arrow flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting).
+</Field>
+
+<Field id="rest" title="The other waypoints">
+	The remaining waypoints of FPL 0 and the blank waypoint position at the end.
+</Field>
+
+<Field id="column" title="Title of the column">
+	The title of the column on the right: `OBS` is what the title `Dtk`, the desired track, reads in OBS mode. The `>` marks a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> changes what the column shows. The title hides the value of the waypoint in the top row.
+</Field>
+
+<Field id="values" title="Selected course">
+	In OBS mode only the row of the active waypoint has a value, here the selected course.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	`FPL 0`, the active flight plan.
+</Field>

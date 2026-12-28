@@ -50,3 +50,18 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
   `SidStar.ts` `movable`). Both rules are a pin difference, issue 603: the KLN 90B's pin lacks them, so the paragraph gets the mark. The NAV chapter links `#moving-the-dme-arc-waypoint` and says neither. NAV 2 has no reference VOR of the arc.
 - Staging, which worked: the VOR-B approach of KELN via ICEBE, from 20 NM on the radial 300 of ELN at 120 kt, FPL 0 KSEA KELN, range 20. APT 8 of KELN: CRSR, outer knob 3, ENT, outer knob 1, ENT, ENT; then FPL 0 and NAV 4
   (`nav4Range: 20` in the storage; the screens `pages/nav/nav-4-*` show the form). `MOVE?`: pull the inner knob, CLR.
+
+## Notes from flight-plans
+
+Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+
+- **Links into the SID and STAR page:** Flight plans and the FPL chapter link `#changing-a-procedure` and `#deleting-a-procedure`; into DME arcs `#the-dme-arc-waypoint` and `#moving-the-dme-arc-waypoint`.
+- The header in FPL 0 is the name and `-SID` or `-STAR` (`BANGR9-SID`). With the cursor on it, it reads `CHANGE SID?` or `CHANGE STAR?`; CLR changes that to `DELETE SID?` and back; ENT on `DELETE SID?` deletes at
+  once, ENT on `CHANGE SID?` opens APT 7. On this unit the prompt of an approach reads `APPR` (`controls/FlightplanList.tsx:982-1043`, `pages/FplPage.tsx:466-471`).
+- The inner knob on a header inserts an en route waypoint in front of the procedure; on a SID or STAR row it inserts a waypoint of that procedure, which counts toward the 35 only (`FlightplanList.tsx:791-810`).
+- `Used as:` is also asked for a waypoint entered inside a SID or a STAR; `1 En Route?` leaves it a waypoint of the procedure (`legFor`). The KLN 90B does not ask there. No evidence for a bug in either unit; Flight plans
+  leaves the case out.
+- **A DME arc in FPL 0:** its first and last waypoint have a blank in place of the period (pin difference, issue 603; the FPL chapter leaves it to DME arcs). Both refuse with `Invald` / `Del`, and nothing goes in front of the
+  last one (`Invald` / `Add`); the movable start asks `MOVE?`, or answers `No` / `Intcpt` at 30 kt or less or without a track (`FlightplanList.tsx:401-404,1048-1063`, klncore `data/flightplan/FlightplanEdit.ts:62-81`).
+- Deleting the last waypoint of a procedure takes the header with it (`FlightplanList.tsx:946-960`).
+- `flightPlan` screens to start from: `screens/shared/flight-plans.ts`, `screens/pages/fpl/states.ts`; `pages/fpl/fpl-0-procedures` shows a loaded SID and STAR.

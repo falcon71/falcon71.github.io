@@ -59,3 +59,13 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
 - NAV 4 never draws a leg from the missed approach point on (`controls/map/Nav4Map.tsx`, `drawLines`). On NAV 1 only the active waypoint carries the approach suffix, the waypoint in front of the arrow does not (`pages/Nav1Page.tsx`, `line1`).
   A screen of the map along the RNAV approach to 34L at KSEA exists: `pages/nav/nav-4-approach`.
 - The destination of NAV 3 is the missed approach point while it lies ahead; CAL 8, OTH 3 and the fuel pages take theirs from the same function (`getDestination`, klncore `data/flightplan/ActiveWaypoint.ts`).
+
+## Notes from flight-plans
+
+Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+
+- **Anchors linked:** `#invald-add-and-invald-del` (the KLN 90B's `#invalid-add-and-invalid-del`), `#the-approach-in-fpl-0`, `#the-missed-approach`, `#changing-or-deleting-an-approach`.
+- The header of an approach in FPL 0 is type, runway and airport (`RNAV  32L  KBFI`); with the cursor on it, it reads `CHANGE APPR?`, and CLR changes that to `DELETE APPR?`.
+- On an approach waypoint a knob step or a typed key answers `Invald` / `Add` and CLR `Invald` / `Del`; ENT does nothing (`controls/FlightplanList.tsx:759-762,926-945,1063-1065`).
+- The fence is `*NO WPT SEQ`; the cursor passes over it. With the waypoint behind it active, FPL 0 starts one row too high (kln90b#656).
+- An approach on FPL 0 raises `Press ALT To Set Baro`, which stays while its cause lasts, so a screen shows the message prompt until the cause is removed; `pages/fpl/fpl-0-approach` shows how.

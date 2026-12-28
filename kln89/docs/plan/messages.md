@@ -61,3 +61,12 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
   `Magnetic Var Invalid` / `Nav Data Referenced` / `To True North`, `Nav Data Referenced` / `To True North` (an entered 0°), `Nav Data Referenced To` / `User-Defined Mag Var`, `Mag Var for Published` / `VOR Being Used` and
   `Mag Var for Published` / `Approach Being Used` (`data/ModeMessages.ts`, `data/CourseMessage.ts`). All but `GPS Course is` last while their cause does.
 - Scratchpad messages: `No Act` / `Wpt` (Modes of operation, `#no-act-wpt-in-the-status-column`), `No Apr` / `In Fpl`.
+
+## Notes from flight-plans
+
+Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+
+- **Planned anchors linked:** `lists/messages/#wpt-xxxxx-deleted`; `lists/scratchpad-messages/#fpl-is-full` and `#usr-db-full`.
+- `Fpl Is` / `Full`: at the first turn of the knob or typed key in a full FPL 0 whose first waypoint is part of the active leg or the direct-to waypoint. A numbered flight plan never shows it; it asks to make room (Flight plans,
+  `#fpl-is-full`, `#the-question-to-make-room`).
+- `Other WPTs Deleted` stands for the rest after ten named waypoints (`settings/KLN89BUserFlightplans.ts:30`). A leg of an EFB route without a free identifier raises `WPT  CUST Deleted` alone; `USR DB` / `Full` comes only when the user database is full.

@@ -1,0 +1,272 @@
+---
+title: Flight plans
+description: How to create, edit, activate, store and delete flight plans with the KLN 89, what a full flight plan asks, how FPL 0 is flown and edited, and how a route from the EFB arrives.
+sidebar:
+  order: 5
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+import Term from '../../../components/Term.astro';
+
+The KLN 89 holds the active flight plan, FPL 0, and 25 numbered flight plans, FPL 1 to FPL 25. You build a plan on its FPL page by entering the identifiers of its waypoints, you activate a numbered flight plan with the question `Use?`, and the unit flies FPL 0 leg after leg. A route that you send from the simulator's <Term t="EFB" /> replaces FPL 0.
+
+## The flight plans of the unit
+
+FPL 0 is the plan the unit flies: its legs become the active leg one after the other ([The active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint)). FPL 1 to FPL 25 are numbered flight plans, which you prepare and copy into FPL 0 when you want to fly them. A numbered flight plan is never flown itself and shows no active leg symbol.
+
+A flight plan holds up to 20 waypoints. The airports of the route count as waypoints, and the same waypoint may stand in the plan more than once. FPL 0 can hold more: the waypoints of a loaded <Term t="SID" />, <Term t="STAR" /> and approach come on top of the 20 you enter, and FPL 0 holds up to 35 legs in all. [Procedures in the flight plan](#procedures-in-the-flight-plan) says more about them.
+
+The unit keeps all flight plans while it is off. The procedures in FPL 0 are the exception: after a longer power-off the unit drops them ([What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off)). The FPL pages themselves are explained in the page reference, [FPL 0](/kln89/pages/fpl/#fpl-0-the-active-flight-plan) and [FPL 1 to FPL 25](/kln89/pages/fpl/#fpl-1-to-fpl-25-numbered-flight-plans), and the symbol that marks the active leg under [the active leg symbol](/kln89/pages/fpl/#the-active-leg-symbol).
+
+## Creating a flight plan
+
+You create a flight plan by entering its waypoints in order on an FPL page. Choose a numbered flight plan that is empty. In one that already holds waypoints, the unit adds what you enter to the end of it ([Adding a waypoint](#adding-a-waypoint)). FPL 0 is built the same way. An empty numbered flight plan shows `Copy FPL 0?` on its top line.
+
+To create a flight plan:
+
+1. Turn the outer knob to the FPL pages and the inner knob to an empty plan, FPL 1 for example.
+2. Press <kbd>CRSR</kbd>. The cursor is on the blank first waypoint position.
+3. Enter the identifier of the first waypoint with the knobs, as [Entering an identifier](/kln89/operation/waypoints/#entering-an-identifier) describes.
+
+   <KlnScreen screen="flight-plans/create-entry" />
+
+4. Press <kbd>ENT</kbd>. The unit shows the waypoint page of the identifier in place of the FPL page, and the <Term t="ENT">enter prompt</Term> flashes in the status column, so that you can check that it is the right place.
+
+   <KlnScreen screen="flight-plans/create-approve" />
+
+5. Press <kbd>ENT</kbd> again to approve it ([Approving the waypoint page](/kln89/operation/waypoints/#approving-the-waypoint-page)). The waypoint is in the plan, and the cursor moves on to the next blank waypoint position. The top line now reads `Use? Inverted?`.
+6. Enter the next waypoint the same way, from step 3, until the plan is complete.
+
+   <KlnScreen screen="flight-plans/created" />
+
+7. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+If you picked the wrong waypoint, press <kbd>CLR</kbd> on its waypoint page: the entry goes, and the plan does not hold it. <kbd>CRSR</kbd> and the outer knob drop the entry too, but they leave the FPL page. A waypoint is in the plan, and stored, only once you approve it. [Keyboard mode](/kln89/unit/keyboard-mode/) lets you type the identifiers, which is the fast way to enter a long route.
+
+## Adding a waypoint
+
+You add a waypoint at the end of the plan or in front of any waypoint. Each way ends in the approval of the waypoint page.
+
+In a full plan, the unit first asks whether it may delete a waypoint ([A full flight plan](#a-full-flight-plan)). An identifier that more than one waypoint has brings up the [Duplicate Waypoint page](/kln89/operation/waypoints/#duplicate-identifiers), and one that no waypoint has brings up the offer to create a user waypoint ([Creating a waypoint from the Direct To page or a flight plan](/kln89/operation/user-waypoints/#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan)).
+
+### Adding at the end
+
+Move the cursor with the outer knob to the blank waypoint position after the last waypoint and enter the identifier there, as when you created the plan.
+
+### Inserting in front of a waypoint
+
+You insert a waypoint when it belongs between two that the plan already holds.
+
+To insert a waypoint:
+
+1. Press <kbd>CRSR</kbd> and turn the outer knob until the cursor is on the waypoint that the new one goes in front of.
+2. Turn the inner knob one step. A new row opens in front of the waypoint. Enter the identifier.
+
+   <KlnScreen screen="flight-plans/insert-entry" />
+
+3. Press <kbd>ENT</kbd>. The unit shows the waypoint page of the identifier in place of the FPL page.
+4. Press <kbd>ENT</kbd> again to approve it. The waypoint stands in front of the other, whose number counts up by one, and the cursor is on that waypoint.
+5. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+If you typed in [keyboard mode](/kln89/unit/keyboard-mode/) on a waypoint, the unit opens the row in front of it and takes the key as the first character.
+
+An approach cannot be edited waypoint by waypoint: the knob or a typed key on one of its waypoints answers `Invald` `Add` ([`Invald` `Add` and `Invald` `Del`](/kln89/operation/approaches/#invald-add-and-invald-del)).
+
+## Deleting a waypoint
+
+You delete a waypoint to take it out of the route. The rows below it move up, and their numbers count down by one.
+
+To delete a waypoint:
+
+1. Press <kbd>CRSR</kbd> and turn the outer knob until the cursor is on the waypoint.
+2. Press <kbd>CLR</kbd>. The row becomes the question `Del`, the identifier and `?`, underlined and flashing.
+
+   <KlnScreen screen="pages/fpl/fpl-0-delete-question" />
+
+3. Press <kbd>ENT</kbd>. The waypoint is gone. If you want to keep it, press <kbd>CLR</kbd> again instead, or move the cursor with the outer knob: the question goes.
+4. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+A flight plan has no function to replace a waypoint: you insert the new waypoint and delete the old one. <kbd>CLR</kbd> on the blank waypoint position does nothing, and on an identifier that you typed and did not approve it takes the entry back. A numbered flight plan and FPL 0 are independent: deleting a waypoint of FPL 0 leaves the numbered flight plan that you copied it from as it is.
+
+You can delete a single waypoint of a SID or a STAR, but not one of an approach: <kbd>CLR</kbd> on it answers `Invald` `Del` ([`Invald` `Add` and `Invald` `Del`](/kln89/operation/approaches/#invald-add-and-invald-del)).
+
+## A full flight plan
+
+A plan is full when it holds as many waypoints as [the flight plans of the unit](#the-flight-plans-of-the-unit) allow. What happens then is the same in FPL 0 and in a numbered flight plan, with one exception in FPL 0.
+
+### The question to make room
+
+When an addition would exceed the limits, the unit shows a question in place of the FPL page. A full plan has no blank waypoint position, so you make the addition on one of its waypoints.
+
+<KlnScreen screen="flight-plans/make-room" />
+
+The question comes with the first turn of the inner knob on a waypoint or on a procedure header, or with a typed key. The waypoint that goes is always the first one, waypoint 1; in FPL 0 an airport takes the waypoints of its SID with it.
+
+- **<kbd>ENT</kbd>** deletes waypoint 1 at once and opens the new row in front of the waypoint you started at. If you drop the new entry afterward, waypoint 1 does not come back.
+- **<kbd>CLR</kbd> or <kbd>CRSR</kbd>** cancels the addition and leaves the plan as it was. The knobs do nothing while the question is shown.
+
+When the first waypoint of FPL 0 is part of the active leg, the unit asks nothing and opens no row: it answers `Fpl Is` `Full`. The unit never deletes the leg you are flying.
+
+### `Fpl Is` `Full`
+
+`Fpl Is` `Full` in the status column says that FPL 0 is full and that its first waypoint cannot go. The plan and the cursor stay as they were. [Scratchpad messages](/kln89/lists/scratchpad-messages/#fpl-is-full) lists the message.
+
+<KlnScreen screen="flight-plans/fpl-full" />
+
+Delete a waypoint you can do without and add the new one again.
+
+## The waypoint type identification page
+
+When you add a fix that a SID or a STAR of its airport flies over, the unit asks how you use it. The question comes after you approve the waypoint page on any FPL page, for a waypoint that you enter. It does not come for the waypoints that the EFB creates.
+
+The page shows the identifier, `Used as:`, and the two answers `1 En Route?` and `2 SID/STAR?`, with the number that the waypoint will get in front of the first. The cursor is on the first answer. The waypoint is not in the plan until you answer.
+
+<KlnScreen screen="flight-plans/type-page" />
+
+To answer the question:
+
+1. Turn the outer knob to the answer you want. The cursor starts on `1 En Route?`.
+2. Press <kbd>ENT</kbd>. The waypoint is inserted, and the cursor moves on.
+
+<kbd>CLR</kbd> cancels the entry as it does on the waypoint page, and so does <kbd>CRSR</kbd>. `1 En Route?` inserts a normal waypoint. `2 SID/STAR?` inserts a fly-over waypoint, at which the unit gives no turn anticipation ([Fly-over waypoints](/kln89/operation/sequencing/#fly-over-waypoints)). The row looks the same afterward. The answer is stored with the plan and goes along when you copy the plan between FPL 0 and a numbered flight plan.
+
+## Activating a flight plan
+
+You activate a numbered flight plan to fly it. The unit copies the plan into FPL 0 and replaces everything FPL 0 held, the loaded procedures included. The numbered flight plan stays as it is, so you can activate it again tomorrow.
+
+To activate a flight plan:
+
+1. Turn the outer knob to the FPL pages and the inner knob to the plan.
+2. Press <kbd>CRSR</kbd>. The cursor is on `Use?`.
+
+   <KlnScreen screen="pages/fpl/fpl-1-use-question" />
+
+3. Press <kbd>ENT</kbd>. The unit shows FPL 0 with the cursor off. Once the new leg is active, the unit can raise the course message about the external indicator ([The course messages](/kln89/operation/modes-of-operation/#the-course-messages)).
+
+The unit does not start at the first waypoint. It makes the leg of the new FPL 0 that is closest to the aircraft the active leg, as soon as it is NAV ready, so the active leg can be the second or the fifth, as the active leg symbol shows. A plan needs at least two waypoints; with one, nothing becomes active, and NAV 1 shows flagged values. Check FPL 0 before you fly.
+
+<KlnScreen screen="flight-plans/after-use" />
+
+If a [direct-to](/kln89/operation/direct-to/) is active when you activate a plan in leg mode, the unit cancels it, whether or not the plan holds the waypoint. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the active waypoint and the selected course stay; when the new FPL 0 holds the waypoint, it shows the arrow at it.
+
+### Activating a flight plan inverted
+
+You activate a plan inverted to fly it back, from its last waypoint to its first. The unit does the same as for `Use?`, with the waypoints in reverse order.
+
+To activate a flight plan inverted:
+
+1. Turn the outer knob to the FPL pages and the inner knob to the plan, and press <kbd>CRSR</kbd>.
+2. Turn the outer knob one step clockwise. The cursor marks the whole line `Use? Inverted?`.
+
+   <KlnScreen screen="pages/fpl/fpl-1-invert-question" />
+
+3. Press <kbd>ENT</kbd>. The unit shows FPL 0, and the closest leg of the reversed plan becomes active.
+
+## Storing FPL 0
+
+You store FPL 0 to keep the route for later or to change it without touching the active plan. The unit copies the en route waypoints of FPL 0 into an empty numbered flight plan. SID, STAR and approach waypoints are left out, because a numbered flight plan holds none.
+
+To store FPL 0:
+
+1. Turn the outer knob to the FPL pages and the inner knob to an empty plan. To overwrite a numbered flight plan, delete it first ([`Delete FPL?`](#delete-fpl)).
+2. Press <kbd>CRSR</kbd>. The cursor is on the blank first waypoint position.
+3. Turn the outer knob one step counterclockwise. The cursor is on `Copy FPL 0?`.
+
+   <KlnScreen screen="pages/fpl/fpl-1-load-question" />
+
+4. Press <kbd>ENT</kbd>. The plan holds the waypoints, and the cursor goes off.
+
+Changing FPL 0 afterward does not change the numbered flight plan. It shows `Use? Inverted?` now.
+
+## Deleting a flight plan
+
+You delete a flight plan to empty a numbered flight plan or to clear FPL 0. The unit deletes all its waypoints; the plan stays, empty.
+
+### `Delete FPL?`
+
+To delete a flight plan:
+
+1. Turn the outer knob to the FPL pages and the inner knob to the plan. The cursor must be off.
+2. Press <kbd>CLR</kbd>. The cursor comes on, and `Delete FPL?` flashes in place of the questions of the top line. FPL 0 has no such line, so there the question comes as a new top line, and the waypoints move down by one row.
+
+   <KlnScreen screen="pages/fpl/fpl-1-delete-question" />
+
+3. Press <kbd>ENT</kbd>. The unit deletes every waypoint of the plan and turns the cursor off. An empty numbered flight plan shows `Copy FPL 0?` again.
+
+Press <kbd>CLR</kbd> again to withdraw the question, which also turns the cursor off. A turn of a knob withdraws it the same way.
+
+Deleting FPL 0 empties the active plan, and nothing is active afterward. A direct-to that is active stays.
+
+## Flying the active flight plan
+
+FPL 0 shows which leg you fly, and with the cursor off it follows the unit from leg to leg. [The active leg symbol](/kln89/pages/fpl/#the-active-leg-symbol) explains how to read it.
+
+When you reach the active waypoint, the unit sequences on to the next leg ([Waypoint sequencing](/kln89/operation/sequencing/#waypoint-sequencing)). To skip legs, fly a direct-to to a waypoint of the plan: the unit goes there and flies the plan on from it, and the waypoints before it stay in FPL 0 ([Flying direct to a waypoint of the flight plan](/kln89/operation/direct-to/#flying-direct-to-a-waypoint-of-the-flight-plan)).
+
+In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) you fly the selected course and not the legs, and FPL 0 shows that too ([FPL 0 during a direct-to and in OBS mode](/kln89/pages/fpl/#fpl-0-during-a-direct-to-and-in-obs-mode)).
+
+## Editing the active flight plan
+
+You edit FPL 0 in flight the way you edit any plan ([Adding a waypoint](#adding-a-waypoint), [Deleting a waypoint](#deleting-a-waypoint)), with or without a GPS position. In leg mode, with a leg of FPL 0 active, every insertion and every deletion makes the leg of FPL 0 that is closest to the aircraft the active leg. While you fly along the active leg, that is the active leg itself, so what changes depends on where you edit:
+
+- **In front of the from waypoint, or after the active waypoint:** the active leg stays, unless the edit makes a leg that is closer to the aircraft, such as a new leg that runs right where you are. When you insert a waypoint right after the active waypoint, or delete the one after it, the unit computes the turn at the active waypoint again for the new next leg.
+- **In front of the active waypoint,** between it and the from waypoint: the active leg becomes two legs, and the one closer to the aircraft becomes active. That is either the leg to the new waypoint, which becomes the active waypoint however far away it is, or the leg from the new waypoint to the old active waypoint.
+- **Deleting the active waypoint or the from waypoint:** the unit activates the leg of the remaining plan that is closest to the aircraft. For a deleted active waypoint, that is usually the leg from the old from waypoint to the next waypoint, but not always.
+
+If you have strayed from the active leg so that another leg of FPL 0 is closer, any edit, wherever it is, makes that leg active.
+
+During a direct-to and in OBS mode, the active waypoint stays through every edit. When you delete it from the plan, the unit goes on to it, and nothing follows it.
+
+Activating a plan or loading a route from the EFB replaces FPL 0 as a whole; in leg mode the unit activates the leg closest to the aircraft ([Activating a flight plan](#activating-a-flight-plan)).
+
+## Procedures in the flight plan
+
+A SID, a STAR or an approach that you load on APT 7 or APT 8 goes into FPL 0 behind a procedure header that names it. Procedures live in FPL 0 only: a numbered flight plan holds none, `Use?` drops the procedures of FPL 0, and `Copy FPL 0?` leaves them out. The waypoints of a procedure count against the limit of legs of FPL 0. You change and delete a procedure on its procedure header and edit its waypoints on their rows ([SID and STAR procedures](/kln89/operation/departures-arrivals/)).
+
+## Loading a route from the EFB
+
+<Callout kind="sim-only">
+The real unit has no EFB. In the simulator, the route you plan in the EFB can go straight into FPL 0.
+</Callout>
+
+You load a route from the EFB when you plan in the EFB and want the KLN 89 to fly it. Send the route with the send to avionics function of the EFB. The route replaces FPL 0 at once, and the numbered flight plans stay as they are. The unit shows FPL 0 with the cursor off and treats the route as a plan you activate: in leg mode it cancels a direct-to and activates the leg closest to the aircraft ([Activating a flight plan](#activating-a-flight-plan)).
+
+The unit takes the route in any state, even while it is off or while the self test waits for approval; a route with procedures that arrives while it is off loses them at the next power-on ([What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off)). An aircraft that hot-swaps the unit ignores the route while the KLN 89 is not the unit in use.
+
+The route enters FPL 0 in this order: the departure airport, the SID, the en route fixes, the STAR, the approach and the destination airport.
+
+**What the unit takes:**
+
+- airports, VORs, NDBs and intersections from the database, and user waypoints that the unit holds;
+- an airway, as the fixes between the fix before it and the exit fix, in either direction; where the airway or the fix cannot be found, the unit flies direct to the exit fix;
+- a SID, a STAR or an approach exactly where APT 7 or APT 8 would let you load it as the route names it: a transition or runway that the route names, a STAR with its transition, an approach that starts at the named <Term t="IAF" />, and the [DME arc waypoints](/kln89/operation/dme-arcs/#the-dme-arc-waypoint) that APT 7 or APT 8 creates.
+
+**What the unit drops:** a waypoint that the database lacks, which includes a departure or destination airport; a procedure it cannot take as a whole (a SID with several runways when the route names none, an ILS approach, a STAR with an <Term t="RF leg" />, a missing transition, an approach with several initial approach fixes when the route names none of them, any approach in a unit that is not installed for approaches); and everything after the first leg that exceeds the limits. For each dropped waypoint the MSG page shows `WPT xxxxx Deleted`, one message per identifier ([the list entry](/kln89/lists/messages/#wpt-xxxxx-deleted)). When there are many, one `Other WPTs Deleted` stands for the rest. A procedure that the airport does not have is dropped without a message. A waypoint type identification page is not asked: a fly-over waypoint arrives as an ordinary en route waypoint.
+
+**The limits** are those of FPL 0, and the destination airport counts among the waypoints you enter. A procedure is taken whole or not at all. The unit cuts the route at the first leg or procedure that does not fit and drops everything after it, even a procedure that would fit alone. A route one waypoint over the limit loses its last en route fix, not its destination.
+
+**User waypoints from the route:** a leg given as a latitude and longitude, or as a point, bearing and distance, becomes a user waypoint ([Waypoints the unit creates by itself](/kln89/operation/user-waypoints/#waypoints-the-unit-creates-by-itself)). Its identifier is the first four characters of the leg's name, or `CUST` when it has none, then the first free letter: `CUST`, `CUSTA`, up to `CUSTZ`. When none is free or the user database has no room, the unit drops the leg and reports `WPT  CUST Deleted` on the MSG page; without room it also shows `USR DB` `Full`.
+
+## Sending FPL 0 to the EFB
+
+<Callout kind="sim-only">
+The real unit has no EFB. In the simulator, the EFB can ask the unit for FPL 0.
+</Callout>
+
+You send FPL 0 to the EFB to see the route there, or to save it. The unit answers a request of the EFB with FPL 0 as a route, and FPL 0 stays as it is.
+
+To send FPL 0 to the EFB:
+
+1. Open the flight planner app of the EFB and select the Route tab.
+2. Click Import and choose `REQUEST FROM AVIONICS`.
+
+The first leg of FPL 0 becomes the departure airport when it is an airport, and the last leg the destination airport when it is an airport; an airport in the middle stays an en route waypoint. A SID, a STAR and an approach go with their names, runways and transitions. User waypoints and the waypoints the unit created go as latitude and longitude.
+
+## Where to go next
+
+- [Waypoints and the database](/kln89/operation/waypoints/) explains how you enter and approve an identifier.
+- [User waypoints](/kln89/operation/user-waypoints/) creates the waypoint that a plan needs and the database lacks.
+- [Direct-to](/kln89/operation/direct-to/) flies to a waypoint of FPL 0 or leaves the plan.
+- [Sequencing and turn anticipation](/kln89/operation/sequencing/) says when the unit makes the next leg active.
+- [SID and STAR procedures](/kln89/operation/departures-arrivals/) loads procedures into FPL 0.

@@ -1,0 +1,35 @@
+<Field id="header" title="Approach header">
+	`RNAV  32L  KBFI`, the header of an approach: the type of the approach (here <Term t="RNAV" />), the runway and the airport. An approach header is a line of its own, as the headers of <Term t="SID">SIDs</Term> and <Term t="STAR">STARs</Term> are.
+</Field>
+
+<Field id="wpt" title="Waypoint under the cursor">
+	The waypoint of the approach that the cursor marks, here an initial approach fix with its suffix `i`. The cursor can rest on the waypoints of an approach, but it cannot change them.
+</Field>
+
+<Field id="next" title="Waypoint of the approach">
+	A waypoint of the approach, with its number in the flight plan. A waypoint of an approach has a blank in place of the colon, and a suffix after the identifier marks the role of a waypoint ([The approach in FPL 0](/kln89/operation/approaches/#the-approach-in-fpl-0)).
+</Field>
+
+<Field id="last" title="Last waypoint">
+	The last waypoint of FPL 0, here the destination airport. While the list is longer than the page, the last waypoint stays in the bottom row and the rows between scroll.
+</Field>
+
+<Field id="values" title="Distance to the waypoint">
+	The distance from your present position to the waypoint of the line along the flight plan, in whole NM.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>

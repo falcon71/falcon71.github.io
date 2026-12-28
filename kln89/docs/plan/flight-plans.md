@@ -4,54 +4,76 @@ Flight plans; the FPL chapter. Needs nav-pages. Researcher and writers: Sonnet. 
 `kln90b/docs/plan/flight-plans.md` and `kln90b/docs/plan/flight-plan-pages.md` say how the KLN 90B's pages are
 built.
 
-## Flight plans (`operation/flight-plans`)
+Settled after the research (2026-12-28). The package stays one session, with two writers in parallel, one per page. Headings and anchors
+are the KLN 90B's where the section is the same; a heading that quotes the screen quotes the KLN 89's.
 
-Made from `kln90b/src/content/docs/operation/flight-plans.mdx`. Same logic (`vendor/kln89/klncore/src/data/flightplan/`,
-`vendor/kln89/kln89/src/data/flightplan/`, `vendor/kln89/kln89/src/settings/KLN89BUserFlightplans.ts`). To check statement by statement: the
-sizes of a flight plan and of FPL 0 with procedures, the questions of the top line and their wording, deleting a
-flight plan, the make-room question, the waypoint type identification page (`vendor/kln89/kln89/src/pages/WaypointTypePage.tsx`,
-`FplMakeRoomPage.tsx`). The route from the EFB and FPL 0 sent to it are the core's (`vendor/kln89/klncore/src/services/`). The
-KLN 90B page's sections on reference waypoints and center waypoints go.
+## Flight plans (`operation/flight-plans`, `sidebar.order` 5)
 
-## FPL chapter (`pages/fpl`)
+Made from `kln90b/src/content/docs/operation/flight-plans.mdx`. What goes: "Taking the waypoint of the right page into a flight plan",
+"Reference waypoints", "Center waypoints" with their screens and drawings, and the Good to know box on the right cursor.
 
-Made from `kln90b/src/content/docs/pages/fpl.mdx` and, for the figures beside the waypoints, `pages/dt.mdx`. One
-list in the page area (`vendor/kln89/kln89/src/pages/FplPage.tsx`, `vendor/kln89/kln89/src/controls/FlightplanList.tsx`, `FlightplanRow.tsx`,
-`FlightplanView.ts`). **The figures beside the waypoints** are a column of the page whose content the pilot changes
-(`vendor/kln89/kln89/src/data/flightplan/FplColumn.ts`): the sections of the KLN 90B's D/T chapter on distance, times and desired
-track and on dashes come here, each checked anew; the time zone links the SET chapter (planned). The active leg symbol, the procedure headers
-and the row states keep their sections and anchors.
+1. Summary. `## The flight plans of the unit`: the limits of this unit.
+2. `## Creating a flight plan` (screens `flight-plans/create-entry`, `create-approve`, `created`). The ways out of the approval differ per
+   button and knob: said once here.
+3. `## Adding a waypoint`, with `### Adding at the end`, `### Inserting in front of a waypoint` (screen `flight-plans/insert-entry`).
+4. `## Deleting a waypoint` (screen `pages/fpl/fpl-0-delete-question`, exists).
+5. `## A full flight plan`, with `### The question to make room` (FPL 0 and the numbered flight plans alike; screen `flight-plans/make-room`)
+   and `` ### `Fpl Is` `Full` `` (the KLN 90B's `FPL FULL`, only in FPL 0 here; screen `flight-plans/fpl-full`). The question comes first,
+   because it is the normal case on this unit.
+6. `## The waypoint type identification page` (screen `flight-plans/type-page`).
+7. `## Activating a flight plan` (screens `pages/fpl/fpl-1-use-question`, `flight-plans/after-use`), with
+   `### Activating a flight plan inverted` (screen `pages/fpl/fpl-1-invert-question`).
+8. `## Storing FPL 0` (screen `pages/fpl/fpl-1-load-question`).
+9. `## Deleting a flight plan`, with `` ### `Delete FPL?` `` (`#delete-fpl`; screen `pages/fpl/fpl-1-delete-question`).
+10. `## Flying the active flight plan`, `## Editing the active flight plan`, `## Procedures in the flight plan`.
+11. `## Loading a route from the EFB`, `## Sending FPL 0 to the EFB`, each with its Simulator only box. That sending needs an output of
+    the installation is not said, as in the KLN 90B manual (style guide, section 17, "Tutorial flights").
+12. `## Where to go next`.
 
-## Likely split
+**The depth.** Left out: that an edit of the plan can link a direct-to with it, that the inner knob on the delete question opens an entry,
+the question on an empty plan, an empty route from the EFB.
 
-The FPL chapter as a package of its own.
+## FPL chapter (`pages/fpl`, `sidebar.order` 8)
 
-## Notes from controls
+Made from `kln90b/src/content/docs/pages/fpl.mdx` and, for the column beside the waypoints, from D/T 1 to D/T 3 beside an FPL page and
+"Dashes and blank rows" of `pages/dt.mdx`.
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+1. Summary. `## The FPL pages: waypoints in a list` (the rows of FPL 0 and of a numbered flight plan, how the list scrolls; screen
+   `pages/fpl/fpl-0-long`).
+2. `## FPL 0: the active flight plan` (screen `pages/fpl/fpl-0-active-leg`), with `### The active leg symbol` (screen `pages/fpl/fpl-0-no-fix`),
+   `### Procedure headers` (screens `pages/fpl/fpl-0-procedures`, `fpl-0-approach`, `fpl-0-approach-end`),
+   `### FPL 0 during a direct-to and in OBS mode` (screens `direct-to/fpl-0`, exists, and `pages/fpl/fpl-0-obs`), `### An empty FPL 0`
+   (screen `pages/fpl/fpl-0-empty`).
+3. `## FPL 1 to FPL 25: numbered flight plans` (screens `pages/fpl/fpl-1-filled`, `fpl-12-long`), with `### Use? Inverted?` (screens
+   `pages/fpl/fpl-1-use-question`, `fpl-1-invert-question`) and `### An empty numbered flight plan` (screens `pages/fpl/fpl-2-empty`,
+   `fpl-1-load-question`).
+4. `## The column beside the waypoints` (owner of the figures beside a flight plan), with
+   - `### Changing the column`: the choices of FPL 0 and of a numbered flight plan, CRSR and CLR, what keeps the choice;
+   - `### Distance and estimated time en route` (screen `pages/fpl/fpl-0-ete`; numbered: `pages/fpl/fpl-1-filled` above);
+   - `### Estimated time of arrival` (screen `pages/fpl/fpl-0-eta`): the zone is changed on the title, link `/kln89/pages/set/#the-time-zone` (planned);
+   - `### Desired track` (screen `pages/fpl/fpl-0-dtk`);
+   - `### Dashes and blank rows` (screens `pages/fpl/fpl-0-stopped`, `fpl-0-direct-to-outside`).
+5. `## The cursor on an FPL page` (screens `pages/fpl/fpl-0-cursor`, `fpl-0-insert`), with `### The delete questions` (screens
+   `pages/fpl/fpl-0-delete-question`, `fpl-1-delete-question`, `fpl-0-delete-fpl`: on FPL 0 the question adds a line).
+6. `## Where the FPL pages are used`.
 
-- The cursor of FPL 0 with waypoints starts on the column label (`>Dis`); clockwise follows line 2, counterclockwise line 1. An empty flight plan starts on its blank line. A numbered flight plan with waypoints starts on `Use?`, then `Use? Inverted?` (`pages/FplPage.tsx:301-361,477,518`).
-- While an entry is open the lines after it show `----` (`controls/FlightplanList.tsx:585-588`). CLR on the entry removes the new line (`:1029`).
-- While a line asks `Del KOLM  ?`, a step of the inner knob withdraws the question and at once opens an entry in front of the waypoint. Approach waypoints and fixes of a DME arc refuse with `Invald` / `Del`, and an entry in front of an approach waypoint with `Invald` / `Add`.
-- `Delete FPL?` (CLR with the cursor off) moves the list down; CLR, any knob step and CRSR withdraw it, and the knob does nothing else (`FplPage.tsx:77-89,403-421`).
+## Planned anchors of later packages that both pages use
 
-## Notes from waypoints
+`/kln89/operation/approaches/#invald-add-and-invald-del`, `#the-approach-in-fpl-0`, `#the-missed-approach`, `#changing-or-deleting-an-approach`;
+`/kln89/operation/departures-arrivals/#changing-a-procedure`, `#deleting-a-procedure`; `/kln89/operation/dme-arcs/#the-dme-arc-waypoint`,
+`#moving-the-dme-arc-waypoint`; `/kln89/lists/messages/#wpt-xxxxx-deleted`; `/kln89/lists/scratchpad-messages/#fpl-is-full`, `#usr-db-full`.
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoints (2026-12-28).
+## As written (2026-12-28)
 
-- An identifier no waypoint has brings up the creation of a user waypoint; the new waypoint shows for approval and is then inserted. CLR on the approval drops the row and keeps the waypoint in the user database. After an insertion the cursor is on the next row (`controls/FlightplanList.tsx`).
-- A route from the EFB: the unit makes a waypoint for each latitude and longitude fix and each point-bearing-distance leg, with the first four characters of the name of the fix and a letter where that is taken; a fix without a free letter or without room is left out (`klncore/src/services/EfbRouteResolver.ts`, `klncore/src/data/navdata/UniqueIdentGenerator.ts`), with `USR DB` / `Full`. They are not on OTH 4, count toward the 500, are deleted at the power-off and power-on unless used, and are never saved for a later flight, so a saved plan then loses them (`WPT xxxxx Deleted`). User waypoints says all of that but the names.
-- User waypoints links `#loading-a-route-from-the-efb` and `#adding-a-waypoint`.
+Reviewed in two rounds. Sections, anchors and screens are the ones planned above; `fpl-1-dtk` was dropped, because it repeated the courses of `fpl-0-dtk`. Both pages compare well with their sources
+(`npm run -s drift -- compare`); "A full flight plan" and "Changing the column" are largely new.
 
-## Notes from navigation
-
-Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
-
-- The active leg symbol of FPL 0 is two signs in one column, one before the waypoint the leg starts at and one before the active waypoint; after a direct-to and in OBS mode only the arrow; none without a position
-  (`controls/FlightplanList.tsx:684-701`). During the waypoint alert only the arrow flashes, never the leg symbol (`:596`): kln90b#658, open; the chapter describes the pin and carries the comment.
-- The column of FPL 0 set to `Dtk` reads `OBS` in OBS mode (`data/flightplan/FplColumn.ts:20-60`); after a power-on the column is `Dis`.
-- Changing from OBS to leg mode turns the cursor of the FPL pages off from any line (`pages/FplPage.tsx:427-431`).
-- In leg mode every edit of FPL 0 and `Use?` make the closest leg active; in OBS mode the active waypoint and the course stay. Adding the waypoint of a direct-to to FPL 0 links the direct-to with it (klncore
-  `data/navdata/ActiveWaypoint.ts:558-659`).
-- The waypoint type identification page (the official term here too) is titled `Used as:` after the identifier, with `1 En Route?` and `2 SID/STAR?` (`pages/WaypointTypePage.tsx`).
-- Anchors linked here: `#flying-the-active-flight-plan`, `#the-waypoint-type-identification-page`; in the FPL chapter `#the-active-leg-symbol`, `#fpl-0-during-a-direct-to-and-in-obs-mode`.
+- **Open issues whose fix changes the pages** (hidden comments): kln90b#644, #648, #650, #655, #656, #657 and #658 in the FPL chapter and its screens (`fpl-0-cursor`, `fpl-0-insert`, `fpl-0-procedures`), #646, #657 and #658 on the
+  screens `flight-plans/create-entry`, `insert-entry` and `after-use`. When the pin moves past #655 and #657, "The active leg symbol" goes back to the KLN 90B's sentences on the shaft and on the open entry. With #644 the steps of the
+  screens `fpl-0-approach`, `fpl-0-approach-end` and `fpl-0-procedures`, which count clicks from the title of the column, need a look.
+- **Changes for both, made in the KLN 90B manual** ("Loading a route from the EFB"): only an approach with several initial approach fixes, none of them named by the route, is dropped; without a free identifier the unit reports the
+  deleted waypoint alone, `USR DB FULL` comes only with a full user database.
+- **Left out of the pages, for DME arcs** (`sid-star.md`): the blank separator at the first and the last waypoint of an arc and what they refuse.
+- **`Used as:` inside a SID or a STAR:** the unit asks it there too, the KLN 90B does not; the page leaves the case out. No evidence for a bug.
+- **Screens:** `type-page` makes NNUTT a terminal fix in its steps, as the KLN 90B's does. `insert-entry` is on FPL 0 and not on FPL 1, whose three rows hide the waypoint behind the entry. `Press ALT To Set Baro` is ended with ALT in
+  `loadProcedures` (`screens/pages/fpl/states.ts`). No screen for `MOVE?` (package sid-star) and none for the EFB, which the generator lacks.

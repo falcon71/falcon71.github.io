@@ -102,6 +102,86 @@
             ]
         },
         {
+            "file": "kln89/screens/flight-plans/after-use/fields.mdx",
+            "state": "8172ea07d382b5a693ea0521303b2bd739d0dbb5",
+            "sources": [
+                {
+                    "file": "kln90b/screens/flight-plans/after-use/fields.mdx",
+                    "state": "6d5ec290373304279ccbdc8a327a20739d70bdfe"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/flight-plans/create-approve/fields.mdx",
+            "state": "c977daa84a88f32e4750a13d6452410bc147939e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/flight-plans/create-approve/fields.mdx",
+                    "state": "ae5da4cd2940b3caedd2d949651b69acebef3a69"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/flight-plans/create-entry/fields.mdx",
+            "state": "2d509a4a2413283097bbc58e5ecc343485b98c26",
+            "sources": [
+                {
+                    "file": "kln90b/screens/flight-plans/create-entry/fields.mdx",
+                    "state": "014be9d73b59e7aebd71cdfc88dbd99eecd3b8f1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/flight-plans/created/fields.mdx",
+            "state": "e7d93ca364cc10ac6ee1324292832addf2276c80",
+            "sources": [
+                {
+                    "file": "kln90b/screens/flight-plans/created/fields.mdx",
+                    "state": "60e3058aa4abf87540000b2669f566bfa8a007e6"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/flight-plans/fpl-full/fields.mdx",
+            "state": "8476155315899e006e94a842a68704d3c142ad99",
+            "sources": [
+                {
+                    "file": "kln90b/screens/flight-plans/fpl-full/fields.mdx",
+                    "state": "32739a944a2d330f1499a9e72b101ad1b0e3b398"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/flight-plans/insert-entry/fields.mdx",
+            "state": "8a779c61f5b185a65cb621eeb9fbf26a37929749",
+            "sources": [
+                {
+                    "file": "kln90b/screens/flight-plans/insert-entry/fields.mdx",
+                    "state": "760c9ed6dac41bffe4d7b95d2ec7d122186d498a"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/flight-plans/make-room/fields.mdx",
+            "state": "409f1a9933cf5010299cd19601bcec144bbce82f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/flight-plans/make-room/fields.mdx",
+                    "state": "dce7982026264c4a3912b4db840652f850ed1970"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/flight-plans/type-page/fields.mdx",
+            "state": "627f8e00dc0c0bb6c9c99b2298a25d5e76fef395",
+            "sources": [
+                {
+                    "file": "kln90b/screens/flight-plans/type-page/fields.mdx",
+                    "state": "ca208bbc76f75e14e524c93c5b63b3a7fc6da9d9"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/navigation/cdi-scale/fields.mdx",
             "state": "7ad1d653b8179ca506021df554c38d1cd36db231",
             "sources": [
@@ -552,12 +632,242 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/fpl/fpl-0-active-leg/fields.mdx",
+            "state": "a651016dcb16a92d3236fbb3a462f05b2309a30b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-0-active-leg/fields.mdx",
+                    "state": "2dd248dcd379ff2f18e2e0500432cdefc9c28112"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-approach-end/fields.mdx",
+            "state": "f4c006663a23145daeb7f45931752e19004ae58a",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-0-approach-end/fields.mdx",
+                    "state": "d846f04ca8895833a2a85e5e7ee0d41de59d15ea"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-approach/fields.mdx",
+            "state": "6192d294c4eba27bf29972a43e31b38d400a437b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-0-approach/fields.mdx",
+                    "state": "bf9c1a1d89025266389f9197a05ac0a9f2a788f8"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-cursor/fields.mdx",
+            "state": "94f6191e779c0afe82b70ca13f5fd2015173d561",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-0-cursor/fields.mdx",
+                    "state": "fcbd968e7459cd41bf1e0a1208c8cd4da9ce89b1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-delete-fpl/fields.mdx",
+            "state": "5361d95e45971819d04d038b3ff60cbf5122a8f4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-1-delete-question/fields.mdx",
+                    "state": "23a642564572425891f0b908bab4dc3e4cd4cfe7"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/fpl/fpl-0-delete-question/fields.mdx",
             "state": "d6899c302bfb3b0ebf6828bc785252547e715d20",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/fpl/fpl-0-delete-question/fields.mdx",
                     "state": "2ed1f28ab959bc44291bdef1d60be3d235859246"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-direct-to-outside/fields.mdx",
+            "state": "183428137bc233bb9fda1c8054416348c6854053",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/dt/dt-1-fpl-0-direct-to/fields.mdx",
+                    "state": "d9751624d94460e75fe95db2aec33aa41b8f5058"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-dtk/fields.mdx",
+            "state": "e627d11da067d9267bd851b4c9897ca465f91ac8",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/dt/dt-3-fpl-0/fields.mdx",
+                    "state": "ebef0bbfff28fbcecee8c1aba16d264d9e9c3dbc"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-empty/fields.mdx",
+            "state": "114c308ff0ca64c6caada54f6b31ce5492a96921",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-0-empty/fields.mdx",
+                    "state": "829cd3f93cb4ebe24f0b9b6e8ee9d95927efbd25"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-eta/fields.mdx",
+            "state": "e139595a8ea14fe43b7955da28829ec0f1e22ad0",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/dt/dt-2-fpl-0/fields.mdx",
+                    "state": "c1aa548e244558910f2757c3a7d5cb086735ee5c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-ete/fields.mdx",
+            "state": "05a61d910e10f81bb78fceec1366c75d7598416e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/dt/dt-1-fpl-0/fields.mdx",
+                    "state": "f79c44e714e4268a921014a0e127e3c8b67ded06"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-insert/fields.mdx",
+            "state": "e011959db4b9758bfc1ac051d0a158dbf711d6a3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-0-insert/fields.mdx",
+                    "state": "96ad4ea8bea37f76ba2e6dd90b401dd79d04144a"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-long/fields.mdx",
+            "state": "cffee3efb89d99d737392ce11e741d0202d55b1c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/dt/dt-1-fpl-0-long/fields.mdx",
+                    "state": "e63ae813126ad566406920ea3f4c87600c4b5d47"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-no-fix/fields.mdx",
+            "state": "037f89460eaf1f3b15ca1839a6d55400cf34c1f5",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-0-no-fix/fields.mdx",
+                    "state": "2c618e9623a2cdbb17f17186f283bb3574ac2cae"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-obs/fields.mdx",
+            "state": "5111b1c32ddbb261c0aaeb520f39ef0ba1277736",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-0-obs/fields.mdx",
+                    "state": "3c922fb6ebe6c0853da26c5c23db30c315b514b0"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-procedures/fields.mdx",
+            "state": "560ef846284bf3ead4e3219550277b9310730e80",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-0-procedures/fields.mdx",
+                    "state": "ed430084fed240b8861a284b2d791f7402b79543"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-0-stopped/fields.mdx",
+            "state": "f0d5e227309dcc0185b908ec138e003ae007961f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/dt/dt-1-fpl-0-stopped/fields.mdx",
+                    "state": "c1b4de7f22b577da9a5ddfdf65b3ca658fa1489c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-1-delete-question/fields.mdx",
+            "state": "70ac96698ae1ec4fdc0e172912bbc7a039170a9e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-1-delete-question/fields.mdx",
+                    "state": "23a642564572425891f0b908bab4dc3e4cd4cfe7"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-1-filled/fields.mdx",
+            "state": "41c1a2c2dcfa70adfa338e10fd051068de457185",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-1-filled/fields.mdx",
+                    "state": "c700e04676f283b0608a62369708534cbe2d49ca"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-1-invert-question/fields.mdx",
+            "state": "23854b2609fce5c3a59a656c374c18596f55bf41",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-1-invert-question/fields.mdx",
+                    "state": "0ba71914a401366854da4409ea274483199eb13b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-1-load-question/fields.mdx",
+            "state": "512d39443a1de77aac91be89db4484fc929f015b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-1-load-question/fields.mdx",
+                    "state": "2c57aebb8eeb6963c7ac764a46e6ed6490e06381"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-1-use-question/fields.mdx",
+            "state": "d68eabf650dcf495ab07d52922a720cb629b1508",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-1-use-question/fields.mdx",
+                    "state": "58dcc4db962666344dd626584f909ecbfb302d6f"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-12-long/fields.mdx",
+            "state": "6d43f95d0d51989100e12fefdf96c545ba7b06db",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-12-long/fields.mdx",
+                    "state": "803683951e0f67a343236a546b3cbd80cd3984df"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/fpl/fpl-2-empty/fields.mdx",
+            "state": "bf93e08c35d36a953cb189329adce1a6b8772daf",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/fpl/fpl-2-empty/fields.mdx",
+                    "state": "69c77ccbb16a38a1df838c5f824939daa41f6bbe"
                 }
             ]
         },
@@ -1435,6 +1745,17 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/operation/flight-plans.mdx",
+            "state": "75bb51fda22120e440c1a899c5229c46bfa31f1f",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/flight-plans.mdx",
+                    "state": "3aa09321d73345d47eedc5418ec9eeb519e3afc4",
+                    "part": "without the waypoint of the right page, reference waypoints and Center waypoints"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/operation/index.mdx",
             "state": "8606bf65b929af9803c879b5c35a23f03c2aaf0d",
             "sources": [
@@ -1516,6 +1837,21 @@
                 {
                     "file": "kln90b/src/content/docs/pages/apt.mdx",
                     "state": "07a1c835c6d63de2ae2ea6bbf5afac6c6cf2fd2f"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/pages/fpl.mdx",
+            "state": "7f926bfe8e898e6211e8c4e01b7d570b6d9bc5e6",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/fpl.mdx",
+                    "state": "ff8d9ca8011d1d00e1d7729a0498d2330c0a6df6"
+                },
+                {
+                    "file": "kln90b/src/content/docs/pages/dt.mdx",
+                    "state": "14c5cd38097519e962f98c62bb2047fca5ceeec2",
+                    "part": "D/T 1 to D/T 3 beside an FPL page, the time zone, dashes and blank rows"
                 }
             ]
         },
@@ -1657,7 +1993,7 @@
         },
         {
             "file": "kln89/src/data/glossary.ts",
-            "state": "8f8242f89ecfbe039182af865cac3d15a19e87eb",
+            "state": "43c13806057b6d268f2ecdd56d1bec36955a7b5b",
             "sources": [
                 {
                     "file": "kln90b/src/data/glossary.ts",

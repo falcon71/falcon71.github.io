@@ -65,6 +65,10 @@ export const glossary: Record<string, GlossaryEntry> = {
 		expansion: 'Area navigation',
 		text: 'Navigation between waypoints anywhere, rather than to and from ground stations. On APT 8, RNAV names an RNAV (GPS) approach.',
 	},
+	'RF leg': {
+		expansion: 'Radius-to-fix leg',
+		text: 'A procedure leg that follows a turn of fixed radius to a fix. The unit cannot fly it and leaves out every procedure that contains one.',
+	},
 };
 
 /** The anchor of a term on the glossary page */

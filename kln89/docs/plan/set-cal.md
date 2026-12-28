@@ -68,3 +68,11 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
   the same function as NAV 3.
 - The NAV chapter links `/kln89/pages/set/#the-time-zone` (planned): NAV 3 changes the system time zone with the cursor on it.
 - With SET 8 in kilometers, the ranges of NAV 4 read 2, 4, 6, 9, 13 and so on; the map keeps the scale it has in NM (`data/MapRanges.ts`). The NAV chapter says nothing about it.
+
+## Notes from flight-plans
+
+Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+
+- The title of the column on FPL 0 shows the code of the system time zone while the column gives the ETA, and the inner knob on it changes the zone at once (`controls/FlightplanList.tsx:744-779`). The FPL chapter, `#estimated-time-of-arrival`, links
+  `/kln89/pages/set/#the-time-zone` (planned).
+- The figures beside a flight plan are the FPL chapter's, `#the-column-beside-the-waypoints`; Trip planning links there.
