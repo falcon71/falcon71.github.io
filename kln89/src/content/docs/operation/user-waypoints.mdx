@@ -142,7 +142,7 @@ OTH 4 checks only the active waypoint and the flight plans. USR pages that showe
 ## Waypoints the unit creates by itself
 
 <Callout kind="sim-only">
-The real unit has no EFB. These waypoints exist only in the simulation, where the route you plan in the EFB can go straight into FPL 0.
+These waypoints, which the unit creates and deletes by itself, are a convenience of the simulation. On the real unit you cannot enter a latitude and longitude in a flight plan: you create a user waypoint for each such point yourself, and it stays until you delete it.
 </Callout>
 
 A route that you send from the EFB can have points that no database holds, and the unit makes a user waypoint for each latitude and longitude fix and each point-bearing-distance leg ([Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb)). These waypoints show on the USR pages, you can change them like any user waypoint, and they count against the limit. OTH 4 does not list them.

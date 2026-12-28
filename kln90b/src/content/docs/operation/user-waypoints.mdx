@@ -138,7 +138,7 @@ Some tasks need a point that no database holds, and the unit makes it for itself
 - a route that you send from the EFB, for each latitude and longitude fix and each point-bearing-distance leg ([Loading a route from the EFB](/kln90b/operation/flight-plans/#loading-a-route-from-the-efb)).
 
 <Callout kind="sim-only">
-The real unit has no EFB. The waypoints for a route from the EFB exist only in the simulation.
+The waypoints for a route from the EFB, which the unit creates and deletes by itself, are a convenience of the simulation. On the real unit you cannot enter a latitude and longitude in a flight plan: you create a user waypoint for each such point yourself, and it stays until you delete it.
 </Callout>
 
 When the unit is turned off and again when it is turned on, it deletes every one of these waypoints that no flight plan holds and that is not the active waypoint. A direct-to that the unit keeps over a short power-off keeps its waypoint ([What the unit keeps while it is off](/kln90b/unit/power-on/#what-the-unit-keeps-while-it-is-off)); after a longer one the direct-to is dropped first, and its waypoint with it. OTH 3 deletes these waypoints like any other, with the same two refusals.

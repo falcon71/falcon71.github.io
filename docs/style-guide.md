@@ -415,9 +415,11 @@ before you reuse one):
   every aircraft has one." It never names a configuration key. Put it at the start of the section about the feature.
 - **The Simulator only box** (`<Callout kind="sim-only">`) marks a feature that the real unit does not have. Put it at
   the start of the section about the feature. Every section that describes the feature or what follows from it has the
-  box, not only the one that owns it: the waypoints the unit makes for a route from the EFB are as fictional as the
-  route. Where a section describes the real unit and only a part of it is fictional, the box follows that part and
-  names it. A sentence that only mentions the feature and links to it needs no box (maintainer, 2026-12-28).
+  box, not only the one that owns it: the waypoints that the unit makes for a route from the EFB and deletes by
+  itself are no function of the real unit. The box says exactly what is fictional and what the pilot does on the real unit
+  instead, and does not call fictional what works as if the pilot had entered it by hand. Where a section describes
+  the real unit and only a part of it is fictional, the box follows that part and names it. A sentence that only
+  mentions the feature and links to it needs no box (maintainer, 2026-12-28).
 - **The Good to know box** (`<Callout kind="info">`) holds a fact that regularly catches pilots off guard and that a
   pilot may open the page to find: the screen stays dark for a few seconds after power-on while the unit warms up. Put
   it where the pilot meets the surprise, so that the text around it stays in its natural order. Two or three
