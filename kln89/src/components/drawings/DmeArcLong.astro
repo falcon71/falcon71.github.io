@@ -1,0 +1,88 @@
+---
+/**
+ * Synthetic drawing: what the unit does with a DME arc of more than 180°. A generic VOR ABC with an invented arc of 5 NM,
+ * 230° counterclockwise from its 270 radial (ARCBG) to its 040 radial (ARCEN), and a leg from there to NEXTW. The aircraft
+ * comes inbound on the 270 radial. The turn onto the arc has the geometry of the unit (klncore, SequencingGeometry.arcTurn):
+ * a circle that touches the inbound leg and the arc. Where it ends, more than 180° still lie ahead, so the unit drops the
+ * arc there and the leg from ARCEN becomes the active leg (NavCalculator.tick, arcAbandoned). The rest of the arc, flown by
+ * the VOR, is dashed; the thin line extends the active leg backward, because the D-bar measures from that line. North is up.
+ * Drawings use currentColor and the theme variables only, so they work in light and dark mode.
+ */
+import GpsFigure from './GpsFigure.astro';
+
+interface Props {
+	caption: string;
+}
+const { caption } = Astro.props;
+
+/** The radius of the arc in NM and in px */
+const NM = 5;
+const R = 110;
+const BEGIN = 270;
+const SWEEP = 230;
+const END = BEGIN - SWEEP;
+/** The course of the leg after the arc */
+const NEXT = 80;
+const vor = { x: 275, y: 175 };
+type Point = { x: number; y: number };
+const rad = (deg: number) => (deg * Math.PI) / 180;
+/** The point `r` px from `p` in the direction `deg` (compass, north up) */
+const from = (p: Point, deg: number, r: number): Point => ({
+	x: +(p.x + r * Math.sin(rad(deg))).toFixed(1),
+	y: +(p.y - r * Math.cos(rad(deg))).toFixed(1),
+});
+const at = (deg: number) => from(vor, deg, R);
+
+// The turn onto the arc: 90° to the right, away from the VOR. The point 2 NM from ARCBG on the inside of the turn (a fifth of
+// the arc's length, at most 2 NM), moved radially onto the arc, is where the turn ends
+const half = rad(45);
+const offset = Math.min((0.2 * rad(SWEEP)) * NM, 2);
+const alpha = Math.atan2(offset * Math.sin(half), NM + offset * Math.cos(half));
+const turn = 2 * half - alpha;
+const lead = NM * Math.sin(alpha) + (NM * (1 - Math.cos(alpha))) / Math.tan(turn);
+const px = R / NM;
+const turnRadius = (lead / Math.tan(turn / 2)) * px;
+const dropRadial = BEGIN - (alpha * 180) / Math.PI;
+const drop = at(dropRadial);
+const corner = from(drop, dropRadial + 90, lead * px);
+const turnStart = from(corner, 270, lead * px);
+
+const begin = at(BEGIN);
+const end = at(END);
+const next = from(end, NEXT, 165);
+const back = from(end, NEXT + 180, 200);
+/** An arrowhead at `p` that points in the direction `deg` */
+const arrow = (p: Point, deg: number) => {
+	const tip = from(p, deg, 10);
+	const base = from(p, deg + 180, 4);
+	const a = from(base, deg + 90, 7);
+	const b = from(base, deg - 90, 7);
+	return `${tip.x},${tip.y} ${a.x},${a.y} ${b.x},${b.y}`;
+};
+const diamond = (p: Point) => `${p.x},${p.y - 9} ${p.x + 9},${p.y} ${p.x},${p.y + 9} ${p.x - 9},${p.y}`;
+---
+
+<GpsFigure caption={caption} viewBox="15 45 530 290" id="dme-arc-long">
+	<line x1={back.x} y1={back.y} x2={end.x} y2={end.y} class="ax" />
+	<path d={`M${begin.x},${begin.y} A${R},${R} 0 0 0 ${drop.x},${drop.y}`} class="ax" />
+	<path d={`M${drop.x},${drop.y} A${R},${R} 0 1 0 ${end.x},${end.y}`} class="dash" />
+	<polygon points={arrow(at(180), 90)} class="arrowhead" />
+	<polygon points={arrow(at(95), 5)} class="arrowhead" />
+	<path d={`M30,${turnStart.y} L${turnStart.x},${turnStart.y} A${turnRadius},${turnRadius} 0 0 1 ${drop.x},${drop.y}`} class="line" />
+	<polygon points={arrow({ x: 75, y: turnStart.y }, 90)} class="arrowhead" />
+	<line x1={end.x} y1={end.y} x2={next.x} y2={next.y} class="accent" />
+	<polygon points={arrow(from(end, NEXT, 85), NEXT)} class="dot" />
+	<circle cx={vor.x} cy={vor.y} r="8" class="ring" />
+	<text x={vor.x} y={vor.y + 30} text-anchor="middle" class="t small">ABC</text>
+	<circle cx={begin.x} cy={begin.y} r="6" class="ring" />
+	<text x={begin.x + 13} y={begin.y - 4} class="t small ko">ARCBG</text>
+	<text x="30" y={turnStart.y - 14} class="t small ko">guided</text>
+	<polygon points={diamond(drop)} class="solid" />
+	<text x={drop.x - 14} y={drop.y + 24} text-anchor="end" class="t small ko">arc dropped</text>
+	<text x={vor.x} y={vor.y + R + 32} text-anchor="middle" class="t small">fly by the VOR</text>
+	<circle cx={end.x} cy={end.y} r="7" class="dot" />
+	<text x={end.x - 6} y={end.y - 15} text-anchor="end" class="t small">ARCEN</text>
+	<circle cx={next.x} cy={next.y} r="6" class="dot-plain" />
+	<text x={next.x} y={next.y + 28} text-anchor="middle" class="t small">NEXTW</text>
+	<text x={from(end, NEXT, 80).x} y={from(end, NEXT, 80).y - 16} text-anchor="middle" class="t small t-accent">active leg</text>
+</GpsFigure>

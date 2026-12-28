@@ -33,7 +33,7 @@ Left out: the direct-to that moves to the procedure's copy of its waypoint (Dire
 The DME arc waypoint is, on this page, the waypoint of FPL 0 where the unit starts the arc. It is the fix at the beginning of the arc, or the point the unit computes. The
 example is the VOR/DME 27 approach of Yakima via WIKIK; GROMO4 stays as the example of a SID's arc, whose fix stays.
 
-1. "Arcs in a procedure" (screen `dme-arcs/fpl-0-arc`: GROMO4 with its blanks), with a new section `### Arcs of more than 180°` (WENAS7 via SUNED; no screen unless one shows it).
+1. "Arcs in a procedure" (screen `dme-arcs/fpl-0-arc`: GROMO4 with its blanks), with a new section `### Arcs of more than 180°` (drawing `DmeArcLong`).
 2. "The DME arc waypoint" (drawing `DmeArcEntry`, its right half with ARCBG kept; screens `dme-arcs/vor-27-waypoints` for the last step on APT 8, `dme-arcs/act-arc-waypoint`), Good to know box,
    what the two waypoints of an arc refuse, `### The name of a DME arc waypoint`.
 3. "Moving the DME arc waypoint" (drawing `DmeArcMove` from ARCBG; screens `dme-arcs/nav-4-move`, `fpl-0-moved`), with `` ### `MOVE?` in FPL 0 `` (`#move-in-fpl-0`; screen
@@ -67,6 +67,7 @@ In review with the maintainer. Both pages were reviewed in two rounds. Sections,
 - `sid-star/duplicates` shows BANGR9 with the transition ARRIE in a route over `ARRIE`: the page has four rows, and no window of them holds both copies of a waypoint of CHINS5.
 - The case of an approach in FPL 0 without its airport stands in "Where the procedure goes in FPL 0".
 - The approach example of DME arcs flies KDLS to KYKM, so that the unit computes `D187M`; the three NAV 4 screens are in actual track up, where the arc is in view.
+- "Arcs of more than 180°" is explained by the drawing `DmeArcLong` with invented names; the example of WENAS7 needed a chart to picture it (maintainer, 2026-12-28; style guide, section 16).
 - Sequencing ("Where turn anticipation begins") and Modes of operation ("The course messages") got one clause each on the arc, besides the pages listed above.
 
 **Changes for both, made in the KLN 90B manual:** SID and STAR procedures: a STAR splits the leg to the airport, and its first leg then usually becomes active; the approach as the row
@@ -76,5 +77,7 @@ after a STAR. DME arcs: the course message at the turns onto and off the arc whe
 **Checked in the code and its tests only:** a STAR that begins with an arc, and an arc whose fix lies off it (the FAA extract has neither).
 
 **Left out:** `Fpl Is` `Full` when the active waypoint is the copy that the load would delete by itself; a long arc dropped after a sharp turn with turn anticipation off.
+
+**Filed:** kln90b#666 (the computed DME arc waypoint is not computed again at the load; comment in DME arcs of both manuals).
 
 **Open issues whose fix changes the screens:** kln90b#655 (`sid-star/change-sid`, `delete-sid`, `star-header`, `dme-arcs/fpl-0-arc`).

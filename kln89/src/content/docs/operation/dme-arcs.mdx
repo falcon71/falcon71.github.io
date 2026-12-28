@@ -9,6 +9,7 @@ import KlnScreen from '../../../components/KlnScreen.astro';
 import Callout from '@shared/components/Callout.astro';
 import Term from '../../../components/Term.astro';
 import DmeArcEntry from '../../../components/drawings/DmeArcEntry.astro';
+import DmeArcLong from '../../../components/drawings/DmeArcLong.astro';
 import DmeArcMove from '../../../components/drawings/DmeArcMove.astro';
 
 {/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
@@ -37,9 +38,13 @@ In FPL 0 the arc of GROMO4 reads like this after the load, with the leg from the
 
 {/* ahead of the KLN 90B, issues 590 and 591: the KLN 90B manual still describes the behavior before the fix */}
 
-The unit does not fly an arc while more than 180° of it lie ahead. It leads you through the turn onto the arc and then drops the arc: the leg after the end of the arc becomes the active leg at once. Fly such an arc by the VOR.
+The unit does not fly an arc while more than 180° of it lie ahead. It guides you through the turn onto the arc and then drops the arc: the leg after the end of the arc becomes the active leg at once.
 
-WENAS7 of Yakima with the transition SUNED has one: it flies 213° around YKM, clockwise from the 255 radial to OHAWY on the 108 radial. The unit drops the arc on about the 265 radial, and the D-bar then shows the leg from OHAWY to SUNED, which lies on the other side of the VOR. Fly the arc on to OHAWY by the VOR, and the D-bar leads you to SUNED from there. NAV 4 goes on showing `ARC` and your radial from the VOR ([NAV 4 on an arc](#nav-4-on-an-arc)).
+<DmeArcLong caption="An arc of 230° around the reference VOR ABC, flown from ARCBG to ARCEN as the arrowheads show. The aircraft (the diamond) is where the turn onto the arc ends: the unit drops the arc there, with 218° of it still ahead (dashed), and the leg from ARCEN to NEXTW, on the other side of the VOR, becomes the active leg. The thin line extends that leg backward." />
+
+From then on the D-bar and the desired track belong to the new active leg, and the D-bar measures from that leg and its extension. It says nothing about the arc, even where you cross the extension of the leg and it is centered for a moment. Fly the arc by the VOR, at its radius: NAV 4 goes on showing `ARC` and your radial ([NAV 4 on an arc](#nav-4-on-an-arc)). At the end of the arc turn onto the active leg, and the D-bar leads you on.
+
+To see whether your procedure has such an arc, look at the chart: count the degrees from the radial where the arc begins to the radial where it ends, in the direction you fly it. Clockwise from the 200 radial to the 060 radial, for example, is 220°. The turn onto the arc uses up the first degrees, so the unit still flies an arc that is only a little over 180°: the end of the arc then stays the active waypoint once you are on the arc.
 
 ## The DME arc waypoint
 
@@ -63,6 +68,8 @@ The VOR/DME 27 approach of Yakima with the IAF WIKIK begins with an arc: from WI
 <KlnScreen screen="dme-arcs/vor-27-waypoints" />
 
 On the way from Ellensburg, north of YKM and outside the arc, the same list begins with WIKIK.
+
+{/* kln90b#666: describes the current behavior; the fix makes the unit compute the waypoint again when the procedure is loaded */}
 
 The unit does not compute the waypoint again while you fly, nor when you press <kbd>ENT</kbd> on `ADD TO FPL 0?`. Every new selection computes it anew, from where the aircraft is then: stepping back with <kbd>CLR</kbd> and selecting the last step again, or selecting the procedure again and loading it over the old one ([Changing a procedure](/kln89/operation/departures-arrivals/#changing-a-procedure)). A route sent from the <Term t="EFB" /> computes it when the unit loads the route ([Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb)).
 

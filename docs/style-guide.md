@@ -815,6 +815,10 @@ what to notice.
 - **A computation or a geometry the pilot must picture gets a drawing:** where the REF page puts a reference
   waypoint abeam a VOR, where the CTR pages find the crossing of a Center boundary. Words and a screen of the result
   do not show it (maintainer, 2026-11-20).
+- **No example that needs a chart.** Text that explains a geometry by the radials and fixes of a real procedure sends the
+  reader to the chart to picture it. Without a screen of that procedure beside it, the example is a drawing with invented
+  names instead, and the text explains what the drawing shows (maintainer, 2026-12-28: WENAS7 as the example of a DME arc
+  of more than 180°).
 - Drawings are synthetic. Never draw or trace a real chart or real navigation data. A drawing either uses a generic
   airport and invented fixes, which is the one place where invented names are right, or it illustrates the example of
   a screen on the same page: then it shows the screen's places schematically, labeled with their identifiers, so that

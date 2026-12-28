@@ -38,6 +38,8 @@ The DME arc waypoint of an arc that follows an arc of another radius is always a
 
 <DmeArcEntry caption="Where the unit puts the DME arc waypoint of an arc around the reference VOR ABC, flown from its 250 radial to its 130 radial as the arrowhead shows. Left: the aircraft's radial, 200, is within the arc (the shaded sector), so the waypoint is the point of the arc on that radial, D200J, even though the aircraft is inside the circle; the unit does not fly the dashed part of the arc. Right: the aircraft's radial is outside the arc, so the waypoint is the beginning of the arc, D250J. Either way the fix ARCBG at the beginning of the arc is dropped." />
 
+{/* kln90b#666: describes the current behavior; the fix makes the unit compute the waypoint again when the procedure is loaded */}
+
 The unit does not compute the waypoint again while you fly, nor when you press <kbd>ENT</kbd> on `LOAD IN FPL`. Every new selection computes it anew, from where the aircraft is then: stepping back with <kbd>CLR</kbd> and selecting the last step again, or selecting the procedure again and loading it over the old one ([Changing a procedure](/kln90b/operation/departures-arrivals/#changing-a-procedure)). A route sent from the <Term t="EFB" /> computes it when the unit loads the route ([Loading a route from the EFB](/kln90b/operation/flight-plans/#loading-a-route-from-the-efb)).
 
 <Callout kind="info">
