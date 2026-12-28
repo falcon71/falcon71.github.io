@@ -1,0 +1,62 @@
+---
+title: USR pages
+description: What the USR pages show about a user waypoint, what the list holds, what the pages show with none stored, and how they serve as the place where a new waypoint is defined.
+sidebar:
+  order: 5
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+
+The USR pages of the KLN 89 show one user waypoint: its position, its radial and distance from a reference waypoint, and your remark about it. They are also where a new waypoint is defined. Entering an identifier, the scan, duplicate identifiers and approving the waypoint page work as on every waypoint page ([Waypoints and the database](/kln89/operation/waypoints/)).
+
+## USR 1: position and bearing
+
+USR 1 shows the identifier of the waypoint, its latitude and longitude, and the bearing and distance from the aircraft. With the cursor you can change the latitude and the longitude ([Editing a user waypoint](/kln89/operation/user-waypoints/#editing-a-user-waypoint)).
+
+<KlnScreen screen="pages/usr/usr-1-user-waypoint" />
+
+USR 1 to USR 3 show the same waypoint. The complete list of the USR pages holds every user waypoint: the ones you created and the ones the unit made for itself ([Waypoints the unit creates by itself](/kln89/operation/user-waypoints/#waypoints-the-unit-creates-by-itself)). All of them are stored in the user database ([`USR DB` `Full`](/kln89/operation/user-waypoints/#usr-db-full)).
+
+On the ACT pages the unit shows a user waypoint as ACT 1 to ACT 3 and marks it with a `U` ([ACT pages](/kln89/pages/act/)).
+
+### A nearest user waypoint
+
+When you reach a user waypoint through the [nearest list](/kln89/operation/nearest/), its rank appears behind the identifier. A user waypoint that you enter by its identifier shows no rank, even when it is the nearest.
+
+<KlnScreen screen="pages/usr/usr-1-nearest" />
+
+## USR 2: reference waypoint, radial and distance
+
+USR 2 shows the radial and the distance of the waypoint from a reference waypoint, by default the nearest VOR, which the unit finds and you can change as on INT 2 ([The reference waypoint](/kln89/pages/int/#the-reference-waypoint)). Unlike an intersection of the database, a user waypoint moves when you change the radial or the distance ([Editing a user waypoint](/kln89/operation/user-waypoints/#editing-a-user-waypoint)).
+
+<KlnScreen screen="pages/usr/usr-2-user-waypoint" />
+
+## USR 3: waypoint remarks
+
+USR 3 holds a waypoint remark, notes of your own about the waypoint. You enter the lines, and the unit limits their number, as for airports ([APT 6](/kln89/pages/apt/#apt-6-airport-remarks)).
+
+<KlnScreen screen="pages/usr/usr-3-remarks" />
+
+OTH 5 lists the waypoints that have remarks and marks a user waypoint with a `U`.
+
+## USR 0: creating a user waypoint
+
+When the identifier you enter matches no user waypoint, USR 0 takes the place of the page and shows the three ways to create one ([Creating a user waypoint](/kln89/operation/user-waypoints/#creating-a-user-waypoint)). Once the identifier matches a waypoint again, the page comes back.
+
+<KlnScreen screen="pages/usr/usr-0-new-waypoint" />
+
+The same choices appear when <kbd>ENT</kbd> on the Direct To page or in a flight plan finds no waypoint of any type ([Creating a waypoint from the Direct To page or a flight plan](/kln89/operation/user-waypoints/#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan)). You can still change the identifier there, by turning the outer knob back from the choices.
+
+### No user waypoints stored
+
+While no user waypoint of your own is stored, the USR pages show USR 0 with `0` in place of the identifier. Enter the identifier of the waypoint you want to create, because the unit takes the `0` as an identifier and would name the new waypoint `0`.
+
+<KlnScreen screen="pages/usr/usr-0-none-stored" />
+
+## Where the USR pages are used
+
+- [Waypoints and the database](/kln89/operation/waypoints/): choosing a user waypoint.
+- [User waypoints](/kln89/operation/user-waypoints/): creating, editing and deleting a user waypoint.
+- [Nearest](/kln89/operation/nearest/): the list of the nearest user waypoints.
+- [Direct-to](/kln89/operation/direct-to/): the choices to create a waypoint that you want to fly to.
+- [Adding a waypoint](/kln89/operation/flight-plans/#adding-a-waypoint): adding a new waypoint to a flight plan.

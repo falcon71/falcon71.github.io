@@ -1,0 +1,45 @@
+<Field id="arrow" title="Active waypoint arrow">
+	The arrow marks the airport as the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). When the page shows another waypoint of FPL 0, the arrow is gone.
+</Field>
+
+<Field id="number" title="Number in the flight plan">
+	The number of the airport in the active flight plan, the same number that FPL 0 shows in front of it. It is blank when the airport is a direct-to waypoint that is not in FPL 0.
+
+	With the inner knob pulled out, the page steps through the waypoints of FPL 0 instead of through the database, and the number follows. The scan goes on from the last waypoint to the first and back.
+</Field>
+
+<Field id="ident" title="Airport identifier">
+	The identifier of the airport that the ACT page shows. It cannot be changed here.
+</Field>
+
+<Field id="elevation" title="Elevation of the airport">
+	The elevation of the airport above sea level in feet, rounded to the nearest 10 ft. It shows dashes where the elevation is not known.
+</Field>
+
+<Field id="name" title="Airport name">
+	The name of the airport, shortened where it does not fit.
+</Field>
+
+<Field id="city" title="City">
+	The city the airport belongs to.
+</Field>
+
+<Field id="region" title="State or country, and use of the airport">
+	The state or province of the airport, abbreviated, or the country as three letters (`USA`). The unit takes the state from the city entry of the airport; it shows the three-letter country code where the entry names no state or province. Behind it, `HELIPORT`, `MILITARY` or `PRIVATE` marks an airport of that kind.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	Your groundspeed in kt, from the GPS, in whole knots. It shows dashes without a position. It stands here on a page that shows the active waypoint itself; on every other page the identifier of the active waypoint takes its place.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page. For an airport, the ACT pages show the APT pages of that airport as ACT 1, ACT 2 and so on; the inner knob, pushed in and with the cursor off, turns to the others.
+</Field>

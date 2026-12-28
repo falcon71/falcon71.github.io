@@ -1,0 +1,31 @@
+<Field id="ident" title="Identifier of the new waypoint">
+	The identifier that you entered for the waypoint that is being created. The waypoint does not exist until you have entered both coordinates.
+</Field>
+
+<Field id="lat" title="Latitude of the new waypoint">
+	The latitude of the waypoint as `N` or `S`, degrees, and minutes to hundredths. The entry takes effect with <kbd>ENT</kbd> ([Entries that take effect with ENT](/kln89/unit/controls-and-display/#entries-that-take-effect-with-ent)), and the cursor moves to the longitude. Fill every cell: a cell left as an underscore counts as its lowest value.
+</Field>
+
+<Field id="lon" title="Longitude of the new waypoint">
+	The longitude of the waypoint as `E` or `W`, degrees, and minutes to hundredths. It shows underscores until you enter it. <kbd>ENT</kbd> on the longitude creates the waypoint, shows it on USR 1 and turns the cursor off.
+</Field>
+
+<Field id="bearing" title="Bearing and distance">
+	The line for the bearing and the distance to the waypoint. It shows dashes until the waypoint exists.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>

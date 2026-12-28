@@ -29,3 +29,11 @@ Paths are below `vendor/kln89/`; found by the research and the review of the pac
 - The message of a waypoint that left the database is `WPT  KSEA Deleted`, the identifier right-aligned in five cells (`kln89/src/settings/KLN89BUserFlightplans.ts:29`).
 - The unit posts no message about the first position or about a corrected clock. `Data base Error:Publ` / `Data Not Usable` / `Service Required` comes only when the simulator's data never arrives at a start (`kln89/src/KLN89BCore.ts:865-871,1008-1042`).
 - `NoSuch` / `Wpt` on the Initialization page is the page's own text and no scratchpad message.
+
+## Notes from waypoints
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoints (2026-12-28).
+
+- **Anchors that Waypoints and the database and User waypoints link:** in `lists/messages` `#data-base-outdated`, `#recycle-power-to-use`, `#wpt-xxxxx-deleted`, `#data-base-errorpubl`; in `lists/scratchpad-messages` `#d-base-expire`, `#dup-ident`, `#usr-db-full`, `#active-wpt`, `#used-in-fpl`.
+- The message page puts a `*` in front of the first line of each message and indents the others by one cell. The sign belongs to the page: the pages written so far quote a message without it.
+- Further messages met: `User Data Base Lost` (a stored user waypoint that cannot be read erases them all at the start, `KLN89BCore.ts:595-630`), `Other WPTs Deleted` (beyond ten deleted waypoints), `All Wpt Remarks Used` / `Delete on OTH 5 Page` with the scratchpad message `Remrks` / `Full`, `Invald` / `Ent` on OTH 3.

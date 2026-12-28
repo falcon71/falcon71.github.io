@@ -1,0 +1,39 @@
+<Field id="ident" title="Identifier of the airport shown for approval">
+	The identifier of the airport on the waypoint page shown for approval. It flashes in inverse video while the page waits for your approval; the cursor cannot change it here.
+</Field>
+
+<Field id="elevation" title="Elevation of the airport">
+	The elevation of the airport above sea level in feet, rounded to the nearest 10 ft. It shows dashes where the elevation is not known.
+</Field>
+
+<Field id="name" title="Airport name">
+	The name of the airport, shortened where it does not fit.
+</Field>
+
+<Field id="city" title="City">
+	The city the airport belongs to.
+</Field>
+
+<Field id="region" title="State or country, and use of the airport">
+	The state or province of the airport, abbreviated, or the country as three letters (`USA`). The unit takes the state from the city entry of the airport; it shows the three-letter country code where the entry names no state or province. Behind it, `HELIPORT`, `MILITARY` or `PRIVATE` marks an airport of that kind.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="prompt" title="Enter prompt">
+	The <Term t="ENT">enter prompt</Term> flashes while the unit waits for <kbd>ENT</kbd> to approve what it shows, such as a waypoint page shown for approval.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The page identification of the page shown for approval. The inner knob turns to the other APT pages of the airport before you approve it.
+</Field>

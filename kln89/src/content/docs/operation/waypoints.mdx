@@ -1,0 +1,161 @@
+---
+title: Waypoints and the database
+description: What the KLN 89 database holds and when it expires, how you enter an identifier, scan through the waypoints, choose between identical identifiers and approve a waypoint page.
+sidebar:
+  order: 1
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import DirectToKey from '../../../components/DirectToKey.astro';
+import Term from '../../../components/Term.astro';
+
+The KLN 89 finds every waypoint by its identifier in its database of airports, VORs, NDBs and intersections and among the user waypoints that you add to them. You enter an identifier on a waypoint page or in a field of another page, step through the waypoints of one waypoint type with the scan, and approve a waypoint page before the unit takes a waypoint into a field.
+
+## The database
+
+The database holds the navigation data of the simulator. It has four waypoint types, and each has its own pages:
+
+- **Airports,** on the APT pages, with the runways, frequencies, SIDs, STARs and approaches that APT 1 to APT 8 show.
+- **VORs,** on the VOR pages: VOR, VOR/DME, VORTAC and DME-only stations.
+- **NDBs,** on the NDB pages.
+- **Intersections,** on the INT pages. The list holds every intersection of the data, the named fixes of procedures included. The coded points of procedures, the terminal waypoints (CF12), are not in it.
+
+The fifth waypoint type, the user waypoint, has no part in the database: the USR pages list your user waypoints, and they do not stand in the lists of the other types. [User waypoints](/kln89/operation/user-waypoints/) explains how you make them. [How do I update the database?](/kln89/help/faq/#how-do-i-update-the-database) says where to get a current cycle.
+
+The unit reads one database cycle when you load the aircraft. The Database page shows the last day of that cycle at every power-on that runs the whole sequence ([the Database page](/kln89/unit/power-on/#the-database-page)). The cycle is expired when the date of the unit is past that day. The unit compares the date on its own clock, which you set on SET 2 or the Initialization page and the satellites correct, and tests only the end for `Expired`: a date before the cycle began counts as current. An expired database changes nothing about what the unit can do: every waypoint and procedure stays available. The unit says so with `Expired` on the Database page, with `Data base Outdated` when the cycle runs out while the unit is on, and with `D Base` `Expire` on APT 7 and APT 8.
+
+A flight plan and the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint) are stored by identifier. When you install a newer cycle that no longer has a waypoint of them, the unit drops that waypoint at the next power-on and tells you with a message such as `WPT xxxxx Deleted` ([the list entry](/kln89/lists/messages/#wpt-xxxxx-deleted)). A unit that cannot load the navigation data at all fails its self test, shows `Fail` on [the Self Test page](/kln89/unit/power-on/#the-self-test-page) and posts `Data base Error:Publ` ([the list entry](/kln89/lists/messages/#data-base-errorpubl)).
+
+### `Data base Outdated`
+
+```
+Data base Outdated
+ All Data Must Be
+ Confirmed Before Use
+```
+
+The database has just turned from current to expired while the unit is on. That happens when you enter a date or a time on SET 2 or the Initialization page that lies past the end of the cycle, when the satellites correct the date past it, and when the cycle ends during a flight. It appears once for each change to expired. At a power-on with a date that is already past the end the unit posts nothing, and the Database page says `Expired`. [Message page messages](/kln89/lists/messages/#data-base-outdated) lists the message.
+
+The unit keeps working with the data it has. To remove the cause, install a current cycle ([How do I update the database?](/kln89/help/faq/#how-do-i-update-the-database)).
+
+### `Recycle Power to Use`
+
+```
+Recycle Power to Use
+ Valid Data Base Data
+```
+
+A date or a time that you entered on SET 2 has moved the date of the unit to the other side of the day on which the database cycle takes effect, compared with the date you approved on the Initialization page. It appears once. Turn the unit off and on again. Either way the unit goes on with the same cycle of data: a power-on loads no other one. [Message page messages](/kln89/lists/messages/#recycle-power-to-use) lists the message.
+
+### `D Base` `Expire`
+
+`D Base` `Expire` appears as a scratchpad message each time you turn the cursor on, on APT 7 or APT 8, or on ACT 7 or ACT 8, while the database is expired. It reminds you that the procedures come from an expired cycle, and you can still select and load them. [Scratchpad messages](/kln89/lists/scratchpad-messages/#d-base-expire) lists the message.
+
+## Entering an identifier
+
+You enter an identifier in two places, and the unit treats them differently: the identifier of a waypoint page takes effect with each character, and the identifier in a field of another page takes effect with <kbd>ENT</kbd>. [Entering data with the cursor](/kln89/unit/controls-and-display/#entering-data-with-the-cursor) explains the cursor, the knobs and these two kinds of field.
+
+### On a waypoint page
+
+A waypoint page shows the waypoint as soon as you change a character, and you press no <kbd>ENT</kbd>. It searches only its own waypoint type, so the VOR pages never find an airport. When no waypoint matches, the cells show what you typed and the page has no waypoint. The USR pages then offer to create a user waypoint ([Creating a user waypoint](/kln89/operation/user-waypoints/#creating-a-user-waypoint)); the APT, VOR, NDB and INT pages show dashes, and APT 4 to APT 8 `No Matching` `Waypoint`.
+
+<KlnScreen screen="pages/apt/apt-1-ksea-cursor" />
+
+A waypoint page keeps its waypoint when you select other pages and while the unit is off.
+
+### In a field of another page
+
+A field of another page searches the waypoints of every type, and nothing takes effect until you press <kbd>ENT</kbd>. The `Ref` fields of INT 2 and USR 2 work this way as well. The first step of the inner knob drops the identifier that the field showed. Clockwise, it starts the entry with the first character that SET 5 sets, `A` unless you chose another one. With `K` set, that step gives the letter most US airports begin with. The unit fills in the rest with the first waypoint of any type that matches.
+
+<KlnScreen screen="direct-to/ident-entry" />
+
+<kbd>ENT</kbd> looks for exactly the identifier you entered, and the result decides what happens next:
+
+- **One waypoint:** the unit shows its waypoint page in place of the page for approval ([Approving the waypoint page](#approving-the-waypoint-page)).
+- **Several waypoints:** the unit shows the Duplicate Waypoint page first ([Duplicate identifiers](#duplicate-identifiers)).
+- **None:** the unit offers to create a user waypoint with the identifier ([Creating a user waypoint](/kln89/operation/user-waypoints/#creating-a-user-waypoint)). The exceptions are [the Initialization page](/kln89/unit/power-on/#the-initialization-page), which shows `NoSuch` `Wpt`, and OTH 3, which shows the scratchpad message `Invald` `Ent` and closes the entry.
+
+{/* kln90b#635: describes the current behavior; the fix makes Ref of USR 2 an exception too, with NoSuch Wpt */}
+
+To enter an identifier in a field of another page:
+
+1. Press <kbd>CRSR</kbd> and turn the outer knob to the field. On the Direct To page, which opens with <DirectToKey />, the cursor is on the field already.
+2. Enter the identifier with the knobs ([Entries that take effect with ENT](/kln89/unit/controls-and-display/#entries-that-take-effect-with-ent)).
+3. Press <kbd>ENT</kbd>. The unit shows the waypoint page, the Duplicate Waypoint page or the offer to create a waypoint, as above.
+4. Approve the waypoint page with a second <kbd>ENT</kbd>.
+
+For a direct-to you need not enter a waypoint that a waypoint page already shows: press <DirectToKey /> on APT 1 of KBFI, say, and the Direct To page offers KBFI as [the default waypoint](/kln89/operation/direct-to/#the-default-waypoint).
+
+## Scanning through the database
+
+The scan steps through the waypoints of the page's waypoint type, one waypoint per click of the inner knob. [Scanning](/kln89/unit/controls-and-display/#scanning) explains how you pull the knob out and which pages scan.
+
+The scan goes through the complete list of the page's waypoint type: every waypoint of the type. The lists of the APT, VOR, NDB and INT pages hold the waypoints of the database, and the list of the USR pages holds your user waypoints, which include the waypoints of a route from the <Term t="EFB" />. The list is in order of identifier: digits come before letters, and a shorter identifier comes before a longer one that starts with it (`AB` before `ABC`). Waypoints with the same identifier stand next to each other, and the scan steps through them one by one.
+
+The scan starts at the waypoint the page shows. When the identifier you typed matches no waypoint, it starts at the last waypoint the identifier matched, not at the place of the typed identifier in the alphabet.
+
+The faster you turn the knob, the larger the steps; a slow turn steps one waypoint at a time. Turned fast enough, the scan jumps from one first character to the next, so that you cross the whole list in a few turns.
+
+The complete list does not wrap around, and the ends differ:
+
+- **At the last waypoint,** a step clockwise does nothing.
+- **At the first waypoint,** a step counterclockwise leads into the nearest list, to its last entry; a step clockwise from the last entry of the nearest list leads back to the first waypoint of the complete list ([Nearest](/kln89/operation/nearest/)). With no user waypoint within 200 NM, the USR pages have no nearest list, and the scan stops at the first waypoint.
+
+## Duplicate identifiers
+
+Several waypoints can have one identifier: waypoints of one type in different regions of the data, or waypoints of different types, such as a user waypoint `SEA` that you made next to the VORTAC `SEA`. A waypoint page searches only its own waypoint type and a field of another page searches all of them, so the two meet duplicates differently.
+
+### Choosing between duplicate identifiers
+
+When <kbd>ENT</kbd> on an identifier in a field finds more than one waypoint, the unit shows the Duplicate Waypoint page in place of the page, with the cursor on the first entry. It shows the identifier and the number of waypoints that have it, and one row for each: the number, the waypoint type, the area and a question mark. The rows are ordered by the distance from where the aircraft is when you press <kbd>ENT</kbd>, nearest first.
+
+<KlnScreen screen="waypoint/dup-page" />
+
+The page shows three entries, and a longer list scrolls under the top row.
+
+To choose between waypoints with the same identifier:
+
+1. Enter the identifier in the field and press <kbd>ENT</kbd>. The unit shows the Duplicate Waypoint page.
+2. Turn the outer knob clockwise until the cursor is on the waypoint you mean.
+3. Press <kbd>ENT</kbd>. The page closes, and the unit shows the waypoint page of the waypoint you chose for approval.
+4. Press <kbd>ENT</kbd> again to approve it.
+
+To leave without choosing, press <kbd>CLR</kbd>: the page closes, and the field gets its old value back; on the Direct To page it is blank.
+
+### `Dup` `Ident`
+
+`Dup` `Ident` is a scratchpad message that appears when the identifier of a waypoint page matches two or more waypoints of the page's waypoint type. Two user waypoints cannot have the same identifier, so this needs two waypoints of the database from different regions. The page shows the nearest of them. Scan to reach the others: each one is an entry of the list. [Scratchpad messages](/kln89/lists/scratchpad-messages/#dup-ident) lists the message.
+
+## Approving the waypoint page
+
+A waypoint that you enter in a field takes effect only when you approve its waypoint page; only the Initialization page takes a waypoint without it. The unit shows the waypoint page in place of the page, with the identifier of the waypoint flashing in inverse video and the <Term t="ENT">enter prompt</Term> flashing in the status column, so that you can check that it is the waypoint you meant.
+
+<KlnScreen screen="pages/apt/apt-confirm" />
+
+The page is the page of the waypoint's type: APT 1 for an airport, VOR 1, NDB 1 or INT 1, and USR 1 for a user waypoint. The inner knob turns through the other pages of the type, so you can look at APT 4 before you accept an airport. An airport has APT 1 to APT 6 there. Of several APT 4 or APT 5 pages only the first shows, although the page identification has the `+`.
+
+{/* kln90b#638: describes the current behavior; the fix makes every APT 4 and APT 5 page reachable */}
+
+- **<kbd>ENT</kbd> approves.** The page closes, and the unit does what the field is for: the Direct To page makes the waypoint the direct-to waypoint and NAV 1 shows, an FPL page inserts it, and the other pages take it into their field. On an FPL page the cursor moves on to the next row, on SET 1 to `Ok?`, and on OTH 3, USR 2 and the CAL pages to the next field.
+- **<kbd>CLR</kbd> closes the page and the entry.** The field shows its old value and keeps the cursor, so that you can enter the identifier again if it is the wrong waypoint. On the Direct To page the field is blank instead ([Entries that take effect with ENT](/kln89/unit/controls-and-display/#entries-that-take-effect-with-ent) says what <kbd>ENT</kbd> does on the blank).
+- **A turn of the outer knob leaves the approval** and drops the entry: the unit shows the page type next to the waypoint's own, and the waypoint you looked at is now the one that the pages of its type show.
+- **<kbd>CRSR</kbd> leaves the approval** as well and drops the entry, but stays on the page shown, now an ordinary waypoint page with the cursor on its identifier.
+
+The identifier cannot be changed on a page shown for approval, and the scan does nothing there.
+
+## The ACT pages
+
+The Active Waypoint pages, the ACT pages, show the pages of the active waypoint: the APT pages of an airport as ACT 1 and so on, and the VOR, NDB, INT or USR pages of another waypoint. Without an active waypoint the page shows `No Active` `Waypoint`. You cannot change the identifier, and the scan steps through the waypoints of FPL 0 instead of the database. The ACT chapter describes the pages and their fields; the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint) is explained in Modes of operation.
+
+<KlnScreen screen="pages/act/apt-act-1" />
+
+## Changing the data of a database waypoint
+
+You cannot change a waypoint of the database. Its name, position, frequency and magnetic variation are read-only. Two things act on such a waypoint without changing it: the `Ref` field of INT 2 takes any waypoint and then shows the radial and distance from it, and APT 6 keeps your airport remarks for any airport. To work with other data, create a user waypoint, which you can change ([Editing a user waypoint](/kln89/operation/user-waypoints/#editing-a-user-waypoint)).
+
+## Where to go next
+
+- [User waypoints](/kln89/operation/user-waypoints/): creating, editing and deleting your own waypoints.
+- [Nearest](/kln89/operation/nearest/): the lists of the nearest airports, VORs, NDBs, intersections and user waypoints, which the scan leads into.
+- [Direct-to](/kln89/operation/direct-to/): the Direct To page, which uses the entry and the approval described here.
+- [Creating a flight plan](/kln89/operation/flight-plans/#creating-a-flight-plan): entering waypoints in FPL pages.

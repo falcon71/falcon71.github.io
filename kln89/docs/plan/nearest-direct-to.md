@@ -36,3 +36,12 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research of the package 
 - In OBS mode the Direct To button on the page changes the title between `DIRECT TO:` and `ACTIVATE:` (`:108-117,351-359`).
 - The menu of NRST: its cursor cannot be turned off, and the knobs never close it; NRST or CLR does. On SUA, FSS and CTR a step of the outer knob returns to the page from before NRST without turning the page type (`pages/NearestResultPage.tsx:83-91`); NRST returns to the menu.
 - Halfway between KPDX and KSEA `FSS?` gives `No` / `Nrst` with the extract; a screen of FSS needs another position.
+
+## Notes from waypoints
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoints (2026-12-28).
+
+- All five waypoint types have a nearest list, intersections and user waypoints included, in front of the first entry of the complete list; that of the user waypoints reaches 200 NM (`data/navdata/NearestLists.ts`). In it one click of the scan is one rank. The nearest VOR list takes VOR, VOR/DME and VORTAC only, while the complete list also holds DME-only stations (`klncore/src/data/navdata/NearestList.ts`).
+- The Direct To button takes the waypoint a page shows (a waypoint page, an ACT page, the cursor row of FPL 0, the scan of NAV 4) as the default waypoint, else the active waypoint; ENT on the default flies at once without an approval (`pages/DirectToPage.tsx:140-165`). Waypoints and the database links `#the-default-waypoint` for it. Pressed on a page shown for approval, the button offers the active waypoint or a blank field, not the waypoint shown.
+- CLR on the approval, on the Duplicate Waypoint page or on the choices to create a waypoint returns to the Direct To page with a blank field.
+- An unknown identifier brings up the creation of a user waypoint in place of the page (User waypoints, `#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan`).

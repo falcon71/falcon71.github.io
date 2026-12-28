@@ -12,6 +12,16 @@
     },
     "files": [
         {
+            "file": "kln89/screens/direct-to/create-waypoint/fields.mdx",
+            "state": "b25538159ffa956d0b38ddb71bab465b23242c02",
+            "sources": [
+                {
+                    "file": "kln90b/screens/direct-to/create-waypoint/fields.mdx",
+                    "state": "fee42658b76376b3cc5d0036b58e3d85c8e3ad6e"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/direct-to/ident-entry/fields.mdx",
             "state": "0a9bd1d6165cf79fee7b25dd266e10170ccb39c4",
             "sources": [
@@ -42,12 +52,32 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/act/apt-act-1/fields.mdx",
+            "state": "e967a46a0d6d8121d310e2d0053a5bbc06f2c24c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/act/apt-act-1/fields.mdx",
+                    "state": "7bbaf6830bf39a47db3c46d4a4580e7432bd88a3"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/apt/apt-1-ksea-cursor/fields.mdx",
             "state": "baf01900a17e3afb8314e86db9c0718a39641203",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/apt/apt-1-ksea-cursor/fields.mdx",
                     "state": "0d0236443f8c136dd45188e77f2807e36e24b4d4"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-confirm/fields.mdx",
+            "state": "9f0910a6354439ac2a03453bc5a7418463b9ac99",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-confirm/fields.mdx",
+                    "state": "5b3b59aaf427bb799aeb21061cd22b0e41270f70"
                 }
             ]
         },
@@ -102,6 +132,36 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/oth/oth-4-delete-question/fields.mdx",
+            "state": "06f09275e7a60f1af2721115fe194602f945f3f9",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-3-delete-question/fields.mdx",
+                    "state": "81fec98d561a3b24b660e47899924e74a6339183"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-4-used-in-fpl/fields.mdx",
+            "state": "0b716f89ff7bdf0901a4a0f28fa78a1ded8202b1",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-3-used-in-fpl/fields.mdx",
+                    "state": "22a77864900558c77ede4b5adf2d8e3debe2f76b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-4-user-waypoints/fields.mdx",
+            "state": "1be96d53b58a532179ab5323c27f24ee1f83bee8",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-3-user-waypoints/fields.mdx",
+                    "state": "dcdbe1e5b2df09bd01a6905c6eb91937c390eee6"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/set/set-1-latitude-entry/fields.mdx",
             "state": "0dcaada7782784cfe776de041832077b48f1d96b",
             "sources": [
@@ -128,6 +188,100 @@
                 {
                     "file": "kln90b/screens/pages/set/set-3-cursor/fields.mdx",
                     "state": "d4a52d3d62628abf8df675e440cfa572d7a1038f"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/usr/usr-0-new-waypoint/fields.mdx",
+            "state": "6d3390cf52a016d34075b1e18da50843851175f3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-create-new-wpt/fields.mdx",
+                    "state": "7b52c15df3b43f6873b8ef889db767ab020eda5d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/usr/usr-0-none-stored/fields.mdx",
+            "state": "4bd200ea76ba98f89daa1850e0d38d634cc09dda",
+            "sources": [
+                {
+                    "file": "kln90b/screens/waypoint/no-sup-wpts/fields.mdx",
+                    "state": "0c58a01f6a8e2c5a3dcb7a769bcfcf747c60d3ed",
+                    "part": "the right page"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/usr/usr-1-nearest/fields.mdx",
+            "state": "f8d3ce97fa61264355917dc7553fd8639e8d73ac",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/vor/vor-nearest/fields.mdx",
+                    "state": "811e9d3af7fb07232cf399c389b79d83cf8637e7"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/usr/usr-1-user-pos/fields.mdx",
+            "state": "9c57fda8cb5e280564651241827979b804d2cab5",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-1-user-pos/fields.mdx",
+                    "state": "1d5d9ae96c5405a9c42d60a11e791c1da4f9786f"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/usr/usr-1-user-waypoint/fields.mdx",
+            "state": "e92691ba5df76859884e421e12e661a40138419e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sup/sup-user-waypoint/fields.mdx",
+                    "state": "978d0ed0672ce66301288985733909f7df7de537",
+                    "part": "the identifier and the position"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/usr/usr-2-create-by-radial/fields.mdx",
+            "state": "fbbb8e7b67a710ea1bab71fa995cd2e6662ec960",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sup/sup-create-by-radial/fields.mdx",
+                    "state": "69d7f44d049f111fdcb798fad021d9e5bc06db15"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/usr/usr-2-user-waypoint/fields.mdx",
+            "state": "371ae67502ce6e869ca3f7fd893dc7a6c9eef358",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sup/sup-user-waypoint/fields.mdx",
+                    "state": "978d0ed0672ce66301288985733909f7df7de537",
+                    "part": "the identifier, the reference waypoint, the radial and the distance"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/usr/usr-3-remarks/fields.mdx",
+            "state": "321460ce5412023c0604477832feafb67bc6df38",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-5-ktiw/fields.mdx",
+                    "state": "5978bb57cf57c3a8ee29b605c2b42400e4066a1a",
+                    "part": "the identifier and the remarks"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/usr/usr-db-full/fields.mdx",
+            "state": "1bb11bbdca5b9a74716aa3029986c236d1dcb4da",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sup/sup-usr-db-full/fields.mdx",
+                    "state": "398ecd2914851a39772fcf34bedb171ab4ec9ac1"
                 }
             ]
         },
@@ -178,6 +332,16 @@
                 {
                     "file": "kln90b/screens/power-on/vfr-only-page/fields.mdx",
                     "state": "ec27fa352fccb951f3e429d513af6c89b5598119"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/waypoint/dup-page/fields.mdx",
+            "state": "5d1c0f423dcfbb985e1fe2a5a6596caaf984fa47",
+            "sources": [
+                {
+                    "file": "kln90b/screens/waypoint/dup-page/fields.mdx",
+                    "state": "a4e39e0e32cfc4cf66182cf534e45d299da7ccb0"
                 }
             ]
         },
@@ -372,12 +536,57 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/operation/user-waypoints.mdx",
+            "state": "895c3f3c8c53e95fb5458095c248d3c6c1157ff9",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/user-waypoints.mdx",
+                    "state": "9e0d8aecd86d607a53b5a43dc845e64eaf91ca03"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/operation/waypoints.mdx",
+            "state": "2405c3c848c15836fd24891d9b1aa4f37824fefa",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/waypoints.mdx",
+                    "state": "394b24ab7a3b1c23cec828c74690415590119e83"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/pages/index.mdx",
             "state": "668906fafe890ea279405f389b9289ea82ee86d7",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/pages/index.mdx",
                     "state": "e15a340abbc228cdbc204fb01690e7597427174c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/pages/usr.mdx",
+            "state": "7426db9ab90020da65ca1c9b735e699ba0d83e78",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/sup.mdx",
+                    "state": "e81e2fbc48b964ca16baed85bc8c0e38cb6d4e97"
+                },
+                {
+                    "file": "kln90b/src/content/docs/pages/vor.mdx",
+                    "state": "6656e2d73f83c64969464f18795c9302cfac43fe",
+                    "part": "A nearest VOR"
+                },
+                {
+                    "file": "kln90b/src/content/docs/pages/int.mdx",
+                    "state": "f2910366ea46f5c0aad4a2f71ac3fe4f2f22268e",
+                    "part": "The reference waypoint"
+                },
+                {
+                    "file": "kln90b/src/content/docs/pages/apt.mdx",
+                    "state": "07a1c835c6d63de2ae2ea6bbf5afac6c6cf2fd2f",
+                    "part": "APT 5: airport remarks"
                 }
             ]
         },
@@ -413,7 +622,7 @@
         },
         {
             "file": "kln89/src/content/docs/unit/power-on.mdx",
-            "state": "87eea12214783a24176338e8995e3c6a8b1de9cf",
+            "state": "b190e67e4ca086c611f51e334ce842aeefec5ae8",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/unit/power-on.mdx",
@@ -433,7 +642,7 @@
         },
         {
             "file": "kln89/src/data/glossary.ts",
-            "state": "a52e6bd266993a14d3944512ebb12d1fb4216270",
+            "state": "19bd7fab8f8680abc0415d44289ac9c508c04e39",
             "sources": [
                 {
                     "file": "kln90b/src/data/glossary.ts",

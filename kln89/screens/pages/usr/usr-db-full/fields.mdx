@@ -1,0 +1,31 @@
+<Field id="ident" title="Identifier of the waypoint to create">
+	The identifier that you entered, which the unit could not store as a waypoint. The page keeps what you typed.
+</Field>
+
+<Field id="usrat" title="Heading of the choices">
+	`USR at:` asks where the user waypoint with this identifier lies. The three choices below it are fields of the cursor.
+</Field>
+
+<Field id="latlon" title="Create at a latitude and longitude">
+	`User Pos L/L?` asks for a latitude and a longitude. With the user database full, the unit refuses when you complete them.
+</Field>
+
+<Field id="raddis" title="Create by radial and distance">
+	`User Pos R/D?` asks for a reference waypoint, a radial and a distance. With the user database full, the unit refuses when you complete them.
+</Field>
+
+<Field id="present" title="Create at the present position">
+	`Present Pos?` is refused at once while the user database is full.
+</Field>
+
+<Field id="scratchpad" title="Message that the database is full">
+	`USR DB` `Full`: the unit cannot store another [user waypoint](/kln89/operation/user-waypoints/#usr-db-full). Delete a waypoint on OTH 4 to make room. A [scratchpad message](/kln89/operation/messages/#scratchpad-messages) covers the prompts, the mode annunciation and the last line of the status column for a few seconds.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>

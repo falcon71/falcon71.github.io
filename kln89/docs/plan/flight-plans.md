@@ -34,3 +34,11 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research of the package 
 - While an entry is open the lines after it show `----` (`controls/FlightplanList.tsx:585-588`). CLR on the entry removes the new line (`:1029`).
 - While a line asks `Del KOLM  ?`, a step of the inner knob withdraws the question and at once opens an entry in front of the waypoint. Approach waypoints and fixes of a DME arc refuse with `Invald` / `Del`, and an entry in front of an approach waypoint with `Invald` / `Add`.
 - `Delete FPL?` (CLR with the cursor off) moves the list down; CLR, any knob step and CRSR withdraw it, and the knob does nothing else (`FplPage.tsx:77-89,403-421`).
+
+## Notes from waypoints
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoints (2026-12-28).
+
+- An identifier no waypoint has brings up the creation of a user waypoint; the new waypoint shows for approval and is then inserted. CLR on the approval drops the row and keeps the waypoint in the user database. After an insertion the cursor is on the next row (`controls/FlightplanList.tsx`).
+- A route from the EFB: the unit makes a waypoint for each latitude and longitude fix and each point-bearing-distance leg, with the first four characters of the name of the fix and a letter where that is taken; a fix without a free letter or without room is left out (`klncore/src/services/EfbRouteResolver.ts`, `klncore/src/data/navdata/UniqueIdentGenerator.ts`), with `USR DB` / `Full`. They are not on OTH 4, count toward the 500, are deleted at the power-off and power-on unless used, and are never saved for a later flight, so a saved plan then loses them (`WPT xxxxx Deleted`). User waypoints says all of that but the names.
+- User waypoints links `#loading-a-route-from-the-efb` and `#adding-a-waypoint`.

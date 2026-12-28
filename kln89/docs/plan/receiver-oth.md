@@ -28,3 +28,11 @@ Paths are below `vendor/kln89/`; found by the research and the review of the pac
 - The satellites deselected on OTH 2 are back after every power-on (`klncore/src/gps/Gps.ts` powerChanged).
 - OTH chapter: the Fuel on Board page of the power-on offers the amount the unit last had, `Full?` and `Ok?`, 0000 to 9999 in the installation's fuel unit (`kln89/src/pages/startup/FuelOnBoardPage.tsx`); a start with the engine running takes the fuel in the tanks instead. The amount is counted down only where the fuel management system sends the fuel used. OTH 7 takes the same entry; the page is explained on Power-on and initialization, which links the chapter.
 - Power-on and initialization links the KLN 90B's anchors `#acquiring-satellites`, `#the-gps-states` and `#real-and-fast-acquisition`.
+
+## Notes from waypoints
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoints (2026-12-28).
+
+- OTH 4 (`pages/Oth4Page.tsx`): the screens `pages/oth/oth-4-user-waypoints`, `oth-4-delete-question` and `oth-4-used-in-fpl` exist; deleting is User waypoints, `#deleting-a-user-waypoint`. The page has no type column and does not list the waypoints of a route from the EFB.
+- OTH 5 lists the waypoints with remarks and marks a user waypoint with `U`.
+- An unknown identifier in the destination field of OTH 3 shows `Invald` / `Ent` and closes the entry; Waypoints and the database says so.

@@ -37,3 +37,10 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research of the package 
 - The scan of NAV 4: pulling the knob turns the cursor off and shows a field at the lower right with the active waypoint; each step shows the next waypoint of FPL 0; the Direct To button takes it (`pages/Nav4Page.tsx:138-158,288-318`). A screen of it stages.
 - The knobs pass over NAV 4 while it is set to track up and there is no track (`PageTreeController.ts:43-62`, `Nav4Page.tsx:169-176`); with NAV 4 as the last NAV page the outer knob passes over the whole NAV type. Newer commits of the branch change this (kln90b issue 626: NAV 4 is always selectable, its map is empty without a direction); check the pin before writing about it.
 - `pages/nav/home-nav-1`, `pages/nav/nav-1-fly-left` and `pages/nav/nav-2` have their fields and explanations since the package controls.
+
+## Notes from waypoints
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoints (2026-12-28).
+
+- NAV 2: ENT with the cursor off and a position opens the page `Save WPT at`; the task is User waypoints, `/kln89/operation/user-waypoints/#saving-the-present-position`. The NAV 2 section says it in one sentence with the link. Its screens are `waypoint/save-position` and `waypoint/save-position-overwrite`.
+- `Ref` of NAV 2 takes any waypoint, with the approval; an unknown identifier opens the creation of a user waypoint, and the cursor stays on `Ref` after the approval.

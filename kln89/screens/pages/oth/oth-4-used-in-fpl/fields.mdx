@@ -1,0 +1,19 @@
+<Field id="title" title="Title of the page">
+	`User Waypoints` heads OTH 4, the list of the [user waypoints](/kln89/operation/user-waypoints/).
+</Field>
+
+<Field id="waypoints" title="User waypoints">
+	The user waypoints of the list. The last cell of a row names the flight plan that holds the waypoint: `HOLD` is in FPL 3.
+</Field>
+
+<Field id="scratchpad" title="Refusal to delete a waypoint">
+	`Used` `In Fpl`: the waypoint under the cursor is in a flight plan, so the unit asks no question and deletes nothing. `Active` `Wpt` is the refusal for the active waypoint, which comes first. A [scratchpad message](/kln89/operation/messages/#scratchpad-messages) covers the prompts, the mode annunciation and the last line of the status column for a few seconds.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>

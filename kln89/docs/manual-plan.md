@@ -116,9 +116,13 @@ that this table grows into the full one; **(planned)** marks an anchor as there.
 | Minimum safe altitudes (`MSA`, `ESA`) | ALT chapter | CAL chapter and Trip planning link |
 | The baro setting; altitude alerting | Airspace and altitude alerting | ALT chapter: the fields; SET chapter: the page of the alert's settings; Power-on: the field of the Self Test page |
 | VNAV | VNAV | ALT chapter: the fields; NAV chapter: the line of NAV 1 |
-| User waypoints: creating, the limit, editing, deleting | User waypoints | USR chapter: the pages and fields; OTH chapter: the list as a page |
+| Waypoint pages in general: the waypoint types, entering an identifier, the scan through the database, duplicate identifiers, the waypoint page shown for approval, the ACT pages as a concept | Waypoints and the database: `#the-database`, `#entering-an-identifier` (`#on-a-waypoint-page`, `#in-a-field-of-another-page`), `#scanning-through-the-database`, `#duplicate-identifiers` (`#choosing-between-duplicate-identifiers`, `#dup-ident`), `#approving-the-waypoint-page`, `#the-act-pages`, `#changing-the-data-of-a-database-waypoint` | waypoint chapters: one sentence, the link, then what is specific |
+| The database: cycle, expiry, the messages about it | Waypoints and the database, `#the-database` (`#data-base-outdated`, `#recycle-power-to-use`, `#d-base-expire`) | Power-on: the Database page; APT chapter: `D Base` / `Expire` in one sentence and the link |
+| User waypoints: creating, saving the present position (from NAV 2), the limit, editing, deleting (on OTH 4), the waypoints the unit makes for a route from the EFB | User waypoints: `#creating-a-user-waypoint` (`#creating-a-waypoint-on-the-usr-pages`, `#creating-a-waypoint-from-a-reference-waypoint`, `#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan`), `#saving-the-present-position`, `#usr-db-full`, `#editing-a-user-waypoint`, `#deleting-a-user-waypoint`, `#waypoints-the-unit-creates-by-itself`, `#keeping-user-waypoints` | USR chapter: the pages and fields, and `#no-user-waypoints-stored`; NAV and OTH chapters: their pages, and the link |
+| The reference waypoint of INT 2 and USR 2: the nearest VOR, another reference, how long it holds | INT chapter, `#the-reference-waypoint` (planned) | USR chapter and User waypoints: one sentence and the link |
+| Waypoint remarks: the lines, the limit, the full list | APT chapter, `#apt-6-airport-remarks` (planned) | USR chapter, `#usr-3-waypoint-remarks`: one sentence and the link; OTH chapter: the list as a page |
 | The units of measure | SET chapter | every other page shows its values in the default units and says nothing; a field explanation may name the setting once |
-| The first character of an identifier entry | Waypoints and the database, `#entering-an-identifier` | SET chapter: the page |
+| The first character of an identifier entry | Waypoints and the database, `#in-a-field-of-another-page` | SET chapter: the page |
 | The receiver's pages | OTH chapter | GPS reception and RAIM: the procedures and the links |
 | Trip planning between waypoints and along a flight plan | Trip planning and calculators, or the CAL chapter alone if the package set-cal folds the page into it (style guide, section 10, "Task pages"); no earlier page links to it by anchor | CAL chapter: the pages |
 | The bus voltage monitor and its message | SET chapter | Message page messages: the entry |
@@ -152,7 +156,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 1 | site | no page: what the pilot's manual needs of the site before its first page | done (2026-12-27) |
 | 2 | controls | Controls and display; Keyboard mode | done (2026-12-27) |
 | 3 | power-on | Power-on and initialization | done (2026-12-27) |
-| 4 | waypoints | Waypoints and the database; User waypoints; USR chapter | not started |
+| 4 | waypoints | Waypoints and the database; User waypoints; USR chapter | in review with the maintainer (2026-12-28) |
 | 5 | waypoint-pages | APT, VOR, NDB, INT and ACT chapters | not started |
 | 6 | nearest-direct-to | Nearest; Direct-to | not started |
 | 7 | navigation | Modes of operation; Sequencing and turn anticipation | not started |

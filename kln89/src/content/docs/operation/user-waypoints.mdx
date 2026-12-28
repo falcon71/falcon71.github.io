@@ -1,0 +1,158 @@
+---
+title: User waypoints
+description: How to create, change and delete your own waypoints, and which waypoints the unit makes for itself.
+sidebar:
+  order: 2
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import DirectToKey from '../../../components/DirectToKey.astro';
+import Term from '../../../components/Term.astro';
+
+A user waypoint is a waypoint that you make yourself, at a position you enter or at the position of the aircraft, and use like a waypoint of the database. It is a waypoint type of its own, shown on the USR pages, with an identifier, a position and, if you like, a waypoint remark. The unit holds up to 500 user waypoints, the waypoints it makes for itself included, and keeps the ones you made while it is off.
+
+## Creating a user waypoint
+
+You create a user waypoint by entering an identifier that no user waypoint has and choosing one of the three ways the unit offers, or by saving the present position from NAV 2:
+
+- On the USR pages you enter the identifier of the new waypoint ([Creating a waypoint on the USR pages](#creating-a-waypoint-on-the-usr-pages)).
+- On the Direct To page, in a flight plan and in the other fields that take a waypoint, an identifier that no waypoint of any type has brings up the same choices ([Creating a waypoint from the Direct To page or a flight plan](#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan)).
+- On NAV 2 you save the present position without entering an identifier first ([Saving the present position](#saving-the-present-position)).
+
+An identifier that a user waypoint already has selects that waypoint on the USR pages instead of creating a new one. The identifier may be one that a waypoint of the database has; another field then finds both ([Duplicate identifiers](/kln89/operation/waypoints/#duplicate-identifiers)).
+
+### Creating a waypoint on the USR pages
+
+When the identifier you enter on a USR page matches no user waypoint, the page shows `USR at:` and three choices. [Entering an identifier](/kln89/operation/waypoints/#entering-an-identifier) explains how you enter it.
+
+<KlnScreen screen="pages/usr/usr-0-new-waypoint" />
+
+To create a user waypoint at the position of the aircraft:
+
+1. Turn the outer knob to the USR pages and press the <kbd>CRSR</kbd> button.
+2. Enter the identifier. The unit offers to create the waypoint as soon as no user waypoint matches.
+3. Turn the outer knob clockwise to `Present Pos?`.
+4. Press <kbd>ENT</kbd>. The unit creates the waypoint, shows it on USR 1 and turns the cursor off.
+
+`Present Pos?` stores the position the unit holds. Before the unit is NAV ready, or while it flags its navigation, that is the last position it knew, so the waypoint is not where the aircraft is. If you changed your mind before step 4, turn the outer knob back to the identifier and enter another one, or turn the cursor off and turn the outer knob to another page type.
+
+To create a user waypoint at a position you enter:
+
+1. Enter the identifier as in steps 1 and 2 above.
+2. Turn the outer knob clockwise to `User Pos L/L?` and press <kbd>ENT</kbd>. USR 1 appears with an empty position and the cursor on the latitude.
+3. Enter the latitude and press <kbd>ENT</kbd>. The cursor moves to the longitude.
+4. Enter the longitude and press <kbd>ENT</kbd>. The unit creates the waypoint, shows it on USR 1 and turns the cursor off.
+
+<KlnScreen screen="pages/usr/usr-1-user-pos" />
+
+Turning the cursor off before the longitude is accepted creates nothing.
+
+### Creating a waypoint from a reference waypoint
+
+With `User Pos R/D?` you define the position relative to another waypoint, the reference waypoint.
+
+To create a user waypoint from a reference waypoint:
+
+1. Enter the identifier as above, turn the outer knob clockwise to `User Pos R/D?` and press <kbd>ENT</kbd>. USR 2 appears with the cursor on `Ref`.
+2. Enter the identifier of the reference waypoint, which can be a waypoint of any type, and press <kbd>ENT</kbd>. The unit shows its waypoint page for approval; press <kbd>ENT</kbd> again ([Approving the waypoint page](/kln89/operation/waypoints/#approving-the-waypoint-page)). The cursor moves to `Rad`.
+3. Enter the radial in degrees magnetic and press <kbd>ENT</kbd>. The radial is magnetic with the variation of the reference waypoint.
+4. Enter the distance in NM, or in km if SET 8 selects it, and press <kbd>ENT</kbd>. The unit creates the waypoint at that place and turns the cursor off. USR 1 shows its latitude and longitude.
+
+<KlnScreen screen="pages/usr/usr-2-create-by-radial" />
+
+A reference that you approve after a radial or a distance blanks them; enter them again as in steps 3 and 4. The reference is not stored with the waypoint ([The reference waypoint](/kln89/pages/int/#the-reference-waypoint)). A duplicate identifier of the reference brings up the [Duplicate Waypoint page](/kln89/operation/waypoints/#duplicate-identifiers).
+
+{/* kln90b#635: describes the current behavior; the fix makes the unit refuse the identifier with NoSuch / Wpt */}
+A reference identifier that matches no waypoint brings up the choices to create another user waypoint under that identifier. <kbd>CLR</kbd> returns you to the reference.
+
+### Creating a waypoint from the Direct To page or a flight plan
+
+On the Direct To page and on every FPL page, <kbd>ENT</kbd> on an identifier that matches no waypoint of any type brings up the three choices in place of the page, with the cursor on `User Pos L/L?`. They work as above, including a reference waypoint, radial and distance. The other fields that take a waypoint do the same, with the exceptions in [In a field of another page](/kln89/operation/waypoints/#in-a-field-of-another-page).
+
+<KlnScreen screen="direct-to/create-waypoint" />
+
+To fly direct to a new user waypoint:
+
+1. Press <DirectToKey /> and enter the identifier. Press <kbd>ENT</kbd>. The unit offers to create it.
+2. Choose one of the three as above.
+3. When the unit has created the waypoint, it shows its waypoint page for approval, as for any waypoint. Press <kbd>ENT</kbd> to approve it. The direct-to is active.
+
+In a flight plan, step 3 inserts the waypoint instead. <kbd>CLR</kbd> on the choices closes them and creates nothing. With the cursor off, a step of the outer knob leaves them as well, and it also leaves the pages on which you enter the position, where <kbd>CLR</kbd> only takes back an entry. The waypoint is stored before its approval: <kbd>CLR</kbd> on the waypoint page keeps the waypoint, but does not use it.
+
+## Saving the present position
+
+NAV 2 saves the position you are at as a user waypoint, which is handy when you fly over a place you want to find again.
+
+The unit must have a position fix. To save the present position:
+
+1. Show NAV 2 and, with the cursor off, press <kbd>ENT</kbd>. The unit shows `Save WPT at` with the position at that moment and an identifier, the lowest of `USR01` to `USR99` that no user waypoint has.
+2. If you want another identifier, turn the inner knob and move from character to character with the outer knob.
+3. Press <kbd>ENT</kbd>. The unit saves the waypoint and shows it on USR 1.
+
+<KlnScreen screen="waypoint/save-position" />
+
+<kbd>CLR</kbd> restores a changed identifier, and on the offered identifier it returns you to NAV 2 without saving.
+
+If a user waypoint already has the identifier, the unit asks whether to overwrite it. <kbd>ENT</kbd> moves that waypoint to the position on the page, for every flight plan and page that uses it. <kbd>CLR</kbd> returns to the identifier.
+
+<KlnScreen screen="waypoint/save-position-overwrite" />
+
+## `USR DB` `Full`
+
+`USR DB` `Full` in the status column means that the user database is full and the unit cannot store another waypoint.
+
+<KlnScreen screen="pages/usr/usr-db-full" />
+
+Nothing is created, and the page keeps what you entered, so repeating the request gives the same message. Delete a waypoint on OTH 4 to make room ([Deleting a user waypoint](#deleting-a-user-waypoint)). A route that you send from the <Term t="EFB" /> loses each waypoint that does not fit ([Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb)). [Scratchpad messages](/kln89/lists/scratchpad-messages/#usr-db-full) lists the message.
+
+## Editing a user waypoint
+
+You change a user waypoint on its USR pages: select USR 1, turn the cursor on and move it to the field. You can change the latitude and the longitude, and each new value takes effect with <kbd>ENT</kbd> and moves the waypoint for every flight plan and every page that uses it. The identifier cannot be changed: to rename a waypoint, create a new one and delete the old.
+
+<KlnScreen screen="pages/usr/usr-1-user-waypoint" />
+
+On USR 2 the position can also be changed with the reference waypoint, the radial and the distance. A new reference moves nothing; the page then shows radial and distance from it. A new distance moves the waypoint along the same radial, and a new radial moves it onto that radial at the same distance. Before the unit has found a reference, a radial or a distance you enter moves nothing ([The reference waypoint](/kln89/pages/int/#the-reference-waypoint)).
+
+## Deleting a user waypoint
+
+You delete user waypoints on OTH 4, the only place that does it. The page lists every user waypoint you have made and the flight plan that holds it.
+
+<KlnScreen screen="pages/oth/oth-4-user-waypoints" />
+
+To delete a user waypoint:
+
+1. Turn the outer knob to the OTH pages and the inner knob to OTH 4.
+2. Press the <kbd>CRSR</kbd> button. The cursor is on the top row shown.
+3. Turn the outer knob to the row of the waypoint.
+4. Press <kbd>CLR</kbd>. The unit asks `Del` and the identifier in place of the row.
+5. Press <kbd>ENT</kbd> to delete it, or <kbd>CLR</kbd> to keep it.
+6. Press the <kbd>CRSR</kbd> button to turn the cursor off.
+
+<KlnScreen screen="pages/oth/oth-4-delete-question" />
+
+Moving the cursor with the outer knob also withdraws the question ([Questions in lists](/kln89/unit/controls-and-display/#questions-in-lists)). The waypoint remark of a deleted waypoint goes with it.
+
+The unit refuses to delete two kinds of waypoint, with a scratchpad message and without a question. `Active` `Wpt` means that the waypoint is the active waypoint: the target of a direct-to, or the active leg of FPL 0. `Used` `In Fpl` means that a flight plan holds the waypoint, any of FPL 0 to FPL 25. The number in the last cell of the row names the lowest-numbered of them; the active waypoint shows its arrow there instead. Take the waypoint out of that plan, and out of the others that hold it, and then delete it. [`Active` `Wpt`](/kln89/lists/scratchpad-messages/#active-wpt) and [`Used` `In Fpl`](/kln89/lists/scratchpad-messages/#used-in-fpl) are in Scratchpad messages.
+
+<KlnScreen screen="pages/oth/oth-4-used-in-fpl" />
+
+OTH 4 checks only the active waypoint and the flight plans. USR pages that showed the deleted waypoint show `0` and the choices to create a waypoint ([USR 0](/kln89/pages/usr/#usr-0-creating-a-user-waypoint)), and the CAL fields that held it are emptied.
+
+## Waypoints the unit creates by itself
+
+A route that you send from the EFB can have points that no database holds, and the unit makes a user waypoint for each latitude and longitude fix and each point-bearing-distance leg ([Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb)). These waypoints show on the USR pages, you can change them like any user waypoint, and they count against the limit. OTH 4 does not list them.
+
+When the unit is turned off and again when it is turned on, it deletes every one of these waypoints that no flight plan holds and that is not the active waypoint. A direct-to that the unit keeps over a short power-off keeps its waypoint ([What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off)); after a longer one the direct-to is dropped first, and its waypoint with it.
+
+The unit does not save these waypoints for a later flight. A saved flight plan that held one then loses it, and the unit posts the message [`WPT xxxxx Deleted`](/kln89/lists/messages/#wpt-xxxxx-deleted).
+
+## Keeping user waypoints
+
+The unit keeps the user waypoints you made while it is off ([What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off)).
+
+## Where to go next
+
+- [Waypoints and the database](/kln89/operation/waypoints/) explains entering an identifier, the scan and approving the waypoint page.
+- [USR pages](/kln89/pages/usr/) explains what the pages of a user waypoint show.
+- [Adding a waypoint](/kln89/operation/flight-plans/#adding-a-waypoint) uses user waypoints in a route.
+- [Direct-to](/kln89/operation/direct-to/) flies to one.
