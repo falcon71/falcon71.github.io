@@ -56,7 +56,7 @@ No counterpart: `add-airport`.
 
 ## As written (2026-12-28)
 
-In review with the maintainer. The page was reviewed in two rounds; sections, anchors and screens are the ones planned above, except:
+Approved by the maintainer on 2026-12-28. The page was reviewed in two rounds; sections, anchors and screens are the ones planned above, except:
 
 - "Arming the approach" opens with an Availability box of its own for the GPS APR switch and its annunciators.
 - The screens `armed`, `active` and `at-map` are NAV 1 alone. The scale line replaces the D-bar on NAV 1, so the first two show no D-bar.
@@ -65,10 +65,10 @@ In review with the maintainer. The page was reviewed in two rounds; sections, an
 
 **Taken from the code only:** the KLN 90B side of the two sentences on the Direct To page past the MAP.
 
-**Suspected bugs, presented to the maintainer on 2026-12-28** (nothing filed yet; the placeholders `kln90b#MM` and `kln90b#NN` in the comments get the numbers):
+**Filed on 2026-12-28:**
 
-1. Loading another approach in approach active mode leaves the unit in that mode (both units; comment `MM` in "Replacing an approach" of both pages).
-2. The CDI scale factor stays at ±0.30 NM in approach arm mode when the MAP is no longer ahead, as after a canceled direct-to past the MAP (both units). No sentence describes it, so it has no comment.
-3. A typed direct-to to the first waypoint of an approach that is also its holding point flies to the holding point without a question (KLN 89; comment `NN` in Direct-to, "`Used as`").
+1. kln90b#670: loading another approach in approach active mode leaves the unit in that mode (both units; comment in "Replacing an approach" of both pages).
+2. kln90b#671: the CDI scale factor stays at ±0.30 NM in approach arm mode when the MAP is no longer ahead, as after a canceled direct-to past the MAP (both units). No sentence describes it, so it has no comment.
+3. kln90b#672: a typed direct-to to the first waypoint of an approach that is also its holding point flies to the holding point without a question (KLN 89; comment in Direct-to, "`Used as`").
 
 **Open issues whose fix changes the page or its screens:** kln90b#653 (the missed approach from NAV 4), kln90b#655 (`fpl-0-kolm`, `change-apr`, `delete-apr`).

@@ -2146,11 +2146,11 @@
         },
         {
             "file": "kln89/src/content/docs/operation/approaches.mdx",
-            "state": "85a977379aa7aab4d91cd62886c29d73c569c5cd",
+            "state": "e1e2e6a7d43383a1375b04f5d3fb5a46d20f8f6e",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/operation/approaches.mdx",
-                    "state": "7c2c25fcd347dffecf541bf6714368fe3919f038"
+                    "state": "105dcc9477a49471ca4ed09c9228172d20b06a5c"
                 }
             ]
         },
@@ -2166,7 +2166,7 @@
         },
         {
             "file": "kln89/src/content/docs/operation/direct-to.mdx",
-            "state": "a04f294d8f61d69a4b56118421405037b0d937bc",
+            "state": "bffdd465fffd5aca7d5748f1527e17539a35c029",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/operation/direct-to.mdx",
