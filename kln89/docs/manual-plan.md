@@ -175,7 +175,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 7 | navigation | Modes of operation; Sequencing and turn anticipation | done (2026-12-28) |
 | 8 | nav-pages | NAV chapter | done (2026-12-28) |
 | 9 | flight-plans | Flight plans; FPL chapter | done (2026-12-28) |
-| 10 | sid-star | SID and STAR procedures; DME arcs | in review (2026-12-28) |
+| 10 | sid-star | SID and STAR procedures; DME arcs | done (2026-12-28) |
 | 11 | approaches | Non-precision approaches | not started |
 | 12 | vnav-alerts | VNAV; Airspace and altitude alerting; ALT chapter | not started |
 | 13 | receiver-oth | GPS reception and RAIM; Inside the GPS simulation; OTH chapter | not started |

@@ -62,7 +62,7 @@ Unit differences: the letter `T`, `ARC` on NAV 4 and its 30 NM, NAV 2 without a 
 
 ## As written (2026-12-28)
 
-In review with the maintainer. Both pages were reviewed in two rounds. Sections, anchors and screens are the ones planned above, except:
+Approved by the maintainer on 2026-12-28. Both pages were reviewed in two rounds. Sections, anchors and screens are the ones planned above, except:
 
 - `sid-star/duplicates` shows BANGR9 with the transition ARRIE in a route over `ARRIE`: the page has four rows, and no window of them holds both copies of a waypoint of CHINS5.
 - The case of an approach in FPL 0 without its airport stands in "Where the procedure goes in FPL 0".
