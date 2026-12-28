@@ -172,7 +172,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 6 | nearest-direct-to | Nearest; Direct-to | done (2026-12-28) |
 | 7 | navigation | Modes of operation; Sequencing and turn anticipation | done (2026-12-28) |
 | 8 | nav-pages | NAV chapter | done (2026-12-28) |
-| 9 | flight-plans | Flight plans; FPL chapter | in review (2026-12-28) |
+| 9 | flight-plans | Flight plans; FPL chapter | done (2026-12-28) |
 | 10 | sid-star | SID and STAR procedures; DME arcs | not started |
 | 11 | approaches | Non-precision approaches | not started |
 | 12 | vnav-alerts | VNAV; Airspace and altitude alerting; ALT chapter | not started |

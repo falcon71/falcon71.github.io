@@ -65,7 +65,7 @@ Made from `kln90b/src/content/docs/pages/fpl.mdx` and, for the column beside the
 
 ## As written (2026-12-28)
 
-Reviewed in two rounds. Sections, anchors and screens are the ones planned above; `fpl-1-dtk` was dropped, because it repeated the courses of `fpl-0-dtk`. Both pages compare well with their sources
+Approved by the maintainer on 2026-12-28. Reviewed in two rounds. Sections, anchors and screens are the ones planned above; `fpl-1-dtk` was dropped, because it repeated the courses of `fpl-0-dtk`. Both pages compare well with their sources
 (`npm run -s drift -- compare`); "A full flight plan" and "Changing the column" are largely new.
 
 - **Open issues whose fix changes the pages** (hidden comments): kln90b#644, #648, #650, #655, #656, #657 and #658 in the FPL chapter and its screens (`fpl-0-cursor`, `fpl-0-insert`, `fpl-0-procedures`), #646, #657 and #658 on the
@@ -77,3 +77,6 @@ Reviewed in two rounds. Sections, anchors and screens are the ones planned above
 - **`Used as:` inside a SID or a STAR:** the unit asks it there too, the KLN 90B does not; the page leaves the case out. No evidence for a bug.
 - **Screens:** `type-page` makes NNUTT a terminal fix in its steps, as the KLN 90B's does. `insert-entry` is on FPL 0 and not on FPL 1, whose three rows hide the waypoint behind the entry. `Press ALT To Set Baro` is ended with ALT in
   `loadProcedures` (`screens/pages/fpl/states.ts`). No screen for `MOVE?` (package sid-star) and none for the EFB, which the generator lacks.
+- **Filed:** kln90b#663 (the title `OBS` on a numbered flight plan; comment at "Changing the column") and kln90b#664 (the question to make room deletes more than it says when a SID waypoint stands first; too rare for the page).
+- **The arrow on the screens** `flight-plans/insert-entry` (still there beside an open entry) and `pages/fpl/fpl-0-procedures` (its tail on the header): the maintainer asked about both. They are kln90b#657 and kln90b#655; the pin that has the
+  fixes corrects the screens.
