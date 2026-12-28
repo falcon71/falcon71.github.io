@@ -54,3 +54,15 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
 - NAV 2 takes the nearest VOR, VOR/DME or VORTAC of every class, terminal ones included, unlike the KLN 90B's, which looks for low and high altitude VORs (`data/navdata/NearestVor.ts:5-13,41-47`).
 - With the inner knob pulled out, the waypoint of the scanning window is the default waypoint of the Direct To page (Direct-to, `#the-default-waypoint`). Once the missed approach point is passed, NAV 4 with the knob pushed in
   still offers that point, kln90b#653 (`pages/Nav4Page.tsx:321-328`); Direct-to describes it with the comment.
+
+## Notes from navigation
+
+Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+
+- Modes of operation links `/kln89/pages/nav/#nav-1-in-obs-mode` and `#nav-1-without-an-active-waypoint`: the chapter creates both.
+- NAV 1: the second line steps with CLR through the D-bar, `Fly` and `CDI Scale:`, keeps the choice when the page is left, and shows the D-bar again after a power-on (`data/VolatileMemory.ts:134-139,221`); with the
+  cursor off CLR does nothing there (`pages/Nav1Page.tsx:171-173`). The CDI scale factor as a task is Modes of operation, `#the-cdi-scale-factor`. `Fly` has two decimals below 10 and one below 100 (`:46-60`).
+- OBS mode: the place of `DTK` is blank on NAV 1; the bottom field of NAV 4 skips the desired track, and that choice is lost when NAV 4 is shown in OBS mode (`controls/Nav4Row3Field.tsx:132-139`). NAV 4 draws the course
+  line from edge to edge without the legs of the plan (`controls/map/Nav4Map.tsx:391-413`) and shows no waypoint alert on the map.
+- The explanations of the fields `tk` and `brg` give the variation of the active waypoint in OBS mode without the exceptions: an approach (the variation at its airport) and a user-defined variation (Modes of operation,
+  `#magnetic-variation`). Decide with the chapter whether the explanations need them.

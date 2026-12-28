@@ -43,3 +43,10 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
 
 - Candidate for Known limitations: SUA 2 has only the name, the type and the rank of the airspace, because the simulator's data names no controlling facility for it.
 - FAQ: a KLN 90B pilot's MSG, ENT for the nearest airport is NRST, ENT here; no comparison in the text, the question is how to find the nearest airport.
+
+## Notes from navigation
+
+Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+
+- FAQ, "Why does the unit not sequence": `Leg` or a course in the status column; say nothing of the TO/FROM indicator changing to FROM at a waypoint with a leg after it, which it never does.
+- FAQ candidate: `Leg` shows although the unit is in OBS mode, when OBS was pressed without an active waypoint (Modes of operation, `#no-act-wpt-in-the-status-column`).

@@ -122,7 +122,7 @@ To change the selected course on the unit, the unit must be in OBS mode, and MOD
 
 The course on NAV 3 and on Super NAV 5 changes the same way. The first step starts from the course as shown, in whole degrees.
 
-The unit shows the selected course with the magnetic variation of the active waypoint: the published magnetic variation of a VOR, and for any other waypoint the variation at its position. A course to a VOR therefore reads like its charted radial. The unit holds the course line itself, not the number: when another waypoint becomes active with the same course line, as with `ACTIVATE` on the Direct To page, the number changes by the difference between the variations of the two waypoints, which can be several degrees where one of them is a VOR with its published variation ([Flying a direct-to in OBS mode](/kln90b/operation/direct-to/#flying-a-direct-to-in-obs-mode)).
+The unit shows the selected course with the magnetic variation of the active waypoint: the published magnetic variation of a VOR, and for any other waypoint the variation at its position. A course to a VOR therefore reads like its charted radial. Where you set the course on the unit, it holds the course line itself, not the number: when another waypoint becomes active with the same course line, as with `ACTIVATE` on the Direct To page, the number changes by the difference between the variations of the two waypoints, which can be several degrees where one of them is a VOR with its published variation ([Flying a direct-to in OBS mode](/kln90b/operation/direct-to/#flying-a-direct-to-in-obs-mode)). Where the unit reads the indicator but cannot turn it, the number stays that of the indicator, and the line turns by the same difference.
 
 ## The course messages
 
@@ -139,7 +139,7 @@ Where the unit reads the indicator, the desired track on NAV 3 and Super NAV 5 a
 When it appears depends on whether the unit reads the indicator:
 
 - **The unit reads the indicator:** whenever the indicator is more than 5° off the desired track, at once when the unit changes to the next leg and otherwise after 12 seconds. The message goes as soon as the indicator is within 5°. If you read it and leave the indicator where it is, it comes back 12 seconds later.
-- **The unit does not read the indicator,** or the KLN 90B is not the displayed navigation source: when the unit changes to the next leg and the desired track changes by more than 5°. Where the unit anticipates the turn, that is the beginning of turn anticipation; otherwise it is the moment the unit makes the next leg active. The message goes at the end of the transition or when you read it; without turn anticipation it stays until you read it. A direct-to and a change of course mode raise no message, because the unit cannot know where the indicator stands.
+- **The unit does not read the indicator,** or the KLN 90B is not the displayed navigation source: when the unit changes to the next leg and the desired track changes by more than 5°. Where the unit anticipates the turn, that is the beginning of turn anticipation; otherwise it is the moment the desired track changes to that of the next leg. The message goes at the end of the transition or when you read it; without turn anticipation it stays until you read it. A direct-to and a change of course mode raise no message, because the unit cannot know where the indicator stands.
 
 ### `ADJ NAV IND CRS`
 

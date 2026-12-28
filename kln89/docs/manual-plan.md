@@ -108,7 +108,10 @@ that this table grows into the full one; **(planned)** marks an anchor as there.
 | What the unit keeps while it is off, and what it forgets after more than five minutes off | Power-on and initialization, `#what-the-unit-keeps-while-it-is-off` | owners of the single items: their own item in one sentence and the link |
 | Keyboard mode | Keyboard mode, `#entering-keyboard-mode`, `#the-keys`, `#leaving-keyboard-mode`, `#switching-keyboard-mode-on-and-off-with-hardware` | Quickstart and Controls and display: one sentence and the link |
 | The brightness of the display | Controls and display, `#the-front-panel` | SET chapter: the page of its setting |
-| Leg and OBS mode: the OBS button, the mode annunciation, the selected course and where it comes from, the CDI scale factor | Modes of operation (the KLN 90B's anchors where the section is the same) | NAV chapter: the fields; every page on which the mode annunciation is a stop of the cursor: nothing |
+| The active waypoint and the active leg | Modes of operation, `#the-active-waypoint` (`#no-active-waypoint`) | every page that names it links at its first use |
+| Leg and OBS mode: the OBS button, `No Act` `Wpt`, the selected course and how it is set, the course messages, changing between the modes, the mode annunciation, the CDI scale factor and changing it on NAV 1 | Modes of operation: `#leg-mode`, `#obs-mode` (`#selecting-leg-or-obs-mode` with `#no-act-wpt-in-the-status-column`, `#the-selected-course`), `#the-course-messages` (`#adj-nav-crs-to-nnn`, `#gps-course-is-nnn`, `#obs-waypoint--200nm`), `#changing-between-the-modes`, `#the-mode-annunciations`, `#the-cdi-scale-factor` | NAV chapter: the fields; Non-precision approaches: arming, activation, the scale along the approach; every page on which the mode annunciation is a stop of the cursor: nothing |
+| Magnetic variation: `Auto` and the user-defined magnetic variation, the variation of an approach, the messages | Modes of operation, `#magnetic-variation` (`#entering-a-magnetic-variation`, `#flying-without-a-magnetic-variation`, `#magnetic-var-invalid`, `#user-defined-mag-var`, `#mag-var-for-published`) | SET chapter (SET 2): the field and the link; Non-precision approaches: one sentence and the link |
+| Waypoint alerting, waypoint sequencing, turn anticipation (SET 4), the limits off the leg, fly-over waypoints | Sequencing and turn anticipation: `#waypoint-alerting` (`#the-waypoint-alert-annunciator`), `#waypoint-sequencing` (`#when-the-unit-does-not-sequence`), `#turn-anticipation` (`#where-turn-anticipation-begins`, `#far-off-the-leg`, `#turning-off-turn-anticipation`), `#fly-over-waypoints` | SET chapter: SET 4 as a page; FAQ: the question and the link; Flight plans: the waypoint type identification page; DME arcs: the turns at an arc |
 | The figures beside the waypoints of a flight plan (distance, times, desired track) | FPL chapter | Flight plans and Trip planning: in use, with the link |
 | The flight times and the flight timer with its rule | NAV chapter, the section of the page that shows them | Trip planning links |
 | The system time zone and the pages that share it | SET chapter, `#the-time-zone` (planned), in the section of the page that sets it | a page that shows the zone names it and links |
@@ -162,7 +165,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 4 | waypoints | Waypoints and the database; User waypoints; USR chapter | done (2026-12-28) |
 | 5 | waypoint-pages | APT, VOR, NDB, INT and ACT chapters | done (2026-12-28) |
 | 6 | nearest-direct-to | Nearest; Direct-to | done (2026-12-28) |
-| 7 | navigation | Modes of operation; Sequencing and turn anticipation | not started |
+| 7 | navigation | Modes of operation; Sequencing and turn anticipation | in review (2026-12-28) |
 | 8 | nav-pages | NAV chapter | not started |
 | 9 | flight-plans | Flight plans; FPL chapter | not started |
 | 10 | sid-star | SID and STAR procedures; DME arcs | not started |

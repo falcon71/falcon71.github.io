@@ -29,3 +29,13 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research and the review 
 - A full FPL 0: `Delete n Wpts` (`Delete 1 Wpt`) / `to Make Room` / `in Flight Plan` / `CONTINUE?`; ENT deletes from the start of FPL 0 and loads; CLR or CRSR shows FPL 0 with nothing
   loaded; `Fpl Is` / `Full` when no room can be made (`pages/ProcedureMakeRoomPage.tsx`).
 - With the cursor off during a selection, the next turn of a knob closes the step shown; the outer knob also moves the cursor of the step beneath (`pages/MainPage.tsx`, `popAndDispatch`). The APT chapter says it.
+
+## Notes from navigation
+
+Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+
+- Pin difference, issue 605: turns onto and off a DME arc are flown on a circle of their own, fixed by the arc (its offset is a fifth of the arc's length, at most 2 NM), whatever the groundspeed, as long as 25° of bank is
+  enough; a faster aircraft gets the turn of straight legs (klncore `SequencingGeometry.ts:101-184`, `NavCalculator.ts:210-237,913-933`). During the turn onto the arc the desired track is the course of the arc where the turn ends.
+  Sequencing does not mention it: DME arcs owns it, with the mark.
+- OBS mode on an arc: the course line runs straight through the end of the arc. Modes of operation links `/kln89/operation/dme-arcs/#an-arc-in-obs-mode`.
+- `If Required Select OBS`: Modes of operation links `/kln89/operation/departures-arrivals/#if-required-select-obs`; Sequencing links `#what-the-unit-keeps-of-a-procedure`.

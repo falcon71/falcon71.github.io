@@ -1,0 +1,42 @@
+<Field id="arrow" title="Active waypoint arrow">
+	The arrow marks the waypoint after it as the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting) and is blank when there is no active waypoint.
+</Field>
+
+<Field id="to" title="Active waypoint">
+	The active waypoint. The distance, the time and the bearing refer to it. A waypoint of an approach shows with its suffix. The field is blank when there is no active waypoint.
+</Field>
+
+<Field id="cdi" title="D-bar">
+	<p>The D-bar shows the cross-track error from the selected course: a bar on a scale of five dots on each side of the center. The outer dot is full deflection, the [CDI scale factor](/kln89/operation/modes-of-operation/#the-cdi-scale-factor); each dot is a fifth of it, and the bar moves in steps smaller than a dot. The bar stands on the side you must fly to, so a bar left of the center means that the course line lies to your left. Beyond full deflection it stays at the end of the scale.</p>
+	<p>The center of the scale is the TO/FROM indicator: it shows whether the active waypoint lies ahead (TO) or behind you (FROM). `FLAG` replaces the middle of the scale when the unit has no cross-track error: without a position, without an active waypoint, or in approach active mode when the unit has lost its integrity.</p>
+	<p>The line is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> steps to the direction to fly with the <Term t="XTK">cross-track error</Term>, then to the CDI scale factor, and back to the D-bar.</p>
+</Field>
+
+<Field id="tk" title="Actual track">
+	`TK` is your actual track, magnetic, in whole degrees. It shows `---°` without a position, without an active waypoint and at a groundspeed below 2 kt. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the unit uses the magnetic variation of the active waypoint, so that the track compares with the selected course.
+</Field>
+
+<Field id="brg" title="Bearing to the active waypoint">
+	<p>The magnetic bearing from your position to the active waypoint, in whole degrees, with `To` behind it. It shows `---°` without a position or an active waypoint, in approach active mode when the unit has lost its integrity, and while the aircraft is exactly on the waypoint. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) it is the course to the waypoint as measured at the waypoint, with the magnetic variation of the waypoint, so that it equals the selected course while you are on the course line.</p>
+	<p>The field is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> steps to the radial from the active waypoint (`Fr`), then to [VNAV](/kln89/operation/vnav/) (`Vnv`), and back to the bearing.</p>
+</Field>
+
+<Field id="ete" title="Estimated time en route">
+	The time to the active waypoint at your present groundspeed. From one minute it shows hours and minutes (`0:27` is 27 minutes); below one minute it shows seconds after a colon (`:45`). It shows dashes without a position or an active waypoint, while the aircraft barely moves, in approach active mode when the unit has lost its integrity, and from 100 hours.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	Your groundspeed in kt, from the GPS, in whole knots. It shows dashes without a position. It stands here on a page that shows the active waypoint itself; on every other page the identifier of the active waypoint takes its place.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. A three-digit course, without `Leg`, shows [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) with its selected course, as a magnetic course.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page. A `+` in place of the space (`APT+4`) means that the page has more than one page with this page name. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> replaces the page identification.
+</Field>

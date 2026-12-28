@@ -248,6 +248,7 @@ term.
 | user waypoint (a waypoint type of its own on this unit, shown on the USR pages) | supplemental waypoint |
 | waypoint remarks (OTH 5, which lists those of airports and of user waypoints) | airport remarks (for the list of OTH 5) |
 | the altitude alert annunciator (one of the remote mounted annunciators) | |
+| user-defined magnetic variation (the value the pilot enters on SET 2; `Auto` is the unit's own) | manual variation, entered variation (as a name) |
 
 ## 5. Bugs
 

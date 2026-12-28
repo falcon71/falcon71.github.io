@@ -25,7 +25,7 @@ The alert starts:
 - **With turn anticipation off, or before a turn of more than 175°:** about 36 seconds before the waypoint.
 - **In [OBS mode](/kln90b/operation/modes-of-operation/#obs-mode):** as before a waypoint without a turn, and with turn anticipation off as in the case above.
 
-The times count at your present groundspeed. An alert before a turn ends when the transition ends, and any other alert ends as you pass the waypoint. The alert raises no message and shows nothing in the status line.
+The times count at your present groundspeed. An alert before a turn ends when the transition ends, and any other alert ends as you pass the waypoint. Where you pass it [off the leg](#far-off-the-leg), the alert can go on longer. The alert raises no message and shows nothing in the status line.
 
 During an anticipated turn the arrows keep flashing until the transition ends. The unit sequences to the next waypoint at the midpoint of the transition, so for the second half of the transition the arrow of the new active waypoint flashes. On Super NAV 5 the identifier of the active waypoint flashes too, but only until turn anticipation begins; in the transition it is steady. It flashes by disappearing and reappearing.
 
@@ -44,7 +44,7 @@ The waypoint alert annunciator is lit during the alert. Before a turn it flashes
 When you reach the active waypoint, the unit makes the next waypoint of FPL 0 the active waypoint and the leg to it the active leg. Where it does that depends on the turn:
 
 - **With turn anticipation:** at the midpoint of the transition, before you reach the waypoint. The unit sequences as you reach the line from the waypoint through that midpoint. If you cut inside the turn, you reach that line before turn anticipation begins, and the unit sequences there without a turn.
-- **Without a turn to anticipate:** where you pass abeam the waypoint, the line through the waypoint at right angles to the leg, where the TO/FROM indicator changes to FROM. This holds for a fly-over waypoint, a turn of more than 175°, and every waypoint when turn anticipation is off.
+- **Without a turn to anticipate:** where you pass abeam the waypoint, the line through the waypoint at right angles to the leg. This holds for a fly-over waypoint, a turn of more than 175°, and every waypoint when turn anticipation is off.
 - **More than 4 NM off the leg:** as soon as the next leg is as close to you as the active leg. On the outside of the turn this is abeam the waypoint. On the inside it is where you reach the line through the midpoint of the transition, which can be far from the waypoint, and there is no alert before it.
 
 The pages show the new leg at once: its identifiers, distance, bearing and <Term t="DTK">desired track</Term>. The ACT page that showed the passed waypoint stays on it, without the arrow ([ACT pages](/kln90b/pages/act/)).
@@ -60,7 +60,7 @@ The unit keeps the active waypoint after you pass it in these cases:
 - **After a direct-to to a waypoint that FPL 0 does not hold.** Nothing follows it, and the direct-to stays until you replace or cancel it.
 - **At the missed approach point.** [The missed approach](/kln90b/operation/approaches/#the-missed-approach) explains how you go on to the missed approach.
 - **At a low groundspeed or with the navigation flagged,** in the same cases in which there is no alert ([Waypoint alerting](#waypoint-alerting)).
-- **When you pass the waypoint turning away from the next leg.** You never reach the line through the midpoint of the transition, so the waypoint stays active, and the TO/FROM indicator shows FROM. It sequences by the rule for [sequencing off the leg](#waypoint-sequencing), once you are that far off the leg you came along.
+- **When you pass the waypoint turning away from the next leg.** You never reach the line through the midpoint of the transition, so the waypoint stays active, although the desired track is already that of the next leg. It sequences by the rule for [sequencing off the leg](#waypoint-sequencing), once you are that far off the leg you came along.
 
 <Callout kind="info">
 If the unit stays on a waypoint you have passed, look at the mode annunciation in the status line. A colon and a course, such as `ENR:351`, means OBS mode, in which the unit never sequences. Press the GPS CRS switch to change to leg mode, or, without one, press <kbd>ENT</kbd> on MOD 1 ([Selecting leg or OBS mode](/kln90b/operation/modes-of-operation/#selecting-leg-or-obs-mode)).

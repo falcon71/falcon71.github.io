@@ -4,35 +4,73 @@ Modes of operation; Sequencing and turn anticipation. Needs nearest-direct-to. R
 Opus. `kln90b/docs/plan/navigation.md` says how the KLN 90B's pages are built. Kept at the KLN 90B's size: a
 mistake here is costly, and the reviewer checks every carried-over sentence.
 
-## Modes of operation (`operation/modes-of-operation`)
+## Modes of operation (`operation/modes-of-operation`, `sidebar.order` 6)
 
-Made from `kln90b/src/content/docs/operation/modes-of-operation.mdx` and `pages/mod.mdx`. The modes are the core's
-(`vendor/kln89/klncore/src/services/ModeController.ts`, `vendor/kln89/klncore/src/data/navdata/NavCalculator.ts`); how the pilot selects and
-reads them is the unit's own.
+Made from `kln90b/src/content/docs/operation/modes-of-operation.mdx`; `pages/mod.mdx` gives nothing of its own, because the unit has no pages of the modes.
+The KLN 90B's sections and anchors in its order. One button selects the mode in every installation; the unit never turns the external indicator.
 
-- The KLN 90B page's sections on the external switch and on the pages of the modes become the OBS button and the
-  mode annunciation (`vendor/kln89/kln89/src/controls/ModeField.tsx`, `vendor/kln89/kln89/src/pages/MainPage.tsx`).
-- The selected course: read from the indicator or set on the unit (`vendor/kln89/klncore/src/inputs/IndicatorInputs.ts`); the
-  course messages (`vendor/kln89/kln89/src/data/ModeMessages.ts`, `CourseMessage.ts`).
-- The mode annunciations of the KLN 90B have no counterpart as a list; what the unit shows of the approach modes is
-  to be found in the code, not carried over.
-- The CDI scale factor is selected on a NAV page (`vendor/kln89/kln89/src/pages/Nav1Page.tsx`); the section and its anchor stay.
-- Magnetic variation: the pilot can enter one anywhere (`vendor/kln89/kln89/src/pages/Set2Page.tsx`,
-  `vendor/kln89/kln89/src/data/navdata/KLN89BMagvar.ts`), and an approach brings its own; the section is reworked.
-- OBS mode without an active waypoint (`vendor/kln89/klncore/src/services/ModeController.ts`): the page describes what the unit
-  does.
+1. Summary: the OBS button, the mode annunciation in the status column.
+2. `## The active waypoint` (screen `pages/nav/home-nav-1`, `rows="1"`), `### No active waypoint`.
+3. `## Leg mode` (screen `pages/nav/home-nav-1`).
+4. `## OBS mode` (screen `navigation/obs`: NAV 1, the course set on the unit), with
+   - `### Selecting leg or OBS mode`: the OBS button in one short section; the cursor goes onto the course where the course is set on the unit. "Without a GPS CRS switch" goes, and so does the
+     Availability box.
+   - `` #### `No Act` `Wpt` in the status column ``: the message, and what catches the pilot: the unit is in OBS mode although the annunciation reads `Leg`, so the next waypoint that becomes
+     active is flown in OBS mode; a second press goes back (screen `navigation/no-actv-wpt`).
+   - `### The selected course`: two cases, the unit reads the indicator or the pilot sets the course on the unit; the procedure on the mode annunciation, which any page serves (screen
+     `navigation/obs-cursor`). No screen for the course read from the indicator: it looks like `navigation/obs`.
+5. `## The course messages`: `` ### `Adj Nav Crs to nnn°` `` (screen `navigation/msg-adj-nav-ind-crs`), `` ### `GPS Course is nnn°` `` (screen `navigation/msg-gps-course`),
+   `` ### `OBS Waypoint > 200nm` `` (screen `navigation/msg-obs-wpt`). "The indicator does not follow" goes.
+6. `## Changing between the modes` (screen `navigation/obs-to-leg`).
+7. `## The mode annunciations`: `Leg` and the course, each as an excerpt of the status column; that both read the same in the approach modes, and what shows the approach mode instead.
+8. `## The CDI scale factor` (drawing `CdiScale`; screen `navigation/cdi-scale`): changed on NAV 1.
+9. `## Magnetic variation`: `### Entering a magnetic variation` (new: SET 2 takes one anywhere, and it stays until `Auto` is selected; screen `navigation/set-2-magvar`),
+   `### Flying without a magnetic variation`, `` ### `Magnetic Var Invalid` `` (screen `navigation/msg-magnetic-var`; the message of an entered 0° in one sentence),
+   `` ### `User-Defined Mag Var` `` (screen `navigation/msg-user-magvar`), `` ### `Mag Var for Published` `` (the VOR's and the approach's; screen `navigation/msg-published-vor`).
+   An approach's own variation: one or two sentences, linking Non-precision approaches.
+10. `## Where to go next`.
 
-## Sequencing and turn anticipation (`operation/sequencing`)
+## Sequencing and turn anticipation (`operation/sequencing`, `sidebar.order` 7)
 
-Made from `kln90b/src/content/docs/operation/sequencing.mdx`. Same logic (`vendor/kln89/klncore/src/data/navdata/`:
-`NavCalculator.ts`, `SequencingGeometry.ts`, `WaypointAlert.ts`, `FlyOverWaypoints.ts`). What changes: where the
-waypoint alert shows (`vendor/kln89/kln89/src/controls/StatusColumn.tsx`, `vendor/kln89/kln89/src/pages/Nav1Page.tsx`) and the page of the
-setting. The drawing of the KLN 90B page is copied.
+Made from `kln90b/src/content/docs/operation/sequencing.mdx`, with its sections and anchors in its order. The unit differences are where the alert shows and SET 4; the rest of what differs are pin
+differences (below).
 
-## Pin differences to expect
+- Waypoint alerting: the identifier in the status column flashes; on NAV 1 and on the waypoint page of the active waypoint the arrow does (screen `sequencing/alert`: FPL 0).
+- Turn anticipation: screen `sequencing/turn` (NAV 1), drawing `TurnAnticipation`; what follows from Super NAV 5 goes.
+- Turning off turn anticipation: SET 4 (screens `pages/set/set-4`, `pages/set/set-4-cursor`).
+- `### Far off the leg` is rewritten: the unit plans a transition only while you fly along the leg.
 
-The KLN 89's pin has fixes in this code that the KLN 90B's pin lacks (`git -C vendor/kln89 log` on the files above).
-The coordinator sorts each difference the writer reports (house rules, section 3).
+**The depth.** Left out as edge cases or as inner workings: the case between 4 and 5 NM off the leg, the 10 seconds between two checks, the bank of small turns and the exact range of the alert (it is
+"about 20 seconds"), the closure along the leg, the change of mode without a position, the DTK that differs by a few degrees after a change to leg mode. Turns at DME arcs are the package sid-star's.
+
+## Pin differences
+
+The KLN 89's pin has these fixes of the shared core, the KLN 90B's pin has none of them (checked in both logs, 2026-12-28). Each paragraph that describes one carries the mark of the house rules,
+section 3, "Two pins".
+
+| Issue | What the KLN 89 does |
+| --- | --- |
+| 613 | the alert comes 36 seconds before a fly-over waypoint; before a turn its time follows the bank ("about 20 seconds" stays true) |
+| 612 | turn anticipation begins at most halfway along the shorter of the two legs |
+| 611 | no turn anticipation at 50 kt or less |
+| 614 | a transition is planned only on course (within 1 NM of the leg, the track within 60° of its course), and it ends more than 4 NM off, 1 NM in approach arm and approach active mode, where the next leg becomes active |
+| 624 | after a turn begun abeam the waypoint, the D-bar shows the distance from the waypoint until the turn is over |
+| 616 | with turn anticipation off, the unit sequences on the inside of the turn before the waypoint |
+| 605 | turns onto and off a DME arc have a circle of their own (package sid-star) |
+
+615, 621 and 622 change nothing the manual says.
+
+## As written (2026-12-28)
+
+Reviewed in two rounds. The sections, anchors and screens are the ones planned above. "Far off the leg", "Entering a magnetic variation" and the messages `GPS Course is nnn°`, `User-Defined Mag Var` and
+`Mag Var for Published` are largely new text; everything else compares well with its source.
+
+- **Not staged:** the course read from the external indicator (it looks like the course set on the unit) and the approach modes, in which the mode annunciation reads the same. `navigation/set-2-magvar` shows the
+  open entry, because an entered value raises a message.
+- **Changes for both, made in both manuals:** at a waypoint with a leg after it the TO/FROM indicator never shows FROM (run on both units); the alert goes on longer where the waypoint is passed off the leg; the number of the
+  selected course changes with `ACTIVATE` only where the course is set on the unit; the course message comes with the desired track, not with the next active waypoint; "a little" is gone in Direct-to.
+- **Earlier KLN 89 pages corrected:** the start of the cursor in OBS mode (Controls and display); the variation of the radial `Fr` (the bearing field of the VOR screens).
+- **kln90b#658** (open): the head of the active leg symbol on FPL 0 does not flash during the alert; both pages describe that, with the comment.
 
 ## Notes from controls
 

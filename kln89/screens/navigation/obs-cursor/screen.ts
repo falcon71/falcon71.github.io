@@ -1,0 +1,29 @@
+import {defineScreen} from '../../../generator/api.ts';
+import {COURSE_ON_UNIT} from '../../shared/course-on-unit.ts';
+import {BOOT, fly} from '../../shared/kpdx-ksea.ts';
+import {CRSR, DIS, GS, MODE} from '../../shared/status-column.ts';
+
+defineScreen(import.meta.url, {
+	title: 'NAV 1 in OBS mode with the cursor on the selected course',
+	boot: {...BOOT, panelXml: COURSE_ON_UNIT},
+	steps: async u => {
+		await fly(u);
+		// The button puts the cursor on the course: 3 degrees to the right of the leg's
+		u.panel.obs();
+		await u.ticks(4);
+		u.panel.inner(3);
+		await u.ticks(8);
+	},
+	fields: [
+		{id: 'arrow', find: {re: /\u25B6/, area: 'P', row: 0}},
+		{id: 'to', find: {re: /KSEA/, area: 'P', row: 0}},
+		{id: 'cdi', find: {re: />\s+[\uE030-\uE1FF]+/, area: 'P', row: 1}},
+		{id: 'tk', find: {re: /TK \d+\u00B0/, area: 'P'}},
+		{id: 'brg', find: {re: />\d+\u00B0To/, area: 'P'}},
+		{id: 'ete', find: {re: /\d+:\d\d/, area: 'P', row: 3}},
+		DIS,
+		GS,
+		MODE,
+		CRSR,
+	],
+});

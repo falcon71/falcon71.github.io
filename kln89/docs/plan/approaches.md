@@ -39,3 +39,14 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
   sentence and the link. Its screen is VOR-A of KYKM with the fix YKM.
 - Past the missed approach point the Direct To page offers the first waypoint of the missed approach, except from NAV 4 with the inner knob pushed in, which still offers the missed approach point (`pages/Nav4Page.tsx:321-328`). The
   section on the missed approach should say what to check, with the same bug comment as Direct-to (kln90b#653), while the pin has it.
+
+## Notes from navigation
+
+Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+
+- The mode annunciation reads `Leg` or the course in every approach mode; only the ARM and the ACTV annunciators tell the approach mode, and the state on OTH 1 (Modes of operation, `#the-mode-annunciations`).
+- While the scale narrows, the line `CDI Scale:` of NAV 1 already shows the end value, `1.0nm` or `.30nm` (klncore `data/navdata/CdiScale.ts:25-30`).
+- In approach arm and approach active mode the limits of Sequencing's `#far-off-the-leg` are 1 NM instead of 4 NM (issue 614, a pin difference).
+- GPS APR switch without an approach in FPL 0: `No Apr` / `In Fpl` (`KLN89BCore.ts:175,672-673`). `If Required Select OBS` comes 4 NM and `Arm GPS Approach` 3 NM before (`data/ApproachMessages.ts:33-42,66-74`).
+- One variation for the whole approach, the one at its airport, in leg and OBS mode, also over a user-defined one. Modes of operation says so and links the page without an anchor.
+- Anchors linked: `#arming-the-approach`, `#activating-the-approach`, `#the-cdi-scale-factor-along-the-approach`, `#course-reversals-and-holds-in-an-approach`, `#raim-in-an-approach`, `#the-missed-approach`.

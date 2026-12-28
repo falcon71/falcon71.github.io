@@ -102,6 +102,96 @@
             ]
         },
         {
+            "file": "kln89/screens/navigation/cdi-scale/fields.mdx",
+            "state": "7ad1d653b8179ca506021df554c38d1cd36db231",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/mod/mod-1-cursor/fields.mdx",
+                    "state": "01b568d64965ab7c2e4f9f6a6fc573d871e0e818"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/navigation/msg-adj-nav-ind-crs/fields.mdx",
+            "state": "fb6abc5b9e2ae79ad74a188c80ba3d85044cad9c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/navigation/msg-adj-nav-ind-crs/fields.mdx",
+                    "state": "a7815c1b46e7c5cbde78cc65b86521ca11c11ea1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/navigation/msg-magnetic-var/fields.mdx",
+            "state": "9abfff1eec63f5cd662d0b97e6cf4154ae5b10bc",
+            "sources": [
+                {
+                    "file": "kln90b/screens/navigation/msg-magnetic-var/fields.mdx",
+                    "state": "4aa99dc703fc2f42b404a92c0548d20283f56102"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/navigation/msg-obs-wpt/fields.mdx",
+            "state": "7b94cc54a4af8ca6bcd1454f68e69687d1471479",
+            "sources": [
+                {
+                    "file": "kln90b/screens/navigation/msg-obs-wpt/fields.mdx",
+                    "state": "23231572096a3a4484ab382d0c46bc0747ce09ed"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/navigation/no-actv-wpt/fields.mdx",
+            "state": "631d514026a33401863d953d7794d0abf83f4110",
+            "sources": [
+                {
+                    "file": "kln90b/screens/navigation/no-actv-wpt/fields.mdx",
+                    "state": "56103333159ad56a99f79f2974bfe6eae7b89974"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/navigation/obs-cursor/fields.mdx",
+            "state": "f8792e52c873eaf38d5506d3b6ae5ae03ca1d543",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/mod/mod-2-obs-cursor/fields.mdx",
+                    "state": "fdc6bc4bdb5130b11250087b96f871a6f6b7892c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/navigation/obs-to-leg/fields.mdx",
+            "state": "dfe98330cd711c608aea1dd786dc267823aa57c4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/navigation/obs-to-leg/fields.mdx",
+                    "state": "5bf24a5546463dbb6253870b1bd592b2a38f573b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/navigation/obs/fields.mdx",
+            "state": "1585ff5d09bb3b94b8a8b70efdd12090e10e924c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/navigation/obs/fields.mdx",
+                    "state": "13738a405c0193347dc500175e501dd87cddffc0"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/navigation/set-2-magvar/fields.mdx",
+            "state": "922a5acafcca1a98af7468f462e7e4d7d28ae9ca",
+            "sources": [
+                {
+                    "file": "kln90b/screens/navigation/set-2-magvar/fields.mdx",
+                    "state": "5965dd7dbacfb958ca0000ab65908bbac987261a"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/nearest/no-nearest-apt/fields.mdx",
             "state": "17b95f316d8df06b74e22be8b6313d7cd7b8e77b",
             "sources": [
@@ -657,6 +747,26 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/set/set-4-cursor/fields.mdx",
+            "state": "f958b9ac2ff469637d18f23156c9ba8c15aba5e0",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-6-cursor/fields.mdx",
+                    "state": "ac9b40f575bf06019002f3bfc2ec54d467e00a53"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-4/fields.mdx",
+            "state": "942a9124eb4cc95cf7bac4c4cfc6cebf4fdda3e5",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-6/fields.mdx",
+                    "state": "ce122c41f452c32a005e018ada150d1057ac353b"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/set/set-6-cursor/fields.mdx",
             "state": "73eabd87010fc7054ef4d0ba170976c51e6d039f",
             "sources": [
@@ -762,7 +872,7 @@
         },
         {
             "file": "kln89/screens/pages/vor/vor-1-nearest/fields.mdx",
-            "state": "16b9b23a2b424a4d4bf29c1f1cdfe78be79881e8",
+            "state": "c3ddb02b29a74622a11ca2e82592d0d8984deb87",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/vor/vor-nearest/fields.mdx",
@@ -783,7 +893,7 @@
         },
         {
             "file": "kln89/screens/pages/vor/vor-2-pae/fields.mdx",
-            "state": "2455ac0e88c2cdaad38f8b41e7b09629977bf5b9",
+            "state": "2603d4b33e47fef16938a4ee1e635288cdb4a273",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/vor/vor-pae/fields.mdx",
@@ -848,12 +958,62 @@
             ]
         },
         {
+            "file": "kln89/screens/sequencing/alert/fields.mdx",
+            "state": "f9eecd58e63d2aed98f535b833ee737fa98082b3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sequencing/alert/fields.mdx",
+                    "state": "eba7117e6fcb947d9f05db2d5de03858caa6234f"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/sequencing/turn/fields.mdx",
+            "state": "f100febee9a43324a3b280feab749dafe2ede3f3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sequencing/turn/fields.mdx",
+                    "state": "634cfd7619f6d9eaa1e8c2de80a653442c27e430"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/waypoint/dup-page/fields.mdx",
             "state": "5d1c0f423dcfbb985e1fe2a5a6596caaf984fa47",
             "sources": [
                 {
                     "file": "kln90b/screens/waypoint/dup-page/fields.mdx",
                     "state": "a4e39e0e32cfc4cf66182cf534e45d299da7ccb0"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/CdiScale.astro",
+            "state": "291096e0d756a0a305fd9d91590c5eb94b17d5d6",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/CdiScale.astro",
+                    "state": "27298bce8b869fe67cd08fa33a225ca42ea4a435"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/GpsFigure.astro",
+            "state": "1cf4fd25e18fdcfbffb3bc2d2836b6adc7a390bd",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/GpsFigure.astro",
+                    "state": "1cf4fd25e18fdcfbffb3bc2d2836b6adc7a390bd"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/TurnAnticipation.astro",
+            "state": "5752f4e03624d55d4c0944373a8ef81487285f11",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/TurnAnticipation.astro",
+                    "state": "0d92285a8f0c24eb3843423efbfd21df8149346b"
                 }
             ]
         },
@@ -1039,11 +1199,11 @@
         },
         {
             "file": "kln89/src/content/docs/operation/direct-to.mdx",
-            "state": "27f6ab604a638dbf13f361ddb896374b1aea6859",
+            "state": "f7328b0bf9f8555aeb8911fad25c36ab813147bd",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/operation/direct-to.mdx",
-                    "state": "b1a9f8eaed378ca4e93be11ceabf76c5e8f10c48"
+                    "state": "72023574f694e727d7a560f4bd7ee1d4afc99441"
                 }
             ]
         },
@@ -1054,6 +1214,16 @@
                 {
                     "file": "kln90b/src/content/docs/operation/index.mdx",
                     "state": "99c04fb494ef045ae463b3ad9701679f4ffa063b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/operation/modes-of-operation.mdx",
+            "state": "cb0f6bfed0b4409130a5e8c1bd9f65959950299b",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/modes-of-operation.mdx",
+                    "state": "82b91521688947087af31384b42b00639ae51c2a"
                 }
             ]
         },
@@ -1069,6 +1239,16 @@
                     "file": "kln90b/src/content/docs/pages/oth.mdx",
                     "state": "8edd43343b3efd8a47c60a796916d2fbab97d23d",
                     "part": "OTH 1 and OTH 2"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/operation/sequencing.mdx",
+            "state": "7fba9fab128982d5b181f9eb89dd1c72c1d9e70e",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/sequencing.mdx",
+                    "state": "f9c85e7855d43e0d62108752730931926284441c"
                 }
             ]
         },
@@ -1179,7 +1359,7 @@
         },
         {
             "file": "kln89/src/content/docs/unit/controls-and-display.mdx",
-            "state": "5de4b2caf3d2cd5ea9aae81993d932b145323e3b",
+            "state": "1e34ae61969b0129bfb4ac077d5a8c1b4000018c",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/unit/controls-and-display.mdx",

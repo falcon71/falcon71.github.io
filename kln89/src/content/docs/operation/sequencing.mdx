@@ -1,0 +1,159 @@
+---
+title: Sequencing and turn anticipation
+description: How the KLN 89 warns you before a waypoint, when it makes the next waypoint of the flight plan active, where it begins the turn onto the next leg, and how to turn turn anticipation off on SET 4.
+sidebar:
+  order: 7
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+import Term from '../../../components/Term.astro';
+import TurnAnticipation from '../../../components/drawings/TurnAnticipation.astro';
+
+As you fly the active flight plan in leg mode, the KLN 89 makes the next waypoint active by itself: this is waypoint sequencing. Before each waypoint the identifier of the active waypoint in the status column flashes, or the arrow in front of it on NAV 1, which is waypoint alerting. Where the route turns, the unit leads you onto the next leg along a curved transition that begins before the waypoint, which is turn anticipation.
+
+## Waypoint alerting
+
+{/* kln90b#658: describes the current behavior; the fix makes the head of the active leg symbol of FPL 0 flash during the alert */}
+
+Waypoint alerting tells you that you are about to reach the active waypoint, or the beginning of turn anticipation before it. During the alert the identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint) in the status column flashes. On the pages that show the active waypoint themselves, NAV 1 and the waypoint pages of the active waypoint, the ACT pages included, the arrow that marks it flashes instead. In FPL 0 [the arrow](/kln89/pages/fpl/#fpl-0-during-a-direct-to-and-in-obs-mode) that marks the active waypoint during a direct-to and in OBS mode flashes as well.
+
+<KlnScreen screen="sequencing/alert" />
+
+The alert starts:
+
+- **Before an anticipated turn:** about 20 seconds before the beginning of turn anticipation ([Turn anticipation](#turn-anticipation)). Turn anticipation begins before the waypoint, so this alert comes earlier, the larger the turn and the faster you fly.
+- {/* ahead of the KLN 90B, issues 611 and 614: the KLN 90B manual still describes the behavior before the fix */} **Before a waypoint without a turn:** about 15 seconds before the waypoint. These are the last waypoint of FPL 0, a waypoint followed by another one at the same place, the waypoint of a direct-to to a waypoint that FPL 0 does not hold, and a waypoint where the unit plans no transition because you do not fly [along the leg](#far-off-the-leg) or are too slow for turn anticipation.
+- {/* ahead of the KLN 90B, issues 613 and 614: the KLN 90B manual still describes the behavior before the fix */} **With turn anticipation off, before a [fly-over waypoint](#fly-over-waypoints), before a turn of more than 175°, and whenever you are [far off the leg](#far-off-the-leg):** about 36 seconds before the waypoint.
+- **In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode):** as before a waypoint without a turn, and with turn anticipation off as in the case above.
+
+{/* ahead of the KLN 90B, issue 611: the KLN 90B manual still describes the behavior before the fix */}
+
+The times count at your present groundspeed. An alert before a turn ends when the transition ends, and any other alert ends as you pass the waypoint. Where you pass it off the leg or too slow for turn anticipation, the alert can go on longer ([Far off the leg](#far-off-the-leg)). The alert raises no message.
+
+During an anticipated turn the identifier or the arrow keeps flashing until the transition ends. The unit sequences to the next waypoint at the midpoint of the transition, so for the second half of the transition the new active waypoint flashes.
+
+There is no alert while the groundspeed is 2 kt or less, or while the navigation is flagged: without a position, or during an approach when the unit has lost its integrity ([RAIM in an approach](/kln89/operation/approaches/#raim-in-an-approach)).
+
+### The waypoint alert annunciator
+
+<Callout kind="availability">
+The waypoint alert annunciator is one of the remote mounted annunciators outside the unit. Whether your aircraft has one depends on how the unit is installed in it.
+</Callout>
+
+The waypoint alert annunciator is lit during the alert. Before a turn it flashes, goes steady when turn anticipation begins, and goes out when the transition ends. Before a waypoint without a turn it flashes until you pass the waypoint.
+
+## Waypoint sequencing
+
+When you reach the active waypoint, the unit makes the next waypoint of FPL 0 the active waypoint and the leg to it the active leg. Where it does that depends on the turn:
+
+- **With turn anticipation:** at the midpoint of the transition, before you reach the waypoint. The unit sequences as you reach the line from the waypoint through that midpoint. If you cut inside the turn, you reach that line before turn anticipation begins, and the unit sequences there without a turn.
+- **Without a turn to anticipate:** where you pass abeam the waypoint, the line through the waypoint at right angles to the leg. This holds for a fly-over waypoint and a turn of more than 175°.
+- {/* ahead of the KLN 90B, issue 616: the KLN 90B manual still describes the behavior before the fix */} **With turn anticipation off:** where you pass abeam the waypoint too, or, on the inside of the turn, where you reach the line through the waypoint that halves the turn, whichever comes first. During a direct-to only the abeam line counts.
+- {/* ahead of the KLN 90B, issue 614: the KLN 90B manual still describes the behavior before the fix */} **[Far off the leg](#far-off-the-leg):** without a transition. On the outside of the turn the unit sequences abeam the waypoint. On the inside it does so where you reach the line that halves the turn, which can be far from the waypoint.
+
+The pages show the new leg at once: its identifiers, distance, bearing and <Term t="DTK">desired track</Term>. The ACT page that showed the passed waypoint stays on it, without the arrow ([ACT pages](/kln89/pages/act/)).
+
+After a direct-to to a waypoint of FPL 0, the unit sequences on through FPL 0 from that waypoint as it does from any other ([Flying direct to a waypoint of the flight plan](/kln89/operation/direct-to/#flying-direct-to-a-waypoint-of-the-flight-plan)).
+
+### When the unit does not sequence
+
+The unit keeps the active waypoint after you pass it in these cases:
+
+- **In OBS mode.** The unit never sequences. The TO/FROM indicator shows FROM after the waypoint, and you activate the next waypoint yourself ([Flying a direct-to in OBS mode](/kln89/operation/direct-to/#flying-a-direct-to-in-obs-mode)).
+- **At the last waypoint of FPL 0.** The waypoint stays active, and the unit navigates on along the last leg, extended beyond it.
+- **After a direct-to to a waypoint that FPL 0 does not hold.** Nothing follows it, and the direct-to stays until you replace or cancel it.
+- **At the missed approach point.** [The missed approach](/kln89/operation/approaches/#the-missed-approach) explains how you go on to the missed approach.
+- **At a low groundspeed or with the navigation flagged,** in the same cases in which there is no alert ([Waypoint alerting](#waypoint-alerting)).
+- {/* ahead of the KLN 90B, issue 614: the KLN 90B manual still describes the behavior before the fix */} **When you pass the waypoint turning away from the next leg.** You never reach the line through the midpoint of the transition, so the waypoint stays active, although the desired track is already that of the next leg. The next leg becomes active once you are far enough away ([Far off the leg](#far-off-the-leg)).
+
+<Callout kind="info">
+If the unit stays on a waypoint you have passed, look at the mode annunciation in the status column. A three-digit course in place of `Leg`, such as `351`, means OBS mode, in which the unit never sequences. Press <kbd>OBS</kbd> to change to leg mode ([Selecting leg or OBS mode](/kln89/operation/modes-of-operation/#selecting-leg-or-obs-mode)).
+</Callout>
+
+## Turn anticipation
+
+{/* ahead of the KLN 90B, issues 611 and 614: the KLN 90B manual still describes the behavior before the fix */}
+
+With turn anticipation the unit leads you onto the next leg along a curved transition that begins before the waypoint, so that you roll out on the next leg instead of overshooting it. It does that in [leg mode](/kln89/operation/modes-of-operation/#leg-mode) at every waypoint of FPL 0 that has a leg after it, except at a fly-over waypoint, at a turn of more than 175°, at the missed approach point, when the next waypoint is the same place as the active one, at a groundspeed of 50 kt or less, and while you do not fly [along the leg](#far-off-the-leg).
+
+At the beginning of turn anticipation the desired track changes to the course of the next leg, while the waypoint you turn at stays the active waypoint until the midpoint of the transition. Shortly after, the D-bar measures your distance from the transition: turn as the desired track changes and keep the D-bar centered, and it leads you around the turn onto the next leg.
+
+<TurnAnticipation caption="An anticipated turn of 90° at 120 kt. The gray lines are the two legs of the flight plan, the orange line is the path the unit leads you along. Turn anticipation begins 0.8 NM before the waypoint, where the desired track changes; the curved transition begins a little later. The dashed line runs from the waypoint through the midpoint of the transition, where the next waypoint becomes active." />
+
+NAV 1 in the transition at KOLM: the desired track is already that of the leg to KSEA, KOLM is still the active waypoint, and its arrow flashes.
+
+<KlnScreen screen="sequencing/turn" />
+
+The beginning of turn anticipation can raise a message with the new course: [`Adj Nav Crs to nnn°`](/kln89/operation/modes-of-operation/#adj-nav-crs-to-nnn) where the unit reads the external indicator, [`GPS Course is nnn°`](/kln89/operation/modes-of-operation/#gps-course-is-nnn) where it does not. Turn the indicator to that course.
+
+### Where turn anticipation begins
+
+The unit plans a standard-rate turn, at most 25° of bank, that touches both legs. Turn anticipation begins earlier the faster you fly and the larger the turn is:
+
+| Groundspeed | 30° turn | 60° turn | 90° turn | 120° turn |
+| --- | --- | --- | --- | --- |
+| 90 kt | 0.2 NM | 0.3 NM | 0.5 NM | 0.9 NM |
+| 120 kt | 0.3 NM | 0.5 NM | 0.8 NM | 1.2 NM |
+| 150 kt | 0.4 NM | 0.6 NM | 1.0 NM | 1.6 NM |
+| 200 kt | 0.6 NM | 1.0 NM | 1.5 NM | 2.4 NM |
+
+The distances are measured along the inbound leg before the waypoint. Above about 170 kt the 25° of bank is less than a standard-rate turn.
+
+{/* ahead of the KLN 90B, issue 612: the KLN 90B manual still describes the behavior before the fix */}
+
+Turn anticipation never begins more than about one minute of flight before the waypoint, nor farther from it than half the shorter of the two legs; after a direct-to, the inbound leg counts from where you made it. A large turn at high speed, or a turn before or after a short leg, then follows a tighter transition, and you need more bank to follow it. When a leg becomes active with you already closer to the waypoint than the point where turn anticipation begins, after a direct-to close to it for example, turn anticipation begins at once.
+
+### Far off the leg
+
+{/* ahead of the KLN 90B, issue 614: the KLN 90B manual still describes the behavior before the fix */}
+
+The unit plans a transition only while you fly along the leg. You do so once you are within 1 NM of it, with your track within 60° of its course. You no longer do so when your track is 60° or more off the course, or when you are far off the leg: more than 4 NM, or 1 NM in approach arm and approach active mode.
+
+{/* ahead of the KLN 90B, issues 611, 614 and 624: the KLN 90B manual still describes the behavior before the fix */}
+
+If you are off the leg but not that far, or too slow for turn anticipation, you pass the waypoint without a transition. As you pass abeam it, the desired track changes to the next leg, and the D-bar shows your distance from the waypoint. The next waypoint becomes active when you reach the line through the waypoint that halves the turn. The D-bar and the alert stay with the waypoint you passed until you are past the point abeam it on the next leg. On the inside of the turn you reach the halving line first, and the unit sequences there ([Waypoint sequencing](#waypoint-sequencing)).
+
+{/* ahead of the KLN 90B, issue 614: the KLN 90B manual still describes the behavior before the fix */}
+
+The distance at which you are far off the leg counts during the turn as well. Once the desired track has changed to the next leg and you get farther than that from the transition, or from the waypoint where there is no transition, the next leg becomes active at once.
+
+### Turning off turn anticipation
+
+SET 4 turns turn anticipation on and off. Turn anticipation is enabled until you disable it, and the unit keeps the setting while it is off ([What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off)).
+
+<KlnScreen screen="pages/set/set-4" />
+
+To turn off turn anticipation:
+
+1. Turn the outer knob to the SET pages and the inner knob to SET 4.
+2. Press <kbd>CRSR</kbd>. The cursor is on `ENABLED`.
+3. Turn the inner knob one step. The page shows `DISABLED`, and the change takes effect at once, without <kbd>ENT</kbd>.
+
+<KlnScreen screen="pages/set/set-4-cursor" />
+
+4. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+To turn it on again, select `ENABLED` the same way.
+
+{/* ahead of the KLN 90B, issue 616: the KLN 90B manual still describes the behavior before the fix */}
+
+With turn anticipation off, the unit plans no transitions. The desired track changes to the next leg as you pass abeam the waypoint, so you start the turn at the waypoint and overshoot the next leg. On the inside of the turn the unit sequences, and the desired track changes, before you reach the waypoint ([Waypoint sequencing](#waypoint-sequencing)).
+
+## Fly-over waypoints
+
+A fly-over waypoint is one that you must fly over before you turn. The unit anticipates no turn there and sequences it as a waypoint without a turn ([Waypoint sequencing](#waypoint-sequencing)).
+
+These waypoints are fly-over:
+
+- The waypoints that a <Term t="SID" />, a <Term t="STAR" /> or an approach marks as fly-over.
+- The fix of a holding pattern or a procedure turn of a procedure, which the unit keeps in place of the pattern ([What the unit keeps of a procedure](/kln89/operation/departures-arrivals/#what-the-unit-keeps-of-a-procedure)).
+- A fix that a SID or STAR flies over, when you add it to a flight plan and answer `2 SID/STAR?` on the waypoint type identification page. With `1 En Route?` it is a normal waypoint. [The waypoint type identification page](/kln89/operation/flight-plans/#the-waypoint-type-identification-page) explains it.
+
+No page marks a fly-over waypoint. You recognize one by the procedure it belongs to, by your answer on the waypoint type identification page, and by the turn that begins only at the waypoint.
+
+## Where to go next
+
+- [Modes of operation](/kln89/operation/modes-of-operation/) explains leg mode, OBS mode and the D-bar.
+- [Creating a flight plan](/kln89/operation/flight-plans/#creating-a-flight-plan) shows how to build FPL 0.
+- [Direct-to](/kln89/operation/direct-to/) shows how to fly direct to a waypoint and how to recenter the D-bar.

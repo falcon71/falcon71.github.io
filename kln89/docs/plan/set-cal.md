@@ -50,3 +50,12 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research and the review 
 Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
 
 - SET 6 is explained as a task in Nearest, `#setting-the-nearest-airport-criteria`; the chapter shows it as a page and links. The screen `pages/set/set-6-cursor` exists.
+
+## Notes from navigation
+
+Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+
+- SET 4 is turn anticipation: `ENABLED` (the default) or `DISABLED`, changed at once with the inner knob; ENT and CLR do nothing. The task is Sequencing, `#turning-off-turn-anticipation`; the screens `pages/set/set-4` and
+  `pages/set/set-4-cursor` exist. SET 6 on this unit is the nearest airport criteria.
+- SET 2, `Mag Var`: the task and the messages are Modes of operation, `#entering-a-magnetic-variation`; the screen `navigation/set-2-magvar` shows the open entry. After more than five minutes off the unit is back on `Auto`.
+- The distance unit of SET 8 changes the line `CDI Scale:` of NAV 1 (`9.3km`, `1.9km`, `.56km`) and the message `OBS Waypoint > 370km`.

@@ -52,3 +52,12 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
 - ENT on the message page does nothing; the KLN 90B's section on showing the nearest airport from the MSG page has no counterpart (`pages/MainPage.tsx:826-828`).
 - Planned anchors that Nearest and Direct-to link on Scratchpad messages: `#no-nrst` (`No` `Nrst`, from the menu of the nearest lists) and `#the-direct-to-symbol-and-crs-nnn` (the Direct To symbol and `CRS`, with the course below; about 5
   seconds; `pages/DirectToPage.tsx:46,326-337`).
+
+## Notes from navigation
+
+Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+
+- Messages owned by Modes of operation: `Adj Nav Crs to nnn°` (comes back 12 seconds after it was read while the indicator is off), `GPS Course is nnn°` (one-time), `OBS Waypoint > 200nm` (`> 370km` with kilometers),
+  `Magnetic Var Invalid` / `Nav Data Referenced` / `To True North`, `Nav Data Referenced` / `To True North` (an entered 0°), `Nav Data Referenced To` / `User-Defined Mag Var`, `Mag Var for Published` / `VOR Being Used` and
+  `Mag Var for Published` / `Approach Being Used` (`data/ModeMessages.ts`, `data/CourseMessage.ts`). All but `GPS Course is` last while their cause does.
+- Scratchpad messages: `No Act` / `Wpt` (Modes of operation, `#no-act-wpt-in-the-status-column`), `No Apr` / `In Fpl`.
