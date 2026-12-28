@@ -69,6 +69,10 @@ export const glossary: Record<string, GlossaryEntry> = {
 		expansion: 'Radius-to-fix leg',
 		text: 'A procedure leg that follows a turn of fixed radius to a fix. The unit cannot fly it and leaves out every procedure that contains one.',
 	},
+	'RNP AR': {
+		expansion: 'Required navigation performance, authorization required',
+		text: 'Procedures that need a special approval of aircraft and crew. The unit does not offer them.',
+	},
 };
 
 /** The anchor of a term on the glossary page */

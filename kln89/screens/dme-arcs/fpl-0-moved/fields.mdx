@@ -1,0 +1,35 @@
+<Field id="header" title="Approach header">
+	The [approach header](/kln89/pages/fpl/#procedure-headers), the line that names the approach.
+</Field>
+
+<Field id="arc-waypoint" title="Moved DME arc waypoint">
+	The DME arc waypoint after `MOVE?`: the point where the actual track met the arc, with a new name that carries the radial of that point ([Moving the DME arc waypoint](/kln89/operation/dme-arcs/#moving-the-dme-arc-waypoint)). It is the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint) and keeps its number and its suffix.
+</Field>
+
+<Field id="end-fix" title="End of the arc">
+	The fix at the end of the DME arc. The arc now starts at the moved DME arc waypoint.
+</Field>
+
+<Field id="last" title="Last waypoint">
+	The last waypoint of FPL 0, here the destination airport. While the list is longer than the page, the last waypoint stays in the bottom row and the rows between scroll.
+</Field>
+
+<Field id="values" title="Distance to the waypoint">
+	The distance from your present position to the waypoint of the line along the flight plan, in whole NM.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). A waypoint of an approach shows with its suffix. It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	`FPL 0`, the active flight plan.
+</Field>

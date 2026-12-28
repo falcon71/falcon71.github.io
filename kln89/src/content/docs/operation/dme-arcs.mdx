@@ -1,0 +1,217 @@
+---
+title: DME arcs
+description: How the KLN 89 flies the DME arc of a SID, a STAR or an approach, where it puts the DME arc waypoint, how you move that waypoint to join the arc where you are, and why the distance and the bearing point straight to the end of the arc.
+sidebar:
+  order: 8.5
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+import Term from '../../../components/Term.astro';
+import DmeArcEntry from '../../../components/drawings/DmeArcEntry.astro';
+import DmeArcMove from '../../../components/drawings/DmeArcMove.astro';
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+The KLN 89 flies the DME arc of a <Term t="SID" />, a <Term t="STAR" /> or an approach as a curved leg around its reference VOR. The arc starts at its DME arc waypoint, the fix at the beginning of the arc. Where an approach or a STAR begins with the arc and your radial is within it when you select the procedure, the waypoint is a point that the unit computes once, from where the aircraft is. Nothing moves it later: to join such an arc where your actual track crosses it, you move the waypoint yourself with `MOVE?` on NAV 4 or in FPL 0. On the arc the D-bar follows the curve, but the distance, the time and the bearing are measured straight to the end of the arc.
+
+## Arcs in a procedure
+
+Every leg that a SID, a STAR or an approach of the database flies as a DME arc to a fix around a VOR stays an arc in FPL 0. In the flight plan the arc is two waypoints: the DME arc waypoint where the unit starts it, and the end of the arc. The leg between them is the arc. The leg to the DME arc waypoint and the leg after the end of the arc are straight legs.
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+The DME arc waypoint is the fix at the beginning of the arc, under its own name, or a point that the unit computes and names itself. Only an arc that begins an approach or a STAR gets such a point from the position of the aircraft ([The DME arc waypoint](#the-dme-arc-waypoint)). In an approach the computed point takes the place of the fix and also its suffix, such as the `i` of the <Term t="IAF" />. GROMO4 of Yakima with the transition PAPPS reaches GROMO, on the 250 radial of the VOR YKM. From there it flies a 9 NM arc around YKM to OHKAR on its 087 radial. GROMO is the DME arc waypoint of this arc, wherever the aircraft is when you load the SID.
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+Two arcs in a row around the same VOR at the same radius are one arc, from the beginning of the first to the end of the last, and the fixes between them are left out. An arc that follows an arc of another radius keeps the end of the first arc. Where the second arc begins at that fix, the fix is its DME arc waypoint too. Otherwise the unit puts the DME arc waypoint of the second at its beginning, and a straight leg joins the two. Which procedures the unit offers at all, and what else it drops of them, is in [What the unit keeps of a procedure](/kln89/operation/departures-arrivals/#what-the-unit-keeps-of-a-procedure).
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+In FPL 0 the arc of GROMO4 reads like this after the load, with the leg from the airport to the DME arc waypoint active. The two waypoints of the arc have a blank after the number, where the other waypoints of a SID or a STAR have a period:
+
+<KlnScreen screen="dme-arcs/fpl-0-arc" />
+
+### Arcs of more than 180°
+
+{/* ahead of the KLN 90B, issues 590 and 591: the KLN 90B manual still describes the behavior before the fix */}
+
+The unit does not fly an arc while more than 180° of it lie ahead. It leads you through the turn onto the arc and then drops the arc: the leg after the end of the arc becomes the active leg at once. Fly such an arc by the VOR.
+
+WENAS7 of Yakima with the transition SUNED has one: it flies 213° around YKM, clockwise from the 255 radial to OHAWY on the 108 radial. The unit drops the arc on about the 265 radial, and the D-bar then shows the leg from OHAWY to SUNED, which lies on the other side of the VOR. Fly the arc on to OHAWY by the VOR, and the D-bar leads you to SUNED from there. NAV 4 goes on showing `ARC` and your radial from the VOR ([NAV 4 on an arc](#nav-4-on-an-arc)).
+
+## The DME arc waypoint
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+The unit computes the DME arc waypoint from the position of the aircraft only where an approach or a STAR begins with the arc, so that the fix at the beginning of the arc is the first waypoint of the procedure. It does so when the waypoints of the procedure appear on APT 7 or APT 8, the last step of the selection ([Loading a STAR](/kln89/operation/departures-arrivals/#loading-a-star), [Loading an approach](/kln89/operation/approaches/#loading-an-approach)). It uses the position of the aircraft at that moment:
+
+- **The aircraft's radial is within the arc,** between the first and the last radial of the arc. The DME arc waypoint is the point of the arc on the aircraft's radial, the point of the arc nearest the aircraft, and the fix at the beginning of the arc is not loaded. How far the aircraft is from the VOR does not matter.
+- **The aircraft's radial is outside the arc.** The fix at the beginning of the arc stays and is the DME arc waypoint.
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+Every other arc starts at its beginning, wherever the aircraft is: the arc of a SID, and an arc that has other waypoints of the procedure before its beginning. Where the fix in front of the arc lies more than 0.3 NM off it, that fix stays in the flight plan as well: the unit computes a DME arc waypoint at the beginning of the arc, on its first radial at its radius, and a straight leg leads to it from the fix.
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+<DmeArcEntry caption="Where the unit puts the DME arc waypoint of an arc that begins an approach or a STAR, around the reference VOR ABC, flown from its 250 radial to its 130 radial as the arrowhead shows. Left: the aircraft's radial, 200, is within the arc (the shaded sector), so the unit computes the point of the arc on that radial, D200J, in place of the fix ARCBG, even though the aircraft is inside the circle; the unit does not fly the dashed part of the arc. Right: the aircraft's radial is outside the arc, so the waypoint is ARCBG, the fix at the beginning of the arc." />
+
+The VOR/DME 27 approach of Yakima with the IAF WIKIK begins with an arc: from WIKIK, on the 221 radial of YKM, it flies 13 NM around the VOR to FAYCE on the 094 radial. In the example the aircraft comes from the south, on the 187 radial, which is within the arc. APT 8 shows the approach without WIKIK, and with the DME arc waypoint `D187M` in its place:
+
+<KlnScreen screen="dme-arcs/vor-27-waypoints" />
+
+On the way from Ellensburg, north of YKM and outside the arc, the same list begins with WIKIK.
+
+The unit does not compute the waypoint again while you fly, nor when you press <kbd>ENT</kbd> on `ADD TO FPL 0?`. Every new selection computes it anew, from where the aircraft is then: stepping back with <kbd>CLR</kbd> and selecting the last step again, or selecting the procedure again and loading it over the old one ([Changing a procedure](/kln89/operation/departures-arrivals/#changing-a-procedure)). A route sent from the <Term t="EFB" /> computes it when the unit loads the route ([Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb)).
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+<Callout kind="info">
+An approach or a STAR selected on the ground or far from its arc keeps a DME arc waypoint that fits where the aircraft was at the selection, not the way you will fly to the arc. The approach above, selected on the 187 radial, starts its arc at `D187M`, whatever heading you are given later. Select the procedure again when you are near the arc, or move the waypoint ([Moving the DME arc waypoint](#moving-the-dme-arc-waypoint)).
+</Callout>
+
+A computed DME arc waypoint is a waypoint of the procedure that no database holds. No identifier entry finds it, and only `MOVE?` changes it. As the active waypoint it shows on the INT pages as its ACT pages, with `T` for a terminal waypoint, whatever the fix is whose place it takes. Like INT 2, ACT 2 shows the radial and the distance from the nearest VOR, here YKM, the reference VOR of the arc:
+
+<KlnScreen screen="dme-arcs/act-arc-waypoint" />
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+The waypoints of an arc in an approach cannot be edited in FPL 0 ([`Invald` `Add` and `Invald` `Del`](/kln89/operation/approaches/#invald-add-and-invald-del)). Those of a SID or a STAR can, like the other waypoints of the procedure ([Editing the waypoints of a procedure](/kln89/operation/departures-arrivals/#editing-the-waypoints-of-a-procedure)), but the DME arc waypoint and the end of the arc stay together:
+
+- <kbd>CLR</kbd> on the DME arc waypoint of an arc that begins an approach or a STAR asks `MOVE?` ([`MOVE?` in FPL 0](#move-in-fpl-0)).
+- **No waypoint of an arc can be deleted:** <kbd>CLR</kbd> on any other DME arc waypoint and on the end of an arc shows `Invald` `Del`. The arc goes only with its procedure ([Deleting a procedure](/kln89/operation/departures-arrivals/#deleting-a-procedure)).
+- **Nothing can be inserted in front of the waypoint at the end of the arc:** the unit shows `Invald` `Add`.
+
+### The name of a DME arc waypoint
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+A fix at the beginning of the arc keeps its own name. The name of a DME arc waypoint that the unit computed says where it lies on the arc:
+
+- **Up to 26 NM:** `D`, the magnetic radial of the waypoint from the reference VOR of the arc in three digits, and a letter for the radius of the arc in whole NM, `A` for 1 NM to `Z` for 26 NM. `D187M` lies on the 187 radial of an arc of 13 NM.
+- **Over 26 NM:** the first two letters of the VOR's identifier and the radial in three digits.
+
+The letter is the radius of the arc, never your distance from the VOR. The radial is measured with the published magnetic variation of the VOR, so it reads like the radial on the chart.
+
+## Moving the DME arc waypoint
+
+You move the DME arc waypoint to join the arc where your actual track crosses it. You need this when you fly a heading to the arc, on a vector or after a departure that the unit does not fly, and the DME arc waypoint lies elsewhere.
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+You can move it where an approach or a STAR begins with the arc, whether the unit computed it or it is the fix at the beginning of the arc. The DME arc waypoint of any other arc stays where it is.
+
+`MOVE?` takes your actual track and extends it ahead as a straight line. It moves the DME arc waypoint to the point where that line meets the arc between its first and last radial, the nearest such point ahead of the aircraft. The waypoint gets the name of its new radial, and the unit works out the leg to it and the turn onto the arc anew.
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+<DmeArcMove caption="MOVE? with the aircraft on an actual track of 080° that crosses the arc from outside. The actual track is extended until it meets the arc between its radials, and the DME arc waypoint moves from ARCBG, the fix at the beginning of the arc, to that point, D216J, named for its radial. The unit does not fly the dashed part of the arc." />
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+The move takes the actual track at the moment you press <kbd>ENT</kbd>, so fly the heading to the arc first and let `TK` settle. Without an actual track or at a groundspeed of 30 kt or less the unit cannot move the waypoint ([`No` `Intcpt`](#no-intcpt)).
+
+To move the DME arc waypoint on NAV 4:
+
+1. Fly a heading that crosses the arc between its first and last radial.
+2. Turn the outer knob to the NAV pages and the inner knob to NAV 4.
+3. Pull the inner knob. The scanning window at the lower right shows the active waypoint ([The scanning window](/kln89/pages/nav/#the-scanning-window)).
+4. Turn the inner knob to the DME arc waypoint.
+5. Press <kbd>CLR</kbd>. The window shows `MOVE?`. To withdraw the question, press <kbd>CLR</kbd> again or turn the inner knob.
+
+   <KlnScreen screen="dme-arcs/nav-4-move" />
+
+6. Press <kbd>ENT</kbd>. The DME arc waypoint moves to where your actual track meets the arc, and the window shows its new name.
+7. Push the inner knob in to close the window.
+
+In the example the aircraft flies north-east on a vector, and its actual track meets the arc on the 175 radial: `D187M` becomes `D175M`.
+
+<KlnScreen screen="dme-arcs/fpl-0-moved" />
+
+The leg to the moved waypoint still starts at the waypoint in front of it, so the D-bar shows how far you are from that leg, not from your actual track. To have the D-bar lead you along your actual track to the arc, fly direct to the moved waypoint ([Direct-to](/kln89/operation/direct-to/)); the unit goes on along the arc from there. A move while you are already on the arc changes the waypoint, not the arc you fly.
+
+### `MOVE?` in FPL 0
+
+You can also move the DME arc waypoint in FPL 0, where you see the procedure together with the rest of the flight plan.
+
+To move the DME arc waypoint in FPL 0:
+
+1. Turn the outer knob to the FPL pages and the inner knob to FPL 0.
+2. Press <kbd>CRSR</kbd>.
+3. Turn the outer knob until the cursor is on the DME arc waypoint.
+4. Press <kbd>CLR</kbd>. The row shows `MOVE?`. If it is the wrong row, press <kbd>CLR</kbd> again.
+
+   <KlnScreen screen="dme-arcs/fpl-0-move-approach" />
+
+5. Press <kbd>ENT</kbd>. The DME arc waypoint moves to where your actual track meets the arc, and the row shows its new name.
+6. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+### `No` `Intcpt`
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+`No` `Intcpt` means that the unit found no point to move the DME arc waypoint to. Either your actual track, extended ahead, does not meet the arc between its first and last radial, or your groundspeed is 30 kt or less, or the unit shows no actual track. In the last two cases the unit shows it in place of `MOVE?` as soon as you press <kbd>CLR</kbd>. The DME arc waypoint stays where it was. Turn to a heading that crosses the arc within its radials, let `TK` settle, and select `MOVE?` again.
+
+<KlnScreen screen="dme-arcs/no-intcpt" />
+
+The message stands over the lower two lines of the status column for a few seconds, on NAV 4 too ([`No` `Intcpt`](/kln89/lists/scratchpad-messages/#no-intcpt)).
+
+## Flying the arc
+
+<Callout kind="availability">
+An autopilot that follows the unit gets the course of the arc from it, not the bearing to the end of the arc. Whether the autopilot flies the arc depends on how the unit is installed in the aircraft.
+</Callout>
+
+You fly to the DME arc waypoint on a straight leg like any other. The unit alerts you before it and anticipates the turn onto the arc, as at any waypoint with a turn, and then makes the arc the active leg ([Sequencing and turn anticipation](/kln89/operation/sequencing/)).
+
+On the arc the unit guides you along the curve. The D-bar and the <Term t="XTK">cross-track error</Term> show how far you are from the arc. The <Term t="DTK" /> is the course of the arc at the point abeam the aircraft, so it turns steadily as you fly around the VOR. Keep the D-bar centered as on any leg. At the end of the arc the unit sequences to the next leg with turn anticipation, worked out from the course of the arc there.
+
+{/* ahead of the KLN 90B, issue 605: the KLN 90B manual still describes the behavior before the fix */}
+
+Unlike a turn between straight legs, a turn onto or off the arc does not begin earlier the faster you fly: where it begins depends on the arc and on the size of the turn. Only where you are too fast for that turn does the unit plan it like a turn between straight legs. At the beginning of the turn onto the arc the desired track changes to the course of the arc where the turn ends, and it stays there until you are on the arc. Only then does it start to turn with the arc.
+
+Because the desired track turns all the time, keep turning the course on the external indicator to it as you fly around the arc, unless the unit turns the indicator itself. Where the unit reads the indicator, `Adj Nav Crs to nnn°` comes back again and again on the arc as the desired track moves away from the indicator ([`Adj Nav Crs to nnn°`](/kln89/operation/modes-of-operation/#adj-nav-crs-to-nnn)). Where it does not, `GPS Course is nnn°` appears at the turn onto the arc and at the turn off it, and never in between ([`GPS Course is nnn°`](/kln89/operation/modes-of-operation/#gps-course-is-nnn)).
+
+### Distance, time and bearing on the arc
+
+{/* ahead of the KLN 90B, issues 590 and 591: the KLN 90B manual still describes the behavior before the fix */}
+
+On an arc, the distance, the time and the bearing to the active waypoint are measured straight to the end of the arc, not along it. The distance is shorter than the way you still fly, and the time is too short. The bearing differs from the desired track by up to half the angle of the arc ahead. This holds on NAV 1, on NAV 4, in the status column and in FPL 0, and for the distance to the destination too. Fly the arc by the D-bar and the desired track, never by the bearing.
+
+In the example the aircraft is on the 162 radial of the 13 NM arc, with 68° of arc and about 15.5 NM still to fly to FAYCE. NAV 1 shows the straight distance of 14.6 NM and a bearing of 45°, while the desired track is 79°:
+
+<KlnScreen screen="dme-arcs/nav-1-arc" />
+
+### NAV 4 on an arc
+
+NAV 4 shows your radial from the reference VOR of the arc at the lower right of the map, after the label `ARC`. The last line of its status column shows the desired track, whatever you chose for it ([The status column of NAV 4](/kln89/pages/nav/#the-status-column-of-nav-4)). NAV 4 shows both in leg mode:
+
+- while the end of the arc, or the waypoint after it, is the active waypoint, during a direct-to too;
+- while the DME arc waypoint is the active waypoint and you are within 30 NM of the arc, measured directly.
+
+While the inner knob is pulled out, the scanning window takes the place of `ARC` and the radial. Once `ARC` has gone, the last line of the status column stays on the desired track until you choose another value. The map draws the arc as an arc. Where the DME arc waypoint lies after the beginning of the arc, the part of the arc before it is dashed.
+
+<KlnScreen screen="dme-arcs/nav-4-arc" />
+
+### Leaving the arc
+
+A direct-to replaces the arc with a straight line, also a direct-to to the end of the arc: the unit then flies straight across to it, as the bearing shows. To get the arc back, cancel the direct-to ([Canceling a direct-to](/kln89/operation/direct-to/#canceling-a-direct-to)). The unit then makes the leg of FPL 0 closest to the aircraft the active leg. It measures your distance from an arc leg to the arc itself, so near the arc the closest leg is the arc again.
+
+## An arc in OBS mode
+
+OBS mode has no arcs. In OBS mode the unit flies the selected course as a straight line through the active waypoint, the end of the arc, and the D-bar shows how far you are from that line ([OBS mode](/kln89/operation/modes-of-operation/#obs-mode)). Where the selected course comes from depends on the installation ([The selected course](/kln89/operation/modes-of-operation/#the-selected-course)): the course on the external indicator, which is normally the desired track where you are, or, where the unit chooses it, the course of the arc at its end. Either line through the end of the arc runs far from the part of the arc you are on. The D-bar therefore jumps the moment you change to OBS mode, often to full deflection.
+
+In the example the unit reads the indicator, which was last set to a desired track of 80°, and the line of that course through FAYCE lies 8 NM to the left:
+
+<KlnScreen screen="dme-arcs/nav-4-obs" />
+
+NAV 4 no longer shows `ARC` and the radial, and the map draws the course line instead of the arc. Back in leg mode with the end of the arc ahead, the unit flies to it as a direct-to along the selected course, not along the arc ([Changing between the modes](/kln89/operation/modes-of-operation/#changing-between-the-modes)); cancel the direct-to to get the arc back, as above. Where a holding pattern follows the arc, `If Required Select OBS` asks for OBS mode at its fix after the arc ([`If Required Select OBS`](/kln89/operation/departures-arrivals/#if-required-select-obs)).
+
+## Where to go next
+
+- [SID and STAR procedures](/kln89/operation/departures-arrivals/) loads the procedure that holds the arc.
+- [Non-precision approaches](/kln89/operation/approaches/) loads and flies an approach with an arc.
+- [Sequencing and turn anticipation](/kln89/operation/sequencing/) explains waypoint alerting and turn anticipation.
+- [NAV pages](/kln89/pages/nav/) explains NAV 4 and its scanning window.

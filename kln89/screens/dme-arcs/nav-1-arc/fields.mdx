@@ -1,0 +1,51 @@
+<Field id="from" title="From waypoint">
+	The waypoint at the start of the active leg, here the DME arc waypoint where the arc starts. It shows no approach suffix.
+</Field>
+
+<Field id="arrow" title="Active waypoint arrow">
+	The arrow marks the waypoint after it as the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting) and is blank when there is no active waypoint.
+</Field>
+
+<Field id="to" title="End of the arc">
+	The [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint), the end of the arc. The distance, the time and the bearing refer to it. A waypoint of an approach shows with its suffix.
+</Field>
+
+<Field id="cdi" title="D-bar">
+	<p>The D-bar shows how far the aircraft is from the arc, the curved active leg: a bar on a scale of five dots on each side of the center. The outer dot is full deflection, the [CDI scale factor](/kln89/operation/modes-of-operation/#the-cdi-scale-factor); each dot is a fifth of it, and the bar moves in steps smaller than a dot. The bar stands on the side you must fly to, so a bar left of the center means that the arc lies to your left. Beyond full deflection it stays at the end of the scale. During an anticipated turn the bar shows the distance from the curved path of the [transition](/kln89/operation/sequencing/#turn-anticipation).</p>
+	<p>The center of the scale is the TO/FROM indicator: it shows whether the active waypoint lies ahead (TO) or behind you (FROM). `FLAG` replaces the middle of the scale when the unit has no cross-track error: without a position, without an active waypoint, or in approach active mode when the unit has lost its integrity.</p>
+	<p>The line is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> steps to the direction to fly with the <Term t="XTK">cross-track error</Term>, then to the CDI scale factor, and back to the D-bar.</p>
+</Field>
+
+<Field id="dtk" title="Desired track">
+	<p><Term t="DTK">`DTK`</Term> is the magnetic course of the active leg at the point abeam the aircraft, in whole degrees. On an arc it turns as you fly along the arc. It shows `---°` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity. The unit gives it with the magnetic variation at the aircraft, or on an approach with that at the airport, not a VOR's published variation, so a leg along a charted VOR radial can read a few degrees off it ([Magnetic variation](/kln89/operation/modes-of-operation/#magnetic-variation)). In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field is blank, because the mode annunciation shows the selected course.</p>
+	<p>The number flashes while an external indicator that the unit reads is more than 10° off it ([The course messages](/kln89/operation/modes-of-operation/#the-course-messages)).</p>
+</Field>
+
+<Field id="tk" title="Actual track">
+	`TK` is your actual track, magnetic, in whole degrees. It shows `---°` without a position, without an active waypoint and at a groundspeed below 2 kt. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the unit uses the magnetic variation of the active waypoint, so that the track compares with the selected course.
+</Field>
+
+<Field id="brg" title="Bearing to the active waypoint">
+	<p>The magnetic bearing from your position straight to the end of the arc, in whole degrees, with `To` behind it. On an arc it differs from the desired track, which follows the arc, by up to half the angle of the arc that is still ahead. It shows `---°` without a position or an active waypoint, in approach active mode when the unit has lost its integrity, and while the aircraft is exactly on the waypoint. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) it is the course to the waypoint as measured at the waypoint, with the magnetic variation of the waypoint, so that it equals the selected course while you are on the course line.</p>
+	<p>The field is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> steps to the radial from the active waypoint (`Fr`), then to [VNAV](/kln89/operation/vnav/) (`Vnv`), and back to the bearing.</p>
+</Field>
+
+<Field id="ete" title="Estimated time en route">
+	The time to the end of the arc at your present groundspeed, worked out from the direct distance, so it is shorter than the time the arc takes. From one minute it shows hours and minutes (`0:27` is 27 minutes); below one minute it shows seconds after a colon (`:45`). It shows dashes without a position or an active waypoint, while the aircraft barely moves, in approach active mode when the unit has lost its integrity, and from 100 hours.
+</Field>
+
+<Field id="dis" title="Distance to the end of the arc">
+	The direct distance to the active waypoint, the end of the arc, measured straight across the arc and not along it, so it is shorter than the way you still fly. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	Your groundspeed in kt, from the GPS, in whole knots. It shows dashes without a position. It stands here on a page that shows the active waypoint itself; on every other page the identifier of the active waypoint takes its place.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page. A `+` in place of the space (`APT+4`) means that the page has more than one page with this page name. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> replaces the page identification.
+</Field>

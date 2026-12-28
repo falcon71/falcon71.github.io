@@ -89,7 +89,9 @@ To delete a waypoint:
 
 A flight plan has no function to replace a waypoint: you insert the new waypoint and delete the old one. <kbd>CLR</kbd> on the blank waypoint position does nothing, and on an identifier that you typed and did not approve it takes the entry back. A numbered flight plan and FPL 0 are independent: deleting a waypoint of FPL 0 leaves the numbered flight plan that you copied it from as it is.
 
-You can delete a single waypoint of a SID or a STAR, but not one of an approach: <kbd>CLR</kbd> on it answers `Invald` `Del` ([`Invald` `Add` and `Invald` `Del`](/kln89/operation/approaches/#invald-add-and-invald-del)).
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+You can delete a single waypoint of a SID or a STAR, but not the two of a [DME arc](/kln89/operation/dme-arcs/#the-dme-arc-waypoint) and not one of an approach: <kbd>CLR</kbd> on it answers `Invald` `Del`, or asks `MOVE?` on some DME arc waypoints ([`Invald` `Add` and `Invald` `Del`](/kln89/operation/approaches/#invald-add-and-invald-del)).
 
 ## A full flight plan
 

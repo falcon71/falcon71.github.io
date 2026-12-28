@@ -1,0 +1,37 @@
+<Field id="column" title="Title of the column">
+	The title of the column on the right: `Dis` stands for the distances to the waypoints. The `>` marks a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> changes what the column shows. The title hides the value of the waypoint in the top row.
+</Field>
+
+<Field id="plan" title="Waypoints of FPL 0">
+	The waypoints around the header: the airport of the <Term t="SID" /> above it, the first waypoint of the SID below it, and the last waypoint of FPL 0 in the bottom row. The tail and the head of the active leg symbol stay while the question is open.
+</Field>
+
+{/* kln90b#655: describes the current behavior; the fix draws the shaft of the arrow on the row of a header that stands between the two waypoints */}
+
+<Field id="delete" title="Question to delete the procedure">
+	`DELETE SID?`, `DELETE STAR?` or `DELETE APPR?` replaces the header after <kbd>CLR</kbd> and flashes. <kbd>ENT</kbd> deletes every waypoint of the procedure from FPL 0, and its header with them; the airport stays. A second <kbd>CLR</kbd>, or moving the cursor off the row, withdraws the question.
+</Field>
+
+<Field id="values" title="Distance to the waypoint">
+	The distance from your present position to the waypoint of the line along the flight plan, in whole NM.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="prompt" title="Enter prompt">
+	The <Term t="ENT">enter prompt</Term> flashes because <kbd>ENT</kbd> answers the question.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>

@@ -70,3 +70,9 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 - `Fpl Is` / `Full`: at the first turn of the knob or typed key in a full FPL 0 whose first waypoint is part of the active leg or the direct-to waypoint. A numbered flight plan never shows it; it asks to make room (Flight plans,
   `#fpl-is-full`, `#the-question-to-make-room`).
 - `Other WPTs Deleted` stands for the rest after ten named waypoints (`settings/KLN89BUserFlightplans.ts:30`). A leg of an EFB route without a free identifier raises `WPT  CUST Deleted` alone; `USR DB` / `Full` comes only when the user database is full.
+
+## Notes from sid-star
+
+- **Message page messages:** entries for `xxxxx Deleted` / `From FPL 0` (apart from `WPT xxxxx Deleted`, which looks alike), `Redundant WPTs In FPL` / `Edit Enroute WPTs` / `As Necessary` and
+  `If Required Select OBS`. Their owners are `/kln89/operation/departures-arrivals/#xxxxx-deleted`, `#redundant-wpts-in-fpl` and `#if-required-select-obs`.
+- **Scratchpad messages:** DME arcs links `/kln89/lists/scratchpad-messages/#no-intcpt`; its owner is `/kln89/operation/dme-arcs/#no-intcpt`.

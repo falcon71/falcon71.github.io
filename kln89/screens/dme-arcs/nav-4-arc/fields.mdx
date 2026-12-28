@@ -1,0 +1,48 @@
+<Field id="dis" title="Distance to the end of the arc">
+	The direct distance to the active waypoint, the end of the arc, measured straight across the arc and not along it, so it is shorter than the way you still fly. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). A waypoint of an approach shows with its suffix. It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="bottom" title="Desired track">
+	<p>The field of NAV 4 in the last line of the status column, where other pages show their page identification. Here it shows the <Term t="DTK">desired track</Term>, marked `DTK`: the course of the arc at the point abeam the aircraft, magnetic, in whole degrees. It turns as you fly along the arc. The number flashes while an external indicator that the unit reads is more than 10° off it ([The course messages](/kln89/operation/modes-of-operation/#the-course-messages)).</p>
+	<p>While `ARC` shows on the map, the field shows the desired track whatever you chose, and <kbd>CLR</kbd> does not change it ([NAV 4 on an arc](/kln89/operation/dme-arcs/#nav-4-on-an-arc)).</p>
+</Field>
+
+<Field id="range" title="Range scale">
+	The range scale: the distance from the aircraft to the top of the map. With the cursor on it, the inner knob steps through the range scales and `AUTO`, wraps around, and the map follows at once. With `AUTO` chosen and the cursor off, it shows the range scale in use ([The range scale and AUTO](/kln89/pages/nav/#the-range-scale-and-auto)).
+</Field>
+
+<Field id="radial" title="Radial from the reference VOR of the arc">
+	The magnetic radial of the aircraft from the reference VOR of the arc, in whole degrees, with the published magnetic variation of the VOR ([NAV 4 on an arc](/kln89/operation/dme-arcs/#nav-4-on-an-arc)). Compare it with the radial of the end of the arc to see how much of the arc is left.
+</Field>
+
+<Field id="arc-label" title="ARC label">
+	`ARC` stands in front of the radial from the reference VOR of the arc.
+</Field>
+
+<Field id="arc" title="Active arc">
+	The DME arc, the active leg: an arc around its reference VOR from the DME arc waypoint to the end of the arc.
+</Field>
+
+<Field id="arc-skipped" title="Arc before the DME arc waypoint">
+	The part of the arc from its beginning to the DME arc waypoint, dashed: the unit joins the arc after its beginning and does not fly this part. The fix at the beginning of the arc has no symbol.
+</Field>
+
+<Field id="legs" title="Other legs">
+	The straight legs of FPL 0, plain lines: the leg to the DME arc waypoint and the legs after the end of the arc. No leg is drawn from the missed approach point on ([What NAV 4 draws](/kln89/pages/nav/#what-nav-4-draws)).
+</Field>
+
+<Field id="waypoints" title="Waypoints of the flight plan">
+	The waypoints of FPL 0 that lie on the map, each as a small square with its identifier. A waypoint of an approach is labeled without its suffix.
+</Field>
+
+<Field id="aircraft" title="Aircraft">
+	The aircraft: a diamond in north up and desired track up, an aircraft symbol in actual track up and heading up. In north up it is in the middle of the map, in the other map orientations three quarters of the way down.
+</Field>

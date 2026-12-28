@@ -1,0 +1,37 @@
+<Field id="from" title="From waypoint">
+	The en route waypoint in front of the approach.
+</Field>
+
+<Field id="header" title="Approach header">
+	The [approach header](/kln89/pages/fpl/#procedure-headers), the line that names the approach.
+</Field>
+
+<Field id="arc-waypoint" title="DME arc waypoint under the cursor">
+	The DME arc waypoint of the approach, unchanged. The cursor stays on it.
+</Field>
+
+<Field id="last" title="Last waypoint">
+	The last waypoint of FPL 0, here the destination airport. While the list is longer than the page, the last waypoint stays in the bottom row and the rows between scroll.
+</Field>
+
+<Field id="column" title="Title of the column">
+	The title of the column on the right: `Dis` stands for the distances to the waypoints. The `>` marks a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> changes what the column shows. The title hides the value of the waypoint in the top row.
+</Field>
+
+<Field id="values" title="Distance to the waypoint">
+	The distance from your present position to the waypoint of the line along the flight plan, in whole NM.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). A waypoint of an approach shows with its suffix. It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+<Field id="message" title="No Intcpt">
+	`No` `Intcpt` stands over the lower two lines of the status column for a few seconds: your actual track does not meet the arc between its first and last radial ahead of the aircraft, your groundspeed is 30 kt or less, or the unit has no actual track. The DME arc waypoint stays where it was ([`No` `Intcpt`](/kln89/operation/dme-arcs/#no-intcpt)).
+</Field>

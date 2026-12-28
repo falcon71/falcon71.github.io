@@ -102,6 +102,106 @@
             ]
         },
         {
+            "file": "kln89/screens/dme-arcs/act-arc-waypoint/fields.mdx",
+            "state": "e3c6912d789bddb9a481be58e9851dd9621f6bb1",
+            "sources": [
+                {
+                    "file": "kln90b/screens/dme-arcs/act-arc-waypoint/fields.mdx",
+                    "state": "75b275e283e32289077ca27a1e5593f464f4b0ac"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/dme-arcs/fpl-0-arc/fields.mdx",
+            "state": "d706fa032e259dfbf924200aaa12083da0acd36b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/dme-arcs/fpl-0-arc/fields.mdx",
+                    "state": "4a30edd58c75c5004de0f08e88b0aa7435cd6674"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/dme-arcs/fpl-0-move-approach/fields.mdx",
+            "state": "3141156eabbc66fb532016e81e9a335a48916fe4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/dme-arcs/fpl-0-move-approach/fields.mdx",
+                    "state": "197417b2087876e7da4f1b0bee844cff5a46bc7d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/dme-arcs/fpl-0-moved/fields.mdx",
+            "state": "917a5d4d252cb2c118134d7782ceb2b749c0ba5c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/dme-arcs/fpl-0-moved/fields.mdx",
+                    "state": "7c3d1c1067c5afa88e174e1a916b14161a8cca94"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/dme-arcs/nav-1-arc/fields.mdx",
+            "state": "1d66dad258e2648e4c2f6e7a5f1ba60ce5871e46",
+            "sources": [
+                {
+                    "file": "kln90b/screens/dme-arcs/nav-1-arc/fields.mdx",
+                    "state": "e5b482b383d7f997eaae976dbbf0bc683f1c9225"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/dme-arcs/nav-4-arc/fields.mdx",
+            "state": "e25545fab47740c0730a03add04670757f588643",
+            "sources": [
+                {
+                    "file": "kln90b/screens/dme-arcs/super-nav-5-arc/fields.mdx",
+                    "state": "a5a2862be122ee53fa63dcc914da80f811229343"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/dme-arcs/nav-4-move/fields.mdx",
+            "state": "29f33bcf6e91032568def3b3cb82ae4fd6ad0a20",
+            "sources": [
+                {
+                    "file": "kln90b/screens/dme-arcs/super-nav-5-move/fields.mdx",
+                    "state": "1ca8753238c0333338b6b590d44f0c2128476075"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/dme-arcs/nav-4-obs/fields.mdx",
+            "state": "2bac37b8afec90450628a5688533c8137fcbb03a",
+            "sources": [
+                {
+                    "file": "kln90b/screens/dme-arcs/nav-3-obs/fields.mdx",
+                    "state": "f3f01d17b9f726ebc7fc0f0a15081922ac0e1c08"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/dme-arcs/no-intcpt/fields.mdx",
+            "state": "87c1c9ec5c3bb29af1ba4f683bf5d73b1cdbdd70",
+            "sources": [
+                {
+                    "file": "kln90b/screens/dme-arcs/no-intrcept/fields.mdx",
+                    "state": "caf872759d8f1d4d1f0ce06e3da0906f5b5955ca"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/dme-arcs/vor-27-waypoints/fields.mdx",
+            "state": "bd8b41fbe9285eb5f76200ae27acd9932a96263e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/dme-arcs/gromo4-waypoints/fields.mdx",
+                    "state": "bdf4360ad10009582fb03620bff72fd13a477b6b"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/flight-plans/after-use/fields.mdx",
             "state": "8172ea07d382b5a693ea0521303b2bd739d0dbb5",
             "sources": [
@@ -1515,6 +1615,96 @@
             ]
         },
         {
+            "file": "kln89/screens/sid-star/change-sid-apt-7/fields.mdx",
+            "state": "11d3a86ee1cb0435a7122305a2d4be947d33bee0",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sid-star/change-sid-apt-7/fields.mdx",
+                    "state": "6aafeebb3d69a6c015e01181a987bf64c8b9d218"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/sid-star/change-sid/fields.mdx",
+            "state": "b97296716185c07a25d218aeb0fc8b66132f7b5a",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sid-star/change-sid/fields.mdx",
+                    "state": "5fc654755b4204ea4ea7056871b4c851bf69e715"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/sid-star/delete-sid/fields.mdx",
+            "state": "331d9107fa8a8164858b75395dea1ca39bd01889",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sid-star/delete-sid/fields.mdx",
+                    "state": "58f9a2aabc05cc5018718459881370728e2acf4e"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/sid-star/duplicates/fields.mdx",
+            "state": "17439b37303ab940b09948c13b5dddb15a724ab9",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sid-star/duplicates/fields.mdx",
+                    "state": "49d68c72309ba41c1cc5cbb035e7488e4baa404d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/sid-star/make-room/fields.mdx",
+            "state": "9d0032bc84d7c4f6f33b841ac1e5ae87287f597b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sid-star/make-room/fields.mdx",
+                    "state": "3bc7c29d54d3004d78199cd489e72d5dac4fd21d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/sid-star/redundant-wpts/fields.mdx",
+            "state": "ac1489557736640020830ca44d8259c421b38a03",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sid-star/redundant-wpts/fields.mdx",
+                    "state": "5a8ae702609af32b8a40ccac313e882c37983306"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/sid-star/select-obs/fields.mdx",
+            "state": "e8325a7291cb1ab38b948e260fd39ab6988eb4b8",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sid-star/select-obs/fields.mdx",
+                    "state": "0adb5c65f59d8b3e0aeb76f2a3953deb515e04d0"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/sid-star/star-header/fields.mdx",
+            "state": "4831e9afe1468e7c0620adbc606e7cf502909a74",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sid-star/star-header/fields.mdx",
+                    "state": "73a5ab7a2e5eb4da1af825b7bd3ec872c3ae9c25"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/sid-star/waypoint-deleted/fields.mdx",
+            "state": "06f24498b7cfbc973fb50e385c643d8fcf763d94",
+            "sources": [
+                {
+                    "file": "kln90b/screens/sid-star/redundant-wpts/fields.mdx",
+                    "state": "5a8ae702609af32b8a40ccac313e882c37983306"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/waypoint/dup-page/fields.mdx",
             "state": "5d1c0f423dcfbb985e1fe2a5a6596caaf984fa47",
             "sources": [
@@ -1531,6 +1721,26 @@
                 {
                     "file": "kln90b/src/components/drawings/CdiScale.astro",
                     "state": "27298bce8b869fe67cd08fa33a225ca42ea4a435"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/DmeArcEntry.astro",
+            "state": "894c6a09429f540a20c4e66bc13951bbdab3b34d",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/DmeArcEntry.astro",
+                    "state": "c835e471ff5b7628a1e8a50a043029e4e15d371c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/DmeArcMove.astro",
+            "state": "7b9f5598f7347a7f8928c09ddac8b7efd8a54626",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/DmeArcMove.astro",
+                    "state": "f1fda57c489a80eaca009478442fe0e0fa87a46f"
                 }
             ]
         },
@@ -1735,6 +1945,16 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/operation/departures-arrivals.mdx",
+            "state": "920b07ce8523b1dedfb1a0771f62f4a2dcefa5c7",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/departures-arrivals.mdx",
+                    "state": "2660a7caf52a56aecc262bd41119688aa973bf34"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/operation/direct-to.mdx",
             "state": "f7328b0bf9f8555aeb8911fad25c36ab813147bd",
             "sources": [
@@ -1745,8 +1965,18 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/operation/dme-arcs.mdx",
+            "state": "90459601994dd483290ed7d295a40e2a8589b374",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/dme-arcs.mdx",
+                    "state": "e0f1750ec621c1df2d11fc18af9c049a3d439cff"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/operation/flight-plans.mdx",
-            "state": "75bb51fda22120e440c1a899c5229c46bfa31f1f",
+            "state": "45d9ed47915af0a9ae02868c010fa0718c275737",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/operation/flight-plans.mdx",
@@ -1767,7 +1997,7 @@
         },
         {
             "file": "kln89/src/content/docs/operation/modes-of-operation.mdx",
-            "state": "cb0f6bfed0b4409130a5e8c1bd9f65959950299b",
+            "state": "bc0aa5cae95154877839fd6b12598cf46d931041",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/operation/modes-of-operation.mdx",
@@ -1792,7 +2022,7 @@
         },
         {
             "file": "kln89/src/content/docs/operation/sequencing.mdx",
-            "state": "7fba9fab128982d5b181f9eb89dd1c72c1d9e70e",
+            "state": "60ebacca12b6efe40da15ed7f111d04260a179d3",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/operation/sequencing.mdx",
@@ -1842,7 +2072,7 @@
         },
         {
             "file": "kln89/src/content/docs/pages/fpl.mdx",
-            "state": "477e0eb4ebd5d1ce9a3e9b1e4944396d0ebb3ae7",
+            "state": "34f917e980cdac7dc8b94b8498f231c32b9317a3",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/pages/fpl.mdx",
@@ -1877,7 +2107,7 @@
         },
         {
             "file": "kln89/src/content/docs/pages/nav.mdx",
-            "state": "89f776691f0fe0d92d75d84a1816829269430a0c",
+            "state": "0f293fe2b49138d747e6294d2547098ce7a3d223",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/pages/nav.mdx",
@@ -1993,7 +2223,7 @@
         },
         {
             "file": "kln89/src/data/glossary.ts",
-            "state": "43c13806057b6d268f2ecdd56d1bec36955a7b5b",
+            "state": "026705ea826cf14415df6f6955c6665d8538e5f6",
             "sources": [
                 {
                     "file": "kln90b/src/data/glossary.ts",

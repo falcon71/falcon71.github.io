@@ -69,3 +69,16 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 - On an approach waypoint a knob step or a typed key answers `Invald` / `Add` and CLR `Invald` / `Del`; ENT does nothing (`controls/FlightplanList.tsx:759-762,926-945,1063-1065`).
 - The fence is `*NO WPT SEQ`; the cursor passes over it. With the waypoint behind it active, FPL 0 starts one row too high (kln90b#656).
 - An approach on FPL 0 raises `Press ALT To Set Baro`, which stays while its cause lasts, so a screen shows the message prompt until the cause is removed; `pages/fpl/fpl-0-approach` shows how.
+
+## Notes from sid-star
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+
+- **Anchors that SID and STAR procedures and DME arcs link:** `#an-approach-starts-only-at-an-iaf`, `#loading-an-approach`, `#the-approach-in-fpl-0`, `#changing-or-deleting-an-approach`,
+  `#invald-add-and-invald-del`.
+- An approach, too, deletes the en route copy right in front of it when the approach starts at that waypoint (`data/ApproachLoad.ts`); link `/kln89/operation/departures-arrivals/#xxxxx-deleted`.
+- An approach brings no airport along. A STAR to its airport then goes in front of the approach without a question.
+- <kbd>CLR</kbd> on the first waypoint of an arc that begins the approach asks `MOVE?`, above 30 kt; every other waypoint of an approach answers `Invald` `Del`. DME arcs owns the exception
+  (`#the-dme-arc-waypoint`).
+- The header of an approach reads `CHANGE APPR?` and `DELETE APPR?`.
+- Screens to start from: `screens/dme-arcs/states.ts` (VOR/DME 27 of KYKM via WIKIK).

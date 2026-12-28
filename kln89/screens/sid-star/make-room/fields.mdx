@@ -1,0 +1,27 @@
+<Field id="text" title="Question to make room for a procedure">
+	The question the unit asks when a procedure you load does not fit into FPL 0. The number is how many waypoints go from the start of FPL 0; an airport takes the waypoints of its <Term t="SID" /> with it, and they are counted.
+</Field>
+
+<Field id="continue" title="Confirmation">
+	`CONTINUE?` flashes. <kbd>ENT</kbd> deletes the waypoints and loads the procedure; nothing is deleted before. <kbd>CLR</kbd> or <kbd>CRSR</kbd> cancels the load and shows FPL 0 as it was. The knobs do nothing while the question is shown.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="prompt" title="Enter prompt">
+	The <Term t="ENT">enter prompt</Term> flashes because <kbd>ENT</kbd> answers the question.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>

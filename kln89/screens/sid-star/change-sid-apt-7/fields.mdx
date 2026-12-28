@@ -1,0 +1,35 @@
+<Field id="airport" title="Airport of the procedure">
+	The airport of the <Term t="SID" />. `CHANGE SID?` puts it on the APT pages, whatever airport they showed before.
+</Field>
+
+<Field id="heading" title="Kind of procedure">
+	`SID` shows that the list holds the <Term t="SID" />s of the airport. `CHANGE STAR?` opens the page of <Term t="STAR" />s, where it reads `STAR`.
+</Field>
+
+<Field id="loaded" title="Loaded SID under the cursor">
+	The <Term t="SID" /> that FPL 0 holds. The cursor is on it. <kbd>ENT</kbd> selects it again, so that you can take another runway or transition; the outer knob moves the cursor to another SID.
+</Field>
+
+<Field id="list" title="SIDs of the airport">
+	The <Term t="SID" />s the unit offers for the airport, numbered from 1; the bottom row shows the last one.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="prompt" title="Enter prompt">
+	The <Term t="ENT">enter prompt</Term> flashes while <kbd>ENT</kbd> accepts what the cursor is on.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>

@@ -242,6 +242,7 @@ term.
 | scanning window (of NAV 4) | scan field |
 | the pop-up menu (of NAV 4, opened with `Menu?`); the SUA, VOR and APT selections (its entries) | the menu, the layers |
 | the bottom field of the status column on NAV 4 (without a name of its own on the unit) | field 1 |
+| DME arc waypoint (the waypoint of FPL 0 where the unit starts a DME arc: the fix at the beginning of the arc, or the point the unit computes, "a computed DME arc waypoint") | arc entry, start fix |
 | reference waypoint (also the waypoint of the `Ref` field of NAV 2; without an entry it is the nearby VOR) | |
 | the photocell | light sensor |
 | the front panel | the faceplate |

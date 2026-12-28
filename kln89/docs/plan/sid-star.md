@@ -8,60 +8,73 @@ SID and STAR procedures; DME arcs. Needs flight-plans. Researcher, writers and r
 | SID and STAR procedures (`operation/departures-arrivals`) | `operation/departures-arrivals.mdx` | Same logic (`vendor/kln89/klncore/src/data/navdata/SidStar.ts`). The steps of the selection and their questions (`vendor/kln89/kln89/src/pages/Apt7Page.tsx`, `SidStarSteps.tsx`, `SidStarQuestions.tsx`); where a procedure goes in FPL 0 and what the load deletes and tells (`vendor/kln89/kln89/src/data/ProcedureLoad.ts`); the headers and their questions; editing a procedure's waypoints. The two rules of procedure selection are stated plainly (style guide, section 17). The procedures do not depend on an approval for approaches: check (`vendor/kln89/kln89/src/pages/PageTrees.ts`) |
 | DME arcs (`operation/dme-arcs`) | `operation/dme-arcs.mdx` | Same logic (`vendor/kln89/klncore/src/data/flightplan/ArcData.ts`, `ArcEntryMove.ts`); what the pages show of an arc (`vendor/kln89/kln89/src/data/ArcRadial.ts`, `vendor/kln89/kln89/src/pages/Nav4Page.tsx`, `vendor/kln89/kln89/src/controls/FlightplanList.tsx`). The drawings of the KLN 90B page are copied |
 
-## Pin differences to expect
+## The sections, settled after the research (2026-12-28)
 
-The KLN 89's pin has several fixes of DME arcs that the KLN 90B's pin lacks. DME arcs is the page where the two
-manuals will differ most for that reason; each such place gets its mark (house rules, section 3, "Two pins").
+One session, two writers in parallel, one per page. Headings and anchors are the KLN 90B's; a heading that quotes the screen quotes the KLN 89's.
 
-## Notes from waypoint-pages
+### SID and STAR procedures (`operation/departures-arrivals`, `sidebar.order` 8)
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
+All sections of the KLN 90B page stay, in its order. What changes:
 
-- **Anchors the APT chapter links** (all the KLN 90B's): `#loading-a-sid`, `#loading-a-star`, `#a-transition-must-be-selected`, `#redundant-wpts-in-fpl` (the heading
-  `Redundant WPTs In FPL` keeps it), `#where-the-procedure-goes-in-fpl-0`, `#what-the-unit-keeps-of-a-procedure`, `#which-procedures-the-unit-offers`, and `/kln89/operation/dme-arcs/#arcs-in-a-procedure`.
-- Both questions can follow each other: `Replace Existing` / `SID`, then `Add SID  And` / `Airport to Fpl 0`. The airport is asked for whenever it must be added, also into an empty
-  FPL 0 (`pages/SidStarQuestions.tsx:34-90`, `data/ProcedureLoad.ts:105-186`). The APT chapter has both screens.
-- A STAR asks no airport question and adds no airport while FPL 0 holds an approach to its airport; it goes in front of that approach (`placeSidStar`). No odd case here, because an approach
-  never adds its airport.
-- A SID's airport goes in front of the SID, a STAR's to the end.
-- The load deletes the en route waypoint right in front of the procedure when it equals the first waypoint, with the message `XXXXX Deleted` / `From FPL 0`. Other copies among the en route
-  waypoints raise `Redundant WPTs In FPL` / `Edit Enroute WPTs` / `As Necessary` (`data/ProcedureLoad.ts:40-70`).
-- A full FPL 0: `Delete n Wpts` (`Delete 1 Wpt`) / `to Make Room` / `in Flight Plan` / `CONTINUE?`; ENT deletes from the start of FPL 0 and loads; CLR or CRSR shows FPL 0 with nothing
-  loaded; `Fpl Is` / `Full` when no room can be made (`pages/ProcedureMakeRoomPage.tsx`).
-- With the cursor off during a selection, the next turn of a knob closes the step shown; the outer knob also moves the cursor of the step beneath (`pages/MainPage.tsx`, `popAndDispatch`). The APT chapter says it.
+1. "Loading a SID", "Loading a STAR": the steps of this unit (screen `pages/apt/…` of the APT chapter, exists); a STAR while FPL 0 holds an approach to its airport.
+2. "A transition must be selected" (screen `sid-star/duplicates`, one screen with the cursor scrolled so that both copies are in view), with a new section
+   `` ### `XXXXX Deleted` `` before the Redundant one: the unit deletes the one copy right in front of the procedure itself (screen `sid-star/waypoint-deleted`), and
+   `` ### `Redundant WPTs In FPL` `` (`#redundant-wpts-in-fpl`; screen `sid-star/redundant-wpts`).
+3. "The procedure in FPL 0": screen `pages/fpl/fpl-0-procedures` (exists); `sid-star/star-header`.
+4. "The question to make room for a procedure" (screen `sid-star/make-room`): one question with the total; `Fpl Is` `Full` in one sentence.
+5. "Changing a procedure" (screens `sid-star/change-sid`, `change-sid-apt-7`), "Deleting a procedure" (`sid-star/delete-sid`).
+6. "Editing the waypoints of a procedure": the two waypoints of a DME arc in one sentence and the link.
+7. "Flying a SID or a STAR" with `` ### `If Required Select OBS` `` (`#if-required-select-obs`; screen `sid-star/select-obs`, `Adj Nav Crs to` answered before).
 
-## Notes from navigation
+Left out: the direct-to that moves to the procedure's copy of its waypoint (Direct-to owns direct-tos; both units do it); that the message comes again on the return to leg mode.
 
-Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+### DME arcs (`operation/dme-arcs`, `sidebar.order` 8.5)
 
-- Pin difference, issue 605: turns onto and off a DME arc are flown on a circle of their own, fixed by the arc (its offset is a fifth of the arc's length, at most 2 NM), whatever the groundspeed, as long as 25° of bank is
-  enough; a faster aircraft gets the turn of straight legs (klncore `SequencingGeometry.ts:101-184`, `NavCalculator.ts:210-237,913-933`). During the turn onto the arc the desired track is the course of the arc where the turn ends.
-  Sequencing does not mention it: DME arcs owns it, with the mark.
-- OBS mode on an arc: the course line runs straight through the end of the arc. Modes of operation links `/kln89/operation/dme-arcs/#an-arc-in-obs-mode`.
-- `If Required Select OBS`: Modes of operation links `/kln89/operation/departures-arrivals/#if-required-select-obs`; Sequencing links `#what-the-unit-keeps-of-a-procedure`.
+The DME arc waypoint is, on this page, the waypoint of FPL 0 where the unit starts the arc. It is the fix at the beginning of the arc, or the point the unit computes. The
+example is the VOR/DME 27 approach of Yakima via WIKIK; GROMO4 stays as the example of a SID's arc, whose fix stays.
 
-## Notes from nav-pages
+1. "Arcs in a procedure" (screen `dme-arcs/fpl-0-arc`: GROMO4 with its blanks), with a new section `### Arcs of more than 180°` (WENAS7 via SUNED; no screen unless one shows it).
+2. "The DME arc waypoint" (drawing `DmeArcEntry`, its right half with ARCBG kept; screens `dme-arcs/vor-27-waypoints` for the last step on APT 8, `dme-arcs/act-arc-waypoint`), Good to know box,
+   what the two waypoints of an arc refuse, `### The name of a DME arc waypoint`.
+3. "Moving the DME arc waypoint" (drawing `DmeArcMove` from ARCBG; screens `dme-arcs/nav-4-move`, `fpl-0-moved`), with `` ### `MOVE?` in FPL 0 `` (`#move-in-fpl-0`; screen
+   `dme-arcs/fpl-0-move-approach`) and `` ### `No` `Intcpt` `` (`#no-intcpt`; screen `dme-arcs/no-intcpt`).
+4. "Flying the arc" (Availability box) with "Distance, time and bearing on the arc" (`dme-arcs/nav-1-arc`), "NAV 4 on an arc" (`dme-arcs/nav-4-arc`), "Leaving the arc". The turns onto and off the arc in two or three
+   sentences: what the pilot sees, no geometry.
+5. "An arc in OBS mode" (`dme-arcs/nav-4-obs`).
 
-Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+No counterpart: `gromo4-waypoints` (the list shows only that GROMO stays), `nav-2-arc`, `nav-2-arc-ahead`. The FAA extract has no STAR with an arc; what holds for STARs rests on the code.
 
-- The NAV chapter links `/kln89/operation/dme-arcs/#nav-4-on-an-arc` (planned): NAV 4 shows `ARC` and the present radial from the VOR of the arc at the lower right, in leg mode, while the active waypoint is the end of the arc, the one after
-  it, or the DME arc waypoint within 30 NM of the arc (`data/ArcRadial.ts`); not while the scanning window shows. The bottom field of its status column is then the desired track, and stays so afterwards (`controls/Nav4Row3Field.tsx`).
-- With the DME arc waypoint in the scanning window, <kbd>CLR</kbd> asks `MOVE?` above 30 kt; at 30 kt or less the unit answers `No Intcpt`. Only an arc that begins an approach or a STAR asks it (klncore `data/flightplan/ArcEntryMove.ts`,
-  `SidStar.ts` `movable`). Both rules are a pin difference, issue 603: the KLN 90B's pin lacks them, so the paragraph gets the mark. The NAV chapter links `#moving-the-dme-arc-waypoint` and says neither. NAV 2 has no reference VOR of the arc.
-- Staging, which worked: the VOR-B approach of KELN via ICEBE, from 20 NM on the radial 300 of ELN at 120 kt, FPL 0 KSEA KELN, range 20. APT 8 of KELN: CRSR, outer knob 3, ENT, outer knob 1, ENT, ENT; then FPL 0 and NAV 4
-  (`nav4Range: 20` in the storage; the screens `pages/nav/nav-4-*` show the form). `MOVE?`: pull the inner knob, CLR.
+### Pin differences, with their marks
 
-## Notes from flight-plans
+| Paragraph of DME arcs | Mark |
+| --- | --- |
+| The fix at the beginning of the arc stays; the computed point only for an arc that begins an approach or a STAR; the 30 kt; which arcs `MOVE?` moves; neither end is deleted | `issue 603` |
+| The turns onto and off the arc and the desired track during them | `issue 605` |
+| An arc with more than 180° ahead is left | `issue 590` |
 
-Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+Unit differences: the letter `T`, `ARC` on NAV 4 and its 30 NM, NAV 2 without a reference VOR, all texts, `No` `Intcpt` on the map page as well.
 
-- **Links into the SID and STAR page:** Flight plans and the FPL chapter link `#changing-a-procedure` and `#deleting-a-procedure`; into DME arcs `#the-dme-arc-waypoint` and `#moving-the-dme-arc-waypoint`.
-- The header in FPL 0 is the name and `-SID` or `-STAR` (`BANGR9-SID`). With the cursor on it, it reads `CHANGE SID?` or `CHANGE STAR?`; CLR changes that to `DELETE SID?` and back; ENT on `DELETE SID?` deletes at
-  once, ENT on `CHANGE SID?` opens APT 7. On this unit the prompt of an approach reads `APPR` (`controls/FlightplanList.tsx:982-1043`, `pages/FplPage.tsx:466-471`).
-- The inner knob on a header inserts an en route waypoint in front of the procedure; on a SID or STAR row it inserts a waypoint of that procedure, which counts toward the 35 only (`FlightplanList.tsx:791-810`).
-- `Used as:` is also asked for a waypoint entered inside a SID or a STAR; `1 En Route?` leaves it a waypoint of the procedure (`legFor`). The KLN 90B does not ask there. No evidence for a bug in either unit; Flight plans
-  leaves the case out.
-- **A DME arc in FPL 0:** its first and last waypoint have a blank in place of the period (pin difference, issue 603; the FPL chapter leaves it to DME arcs). Both refuse with `Invald` / `Del`, and nothing goes in front of the
-  last one (`Invald` / `Add`); the movable start asks `MOVE?`, or answers `No` / `Intcpt` at 30 kt or less or without a track (`FlightplanList.tsx:401-404,1048-1063`, klncore `data/flightplan/FlightplanEdit.ts:62-81`).
-- Deleting the last waypoint of a procedure takes the header with it (`FlightplanList.tsx:946-960`).
-- `flightPlan` screens to start from: `screens/shared/flight-plans.ts`, `screens/pages/fpl/states.ts`; `pages/fpl/fpl-0-procedures` shows a loaded SID and STAR.
+## Changes to earlier pages
+
+- `pages/nav.mdx`, "Decluttering"/the scanning window: `MOVE?` appears only for the start of an arc that begins an approach or a STAR; one clause.
+- `operation/flight-plans.mdx`, "Procedures in the flight plan": a single waypoint of a SID or a STAR can be deleted, except the two of a DME arc; one clause and the link.
+- `pages/fpl.mdx`, "Procedure headers": the two waypoints of an arc have a blank in place of the period; <kbd>CLR</kbd> on the start of an approach's first arc asks `MOVE?`; one sentence and the link.
+
+## As written (2026-12-28)
+
+In review with the maintainer. Both pages were reviewed in two rounds. Sections, anchors and screens are the ones planned above, except:
+
+- `sid-star/duplicates` shows BANGR9 with the transition ARRIE in a route over `ARRIE`: the page has four rows, and no window of them holds both copies of a waypoint of CHINS5.
+- The case of an approach in FPL 0 without its airport stands in "Where the procedure goes in FPL 0".
+- The approach example of DME arcs flies KDLS to KYKM, so that the unit computes `D187M`; the three NAV 4 screens are in actual track up, where the arc is in view.
+- Sequencing ("Where turn anticipation begins") and Modes of operation ("The course messages") got one clause each on the arc, besides the pages listed above.
+
+**Changes for both, made in the KLN 90B manual:** SID and STAR procedures: a STAR splits the leg to the airport, and its first leg then usually becomes active; the approach as the row
+after a STAR. DME arcs: the course message at the turns onto and off the arc where the unit neither reads nor turns the indicator; no guidance on an arc with more than 180° ahead
+(comment kln90b#590, kln90b#591; the reviewer flew WENAS7 via SUNED on that pin).
+
+**Checked in the code and its tests only:** a STAR that begins with an arc, and an arc whose fix lies off it (the FAA extract has neither).
+
+**Left out:** `Fpl Is` `Full` when the active waypoint is the copy that the load would delete by itself; a long arc dropped after a sharp turn with turn anticipation off.
+
+**Open issues whose fix changes the screens:** kln90b#655 (`sid-star/change-sid`, `delete-sid`, `star-header`, `dme-arcs/fpl-0-arc`).

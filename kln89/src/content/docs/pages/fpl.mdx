@@ -15,7 +15,7 @@ The FPL pages of the KLN 89 hold the flight plans. FPL 0 is the active flight pl
 
 You select the FPL pages as every page ([Selecting a page](/kln89/unit/controls-and-display/#selecting-a-page)). The unit keeps the flight plans while it is off; [What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off) says what becomes of the procedures in FPL 0.
 
-A row holds, from the left, the active leg symbol (FPL 0 only), the number of the waypoint, a separator, the identifier and the value of [the column](#the-column-beside-the-waypoints). The separator is a colon for a waypoint that you entered, a period for a waypoint of a <Term t="SID" /> or a <Term t="STAR" />, and a blank for a waypoint of an approach. The numbers count every leg of the flight plan, so the legs of a procedure take numbers too. The row after the last waypoint is the blank waypoint position, where the next waypoint goes. FPL 0 shows four rows, and a numbered flight plan three below its top line.
+A row holds, from the left, the active leg symbol (FPL 0 only), the number of the waypoint, a separator, the identifier and the value of [the column](#the-column-beside-the-waypoints). The separator is a colon for a waypoint that you entered, a period for a waypoint of a <Term t="SID" /> or a <Term t="STAR" />, and a blank for a waypoint of an approach and for the two waypoints of a DME arc. The numbers count every leg of the flight plan, so the legs of a procedure take numbers too. The row after the last waypoint is the blank waypoint position, where the next waypoint goes. FPL 0 shows four rows, and a numbered flight plan three below its top line.
 
 The limits of a flight plan are in [The flight plans of the unit](/kln89/operation/flight-plans/#the-flight-plans-of-the-unit), and what the unit does when one is full in [A full flight plan](/kln89/operation/flight-plans/#a-full-flight-plan).
 
@@ -59,7 +59,9 @@ A SID, a STAR and an approach that you load stand in FPL 0 as a header and the w
 
 <KlnScreen screen="pages/fpl/fpl-0-procedures" />
 
-The waypoints of an approach have no separator, and a suffix after the identifier marks the role of a waypoint ([The approach in FPL 0](/kln89/operation/approaches/#the-approach-in-fpl-0)). The cursor can rest on these waypoints, but the knobs and <kbd>ENT</kbd> cannot change them: a step of the inner knob answers [`Invald` `Add`](/kln89/operation/approaches/#invald-add-and-invald-del), and <kbd>CLR</kbd> answers `Invald` `Del`.
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+The waypoints of an approach have no separator, and a suffix after the identifier marks the role of a waypoint ([The approach in FPL 0](/kln89/operation/approaches/#the-approach-in-fpl-0)). The cursor can rest on these waypoints, but the knobs and <kbd>ENT</kbd> cannot change them: a step of the inner knob answers [`Invald` `Add`](/kln89/operation/approaches/#invald-add-and-invald-del), and <kbd>CLR</kbd> answers `Invald` `Del`. The two waypoints of a DME arc have no separator in a SID or a STAR either and cannot be deleted, and on the DME arc waypoint of an arc that an approach or a STAR begins with, <kbd>CLR</kbd> asks `MOVE?` instead ([The DME arc waypoint](/kln89/operation/dme-arcs/#the-dme-arc-waypoint)).
 
 <KlnScreen screen="pages/fpl/fpl-0-approach" />
 
@@ -194,7 +196,9 @@ These questions are page states of their own.
 
 <KlnScreen screen="pages/fpl/fpl-0-delete-question" />
 
-**`MOVE?`** replaces the identifier of the DME arc waypoint in FPL 0 when you press <kbd>CLR</kbd> on it with the aircraft in motion; a second <kbd>CLR</kbd> withdraws it ([Moving the DME arc waypoint](/kln89/operation/dme-arcs/#moving-the-dme-arc-waypoint)).
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+**`MOVE?`** replaces the identifier of the DME arc waypoint of an arc that an approach or a STAR begins with, when you press <kbd>CLR</kbd> on it in FPL 0; a second <kbd>CLR</kbd> withdraws it ([Moving the DME arc waypoint](/kln89/operation/dme-arcs/#moving-the-dme-arc-waypoint)).
 
 **`Delete FPL?`** asks about the whole flight plan and flashes. It replaces the top line of a numbered flight plan; FPL 0 has none, so there the question takes a line of its own above the rows. It works on every FPL page, FPL 0 and a plan with waypoints included. <kbd>ENT</kbd> deletes every waypoint of the plan. A numbered flight plan then shows `Copy FPL 0?`, and an FPL 0 without waypoints has no active leg. How you ask for the question and withdraw it is in [`Delete FPL?`](/kln89/operation/flight-plans/#delete-fpl).
 

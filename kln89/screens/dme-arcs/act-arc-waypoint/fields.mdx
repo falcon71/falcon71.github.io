@@ -1,0 +1,43 @@
+<Field id="arrow" title="Active waypoint arrow">
+	The arrow marks the waypoint as the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). When the page shows another waypoint of FPL 0, the arrow is gone.
+</Field>
+
+<Field id="number" title="Number in the flight plan">
+	The number of the waypoint in the active flight plan, the same number that FPL 0 shows in front of it.
+</Field>
+
+<Field id="ident" title="DME arc waypoint">
+	The identifier of the DME arc waypoint with its suffix, here a waypoint that the unit computed. It cannot be changed here.
+</Field>
+
+<Field id="type" title="Waypoint type">
+	`T` marks a terminal waypoint. A computed DME arc waypoint always shows it, whatever the fix at the beginning of the arc is.
+</Field>
+
+<Field id="ref" title="Reference waypoint">
+	The VOR nearest the DME arc waypoint, which the unit finds after a search and which the radial and the distance below are measured from. Here it is the reference VOR of the arc, so the radial is the one that the name of the waypoint carries in whole degrees, and the distance is the radius of the arc that its last letter stands for.
+</Field>
+
+<Field id="rad" title="Radial from the VOR">
+	The magnetic radial of the DME arc waypoint from the VOR, in degrees and tenths, with the published magnetic variation of the VOR.
+</Field>
+
+<Field id="dist" title="Distance from the VOR">
+	The distance of the DME arc waypoint from the VOR in the unit that SET 8 selects, to a tenth below 100.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	Your groundspeed in kt, from the GPS, in whole knots. It shows dashes without a position. It stands here on a page that shows the active waypoint itself; on every other page the identifier of the active waypoint takes its place.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page. A DME arc waypoint has two ACT pages, `ACT 1` and `ACT 2`, which show the INT pages of that waypoint; the inner knob, pushed in and with the cursor off, turns to the other.
+</Field>
