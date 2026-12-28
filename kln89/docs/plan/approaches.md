@@ -18,3 +18,15 @@ the scale along the approach are the core's (`vendor/kln89/klncore/src/services/
 - Availability box: approaches need a unit approved for them. The two rules and the missing ILS approaches as in the
   KLN 90B page, with its two Good to know boxes (style guide, section 11).
 - The drawing of the CDI scale along the approach is copied.
+
+## Notes from waypoint-pages
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
+
+- **Anchors that the APT and ACT chapters link** (all the KLN 90B's): `#the-approach-in-fpl-0` (the owner of the suffixes, for ACT too), `#which-approaches-the-unit-offers`, `#loading-an-approach`,
+  `#replacing-an-approach`, `#an-approach-starts-only-at-an-iaf`, `#vectors-to-final`.
+- The suffixes are small letters right behind the identifier: `i` IAF, `f` FAF, `m` MAP, `h` MAHP (`data/navdata/ApproachTexts.ts:57-69`); the ACT pages show them too.
+- An approach never adds its airport and asks nothing about it: with the airport missing from FPL 0, the approach goes to the end (`pages/ApproachSteps.tsx:217-224`, `data/ApproachLoad.ts:37-60`; deliberate,
+  kln90b#536). Say where it goes then. The only questions are the one to replace an approach and the one to make room.
+- An approach's name is the same in the list, on its steps and in FPL 0 (`RNAV  34L  KSEA`); runway approaches stand before circling ones.
+- A transition may start before the IAF: KTIW's RNAV 17 begins at CARRO, its IAF is JUYCU. The entries after `IAF` are the transitions, named after their first waypoint.

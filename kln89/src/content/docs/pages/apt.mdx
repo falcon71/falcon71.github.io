@@ -1,0 +1,312 @@
+---
+title: APT pages
+description: What the APT pages show about an airport (name, position, runways, frequencies, airport remarks, SIDs, STARs and approaches) and how you choose the airport.
+sidebar:
+  order: 1
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+import Term from '../../../components/Term.astro';
+
+The APT pages of the KLN 89 show everything the database holds about one airport, one kind of information per page. APT 1 to APT 5 give the airport's data, APT 6 your airport remarks, APT 7 its <Term t="SID" /> and <Term t="STAR" /> procedures, and APT 8 its approaches. All of them show the same airport, which you choose on any of them.
+
+## The APT pages: one airport on every page
+
+Entering an identifier, the scan, duplicate identifiers and approving the waypoint page work as on every waypoint page ([Waypoints and the database](/kln89/operation/waypoints/)).
+
+The airport you enter or scan to on one APT page is the airport on all the others, and the unit remembers it when you turn it off. One exception is the airport of the last active waypoint: if that was an airport, the unit comes on with it, shown on APT 5. Another is an airport that you only approve or that is the active waypoint: the Active Waypoint pages and the waypoint page shown for approval show their own airport and leave the shared one alone. If you leave the approval with the outer knob or <kbd>CRSR</kbd>, the airport becomes the shared one ([Approving the waypoint page](/kln89/operation/waypoints/#approving-the-waypoint-page)).
+
+The inner knob goes through APT 1 to APT 7 and then back to APT 1; APT 8 follows APT 7 only in an aircraft whose unit is installed for approaches. A page number with more than one page shows a `+` in its name (`APT+4`); [Pages with a plus sign](/kln89/unit/controls-and-display/#pages-with-a-plus-sign) explains how the inner knob steps through them.
+
+The top line of every APT page shows the identifier of the airport and, behind it, its rank when you reached the airport through the [nearest list](/kln89/operation/nearest/#the-nearest-lists). An airport of the list keeps its rank on all the APT pages. The arrow in front of the identifier marks the airport as the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint); it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting).
+
+<KlnScreen screen="pages/apt/apt-1-nearest" rows="1" />
+
+### The ACT pages of an airport
+
+When the active waypoint is an airport, its APT pages appear as ACT 1 to ACT 7 and, where APT 8 exists, ACT 8.
+
+## APT 1: name, city and elevation
+
+APT 1 shows the name of the airport, its city, its state or country and its elevation. It is the page where you check that you have the right airport.
+
+<KlnScreen screen="pages/apt/apt-1-ksea" />
+
+With the cursor on, you can change the identifier; on a nearest airport the cursor can also rest on the rank when it is 1, and on the bearing line (see below). The name, the city and the elevation cannot be changed.
+
+<KlnScreen screen="pages/apt/apt-1-ksea-cursor" />
+
+### A nearest airport
+
+APT 1 and APT 2 change when you reach the airport through the [nearest list](/kln89/operation/nearest/#showing-a-nearest-list). The rank appears behind the identifier. On APT 1 the two rows below the name give the longest runway (length, surface and lighting) and the bearing and distance from the aircraft in place of the city and the state or country. An airport that you enter by its identifier shows the plain page, even when it is the nearest.
+
+<KlnScreen screen="pages/apt/apt-1-nearest" />
+
+On APT 2 the city and the state or country take the place of the position.
+
+<KlnScreen screen="pages/apt/apt-2-nearest" />
+
+The page keeps the airport it shows, and its rank changes as the aircraft moves. When the airport drops out of the list, the rank disappears and the pages show their plain layout again. With the cursor on the rank 1, the page shows whichever airport is the nearest ([The cursor on the rank](/kln89/operation/nearest/#the-cursor-on-the-rank)).
+
+[Nearest](/kln89/operation/nearest/) explains which airports the list holds, how it is renewed and how the cursor on the rank works.
+
+## APT 2: position and bearing
+
+APT 2 shows the position of the airport and its bearing and distance from the aircraft.
+
+<KlnScreen screen="pages/apt/apt-2-ksea" />
+
+The position cannot be changed. With the cursor you can change the identifier and switch the bearing line between `To` and `Fr`.
+
+## APT 3: airspace, time zone and approaches
+
+APT 3 shows the airspace the airport lies in, which time zone it is in, and the best kind of approach it has. Use it to find out the local time difference and whether you can expect an instrument approach.
+
+<KlnScreen screen="pages/apt/apt-3-ksea" />
+
+Nothing on this page can be changed. The row for the time zone stays blank where no time zone is known.
+
+## APT 4: runways
+
+{/* ahead of the KLN 90B, issue 566: the KLN 90B manual still describes the behavior before the fix */}
+
+APT 4 shows the runways of the airport as a list of lengths, surfaces and lighting. The unit lists every runway, longest first, two runways per page.
+
+<KlnScreen screen="pages/apt/apt-4-ksea" />
+
+An airport with more than two runways has more pages, and the page identification reads `APT+4`; the inner knob steps through them. An airport without a runway entry shows `*No Runway Data`.
+
+## APT 5: communication frequencies
+
+APT 5 lists the communication frequencies of the airport. The unit only shows them; you tune the radio yourself.
+
+<KlnScreen screen="pages/apt/apt-5-kykm" />
+
+Each line holds a frequency type and a frequency in MHz with two decimals; the unit rounds the half up (128.075 shows as `128.08`). A frequency up to and including 30 MHz is a high frequency and shows in kHz without a decimal point. The page lists the frequencies in the order of the database, without sorting or merging them, so a frequency that the database lists twice shows twice. These are the labels:
+
+| Frequency type | Frequency of |
+| --- | --- |
+| `ATIS` | Automatic terminal information service |
+| `MCOM` | Multicom |
+| `UNIC` | Unicom |
+| `CTAF` | Common traffic advisory frequency |
+| `GRND` | Ground control |
+| `TWR` | Tower |
+| `CLR` | Clearance delivery, also remote clearance delivery |
+| `APR` | Approach control |
+| `DEP` | Departure control |
+| `CTR` | A center, where it provides approach and departure control |
+| `AFIS` | Aerodrome flight information service |
+| `RDO` | A radio service, such as a flight service station |
+| `AWOS` | Automated weather observing system |
+| `ASOS` | Automated surface observing system |
+| `PTAX` | Pre-taxi clearance |
+
+A frequency of another type is listed without a frequency type. A frequency of no type is not listed.
+
+The page shows three frequencies. An airport with more than three has more pages, and the page identification reads `APT+5`; the inner knob steps through them. An airport without a usable frequency shows this notice instead of the list:
+
+```
+  COMM Freq
+  Data Not
+  Available
+```
+
+## APT 6: airport remarks
+
+APT 6 holds three lines of airport remarks, notes of your own about the airport, for example a frequency or a procedure you want to remember, which the page shows whenever you choose that airport. The unit keeps them when it is turned off.
+
+<KlnScreen screen="pages/apt/apt-6-ktiw" />
+
+An airport without airport remarks shows `[Remarks]`.
+
+<KlnScreen screen="pages/apt/apt-6-no-remarks" />
+
+The unit keeps waypoint remarks, those of airports and of user waypoints together, for up to 100 waypoints. Waypoint remarks for a 101st waypoint are not stored: the unit shows `Remrks` `Full` and posts the message `All Wpt Remarks Used` `Delete on OTH 5 Page`. Changing the waypoint remarks of a waypoint already in the list is always accepted.
+
+OTH 5 lists the airports and user waypoints that have waypoint remarks; you delete them there. An airport or user waypoint whose lines you have blanked out still counts as having waypoint remarks, stays on OTH 5 and counts toward the 100 until you delete it there.
+
+## APT 7: SID and STAR procedures
+
+APT 7 lists the SIDs and STARs of the airport on the APT pages and
+loads the one you select into FPL 0. You use it on the ground to load the SID, and en route to load the STAR
+before the descent. APT 7 is part of every installation of the unit; only APT 8 depends on how the unit is installed.
+
+An airport with SIDs and STARs has two APT 7 pages, and the page identification shows `APT+7`: the first page lists
+the SIDs, the second the STARs. Turning the inner knob clockwise from APT 6 brings you to the SIDs first;
+turning it counterclockwise from APT 8, or from APT 1 in a unit without APT 8, brings you to the STARs first. An
+airport with only one kind of procedure has one APT 7 page with that list.
+
+<KlnScreen screen="pages/apt/apt-7-stars-ksea" />
+
+Press <kbd>CRSR</kbd> to turn the cursor on. It comes on at the first name. The bottom row of the list always shows the last entry, and the rows above it scroll as you turn the outer knob. The cursor flashes on an entry that <kbd>ENT</kbd> selects, and on
+`ADD TO FPL 0?` and `APPROVE?` later on. With an expired database, each press of <kbd>CRSR</kbd> that turns the
+cursor on shows `D Base` `Expire`; you can still select and load procedures ([`D Base` `Expire`](/kln89/operation/waypoints/#d-base-expire)).
+
+<KlnScreen screen="pages/apt/apt-7-sids-ksea" />
+
+An airport for which the database has no procedure the unit can fly shows this text instead of the lists:
+
+<KlnScreen screen="pages/apt/apt-7-none" />
+
+On ACT 7, when the active waypoint is an airport, the same lists of that airport appear, and you select and load a
+procedure the same way. The airport identifier cannot be changed there.
+
+### Selecting a SID or a STAR
+
+You select a SID in the order you fly it: the SID itself, then the runway you take off from, then the
+<Term t="Transition">transition</Term> to the en route fix. A STAR goes the other way: the STAR itself, then the
+transition from the en route fix, then the runway you land on. The unit asks for a runway or a transition only when
+there is a choice to make. [Loading a SID](/kln89/operation/departures-arrivals/#loading-a-sid) and
+[Loading a STAR](/kln89/operation/departures-arrivals/#loading-a-star) give the steps.
+
+<kbd>ENT</kbd> on a procedure shows the first list it needs, `Runway` or `Trans`, with the cursor on its first
+entry. When there is nothing to choose, it shows the waypoints of the procedure with the cursor on `ADD TO FPL 0?`.
+
+<KlnScreen screen="pages/apt/apt-7-runway" />
+
+<kbd>ENT</kbd> on the runway or the transition selects it and brings up the second list, where one follows.
+
+<KlnScreen screen="pages/apt/apt-7-transition" />
+
+After the last list, the unit shows the waypoints of the procedure as they will go into FPL 0, with the cursor on `ADD TO FPL 0?`. <kbd>ENT</kbd> loads the procedure, after
+the questions below where the unit asks one, and shows FPL 0, so that you can check where it went. When you come back to APT 7, it
+shows its list again with the cursor off.
+
+<KlnScreen screen="pages/apt/apt-7-load" />
+
+<kbd>CLR</kbd> goes back one step, skips the steps the unit skipped on the way forward, and puts the cursor on the entry
+you selected there before. While you select, the cursor stays on by itself. If you turn it off, the next turn
+of a knob closes the step shown and leads back to the one before it, or to the list of APT 7, with its cursor on; the
+outer knob also moves that cursor.
+
+**A transition must be selected whenever the procedure has one** ([A transition must be selected](/kln89/operation/departures-arrivals/#a-transition-must-be-selected)).
+When a procedure has two or more transitions, the list has no entry for the procedure without a transition, so you
+cannot load only the part that all transitions share. A procedure with one transition gets it without a question.
+
+<Callout kind="info">
+A transition or an approach can put waypoints into FPL 0 twice. The load deletes the en route waypoint right in front of
+the procedure when it is the procedure's first waypoint, and only copies among the en route waypoints raise
+[`Redundant WPTs In FPL`](/kln89/operation/departures-arrivals/#redundant-wpts-in-fpl); copies between a STAR and an
+approach raise no message. Look for them in FPL 0 yourself and delete them by hand.
+</Callout>
+
+The unit skips a step when it has nothing to ask:
+
+- **The transition step** is skipped when the procedure has one transition, which the unit takes, or none.
+- **The runway step** is skipped when every runway of the procedure leads to the same waypoints, because then the
+  runway changes nothing in FPL 0. It is also skipped when the procedure has no part of its own for each runway.
+  KYKM's YKM7 SID has neither a runway nor a transition to choose, so <kbd>ENT</kbd> on it shows its waypoints at
+  once.
+
+Each entry of the runway list is `RW` and the runway number, such as `RW10L`. Parallel runways that lead to the same waypoints share
+one entry with `B` for the parallels, such as `RW10B`, and selecting it loads the first of them. Runways of different
+numbers always have their own entries.
+
+### Questions before the load
+
+When you press <kbd>ENT</kbd> on `ADD TO FPL 0?`, the unit loads at once if FPL 0 already contains the airport and holds
+no procedure of the same kind. If the airport is not in FPL 0, also when FPL 0 is empty, it asks whether to add the
+airport with the procedure:
+
+<KlnScreen screen="pages/apt/apt-7-add-airport" />
+
+A STAR does not ask while FPL 0 holds an approach to its airport, and goes in front of that approach.
+
+If FPL 0 already holds a procedure of the same kind, a SID when you load a SID or a STAR when you load
+a STAR, the unit asks whether to replace it, also when it is the same procedure. If the airport is missing as well, the
+unit asks about the replacement first and then about the airport. A procedure of the other kind does not count: loading a
+STAR while FPL 0 holds a SID asks nothing about the SID.
+
+<KlnScreen screen="pages/apt/apt-7-replace" />
+
+Press <kbd>ENT</kbd> to approve the question, or <kbd>CLR</kbd> to go back to the waypoints with FPL 0 unchanged.
+
+[Where the procedure goes in FPL 0](/kln89/operation/departures-arrivals/#where-the-procedure-goes-in-fpl-0) says where the unit puts a loaded procedure, and [What the unit keeps of a procedure](/kln89/operation/departures-arrivals/#what-the-unit-keeps-of-a-procedure) says what you fly yourself. The lists offer only the procedures the unit can fly ([Which procedures the unit offers](/kln89/operation/departures-arrivals/#which-procedures-the-unit-offers)), and a DME arc becomes a curved leg ([DME arcs in a procedure](/kln89/operation/dme-arcs/#arcs-in-a-procedure)).
+
+## APT 8: approaches
+
+<Callout kind="availability">
+APT 8 is available only if the unit is installed for non-precision approaches. Not every aircraft has such an
+installation. Without it, the APT pages end at APT 7, and the unit has no ACT 8 page either.
+</Callout>
+
+APT 8 lists the non-precision approaches of the airport on the APT pages and loads the one you select, with its missed
+approach, into FPL 0. You use it en route before the descent, usually after loading the STAR on APT 7.
+
+<KlnScreen screen="pages/apt/apt-8-approaches-ksea" />
+
+The bottom row of the list always shows the last approach. Press <kbd>CRSR</kbd> to turn the
+cursor on: it comes on at the first approach. As on APT 7, an expired database shows `D Base` `Expire` each time you turn
+the cursor on.
+
+Each approach has a name in the list and a header that heads its waypoints on APT 8 and in
+FPL 0:
+
+| Approach | In the list | Header |
+| --- | --- | --- |
+| <Term t="RNAV" /> (GPS) to runway 34L | `RNAV  34L` | `RNAV  34L  KSEA` |
+| GPS to a runway | `GPS` and the runway | `GPS`, the runway and the airport |
+| VOR to runway 21 | `VOR   21` | `VOR   21   KGEG` |
+| VOR/DME to runway 27 | `VOR/D 27` | `VOR/D 27   KYKM` |
+| NDB to runway 32R | `NDB   32R` | `NDB   32R  KMWH` |
+| NDB/DME to a runway | `NDB/D` and the runway | `NDB/D`, the runway and the airport |
+| VOR-A (no runway) | `VOR-  A` | `VOR-  A    KYKM` |
+| VOR/DME-A (no runway) | `VOR/D-A` | `VOR/D-A    KRLD` |
+| NDB-B (no runway) | `NDB-  B` | `NDB-  B    KHIO` |
+
+An RNAV approach without a runway shows `RNAV` and its letter, such as `RNAV  A`. The letter of an approach to a runway is
+never shown, so RNAV (GPS) Y RWY 19 and RNAV (GPS) Z RWY 19 at KRLD both read `RNAV  19` and `RNAV  19   KRLD`. Tell them
+apart by their IAFs and waypoints before you load one.
+
+The list holds the approaches the unit can fly ([Which approaches the unit offers](/kln89/operation/approaches/#which-approaches-the-unit-offers)); of KSEA's approaches, the six RNAV approaches. An airport without an approach the unit can fly shows this:
+
+<KlnScreen screen="pages/apt/apt-8-none" />
+
+On ACT 8, when the active waypoint is an airport, the same list of that airport appears, and you select and load an approach the same way.
+
+### Selecting an approach
+
+You select an approach, then its <Term t="IAF" />, then you load it; [Loading an approach](/kln89/operation/approaches/#loading-an-approach) gives the steps.
+
+<kbd>ENT</kbd> on an approach shows the list after `IAF` with the cursor on the first entry. When the approach has one transition or none, it shows the waypoints of the approach instead.
+
+<KlnScreen screen="pages/apt/apt-8-iaf" />
+
+<kbd>ENT</kbd> on the IAF shows the waypoints of the approach from that IAF to the end of the missed approach, with the cursor on `ADD TO FPL 0?`. Turn the outer knob counterclockwise to scroll the list, and clockwise back down to `ADD TO FPL 0?`; the rows then show the first and the last waypoint again. <kbd>ENT</kbd> on `ADD TO FPL 0?` loads the approach, after the question below where the unit asks one, and shows FPL 0. When you come back to APT 8, it shows its list again with the cursor off.
+
+<KlnScreen screen="pages/apt/apt-8-load" />
+
+<KlnScreen screen="pages/apt/apt-8-load-scrolled" />
+
+<kbd>CLR</kbd> goes back one step at a time, as on APT 7, and puts the cursor on the IAF or the approach you selected
+before.
+
+**An approach starts only at an IAF:** no entry after `IAF` begins at the intermediate fix or later
+([An approach starts only at an IAF](/kln89/operation/approaches/#an-approach-starts-only-at-an-iaf),
+[Vectors to final](/kln89/operation/approaches/#vectors-to-final)). **A transition must be selected whenever the
+approach has one,** because the entries after `IAF` are its transitions ([A transition must be selected](/kln89/operation/departures-arrivals/#a-transition-must-be-selected)); an approach with one transition or none skips
+the step. Each entry is named after the first waypoint of its transition. On a long list after `IAF`, `IAF` stays on
+the top row and the bottom row always shows the last entry.
+
+The waypoint list marks the fixes that have a role in the approach with a suffix after the identifier, such as `i`
+for the IAF ([The approach in FPL 0](/kln89/operation/approaches/#the-approach-in-fpl-0) lists the suffixes). What the unit leaves out of an approach (legs without a waypoint, holding patterns
+and procedure turns, altitude restrictions) is the same as for a SID or a STAR
+([What the unit keeps of a procedure](/kln89/operation/departures-arrivals/#what-the-unit-keeps-of-a-procedure)), and
+so is its treatment of DME arcs ([DME arcs in a procedure](/kln89/operation/dme-arcs/#arcs-in-a-procedure)).
+
+### Questions before loading an approach
+
+The unit asks on APT 8 before it replaces an approach in FPL 0, and it never adds the airport
+([Loading an approach](/kln89/operation/approaches/#loading-an-approach),
+[Replacing an approach](/kln89/operation/approaches/#replacing-an-approach)).
+
+## Where the APT pages are used
+
+- [Waypoints and the database](/kln89/operation/waypoints/): choosing airports.
+- [Nearest](/kln89/operation/nearest/): the list of the nearest airports and the shortcut to it.
+- [Direct-to](/kln89/operation/direct-to/): flying direct to an airport.
+- [Adding a waypoint](/kln89/operation/flight-plans/#adding-a-waypoint): adding an airport to a flight plan.
+- [SID and STAR procedures](/kln89/operation/departures-arrivals/): loading a SID or a STAR with APT 7.
+- [Non-precision approaches](/kln89/operation/approaches/): loading and flying an approach with APT 8.

@@ -71,6 +71,11 @@ h1#_top {
 	white-space: nowrap;
 }
 
+/* Quoted screen text keeps its runs of blanks, e.g. `RNAV  34L` */
+:not(pre) > code {
+	white-space: pre-wrap;
+}
+
 /* The disclaimer takes two lines on a phone */
 @media (max-width: 30rem) {
 	:root {

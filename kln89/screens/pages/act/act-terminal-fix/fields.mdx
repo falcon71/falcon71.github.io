@@ -1,0 +1,43 @@
+<Field id="arrow" title="Active waypoint arrow">
+	The arrow marks the fix as the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting).
+</Field>
+
+<Field id="number" title="Number in the flight plan">
+	The number of the fix in the active flight plan, the same number that FPL 0 shows in front of it. It is blank when the fix is a direct-to waypoint that is not in FPL 0.
+</Field>
+
+<Field id="ident" title="Fix identifier">
+	The identifier of the fix that the ACT page shows. It cannot be changed here.
+</Field>
+
+<Field id="type" title="Waypoint type">
+	`T` marks a terminal waypoint, a point of a procedure with a coded identifier that contains a digit, such as CF12, and a runway fix such as RW23. A named fix of a procedure is an intersection and shows `I`.
+</Field>
+
+<Field id="lat" title="Fix latitude">
+	The latitude of the fix, as `N 44°45.84'` (degrees, minutes and hundredths of a minute).
+</Field>
+
+<Field id="lon" title="Fix longitude">
+	The longitude of the fix, as `W117°33.94'`.
+</Field>
+
+<Field id="bearing" title="Bearing and distance">
+	The magnetic bearing from the aircraft to the fix (`To`) and the distance between them, in the unit that SET 8 selects. The `>` marks a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> changes `To` to `Fr`, the radial from the fix to the aircraft, and back. It shows dashes without a position.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	Your groundspeed in kt, from the GPS, in whole knots. It shows dashes without a position. It stands here on a page that shows the active waypoint itself; on every other page the identifier of the active waypoint takes its place.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page. An intersection has two ACT pages, `ACT 1` and `ACT 2`, which show the INT pages of that waypoint; the inner knob, pushed in and with the cursor off, turns to the other.
+</Field>

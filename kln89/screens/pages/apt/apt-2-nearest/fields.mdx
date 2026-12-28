@@ -1,0 +1,37 @@
+<Field id="ident" title="Airport identifier">
+	The identifier of the airport. On a nearest page it is an airport of the [nearest list](/kln89/operation/nearest/).
+</Field>
+
+<Field id="rank" title="Rank in the nearest list">
+	The rank of the airport in the [list of the nearest airports](/kln89/operation/nearest/), counted from 1 for the nearest, up to 9. It flashes. It changes when another airport comes nearer, and it disappears when the airport drops out of the list.
+	
+	With the cursor on the rank 1, the page keeps showing the nearest airport, so it follows the list as the aircraft moves.
+</Field>
+
+<Field id="city" title="City">
+	The city the airport belongs to.
+</Field>
+
+<Field id="region" title="State or country, and use of the airport">
+	The state or province of the airport, abbreviated, or the country as three letters (`USA`). The unit takes the state from the city entry of the airport; it shows the three-letter country code where the entry names no state or province. Behind it, `HELIPORT`, `MILITARY` or `PRIVATE` marks an airport of that kind.
+</Field>
+
+<Field id="bearing" title="Bearing and distance">
+	The magnetic bearing from the aircraft to the airport (`To`) and the distance between them, in the unit that SET 8 selects. The `>` marks a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> changes `To` to `Fr`, the radial from the airport to the aircraft, and back. It shows dashes without a position.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `APT 2`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

@@ -1,0 +1,39 @@
+<Field id="ident" title="Airport identifier">
+	The identifier of the airport. It is the same on every APT page and is changed in the same way as on APT 1.
+</Field>
+
+<Field id="class" title="Airspace">
+	`CL B` or `CL C` when the airport lies inside the lateral outline of a class B or class C airspace, and `TMA` or `CTA` when it lies inside an airspace whose name contains TMA (terminal area) or CTA (control area). Class B takes precedence over class C, class C over `TMA`, and `TMA` over `CTA`. Airspaces of other classes show nothing.
+	
+	The unit compares only the outline on the map and not the floor of the airspace, so an airport below a class B shelf also shows `CL B`. It can stay blank for a moment after the page appears.
+</Field>
+
+<Field id="zone" title="Time zone of the airport">
+	The time zone of the airport as its offset from UTC. `UTC-08` means that standard time is 8 hours behind UTC. Where the zone observes daylight time, the offset of daylight time follows in brackets: `(-07DT)`. The offset is truncated to whole hours, and zero shows as `UTC+00`.
+	
+	The unit shows the daylight time offset whenever the zone observes daylight time at all, also in winter, and the offset shown for standard time is always the standard one. The row can stay blank for a moment after the page appears.
+</Field>
+
+<Field id="approach" title="Instrument approach information">
+	The best kind of approach the database has for the airport: `ILS` if the airport has an ILS approach, otherwise `NP APR` (non-precision approach) if it has any other approach (GPS, <Term t="RNAV" />, LDA, localizer, localizer back course, SDF, VOR, VOR/DME, NDB or NDB/DME), and `NO APR` if it has none.
+</Field>
+
+<Field id="gps" title="GPS approach">
+	`GPS` when the airport has a GPS or an <Term t="RNAV" /> approach.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `APT 3`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

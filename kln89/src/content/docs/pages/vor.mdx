@@ -1,0 +1,41 @@
+---
+title: VOR pages
+description: What the VOR pages show about a VOR (frequency, position, magnetic variation, and bearing and distance).
+sidebar:
+  order: 2
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+
+The VOR pages of the KLN 89 show one VOR: its frequency, its position, the published magnetic variation of the station and the bearing and distance from the aircraft. You use them to look up a station. Entering an identifier, the scan, duplicate identifiers and approving the waypoint page work as on every waypoint page ([Waypoints and the database](/kln89/operation/waypoints/)).
+
+## VOR 1: frequency and position
+
+VOR 1 shows the identifier, the frequency at the right end of the top line, the name of the station and its position.
+
+<KlnScreen screen="pages/vor/vor-1-pae" />
+
+On VOR 1 you can change only the identifier. The name, the frequency and the position are read-only. The arrow in front of the identifier marks the VOR as the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint); it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). When the active waypoint is a VOR, the [ACT pages](/kln89/pages/act/) show VOR 1 and VOR 2 for it.
+
+The identifier you type and the scan both find VOR, VOR/DME and VORTAC stations and DME-only stations. Localizers, VOTs and TACAN-only stations are not in the unit's database.
+
+### A nearest VOR
+
+The page changes when you reach a VOR through the [nearest list](/kln89/operation/nearest/): the rank appears behind the identifier, on VOR 2 as well, and on VOR 1 the bearing and the distance from the aircraft replace the position. A VOR that you enter by its identifier shows the plain page, even when it is the nearest.
+
+<KlnScreen screen="pages/vor/vor-1-nearest" />
+
+Entering another identifier turns the page back into the plain VOR 1 page.
+
+## VOR 2: magnetic variation and bearing
+
+VOR 2 shows the published magnetic variation of the station, and the bearing and distance from the aircraft. With the cursor on the bearing, <kbd>CLR</kbd> changes `To` to `Fr` and back ([Fields that CLR changes](/kln89/unit/controls-and-display/#fields-that-clr-changes)).
+
+<KlnScreen screen="pages/vor/vor-2-pae" />
+
+## Where the VOR pages are used
+
+- [Waypoints and the database](/kln89/operation/waypoints/): entering an identifier, the scan and the approval of VOR 1.
+- [Nearest](/kln89/operation/nearest/): the list of the nearest VORs and the shortcut to it.
+- [Direct-to](/kln89/operation/direct-to/): flying direct to a VOR.
+- [Adding a waypoint](/kln89/operation/flight-plans/#adding-a-waypoint): adding a VOR to a flight plan.

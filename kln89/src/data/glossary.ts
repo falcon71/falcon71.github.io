@@ -34,6 +34,37 @@ export const glossary: Record<string, GlossaryEntry> = {
 		expansion: 'Cursor',
 		text: 'Replaces the page identification in the status column while the cursor is on. Pressing the CRSR button turns the cursor off again.',
 	},
+	SID: {
+		expansion: 'Standard instrument departure',
+		text: 'A published departure procedure from the runways of an airport to the en route structure. The unit lists the SIDs of an airport on APT 7 and loads one into FPL 0.',
+	},
+	STAR: {
+		expansion: 'Standard terminal arrival route',
+		text: 'A published arrival procedure from the en route structure to an airport. The unit lists the STARs of an airport on APT 7 and loads one into FPL 0.',
+	},
+	Transition: {
+		text: 'The part of a SID, a STAR or an approach that connects it to one particular en route fix or initial approach fix. A procedure with transitions cannot be loaded without one; when there is only one, the unit takes it.',
+	},
+	IAF: {
+		expansion: 'Initial approach fix',
+		text: 'The fix where an approach begins. On this unit an approach always starts at an IAF, which you select on APT 8, or which the unit takes when there is only one.',
+	},
+	FAF: {
+		expansion: 'Final approach fix',
+		text: 'The fix where the final approach segment begins. Near it the unit switches an armed approach to active.',
+	},
+	MAP: {
+		expansion: 'Missed approach point',
+		text: 'The point where the missed approach begins, often the runway threshold.',
+	},
+	MAHP: {
+		expansion: 'Missed approach holding point',
+		text: 'The fix where the missed approach ends in a holding pattern.',
+	},
+	RNAV: {
+		expansion: 'Area navigation',
+		text: 'Navigation between waypoints anywhere, rather than to and from ground stations. On APT 8, RNAV names an RNAV (GPS) approach.',
+	},
 };
 
 /** The anchor of a term on the glossary page */

@@ -37,3 +37,10 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research and the review 
 - **Anchors that Waypoints and the database and User waypoints link:** in `lists/messages` `#data-base-outdated`, `#recycle-power-to-use`, `#wpt-xxxxx-deleted`, `#data-base-errorpubl`; in `lists/scratchpad-messages` `#d-base-expire`, `#dup-ident`, `#usr-db-full`, `#active-wpt`, `#used-in-fpl`.
 - The message page puts a `*` in front of the first line of each message and indents the others by one cell. The sign belongs to the page: the pages written so far quote a message without it.
 - Further messages met: `User Data Base Lost` (a stored user waypoint that cannot be read erases them all at the start, `KLN89BCore.ts:595-630`), `Other WPTs Deleted` (beyond ten deleted waypoints), `All Wpt Remarks Used` / `Delete on OTH 5 Page` with the scratchpad message `Remrks` / `Full`, `Invald` / `Ent` on OTH 3.
+
+## Notes from waypoint-pages
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
+
+- Scratchpad messages of the waypoint pages: `Dup` / `Ident`, `Remrks` / `Full`, `D Base` / `Expire`, `Fpl Is` / `Full`. Message page messages: `All Wpt Remarks Used` / `Delete on OTH 5 Page`,
+  `XXXXX Deleted` / `From FPL 0`, `Redundant WPTs In FPL` / `Edit Enroute WPTs` / `As Necessary`.

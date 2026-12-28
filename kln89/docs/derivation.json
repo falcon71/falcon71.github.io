@@ -52,8 +52,48 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/act/act-direct-to/fields.mdx",
+            "state": "3bdfb27185a248f79afbdd51d450db52054b296e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/act/act-direct-to/fields.mdx",
+                    "state": "767a2997cffe75fb533b9ee87dc378496c1670bf"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/act/act-no-active/fields.mdx",
+            "state": "f7638ba4b212146ce63e61457e92107c5f99e3b3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/act/act-no-active/fields.mdx",
+                    "state": "d02519e6aab58d524b3a11862dfc7afbb20cc9c4"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/act/act-terminal-fix/fields.mdx",
+            "state": "068b5782f32ba168406d998650b186465ecbda1d",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/act/act-terminal-fix/fields.mdx",
+                    "state": "6ff76df32f5733afd76c31efdd9511ef2679e033"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/act/act-vor-olm/fields.mdx",
+            "state": "f7d1db8a5af99995060c6a8be82e17d8556bb1ca",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/act/act-vor-olm/fields.mdx",
+                    "state": "772d643b7abc9cf8d99102b874bca58998a3068f"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/act/apt-act-1/fields.mdx",
-            "state": "e967a46a0d6d8121d310e2d0053a5bbc06f2c24c",
+            "state": "64c3fbffe26e6b19960ce91725237b59859009d1",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/act/apt-act-1/fields.mdx",
@@ -63,7 +103,7 @@
         },
         {
             "file": "kln89/screens/pages/apt/apt-1-ksea-cursor/fields.mdx",
-            "state": "baf01900a17e3afb8314e86db9c0718a39641203",
+            "state": "c8c84eb171d3160e8c5d5d95c95d4d8e773b1332",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/apt/apt-1-ksea-cursor/fields.mdx",
@@ -72,8 +112,258 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/apt/apt-1-ksea/fields.mdx",
+            "state": "b405241429057a9191db5de49e1c8c6a87e70bbc",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-1-ksea/fields.mdx",
+                    "state": "ce996744fb275fd17084f7351b5e5e946b672096",
+                    "part": "the identifier and the name"
+                },
+                {
+                    "file": "kln90b/screens/pages/apt/apt-2-ksea/fields.mdx",
+                    "state": "475694825da90c84413afa87ea3cdfb6b555772e",
+                    "part": "the city and the elevation"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-1-nearest/fields.mdx",
+            "state": "c00a369fa2412eb6c9982ca0793ed73867742952",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-1-nearest/fields.mdx",
+                    "state": "87f9837f379d3ddac5a5fa828b90f0c0dae4f151"
+                },
+                {
+                    "file": "kln90b/screens/pages/apt/apt-2-ksea/fields.mdx",
+                    "state": "475694825da90c84413afa87ea3cdfb6b555772e",
+                    "part": "the elevation"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-2-ksea/fields.mdx",
+            "state": "79cbf84f84c53a424a8b07f5c3dc60b27f005915",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-1-ksea/fields.mdx",
+                    "state": "ce996744fb275fd17084f7351b5e5e946b672096",
+                    "part": "the identifier and the position"
+                },
+                {
+                    "file": "kln90b/screens/pages/apt/apt-1-nearest/fields.mdx",
+                    "state": "87f9837f379d3ddac5a5fa828b90f0c0dae4f151",
+                    "part": "the bearing and the distance"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-2-nearest/fields.mdx",
+            "state": "d8928f63c5388adbfaf8a7ea10023cbc3fd7515c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-1-nearest/fields.mdx",
+                    "state": "87f9837f379d3ddac5a5fa828b90f0c0dae4f151",
+                    "part": "the identifier, the rank, the bearing and the distance"
+                },
+                {
+                    "file": "kln90b/screens/pages/apt/apt-2-ksea/fields.mdx",
+                    "state": "475694825da90c84413afa87ea3cdfb6b555772e",
+                    "part": "the city"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-3-ksea/fields.mdx",
+            "state": "0aca4990018feeadb01eee82836a35cd70780d62",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-1-ksea/fields.mdx",
+                    "state": "ce996744fb275fd17084f7351b5e5e946b672096",
+                    "part": "the airspace"
+                },
+                {
+                    "file": "kln90b/screens/pages/apt/apt-2-ksea/fields.mdx",
+                    "state": "475694825da90c84413afa87ea3cdfb6b555772e",
+                    "part": "the time zone and the approaches"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-4-ksea/fields.mdx",
+            "state": "f4ba14bd2d9608055bc5ec2ad7817b6868df7512",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-3-list-ksea/fields.mdx",
+                    "state": "867c20e2586a0d95a29cec7a9df3e9c42c213587"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-5-kykm/fields.mdx",
+            "state": "32dc4fcccfe1e664982cd8c774877cc1286d030e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-4-kykm/fields.mdx",
+                    "state": "7c426745534f09bd2c355815d3ab674a5eb7a2a0"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-6-ktiw/fields.mdx",
+            "state": "baf6e8a74d56ba55afe87a0f7efe652d5ffa1799",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-5-ktiw/fields.mdx",
+                    "state": "5978bb57cf57c3a8ee29b605c2b42400e4066a1a"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-6-no-remarks/fields.mdx",
+            "state": "4ef53e964142819459437da26e56ef8b73270e76",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-5-ktiw/fields.mdx",
+                    "state": "5978bb57cf57c3a8ee29b605c2b42400e4066a1a",
+                    "part": "the identifier and the remarks"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-7-add-airport/fields.mdx",
+            "state": "e921c6fb0f6265fb7b010b0e2f96ff74994049bb",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-7-add-airport/fields.mdx",
+                    "state": "a90bf5d0ec2ad5acd7b1f488cde71511bad2e27d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-7-load/fields.mdx",
+            "state": "89ad8b04645089aa01f7cbd1d58022bcef286891",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-7-load/fields.mdx",
+                    "state": "4468148867902bdfa83b47cb086d241438d0c089"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-7-none/fields.mdx",
+            "state": "e1f8fab77561dafc6fd052ef107da134c6355a95",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-7-none/fields.mdx",
+                    "state": "ffefc088d300062ca9214e3c988415407eabd4b7"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-7-replace/fields.mdx",
+            "state": "96fddf5647a5a09fa50b0584a0bffe469b6f0ae8",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-7-replace/fields.mdx",
+                    "state": "d5181cb6fe8019a3558a61311ff6304369fce902"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-7-runway/fields.mdx",
+            "state": "4a57ae4bd9a671cf862e42bb3c16e533bc4f589d",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-7-runway/fields.mdx",
+                    "state": "0e8a0127f07f42bc224c44e7ba0ef4c2969bbdd2"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-7-sids-ksea/fields.mdx",
+            "state": "4e1356376b6491318e58d12c87a07d1c19420680",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-7-sids-ksea/fields.mdx",
+                    "state": "eff49d241ecec66374cde960a09ca4483bfa1afa"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-7-stars-ksea/fields.mdx",
+            "state": "581ca93e77e6e7ff42d88f58b754ea011c8a6ee3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-7-stars-ksea/fields.mdx",
+                    "state": "31e489bf5d115a3327c985584636e5ee231c8942"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-7-transition/fields.mdx",
+            "state": "668a786dcaa1c59ed7b282b0b29815a81f3710c3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-7-transition/fields.mdx",
+                    "state": "d899c4a59e554aef1ebdbf074ec2505a56c52871"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-8-approaches-ksea/fields.mdx",
+            "state": "035dbee9712162bb4b4fd87a5b0575bb9b4085bb",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-8-approaches-ksea/fields.mdx",
+                    "state": "473f57e70e4e2506f47f60408605a5e38329bde6"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-8-iaf/fields.mdx",
+            "state": "57b4b0e5d1f4ecc6ee4b62195d3465f208ce47f7",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-8-iaf/fields.mdx",
+                    "state": "ad109591b5b8f632c9a8d512d921b223f41dd293"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-8-load-scrolled/fields.mdx",
+            "state": "71cad639d7240d3d707403405cfb821765f36e5e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-8-load-scrolled/fields.mdx",
+                    "state": "8bfcb96a10a76813159fc86a8809fe1123cac817"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-8-load/fields.mdx",
+            "state": "93da83ccfd538cbd7f1e0929662864240b7c386b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-8-load/fields.mdx",
+                    "state": "cb266494d350d20ed18561271c4344b868e72e5e"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/apt/apt-8-none/fields.mdx",
+            "state": "6e0ed09f71fc686ca5801fc3a3264b4281d25601",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/apt/apt-8-none/fields.mdx",
+                    "state": "de4994882dcc1cfe18772de6093ef4356d80cba9"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/apt/apt-confirm/fields.mdx",
-            "state": "9f0910a6354439ac2a03453bc5a7418463b9ac99",
+            "state": "c977daa84a88f32e4750a13d6452410bc147939e",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/apt/apt-confirm/fields.mdx",
@@ -88,6 +378,55 @@
                 {
                     "file": "kln90b/screens/pages/fpl/fpl-0-delete-question/fields.mdx",
                     "state": "2ed1f28ab959bc44291bdef1d60be3d235859246"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/int/int-1-lofal/fields.mdx",
+            "state": "86c034d06e9b498b627129a6ee2e6fde728b8be7",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/int/int-lofal/fields.mdx",
+                    "state": "68d59afd38936a3d76ccce79b804f657d12846e6",
+                    "part": "the identifier and the position"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/int/int-1-nearest/fields.mdx",
+            "state": "7fa5751c4cb2ba2896b0f90901db371e5c71325b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/int/int-lofal/fields.mdx",
+                    "state": "68d59afd38936a3d76ccce79b804f657d12846e6",
+                    "part": "the identifier and the position"
+                },
+                {
+                    "file": "kln90b/screens/pages/ndb/ndb-nearest/fields.mdx",
+                    "state": "c64e75f9174963a6998039a0e8f19e2fe55ebe9e",
+                    "part": "the rank, the bearing and the distance"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/int/int-2-lofal/fields.mdx",
+            "state": "c9335fae83f41a3014f967a4938b0142b720d3df",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/int/int-lofal/fields.mdx",
+                    "state": "68d59afd38936a3d76ccce79b804f657d12846e6",
+                    "part": "the identifier, the reference waypoint, the radial and the distance"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/int/int-2-reference/fields.mdx",
+            "state": "c9335fae83f41a3014f967a4938b0142b720d3df",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/int/int-lofal/fields.mdx",
+                    "state": "68d59afd38936a3d76ccce79b804f657d12846e6",
+                    "part": "the identifier, the reference waypoint, the radial and the distance"
                 }
             ]
         },
@@ -128,6 +467,42 @@
                 {
                     "file": "kln90b/screens/pages/nav/nav-2/fields.mdx",
                     "state": "8a4162e3449cd743ed3f872d102edaba1b92f6cb"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/ndb/ndb-1-fhr/fields.mdx",
+            "state": "49d5635e56fb6ef0976d06363c8e6b18624ea672",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/ndb/ndb-fhr/fields.mdx",
+                    "state": "fc9490c30625be9a362e6cf3483c50121d17242d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/ndb/ndb-1-nearest/fields.mdx",
+            "state": "9ee63ed44d2143f30ee1f4ea10169fd9f72f704f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/ndb/ndb-nearest/fields.mdx",
+                    "state": "c64e75f9174963a6998039a0e8f19e2fe55ebe9e"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/ndb/ndb-2-fhr/fields.mdx",
+            "state": "fdef90e828fdf9774d38ec39074bc84029851570",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/ndb/ndb-fhr/fields.mdx",
+                    "state": "fc9490c30625be9a362e6cf3483c50121d17242d",
+                    "part": "the identifier"
+                },
+                {
+                    "file": "kln90b/screens/pages/ndb/ndb-nearest/fields.mdx",
+                    "state": "c64e75f9174963a6998039a0e8f19e2fe55ebe9e",
+                    "part": "the bearing and the distance"
                 }
             ]
         },
@@ -282,6 +657,43 @@
                 {
                     "file": "kln90b/screens/pages/sup/sup-usr-db-full/fields.mdx",
                     "state": "398ecd2914851a39772fcf34bedb171ab4ec9ac1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/vor/vor-1-nearest/fields.mdx",
+            "state": "16b9b23a2b424a4d4bf29c1f1cdfe78be79881e8",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/vor/vor-nearest/fields.mdx",
+                    "state": "811e9d3af7fb07232cf399c389b79d83cf8637e7"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/vor/vor-1-pae/fields.mdx",
+            "state": "bbf6b74b6bc889f291a48053557185253eda5db3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/vor/vor-pae/fields.mdx",
+                    "state": "b493cf29057eee37ae043625fc38d343b3100f8a",
+                    "part": "the identifier, the name, the frequency and the position"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/vor/vor-2-pae/fields.mdx",
+            "state": "2455ac0e88c2cdaad38f8b41e7b09629977bf5b9",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/vor/vor-pae/fields.mdx",
+                    "state": "b493cf29057eee37ae043625fc38d343b3100f8a",
+                    "part": "the identifier and the published magnetic variation"
+                },
+                {
+                    "file": "kln90b/screens/pages/vor/vor-nearest/fields.mdx",
+                    "state": "811e9d3af7fb07232cf399c389b79d83cf8637e7",
+                    "part": "the bearing and the distance"
                 }
             ]
         },
@@ -556,6 +968,26 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/pages/act.mdx",
+            "state": "74ea9717d5d4e61605e413be7c48737e7e3beebf",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/act.mdx",
+                    "state": "cbcab28178c41f99abd99390f7b631e6b1312ab9"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/pages/apt.mdx",
+            "state": "198cf5e3b5cec74afa1d0a212d5c8abc3814492a",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/apt.mdx",
+                    "state": "07a1c835c6d63de2ae2ea6bbf5afac6c6cf2fd2f"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/pages/index.mdx",
             "state": "668906fafe890ea279405f389b9289ea82ee86d7",
             "sources": [
@@ -566,8 +998,28 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/pages/int.mdx",
+            "state": "850f37d60dedabd3b0e1ef9926104d60955f69c2",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/int.mdx",
+                    "state": "f2da6abd29b13a9c4847b85dbad9897a0062cd9a"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/pages/ndb.mdx",
+            "state": "c64864eca7110c905a99135497a056ae19b6cd72",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/ndb.mdx",
+                    "state": "2ae9c812f1a2a495830f962fa21a338f593b0ef4"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/pages/usr.mdx",
-            "state": "7426db9ab90020da65ca1c9b735e699ba0d83e78",
+            "state": "e2204c36cdaf7407ed8c9fae8ef017cc39ab8f2e",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/pages/sup.mdx",
@@ -580,13 +1032,23 @@
                 },
                 {
                     "file": "kln90b/src/content/docs/pages/int.mdx",
-                    "state": "f2910366ea46f5c0aad4a2f71ac3fe4f2f22268e",
+                    "state": "f2da6abd29b13a9c4847b85dbad9897a0062cd9a",
                     "part": "The reference waypoint"
                 },
                 {
                     "file": "kln90b/src/content/docs/pages/apt.mdx",
                     "state": "07a1c835c6d63de2ae2ea6bbf5afac6c6cf2fd2f",
                     "part": "APT 5: airport remarks"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/pages/vor.mdx",
+            "state": "a4e701daf9f6f88de7dddb4972f7cff43dc45e3e",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/vor.mdx",
+                    "state": "6656e2d73f83c64969464f18795c9302cfac43fe"
                 }
             ]
         },
@@ -642,7 +1104,7 @@
         },
         {
             "file": "kln89/src/data/glossary.ts",
-            "state": "19bd7fab8f8680abc0415d44289ac9c508c04e39",
+            "state": "8f8242f89ecfbe039182af865cac3d15a19e87eb",
             "sources": [
                 {
                     "file": "kln90b/src/data/glossary.ts",

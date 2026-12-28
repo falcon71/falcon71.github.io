@@ -1,0 +1,39 @@
+---
+title: NDB pages
+description: What the NDB pages show about an NDB (frequency, position, and bearing and distance).
+sidebar:
+  order: 3
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+
+The NDB pages of the KLN 89 show one NDB: its frequency, its position and the bearing and distance from the aircraft. You use them to look up a station. Entering an identifier, the scan, duplicate identifiers and approving the waypoint page work as on every waypoint page ([Waypoints and the database](/kln89/operation/waypoints/)).
+
+## NDB 1: frequency and position
+
+NDB 1 shows the identifier, the frequency at the right end of the top line, the name of the station and its position.
+
+<KlnScreen screen="pages/ndb/ndb-1-fhr" />
+
+On NDB 1 you can change only the identifier. The name, the frequency and the position are read-only. The arrow in front of the identifier marks the NDB as the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint); it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). When the active waypoint is an NDB, the [ACT pages](/kln89/pages/act/) show NDB 1 and NDB 2 for it.
+
+### A nearest NDB
+
+The page changes when you reach an NDB through the [nearest list](/kln89/operation/nearest/): the rank appears behind the identifier, on NDB 2 as well, and on NDB 1 the bearing and the distance from the aircraft replace the position. An NDB that you enter by its identifier shows the plain page, even when it is the nearest.
+
+<KlnScreen screen="pages/ndb/ndb-1-nearest" />
+
+Entering another identifier turns the page back into the plain NDB 1 page.
+
+## NDB 2: bearing and distance
+
+NDB 2 shows the bearing and distance from the aircraft. With the cursor on the bearing, <kbd>CLR</kbd> changes `To` to `Fr` and back ([Fields that CLR changes](/kln89/unit/controls-and-display/#fields-that-clr-changes)).
+
+<KlnScreen screen="pages/ndb/ndb-2-fhr" />
+
+## Where the NDB pages are used
+
+- [Waypoints and the database](/kln89/operation/waypoints/): entering an identifier, the scan and the approval of NDB 1.
+- [Nearest](/kln89/operation/nearest/): the list of the nearest NDBs and the shortcut to it.
+- [Direct-to](/kln89/operation/direct-to/): flying direct to an NDB.
+- [Adding a waypoint](/kln89/operation/flight-plans/#adding-a-waypoint): adding an NDB to a flight plan.

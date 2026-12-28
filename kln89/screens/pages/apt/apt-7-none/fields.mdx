@@ -1,0 +1,23 @@
+<Field id="ident" title="Airport identifier">
+	The airport of the APT pages. To look at another airport, turn the cursor on and enter its identifier here.
+</Field>
+
+<Field id="none" title="No SIDs or STARs">
+	The database has no <Term t="SID" /> and no <Term t="STAR" /> that the unit can fly for this airport. Procedures the unit cannot fly are left out, so an airport that has only such procedures shows this text too.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	`APT 7` names the page. It has no `+`, because an airport without SIDs and STARs has one APT 7 page.
+</Field>

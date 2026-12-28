@@ -45,3 +45,17 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research and the review 
 - The Direct To button takes the waypoint a page shows (a waypoint page, an ACT page, the cursor row of FPL 0, the scan of NAV 4) as the default waypoint, else the active waypoint; ENT on the default flies at once without an approval (`pages/DirectToPage.tsx:140-165`). Waypoints and the database links `#the-default-waypoint` for it. Pressed on a page shown for approval, the button offers the active waypoint or a blank field, not the waypoint shown.
 - CLR on the approval, on the Duplicate Waypoint page or on the choices to create a waypoint returns to the Direct To page with a blank field.
 - An unknown identifier brings up the creation of a user waypoint in place of the page (User waypoints, `#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan`).
+
+## Notes from waypoint-pages
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
+
+- The rank is one digit behind the identifier, without `NR`, on every page of APT, VOR, NDB, INT and USR. The waypoint chapters show it.
+- The cursor stops on the rank on APT 1 and APT 2 only, and only at rank 1; the page then follows the nearest airport. VOR, NDB, INT and USR
+  have no such stop (`pages/AptPage.tsx:167-169`, `controls/RankField.tsx`). The APT chapter links `/kln89/operation/nearest/#the-cursor-on-the-rank`.
+- What changes on a nearest page: APT 1 shows the longest runway and the bearing in place of the city and the state, APT 2 the city and the state in place of
+  the position, VOR 1 and NDB 1 the bearing in place of the position; the second pages, INT and USR only add the rank.
+- The list holds nine waypoints; airports are searched every 16 s and heliports are left out. The scan counterclockwise from the first entry of the complete list shows
+  the last rank and goes on to rank 1, where it stops (`pages/WaypointPage.tsx:598-645`).
+- The Direct To button on an ACT page offers the waypoint shown and flies the copy of FPL 0 that is shown (`pages/ActPage.tsx:338`, `DirectToPage.tsx:145-151`); otherwise
+  a waypoint that FPL 0 holds twice is flown at its first copy.

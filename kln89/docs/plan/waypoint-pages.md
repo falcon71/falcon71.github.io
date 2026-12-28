@@ -17,25 +17,78 @@ The nearest variant of each page is this package's; the lists themselves are Nea
 
 APT alone, as in the KLN 90B's plan.
 
-## Notes from controls
+## Sections (planned 2026-12-28, after the research)
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+An airport's data is spread over other pages than on the KLN 90B, a waypoint has two pages where the KLN 90B has one, and no waypoint of
+these types can be defined by the pilot. That is the reason of nearly every changed sentence.
 
-- ACT does not follow a sequencing while it is shown; it shows ACT 1 of the active waypoint when it is selected again (`pages/ActPage.tsx:107-120`). The identifier of an ACT page takes no cursor (`WaypointPage.tsx:287-290`).
-- The cursor on rank 1 of APT 1 or APT 2 follows the nearest airport (`pages/WaypointPage.tsx:370-399`).
-- The `+`: APT 4 with more than two runways, APT 5 with more than three frequencies, APT 7 with SIDs and STARs, the same ACT pages. APT 4 of KSEA shows `APT+4`.
-- Which ACT pages have no field for the cursor was not checked page by page.
+### APT (`pages/apt`, `sidebar.order` 1)
 
-## Notes from waypoints
+1. Summary.
+2. `## The APT pages: one airport on every page`, with `### The ACT pages of an airport`. "User-defined airports" goes; the unknown
+   identifier is Waypoints and the database's.
+3. `## APT 1: name, city and elevation` (the KLN 90B's APT 1 and parts of its APT 2), with `### A nearest airport` (what changes on APT 1
+   and APT 2; the cursor on the rank is Nearest's, one sentence and the link).
+4. `## APT 2: position and bearing`.
+5. `## APT 3: airspace, time zone and approaches` (the KLN 90B's APT 1 and APT 2).
+6. `## APT 4: runways` (the KLN 90B's APT 3 without the diagram).
+7. `## APT 5: communication frequencies` (its APT 4).
+8. `## APT 6: airport remarks` (its APT 5; the owner of the rules of all remarks, the anchor is linked already).
+9. `## APT 7: SID and STAR procedures`, with `### Selecting a SID or a STAR`, `### Questions before the load`.
+10. `## APT 8: approaches` (Availability box), with `### Selecting an approach`, `### Questions before loading an approach`.
+11. `## Where the APT pages are used`.
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoints (2026-12-28).
+### VOR, NDB, INT (`sidebar.order` 2, 3, 4)
 
-- **Links that wait for this package:** the INT chapter's `#the-reference-waypoint`, the APT chapter's `#apt-6-airport-remarks` (the heading "APT 6: airport remarks") and `/kln89/pages/act/`.
-- The page reference has the order APT 1, VOR 2, NDB 3, INT 4, USR 5, ACT 6 and so on (`sidebar.order`).
-- An unknown identifier on APT, VOR, NDB and INT brings no offer: dashes on APT 1 to APT 3 and the VOR, NDB and INT pages, `No Matching` / `Waypoint` on APT 4 to APT 8. Leaving the page brings the last waypoint back (`pages/WaypointPage.tsx:769-778`). Waypoints and the database says the first half.
-- VOR: what is typed and what is scanned is the same: VOR, VOR/DME and VORTAC stations and DME-only stations. Localizers, VOTs and TACAN-only stations are not in the database (`klncore/src/data/navdata/DatabaseVor.ts`). The KLN 90B's VOR chapter says so; carry it over without the user-defined VORs.
-- INT: an entered reference holds while the page stays and gives way to the nearest VOR when you leave it; USR 2 does the same and links here, so the rule belongs into `#the-reference-waypoint`. While `Ref` is typed, INT 2 dashes `Rad` and `Dis`, and USR 2 keeps their numbers. The nearest VOR is searched within 1,000 NM; without one the values are dashes. An unknown `Ref` on INT 2 opens the creation of a user waypoint.
-- Remarks (APT 6 and USR 3): three lines of 16 characters, A to Z, 0 to 9, `-` and blank; the first step of the inner knob clears the line; ENT stores it. 100 waypoints, airports and user waypoints together; the 101st gives `Remrks` / `Full` and the message `All Wpt Remarks Used` / `Delete on OTH 5 Page`; a blanked remark stays listed until it is deleted on OTH 5 (`pages/RemarkRows.ts`). `[Remarks]` stands where there is none. The remark of a user waypoint is deleted with it (USR chapter).
-- ACT: ACT 1 to ACT 3 for a user waypoint, marked `U`; only the remark lines can be changed there (`pages/UsrPage.tsx:812`). The scan through FPL 0 wraps both ways, includes a direct-to waypoint outside the plan and lands on ACT 1 (`pages/ActPage.tsx:255`); a unit difference to the KLN 90B. `No Active` / `Waypoint`. The screen `pages/act/apt-act-1` exists.
-- `D Base` / `Expire` on APT 7, APT 8, ACT 7 and ACT 8 when the cursor is turned on; not when FPL 0 opens APT 7 to change a procedure (`pages/Apt7Page.tsx:140,238-246`).
-- The USR chapter (`pages/usr`) is written and may serve as the form of a nearest variant and of `Ref`.
+- VOR: summary; `## VOR 1: frequency and position`, with `### A nearest VOR`; `## VOR 2: magnetic variation and bearing`;
+  `## Where the VOR pages are used`.
+- NDB: summary; `## NDB 1: frequency and position`, with `### A nearest NDB`; `## NDB 2: bearing and distance`; `## Where the NDB pages are used`.
+- INT: summary; `## INT 1: position and bearing`, with `### A nearest intersection` (as the USR chapter's);
+  `## INT 2: reference waypoint, radial and distance`, with `### The reference waypoint` (the owner; the USR chapter and User waypoints
+  link it); `## Where the INT pages are used`.
+- The general sentence (Waypoints and the database) stands in the summary, as in the USR chapter.
+
+### ACT (`sidebar.order` 6)
+
+The KLN 90B's sections and anchors: `## ACT pages: the waypoint pages of the active waypoint`, `### Which pages the active waypoint has`,
+`### Scanning through FPL 0`, `### A direct-to waypoint outside the flight plan`, `### No Active Waypoint` (the unit's text in code
+formatting, the anchor `#no-active-waypoint`), `## Where the ACT pages are used`.
+
+## Screens
+
+KSEA, KPDX, KYKM, KTIW, PAE, FHR, LOFAL, OLM, CAKPU as on the KLN 90B's screens.
+
+| Screen | Shows |
+| --- | --- |
+| `pages/apt/apt-1-ksea-cursor`, `pages/apt/apt-confirm`, `pages/act/apt-act-1` (exist) | |
+| `pages/apt/apt-1-ksea`, `pages/apt/apt-1-nearest`, `pages/apt/apt-2-nearest` | APT 1, APT 2 |
+| `pages/apt/apt-2-ksea`, `pages/apt/apt-3-ksea` | APT 2, APT 3 |
+| `pages/apt/apt-4-ksea` | APT 4, the two longest runways |
+| `pages/apt/apt-5-kykm` | APT 5 |
+| `pages/apt/apt-6-ktiw`, `pages/apt/apt-6-no-remarks` | APT 6 |
+| `pages/apt/apt-7-sids-ksea`, `apt-7-stars-ksea`, `apt-7-none`, `apt-7-runway`, `apt-7-transition`, `apt-7-load`, `apt-7-add-airport`, `apt-7-replace` | APT 7 |
+| `pages/apt/apt-8-approaches-ksea`, `apt-8-iaf`, `apt-8-load`, `apt-8-load-scrolled`, `apt-8-none` | APT 8 |
+| `pages/vor/vor-1-pae`, `pages/vor/vor-2-pae`, `pages/vor/vor-1-nearest` | VOR |
+| `pages/ndb/ndb-1-fhr`, `pages/ndb/ndb-2-fhr`, `pages/ndb/ndb-1-nearest` | NDB |
+| `pages/int/int-1-lofal`, `pages/int/int-1-nearest`, `pages/int/int-2-lofal`, `pages/int/int-2-reference` (another reference entered) | INT |
+| `pages/act/act-vor-olm`, `act-terminal-fix` (CAKPU), `act-direct-to`, `act-no-active` | ACT |
+
+Not staged: the notice of an airport without frequencies on APT 5 (no US airport of the extract lacks them; the text quotes it).
+
+No counterpart: every screen of a waypoint defined by the pilot, the runway diagram, APT 6 of the services.
+
+## As written (2026-12-28)
+
+The sections and anchors above are the pages', reviewed in two rounds; all planned screens but the one named above were staged. The notes of
+the packages controls and waypoints are used. APT 4, INT 2 and the paragraph on the top line of the ACT pages hold the most new text; the rest compares well with
+its source.
+
+- **A pin difference:** APT 4 lists every runway (kln90b issue 566, which the KLN 90B's pin lacks); the paragraph has the mark. Everything else that differs is a unit difference.
+- **Changes for both:** the stations that the search for the reference waypoint takes (INT), and the example of an identifier that the unit completes (`KSE` shows `KSEA`; the old
+  one held only in the extract of the screens). The site keeps runs of blanks in quoted screen text (`shared/site/styles/theme.css`), which the names of approaches need.
+- **kln90b#635** concerns `Ref` of USR 2 alone: INT 2 is right to open the creation. The USR chapter has a comment for it now.
+- **Open:** APT 4 of an airport whose helipad stands among its runways shows `NaN` with the extract (2S1). Whether the simulator delivers such entries is not known (kln90b#476 left it open
+  too); one look at such an airport in the simulator decides whether it is a bug of both units.
+- Nothing on these pages is said about an airport that the approval leaves behind, a DME-only station as the reference, or an ACT page that keeps its waypoint when nothing is active: a pilot
+  hardly ever meets them.
+- The helpers for the screens of APT 7 and APT 8 are `kln89/screens/shared/apt-pages.ts` and `apt-7-8.ts`; the procedure packages can use them.

@@ -29,3 +29,10 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research of the package 
   default and the unit has no almanac data; no entry on the Initialization page shortens it. The page tells the pilot to set `Fast` on SET 12 before
   anything else needs a position, unless the pin has the fix of
   kln90b#640, which makes `Fast` the default (package power-on, 2026-12-27).
+
+## Notes from waypoint-pages
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
+
+- Known limitations: VOR 1 and NDB 1 have no search by the name of the station, as airports have none (the KLN 90B's entry on the search by name; `pages/VorPage.tsx`, `pages/NdbPage.tsx`).
+- FAQ: a transition must be selected, an approach starts only at an IAF (style guide, section 17).

@@ -21,11 +21,13 @@ On the ACT pages the unit shows a user waypoint as ACT 1 to ACT 3 and marks it w
 
 ### A nearest user waypoint
 
-When you reach a user waypoint through the [nearest list](/kln89/operation/nearest/), its rank appears behind the identifier. A user waypoint that you enter by its identifier shows no rank, even when it is the nearest.
+When you reach a user waypoint through the [nearest list](/kln89/operation/nearest/), its rank appears behind the identifier, on USR 2 and USR 3 as well. A user waypoint that you enter by its identifier shows no rank, even when it is the nearest.
 
 <KlnScreen screen="pages/usr/usr-1-nearest" />
 
 ## USR 2: reference waypoint, radial and distance
+
+{/* kln90b#635: describes the current behavior; the fix makes Ref of USR 2 refuse an identifier no waypoint has, unlike INT 2 */}
 
 USR 2 shows the radial and the distance of the waypoint from a reference waypoint, by default the nearest VOR, which the unit finds and you can change as on INT 2 ([The reference waypoint](/kln89/pages/int/#the-reference-waypoint)). Unlike an intersection of the database, a user waypoint moves when you change the radial or the distance ([Editing a user waypoint](/kln89/operation/user-waypoints/#editing-a-user-waypoint)).
 

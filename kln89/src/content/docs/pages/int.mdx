@@ -1,0 +1,49 @@
+---
+title: INT pages
+description: What the INT pages show about an intersection (position, bearing and distance, and radial and distance from the reference waypoint, by default the nearest VOR), and how the reference waypoint is found and changed.
+sidebar:
+  order: 4
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+
+The INT pages of the KLN 89 show one intersection: its identifier, its position, the bearing and distance from the aircraft, and its distance and direction from a reference waypoint, by default the nearest VOR. Entering an identifier, the scan, duplicate identifiers and approving the waypoint page work as on every waypoint page ([Waypoints and the database](/kln89/operation/waypoints/)).
+
+## INT 1: position and bearing
+
+INT 1 gives the identifier of an intersection, the latitude and the longitude, and the bearing and distance from the aircraft. Use it to check where an intersection lies. With the cursor on the bearing, <kbd>CLR</kbd> changes `To` to `Fr` and back ([Fields that CLR changes](/kln89/unit/controls-and-display/#fields-that-clr-changes)).
+
+<KlnScreen screen="pages/int/int-1-lofal" />
+
+The complete list of the INT pages holds every intersection of the navigation data. It includes the named fixes of procedures, but not the terminal waypoints, the coded points of procedures such as CF12: no identifier entry and no scan finds them. The ACT pages mark a terminal waypoint with a `T` ([ACT pages](/kln89/pages/act/)). With the cursor on, you can change the identifier; the position cannot be changed.
+
+### A nearest intersection
+
+When you reach an intersection through the [nearest list](/kln89/operation/nearest/), its rank appears behind the identifier, on INT 2 as well. An intersection that you enter by its identifier shows no rank, even when it is the nearest.
+
+<KlnScreen screen="pages/int/int-1-nearest" />
+
+## INT 2: reference waypoint, radial and distance
+
+INT 2 shows the reference waypoint with the radial and the distance of the intersection from it. Use it to find the intersection from a VOR you know.
+
+<KlnScreen screen="pages/int/int-2-lofal" />
+
+With the cursor on, you can change the identifier and the reference waypoint; the radial and the distance cannot be changed.
+
+### The reference waypoint
+
+The reference waypoint is the VOR nearest to the intersection, and `Rad` and `Dis` give the radial from it to the intersection and the distance from it. The unit measures from the intersection, not from the aircraft. It considers every VOR, VOR/DME and VORTAC station within 1,000 NM. When no such VOR lies within that distance, `Ref` shows underscores and `Rad` and `Dis` dashes.
+
+The reference does not belong to the intersection. A reference you entered is gone when you leave INT 2, even for INT 1, or scan to another intersection, and the page shows the nearest VOR again. USR 2 finds the reference waypoint of a user waypoint in the same way, and one you enter there does not last longer.
+
+To use another waypoint as the reference, turn the cursor on, turn the outer knob to `Ref` and enter its identifier. The reference can be a waypoint of any type: an airport, a VOR, an NDB, an intersection or a user waypoint. Press <kbd>ENT</kbd>; the unit shows the waypoint page of the reference for approval, and a second <kbd>ENT</kbd> approves it ([Approving the waypoint page](/kln89/operation/waypoints/#approving-the-waypoint-page)). An identifier that no waypoint has brings up the choices to create a user waypoint with it, which becomes the reference once you approve it ([Creating a waypoint from the Direct To page or a flight plan](/kln89/operation/user-waypoints/#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan)), and an identifier of several waypoints brings up the Duplicate Waypoint page ([Duplicate identifiers](/kln89/operation/waypoints/#duplicate-identifiers)).
+
+<KlnScreen screen="pages/int/int-2-reference" />
+
+## Where the INT pages are used
+
+- [Waypoints and the database](/kln89/operation/waypoints/): choosing an intersection and using the reference.
+- [Nearest](/kln89/operation/nearest/): the list of the nearest intersections.
+- [Direct-to](/kln89/operation/direct-to/): flying direct to an intersection.
+- [Adding a waypoint](/kln89/operation/flight-plans/#adding-a-waypoint): adding an intersection to a flight plan.

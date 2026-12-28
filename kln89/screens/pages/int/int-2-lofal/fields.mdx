@@ -1,0 +1,33 @@
+<Field id="ident" title="Intersection identifier">
+	The identifier of the intersection. The arrow in front of it means that the intersection is the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). With the cursor on, you change the identifier as on every waypoint page ([Entering an identifier](/kln89/operation/waypoints/#entering-an-identifier)); an identifier that no intersection has leaves the page without a waypoint, with dashes.
+</Field>
+
+<Field id="ref" title="Reference waypoint">
+	The waypoint that `Rad` and `Dis` are measured from. The unit fills it in with the VOR nearest to the intersection, which it finds after a search; the field shows underscores until then, and when it finds none ([The reference waypoint](/kln89/pages/int/#the-reference-waypoint)).
+
+	With the cursor on, you can enter another waypoint of any type as the reference. The unit shows its waypoint page for approval, and the page then shows the radial and the distance from it. The reference is not stored.
+</Field>
+
+<Field id="rad" title="Radial from the reference waypoint">
+	The magnetic course from the reference waypoint to the intersection, in degrees and tenths, from `0.0` to `359.9`. It is magnetic with the variation of the reference: the published variation of a VOR, and for any other waypoint the variation at its position. The radial cannot be changed.
+</Field>
+
+<Field id="dist" title="Distance from the reference waypoint">
+	The distance from the reference waypoint to the intersection, in the unit that SET 8 selects, to a tenth below 100. From 100 on, the unit shows whole numbers. The distance cannot be changed.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `INT 2`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

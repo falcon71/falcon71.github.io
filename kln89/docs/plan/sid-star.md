@@ -12,3 +12,20 @@ SID and STAR procedures; DME arcs. Needs flight-plans. Researcher, writers and r
 
 The KLN 89's pin has several fixes of DME arcs that the KLN 90B's pin lacks. DME arcs is the page where the two
 manuals will differ most for that reason; each such place gets its mark (house rules, section 3, "Two pins").
+
+## Notes from waypoint-pages
+
+Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
+
+- **Anchors the APT chapter links** (all the KLN 90B's): `#loading-a-sid`, `#loading-a-star`, `#a-transition-must-be-selected`, `#redundant-wpts-in-fpl` (the heading
+  `Redundant WPTs In FPL` keeps it), `#where-the-procedure-goes-in-fpl-0`, `#what-the-unit-keeps-of-a-procedure`, `#which-procedures-the-unit-offers`, and `/kln89/operation/dme-arcs/#arcs-in-a-procedure`.
+- Both questions can follow each other: `Replace Existing` / `SID`, then `Add SID  And` / `Airport to Fpl 0`. The airport is asked for whenever it must be added, also into an empty
+  FPL 0 (`pages/SidStarQuestions.tsx:34-90`, `data/ProcedureLoad.ts:105-186`). The APT chapter has both screens.
+- A STAR asks no airport question and adds no airport while FPL 0 holds an approach to its airport; it goes in front of that approach (`placeSidStar`). No odd case here, because an approach
+  never adds its airport.
+- A SID's airport goes in front of the SID, a STAR's to the end.
+- The load deletes the en route waypoint right in front of the procedure when it equals the first waypoint, with the message `XXXXX Deleted` / `From FPL 0`. Other copies among the en route
+  waypoints raise `Redundant WPTs In FPL` / `Edit Enroute WPTs` / `As Necessary` (`data/ProcedureLoad.ts:40-70`).
+- A full FPL 0: `Delete n Wpts` (`Delete 1 Wpt`) / `to Make Room` / `in Flight Plan` / `CONTINUE?`; ENT deletes from the start of FPL 0 and loads; CLR or CRSR shows FPL 0 with nothing
+  loaded; `Fpl Is` / `Full` when no room can be made (`pages/ProcedureMakeRoomPage.tsx`).
+- With the cursor off during a selection, the next turn of a knob closes the step shown; the outer knob also moves the cursor of the step beneath (`pages/MainPage.tsx`, `popAndDispatch`). The APT chapter says it.

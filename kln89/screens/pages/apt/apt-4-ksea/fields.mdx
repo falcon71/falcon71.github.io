@@ -1,0 +1,47 @@
+<Field id="ident" title="Airport identifier">
+	The identifier of the airport. It is the same on every APT page and is changed in the same way as on APT 1.
+</Field>
+
+<Field id="designations" title="Runway designations">
+	The designations of the two ends of a runway, each padded to three characters and separated by `/` (`16L/34R`). An end without a letter keeps a blank in its place (`03 /21 `).
+</Field>
+
+<Field id="length" title="Runway length">
+	The length of the runway, followed by `ft` or `m` as SET 8 selects.
+</Field>
+
+<Field id="surface" title="Runway surface">
+	The surface of the runway as a three-letter code:
+
+	- `HRD`: concrete, asphalt, bituminous, brick, tarmac or macadam
+	- `TRF`: grass or turf
+	- `SNW`: snow
+	- `ICE`: ice
+	- `DRT`: dirt
+	- `GRV`: gravel
+	- `MAT`: steel mats
+	- `SND`: sand
+	- `SHL`: shale
+
+	Every other surface, water included, shows nothing.
+</Field>
+
+<Field id="lighting" title="Runway lighting">
+	The lighting of the runway: `L` for a runway lighted from sunset to sunrise, `LPC` for pilot-controlled lighting, which you turn on by radio, `LPT` for part-time lighting. It is blank when the runway has no lighting or the lighting is not known.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `APT 4`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place. `APT+4` means that APT 4 has more than one page, because the airport has more than two runways.
+</Field>
