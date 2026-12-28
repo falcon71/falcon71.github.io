@@ -87,7 +87,7 @@ readers of the manual either; the site has a section of its own for them, with i
   included (the RealSimGear GNS430), because naming them is in those makers' interest; the aircraft makers stay
   unnamed there too (maintainer, 2026-11-21).
 - **Features that exist only in the simulation** (the SET 10 page, the FLR pages and the failures they set, keyboard
-  mode) are marked with the Simulator only box (section 11).
+  mode, the exchange of routes with the EFB) are marked with the Simulator only box (section 11).
 
 ## 4. Roles and the copyright wall
 
@@ -414,7 +414,10 @@ before you reuse one):
   in the aircraft: "Approaches on APT 8 are available only if the unit is installed as an approach-certified unit. Not
   every aircraft has one." It never names a configuration key. Put it at the start of the section about the feature.
 - **The Simulator only box** (`<Callout kind="sim-only">`) marks a feature that the real unit does not have. Put it at
-  the start of the section about the feature.
+  the start of the section about the feature. Every section that describes the feature or what follows from it has the
+  box, not only the one that owns it: the waypoints the unit makes for a route from the EFB are as fictional as the
+  route. Where a section describes the real unit and only a part of it is fictional, the box follows that part and
+  names it. A sentence that only mentions the feature and links to it needs no box (maintainer, 2026-12-28).
 - **The Good to know box** (`<Callout kind="info">`) holds a fact that regularly catches pilots off guard and that a
   pilot may open the page to find: the screen stays dark for a few seconds after power-on while the unit warms up. Put
   it where the pilot meets the surprise, so that the text around it stays in its natural order. Two or three

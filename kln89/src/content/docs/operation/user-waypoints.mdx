@@ -7,6 +7,7 @@ sidebar:
 
 import KlnScreen from '../../../components/KlnScreen.astro';
 import DirectToKey from '../../../components/DirectToKey.astro';
+import Callout from '@shared/components/Callout.astro';
 import Term from '../../../components/Term.astro';
 
 A user waypoint is a waypoint that you make yourself, at a position you enter or at the position of the aircraft, and use like a waypoint of the database. It is a waypoint type of its own, shown on the USR pages, with an identifier, a position and, if you like, a waypoint remark. The unit holds up to 500 user waypoints, the waypoints it makes for itself included, and keeps the ones you made while it is off.
@@ -139,6 +140,10 @@ The unit refuses to delete two kinds of waypoint, with a scratchpad message and 
 OTH 4 checks only the active waypoint and the flight plans. USR pages that showed the deleted waypoint show `0` and the choices to create a waypoint ([USR 0](/kln89/pages/usr/#usr-0-creating-a-user-waypoint)), and the CAL fields that held it are emptied.
 
 ## Waypoints the unit creates by itself
+
+<Callout kind="sim-only">
+The real unit has no EFB. These waypoints exist only in the simulation, where the route you plan in the EFB can go straight into FPL 0.
+</Callout>
 
 A route that you send from the EFB can have points that no database holds, and the unit makes a user waypoint for each latitude and longitude fix and each point-bearing-distance leg ([Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb)). These waypoints show on the USR pages, you can change them like any user waypoint, and they count against the limit. OTH 4 does not list them.
 

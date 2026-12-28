@@ -100,5 +100,7 @@ text; read them as new pages. Waypoints and the database compares well with its 
 - A change for both: the VORs of the database include DME-only stations (the bullet on VORs of both sites).
 - Two places carry kln90b#635 (the bullet "None" of `#in-a-field-of-another-page`, the unknown reference of `#creating-a-waypoint-from-a-reference-waypoint`), which
   is fixed on the branch and not at the pin; one carries kln90b#638 (the approval).
+- Filed: kln90b#642 (the scan from an unmatched identifier never gets back to the only user waypoint). No paragraph describes the case, so none has a comment.
+- A change for both, from the maintainer's review: the Simulator only box in `#waypoints-the-unit-creates-by-itself`.
 - A user waypoint named `0`, made with `Present Pos?` while none is stored, is no bug (review); the USR chapter says it in a clause.
 

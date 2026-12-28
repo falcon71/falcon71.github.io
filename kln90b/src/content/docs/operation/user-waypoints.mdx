@@ -7,6 +7,7 @@ sidebar:
 
 import KlnScreen from '../../../components/KlnScreen.astro';
 import DirectToKey from '../../../components/DirectToKey.astro';
+import Callout from '@shared/components/Callout.astro';
 import Term from '../../../components/Term.astro';
 
 A user waypoint is a waypoint that you make yourself, at a position you enter or at the position of the aircraft, and use like a waypoint of the database. It can have any of the five waypoint types: user-defined airport, VOR, NDB, intersection and supplemental waypoint. The unit holds up to 250 user waypoints, the waypoints it makes for itself included, and keeps them while it is off.
@@ -135,6 +136,10 @@ Some tasks need a point that no database holds, and the unit makes it for itself
 - a reference waypoint on a leg of a flight plan ([Reference waypoints](/kln90b/operation/flight-plans/#reference-waypoints));
 - a center waypoint of the CTR pages, where the route crosses the boundary of a Center ([Center waypoints](/kln90b/operation/flight-plans/#center-waypoints));
 - a route that you send from the EFB, for each latitude and longitude fix and each point-bearing-distance leg ([Loading a route from the EFB](/kln90b/operation/flight-plans/#loading-a-route-from-the-efb)).
+
+<Callout kind="sim-only">
+The real unit has no EFB. The waypoints for a route from the EFB exist only in the simulation.
+</Callout>
 
 When the unit is turned off and again when it is turned on, it deletes every one of these waypoints that no flight plan holds and that is not the active waypoint. A direct-to that the unit keeps over a short power-off keeps its waypoint ([What the unit keeps while it is off](/kln90b/unit/power-on/#what-the-unit-keeps-while-it-is-off)); after a longer one the direct-to is dropped first, and its waypoint with it. OTH 3 deletes these waypoints like any other, with the same two refusals.
 
