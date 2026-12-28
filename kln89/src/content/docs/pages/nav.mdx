@@ -166,6 +166,7 @@ The range scale is the distance from the aircraft to the top of the map. The ran
 
 In north up the aircraft is in the middle of the map, so the map reaches as far below it as above it. In the other map orientations the aircraft is three quarters of the way down: the map reaches as far ahead as the range scale and a third of that distance behind.
 
+{/* kln90b#662: describes the current behavior; the fix makes AUTO pick a range scale that shows the waypoints in every map orientation */}
 The `AUTO` range scale is the smallest one that holds the active waypoint. Where a waypoint follows the active one, it holds that one too. Except in north up, a waypoint beside you or behind you can lie off the map all the same. Without an active waypoint it stays as it was, and beyond 500 NM it is 500 NM. When the active waypoint is the missed approach point, the missed approach does not count.
 
 ### The pop-up menu

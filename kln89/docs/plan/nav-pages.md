@@ -58,7 +58,8 @@ largely new, and NAV 3 comes from D/T 4 and Trip planning.
 
 - **kln90b#626** (closed, fixed after the pin in e5f4c6cc): the comment stands on "The map is blank in actual track up", on the paragraph of the map orientation (desired track up without an active waypoint) and in Controls and display,
   "Selecting a page". With the next pin the knobs stop at NAV 4 at all times, so the Good to know box, the paragraph after it and that sentence change.
-- **`AUTO` and a waypoint beside or behind the aircraft:** outside north up the unit's range scale can leave the active waypoint off the map (`data/Nav4Geometry.ts`, one box for every orientation). The page says so in one sentence.
+- **`AUTO` and a waypoint beside or behind the aircraft:** outside north up the unit's range scale can leave the active waypoint off the map (`data/Nav4Geometry.ts`, one box for every orientation). The page says so in one sentence, with the comment
+  kln90b#662 (open, one issue for both units; the KLN 90B page has the comment too).
 - **`MOVE?` in the scanning window** is the KLN 90B's sentence and the link. Which arcs ask it and above what speed belongs to DME arcs (`sid-star.md`).
 - **Changes for both, made in the KLN 90B manual:** a waypoint behind you can lie off the map with `AUTO` (staged there); the power-on resets `FLT` (dt-4). Its paragraph on desired track up got the comment kln90b#627.
 - **Earlier KLN 89 pages corrected:** Controls and display (the knobs and NAV 4), Power-on ("SUA selection").

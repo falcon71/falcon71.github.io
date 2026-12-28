@@ -249,6 +249,7 @@ The range scales are those of NAV 5 and one more, `AUTO`, the range scale that t
 
 <KlnScreen screen="pages/nav/super-nav-5-cursor" />
 
+{/* kln90b#662: describes the current behavior; the fix makes AUTO pick a range scale that shows the waypoints in every map orientation */}
 The `AUTO` range scale is the smallest one that holds the active waypoint. Where a waypoint follows the active one, the larger distance decides: the distance to the active waypoint or the aircraft's distance to the next one, so that both waypoints show. Except in north up, a waypoint behind you can lie off the map all the same. Without an active waypoint it is 40 NM, and beyond 1,000 NM it is 1,000 NM. When the active waypoint is the missed approach point, the missed approach does not count.
 
 ### The pop-up menu
