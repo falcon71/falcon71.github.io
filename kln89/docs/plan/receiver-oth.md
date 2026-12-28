@@ -48,3 +48,13 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research and the review 
 Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
 
 - The NAV chapter links `/kln89/operation/gps-receiver/#losing-the-position-in-flight` (planned). Without a position the map of NAV 4 is blank, the aircraft included, NAV 2 shows no nearby VOR and only dashes, and the flight timer of NAV 3 stops.
+
+## Notes from approaches
+
+Paths are below `vendor/kln89/` (2026-12-28).
+
+- Anchors linked: `/kln89/operation/gps-receiver/` with `#raim`, `#predicting-raim`, `#messages-of-the-receiver`. The approach's own two messages and what RAIM decides in an approach are on Non-precision approaches, `#raim-in-an-approach`.
+- OTH 3 predicts with the limit of approach active mode (`kln89/src/pages/Oth3Page.tsx`, near line 316). `State` on OTH 1 judges the satellite geometry by the limit of the mode: 2 NM en route, 1 NM armed, 0.3 NM active (`Oth1Page.tsx`,
+  near line 104); it names no approach mode.
+- The unit is built without receiver failures (`KLN89BCore.ts`, `NO_RECEIVER_FAILURES`), so RAIM never finds an error today; the clauses of the KLN 90B on a found error are left out.
+- The page has the glossary entry `RAIM`.

@@ -1,0 +1,39 @@
+<Field id="title" title="Approach header">
+	The approach you selected: its kind (<Term t="RNAV" />, `GPS`, `VOR`, `VOR/D`, `NDB` or `NDB/D`), the runway and the airport. An approach without a runway shows its letter in place of the runway, such as `VOR-  A    KYKM`.
+</Field>
+
+<Field id="label" title="IAF list label">
+	`IAF` labels the list of the approach's transitions, each beginning at an initial approach fix (<Term t="IAF" />) or at a fix before one. The approach always starts at an IAF, and you must select one entry.
+</Field>
+
+<Field id="carro" title="Transition under the cursor">
+	The entry the cursor marks, named after the first waypoint of its transition. Press <kbd>ENT</kbd> to select it and see the waypoints of the approach from there, or <kbd>CLR</kbd> to go back to the list of approaches.
+</Field>
+
+<Field id="iafs" title="Transition in the list">
+	Another transition of the approach, with its number and named after its first waypoint. Where that waypoint is a VOR before the IAF, such as `OLM`, the IAF suffix appears on a later waypoint of the approach.
+</Field>
+
+<Field id="last" title="Last transition in the list">
+	The last transition of the approach. On a list longer than the page, `IAF` stays on the top row of the list and the bottom row always shows the last entry.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). A waypoint of an approach shows with its suffix. It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="prompt" title="Enter prompt">
+	The <Term t="ENT">enter prompt</Term> flashes while <kbd>ENT</kbd> accepts what the cursor is on.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> shows that the cursor is on. It stays on at every step of the selection, so you do not press <kbd>CRSR</kbd>.
+</Field>

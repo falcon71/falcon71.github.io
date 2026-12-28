@@ -35,3 +35,11 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
 
 - The last line of NAV 1 shows VNAV as `Vnv Off`; `Vnv Armed`; `Vnv --:--` (armed, no time); `Vnv` and minutes and seconds (the countdown); `Vnv` and the advisory altitude without a unit; `Vnv -----` (active, no value)
   (`pages/Nav1Page.tsx:282-307`). The NAV chapter names the choice, shows no screen of it and links `/kln89/operation/vnav/`.
+
+## Notes from approaches
+
+Paths are below `vendor/kln89/` (2026-12-28).
+
+- In approach arm mode and approach active mode the unit raises no airspace alert (`klncore` `AirspaceAlert.ts`, near line 450; from the research, not staged).
+- Non-precision approaches, `#press-alt-to-set-baro`, links `/kln89/operation/alerts/#the-baro-setting` (planned). ALT opens ALT 1 with the cursor on the baro setting, a second press ALT 2, a third returns to the page (`kln89/src/pages/MainPage.tsx`, `altPressed`).
+- The page also links `/kln89/operation/vnav/`.

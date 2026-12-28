@@ -19,66 +19,56 @@ the scale along the approach are the core's (`vendor/kln89/klncore/src/services/
   KLN 90B page, with its two Good to know boxes (style guide, section 11).
 - The drawing of the CDI scale along the approach is copied.
 
-## Notes from waypoint-pages
+## The sections (2026-12-28)
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
+One session, one writer. Headings, order and anchors are the KLN 90B's; `sidebar.order` 9. A heading that quotes the screen quotes the KLN 89's text.
 
-- **Anchors that the APT and ACT chapters link** (all the KLN 90B's): `#the-approach-in-fpl-0` (the owner of the suffixes, for ACT too), `#which-approaches-the-unit-offers`, `#loading-an-approach`,
-  `#replacing-an-approach`, `#an-approach-starts-only-at-an-iaf`, `#vectors-to-final`.
-- The suffixes are small letters right behind the identifier: `i` IAF, `f` FAF, `m` MAP, `h` MAHP (`data/navdata/ApproachTexts.ts:57-69`); the ACT pages show them too.
-- An approach never adds its airport and asks nothing about it: with the airport missing from FPL 0, the approach goes to the end (`pages/ApproachSteps.tsx:217-224`, `data/ApproachLoad.ts:37-60`; deliberate,
-  kln90b#536). Say where it goes then. The only questions are the one to replace an approach and the one to make room.
-- An approach's name is the same in the list, on its steps and in FPL 0 (`RNAV  34L  KSEA`); runway approaches stand before circling ones.
-- A transition may start before the IAF: KTIW's RNAV 17 begins at CARRO, its IAF is JUYCU. The entries after `IAF` are the transitions, named after their first waypoint.
+1. Summary and Availability box: the approval alone decides, a GPS APR switch is no part of it. The wording of the box is the one that Direct-to already has.
+2. "Which approaches the unit offers" (screen `approaches/apt-8-kolm`), with both Good to know boxes. "as on the real KLN 90B" goes. The best kind of approach stands on APT 3. The forms of the names are the
+   APT chapter's: one clause and the link, the letter that a runway approach does not show included.
+3. "Loading an approach": the steps of this unit, `apt-8-kolm-iaf`, `apt-8-kolm-load`. An airport that FPL 0 does not hold: no question, the airport is not added, the approach goes to the end; text only, no screen.
+   Then `#an-approach-starts-only-at-an-iaf`, `#waypoints-that-fpl-0-holds-twice` (the one copy that the unit deletes itself: one sentence and the link to `#xxxxx-deleted`), `#replacing-an-approach`
+   (`replace-question`; make-room can follow), `#where-the-approach-goes-in-fpl-0`.
+4. "The approach in FPL 0" (`fpl-0-kolm`, `fpl-0-kolm-end`), with the suffixes and the places where they show, and `` ### `Invald` `Add` and `Invald` `Del` `` (`#invald-add-and-invald-del`; screen `invald-del`).
+5. "Arming the approach": the ARM annunciator, and the scale line of NAV 1 as the one sign on the unit's own screen; without a GPS APR switch the unit arms by itself all the same, and only deleting the approach disarms it.
+   `` ### `Press ALT To Set Baro` `` (`press-alt`), `` ### `No Apr` `In Fpl` in the status column `` (`#no-apr-in-fpl-in-the-status-column`; `no-approach`), `` ### `Arm GPS Approach` `` (`arm-gps-approach`).
+6. "Activating the approach": the ACTV annunciator.
+7. "The CDI scale factor along the approach" (`#the-cdi-scale-factor-along-the-approach`) with the drawing `ApproachCdiScale`; its labels are "en route", "approach arm mode" and "approach active mode" in short.
+   The narrowing ends when the pilot selects ±0.30 NM by hand in approach active mode: no text, or the comment kln90b#660 where a sentence says otherwise.
+8. "RAIM in an approach" with the two messages (`apr-mode-inhibited`, `press-gps-apr`). RAIM that "has found an error" is left out: the unit has no failures (house rules, section 6).
+9. "Flying the approach": the same example, `armed` and `active` as NAV 1 with the scale line, NAV 4 in place of Super NAV 5; one sentence that one variation holds for the whole approach, with the link
+   `/kln89/operation/modes-of-operation/#magnetic-variation`. `#vectors-to-final`, `#course-reversals-and-holds-in-an-approach`, `#dme-arcs-in-an-approach`.
+10. "The missed approach": `at-map` as NAV 1, `direct-to-missed`; what the Direct To page offers from NAV 4 (comment kln90b#653); `Used as:` in one sentence and the link; without the airport in FPL 0 the MAHP stays active.
+11. "Changing or deleting an approach": `change-apr`, `change-apr-apt-8` (new; APT 8 stands in place of FPL 0 with the cursor on the loaded approach), `delete-apr`.
+12. "Where to go next".
 
-## Notes from nearest-direct-to
+No counterpart: `add-airport`.
 
-Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+**Changes for both** (the KLN 90B page gets the same sentence; checked in the code of both pins):
 
-- `Used as:`, the question that a direct-to asks when the approach uses the waypoint and FPL 0 holds it more than once, is explained in Direct-to, `#used-as-a-waypoint-of-the-approach-that-fpl-0-holds-more-than-once`: one
-  sentence and the link. Its screen is VOR-A of KYKM with the fix YKM.
-- Past the missed approach point the Direct To page offers the first waypoint of the missed approach, except from NAV 4 with the inner knob pushed in, which still offers the missed approach point (`pages/Nav4Page.tsx:321-328`). The
-  section on the missed approach should say what to check, with the same bug comment as Direct-to (kln90b#653), while the pin has it.
+- The missed approach: with no waypoint after the MAP in the approach, the Direct To page offers the airport behind the approach, and a blank identifier only where nothing follows. Direct-to of both manuals, "The default waypoint",
+  item 4, says "a blank identifier when there is none" and is corrected with it.
+- `Press GPS APR for NAV`: press the switch before the Direct To button; while the navigation is flagged, the Direct To page offers the MAP even past it.
 
-## Notes from navigation
+- "Replacing an approach": loading another approach does not end approach active mode, and how the pilot returns to approach arm mode.
 
-Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+**Pin differences:** the shared code of the approach modes is the same at both pins. Two sentences on DME arcs carry the mark `issue 603`: the exception to `Invald` `Del`, and what an approach that starts on an arc begins with.
 
-- The mode annunciation reads `Leg` or the course in every approach mode; only the ARM and the ACTV annunciators tell the approach mode, and the state on OTH 1 (Modes of operation, `#the-mode-annunciations`).
-- While the scale narrows, the line `CDI Scale:` of NAV 1 already shows the end value, `1.0nm` or `.30nm` (klncore `data/navdata/CdiScale.ts:25-30`). A knob step on it in approach active mode ends the narrowing at once, kln90b#660; if the page says that the scale narrows until the FAF whatever the pilot does, it needs the comment.
-- In approach arm and approach active mode the limits of Sequencing's `#far-off-the-leg` are 1 NM instead of 4 NM (issue 614, a pin difference).
-- GPS APR switch without an approach in FPL 0: `No Apr` / `In Fpl` (`KLN89BCore.ts:175,672-673`). `If Required Select OBS` comes 4 NM and `Arm GPS Approach` 3 NM before (`data/ApproachMessages.ts:33-42,66-74`).
-- One variation for the whole approach, the one at its airport, in leg and OBS mode, also over a user-defined one. Modes of operation says so and links the page without an anchor.
-- Anchors linked: `#arming-the-approach`, `#activating-the-approach`, `#the-cdi-scale-factor-along-the-approach`, `#course-reversals-and-holds-in-an-approach`, `#raim-in-an-approach`, `#the-missed-approach`.
+## As written (2026-12-28)
 
-## Notes from nav-pages
+In review with the maintainer. The page was reviewed in two rounds; sections, anchors and screens are the ones planned above, except:
 
-Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+- "Arming the approach" opens with an Availability box of its own for the GPS APR switch and its annunciators.
+- The screens `armed`, `active` and `at-map` are NAV 1 alone. The scale line replaces the D-bar on NAV 1, so the first two show no D-bar.
+- `change-apr-apt-8` is recorded as made from the KLN 90B's `apt-8-kolm`.
+- Direct-to of the KLN 89, "`Used as`", "The default waypoint" and "Flying direct to a waypoint of the flight plan": only a waypoint with a suffix in the approach brings up the question; the example is RNAV 17 at KTIW via CARRO.
 
-- The NAV chapter links `/kln89/operation/approaches/#the-approach-in-fpl-0` and `#raim-in-an-approach` (both planned).
-- NAV 4 never draws a leg from the missed approach point on (`controls/map/Nav4Map.tsx`, `drawLines`). On NAV 1 only the active waypoint carries the approach suffix, the waypoint in front of the arrow does not (`pages/Nav1Page.tsx`, `line1`).
-  A screen of the map along the RNAV approach to 34L at KSEA exists: `pages/nav/nav-4-approach`.
-- The destination of NAV 3 is the missed approach point while it lies ahead; CAL 8, OTH 3 and the fuel pages take theirs from the same function (`getDestination`, klncore `data/flightplan/ActiveWaypoint.ts`).
+**Taken from the code only:** the KLN 90B side of the two sentences on the Direct To page past the MAP.
 
-## Notes from flight-plans
+**Suspected bugs, presented to the maintainer on 2026-12-28** (nothing filed yet; the placeholders `kln90b#MM` and `kln90b#NN` in the comments get the numbers):
 
-Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+1. Loading another approach in approach active mode leaves the unit in that mode (both units; comment `MM` in "Replacing an approach" of both pages).
+2. The CDI scale factor stays at ±0.30 NM in approach arm mode when the MAP is no longer ahead, as after a canceled direct-to past the MAP (both units). No sentence describes it, so it has no comment.
+3. A typed direct-to to the first waypoint of an approach that is also its holding point flies to the holding point without a question (KLN 89; comment `NN` in Direct-to, "`Used as`").
 
-- **Anchors linked:** `#invald-add-and-invald-del` (the KLN 90B's `#invalid-add-and-invalid-del`), `#the-approach-in-fpl-0`, `#the-missed-approach`, `#changing-or-deleting-an-approach`.
-- The header of an approach in FPL 0 is type, runway and airport (`RNAV  32L  KBFI`); with the cursor on it, it reads `CHANGE APPR?`, and CLR changes that to `DELETE APPR?`.
-- On an approach waypoint a knob step or a typed key answers `Invald` / `Add` and CLR `Invald` / `Del`; ENT does nothing (`controls/FlightplanList.tsx:759-762,926-945,1063-1065`).
-- The fence is `*NO WPT SEQ`; the cursor passes over it. With the waypoint behind it active, FPL 0 starts one row too high (kln90b#656).
-- An approach on FPL 0 raises `Press ALT To Set Baro`, which stays while its cause lasts, so a screen shows the message prompt until the cause is removed; `pages/fpl/fpl-0-approach` shows how.
-
-## Notes from sid-star
-
-Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
-
-- **Anchors that SID and STAR procedures and DME arcs link:** `#an-approach-starts-only-at-an-iaf`, `#loading-an-approach`, `#the-approach-in-fpl-0`, `#changing-or-deleting-an-approach`,
-  `#invald-add-and-invald-del`.
-- An approach, too, deletes the en route copy right in front of it when the approach starts at that waypoint (`data/ApproachLoad.ts`); link `/kln89/operation/departures-arrivals/#xxxxx-deleted`.
-- An approach brings no airport along. A STAR to its airport then goes in front of the approach without a question.
-- <kbd>CLR</kbd> on the first waypoint of an arc that begins the approach asks `MOVE?`, above 30 kt; every other waypoint of an approach answers `Invald` `Del`. DME arcs owns the exception
-  (`#the-dme-arc-waypoint`).
-- The header of an approach reads `CHANGE APPR?` and `DELETE APPR?`.
-- Screens to start from: `screens/dme-arcs/states.ts` (VOR/DME 27 of KYKM via WIKIK).
+**Open issues whose fix changes the page or its screens:** kln90b#653 (the missed approach from NAV 4), kln90b#655 (`fpl-0-kolm`, `change-apr`, `delete-apr`).

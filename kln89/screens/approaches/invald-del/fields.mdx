@@ -1,0 +1,33 @@
+<Field id="header" title="Approach header">
+	The header of the approach in FPL 0: the type of the approach (here <Term t="RNAV" />), the runway and the airport. It is no waypoint and has no number. With the cursor on it, it reads `CHANGE APPR?`; [Changing or deleting an approach](/kln89/operation/approaches/#changing-or-deleting-an-approach) explains it. While the from waypoint is scrolled out of view, the tail of the [active leg symbol](/kln89/pages/fpl/#the-active-leg-symbol) stands in front of it.
+</Field>
+
+{/* kln90b#655: describes the current behavior; the fix draws the shaft of the arrow on the row of a header that stands between the two waypoints */}
+
+<Field id="iaf" title="Initial approach fix">
+	The <Term t="IAF" /> you selected, with the suffix `i`. The waypoints of an approach have a blank in place of the colon after the number and cannot be changed in FPL 0. The head of the [active leg symbol](/kln89/pages/fpl/#the-active-leg-symbol) in front of it marks it as the active waypoint.
+</Field>
+
+<Field id="bosto" title="Waypoint of the approach under the cursor">
+	A waypoint of the approach under the cursor. The cursor can rest on it, but the waypoint cannot be deleted or have a waypoint inserted in front of it: <kbd>CLR</kbd> shows `Invald` `Del`, and a step of the inner knob shows `Invald` `Add`.
+</Field>
+
+<Field id="last" title="Last waypoint of FPL 0">
+	The last waypoint of FPL 0, here the destination airport, which follows the approach as an en route waypoint. While the list is longer than the page, the last waypoint stays in the bottom row and the rows between scroll.
+</Field>
+
+<Field id="values" title="Distance to the waypoint">
+	The distance from your present position to the waypoint of the line along the flight plan, in whole NM.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). A waypoint of an approach shows with its suffix. It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="message" title="Invald Del">
+	`Invald` `Del` stands over the lower two lines of the status column for a few seconds: the waypoint under the cursor belongs to an approach and cannot be deleted. See [`Invald` `Add` and `Invald` `Del`](/kln89/operation/approaches/#invald-add-and-invald-del).
+</Field>

@@ -12,6 +12,196 @@
     },
     "files": [
         {
+            "file": "kln89/screens/approaches/active/fields.mdx",
+            "state": "a0e5e7f1ca534dfc80c011cc17ef7095066eb843",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/active/fields.mdx",
+                    "state": "68516595a2505d779280e4b27180467074abcd3f"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/apr-mode-inhibited/fields.mdx",
+            "state": "e20ead4fded757e2622552f98fa420d7f807d5b7",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/apr-mode-inhibited/fields.mdx",
+                    "state": "e8694a58b07114b6c59a7374dd195500c63397ba"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/apt-8-kolm-iaf/fields.mdx",
+            "state": "3842c96c6eac5e980366f417132bc61be56a851e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/apt-8-kolm-iaf/fields.mdx",
+                    "state": "ef109a9bfe1be7d90be3129882cf5cbd6222776d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/apt-8-kolm-load/fields.mdx",
+            "state": "62a11415839b1754842f9a5511a25b67f48854de",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/apt-8-kolm-load/fields.mdx",
+                    "state": "870fc23c56f4941dffe8fbd84cf73acf31d590bd"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/apt-8-kolm/fields.mdx",
+            "state": "87b890e5e76f027d79eeda47bd35342014983220",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/apt-8-kolm/fields.mdx",
+                    "state": "b17a82493718f55944886f7e7ebffb3bbb8b881a"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/arm-gps-approach/fields.mdx",
+            "state": "9bd5c16cc8c033a3d3a25080f9e7368c91827787",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/arm-gps-approach/fields.mdx",
+                    "state": "b1bbf05802f7ba1e9fc5ddbfe66f674de126e5dc"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/armed/fields.mdx",
+            "state": "a0e5e7f1ca534dfc80c011cc17ef7095066eb843",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/armed/fields.mdx",
+                    "state": "97e9ee3d3c8e84b2c41a7d2347fcf4c7bb622838"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/at-map/fields.mdx",
+            "state": "11f4d2bcdce57117d6f8d526b863a20e6b247ce7",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/at-map/fields.mdx",
+                    "state": "e9af5971889d69c1b56756725d711458948ade31"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/change-apr-apt-8/fields.mdx",
+            "state": "a82ff7a2d64cba40a592170eab891559cdd0892c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/apt-8-kolm/fields.mdx",
+                    "state": "b17a82493718f55944886f7e7ebffb3bbb8b881a"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/change-apr/fields.mdx",
+            "state": "1c284f7fe398a2677dd4b2e633dcd534c019020f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/change-apr/fields.mdx",
+                    "state": "067a3d4a6351bd01350d23f652e75839e1adf48f"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/delete-apr/fields.mdx",
+            "state": "daf95c8895caeb90661673f4b6be52fbffb02107",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/delete-apr/fields.mdx",
+                    "state": "9d60280b256f17d10485f409ce8730a4ccd5935c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/direct-to-missed/fields.mdx",
+            "state": "c36320c91aa756cfced05dd361f7eb82cca39975",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/direct-to-missed/fields.mdx",
+                    "state": "148e55ae4d37a8ebff60afccc775b7add44c5dcc"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/fpl-0-kolm-end/fields.mdx",
+            "state": "b4f7eac2a7ee0004305662cdd1c52762473792ac",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/fpl-0-kolm-end/fields.mdx",
+                    "state": "2f93011f8a995caea43d7742b9e5ab2d0ac605da"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/fpl-0-kolm/fields.mdx",
+            "state": "2f18b1520035d35dba957f0a219f924a760687f5",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/fpl-0-kolm/fields.mdx",
+                    "state": "8c7a82747f648531ff59c4d933cce51124349ca2"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/invald-del/fields.mdx",
+            "state": "a2932b704894b7bc5216fc44e5aac1c81893e861",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/invalid-del/fields.mdx",
+                    "state": "7747373b4de3338ef2e17eac2fe57eb5c29fd811"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/no-approach/fields.mdx",
+            "state": "0f0a893fa5455d978dbd20638cc1165a9838bab5",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/no-approach/fields.mdx",
+                    "state": "9f74a7e7c8212923902645a63302202974bd3e18"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/press-alt/fields.mdx",
+            "state": "fc38fa595ed02e6c07bd2836c798f9adae48b5db",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/press-alt/fields.mdx",
+                    "state": "2a73d22542bb385f99ce314a3b3b0ee716f5c1ae"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/press-gps-apr/fields.mdx",
+            "state": "d80661af22040cd0bb2ca674dbedd756322404c9",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/press-gps-apr/fields.mdx",
+                    "state": "c0227b02acef074b30325eb8e1b2bd92c456cc79"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/approaches/replace-question/fields.mdx",
+            "state": "be1ad7798c9237b0743f630c62413a320994b280",
+            "sources": [
+                {
+                    "file": "kln90b/screens/approaches/replace-question/fields.mdx",
+                    "state": "3dc67d82eeba5f90ba11d134ba2f3a8ab2e1ad59"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/direct-to/create-waypoint/fields.mdx",
             "state": "b25538159ffa956d0b38ddb71bab465b23242c02",
             "sources": [
@@ -1715,6 +1905,16 @@
             ]
         },
         {
+            "file": "kln89/src/components/drawings/ApproachCdiScale.astro",
+            "state": "e307ec3301ac379aeb46740d4380b919e771b342",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/ApproachCdiScale.astro",
+                    "state": "75aca125dba1e3da78c97b7dde22f09e7dd20395"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/components/drawings/CdiScale.astro",
             "state": "291096e0d756a0a305fd9d91590c5eb94b17d5d6",
             "sources": [
@@ -1945,6 +2145,16 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/operation/approaches.mdx",
+            "state": "85a977379aa7aab4d91cd62886c29d73c569c5cd",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/approaches.mdx",
+                    "state": "7c2c25fcd347dffecf541bf6714368fe3919f038"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/operation/departures-arrivals.mdx",
             "state": "920b07ce8523b1dedfb1a0771f62f4a2dcefa5c7",
             "sources": [
@@ -1956,11 +2166,11 @@
         },
         {
             "file": "kln89/src/content/docs/operation/direct-to.mdx",
-            "state": "f7328b0bf9f8555aeb8911fad25c36ab813147bd",
+            "state": "a04f294d8f61d69a4b56118421405037b0d937bc",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/operation/direct-to.mdx",
-                    "state": "72023574f694e727d7a560f4bd7ee1d4afc99441"
+                    "state": "fd5d11a0f815c98616a49134e0831b741e83150f"
                 }
             ]
         },
@@ -2223,7 +2433,7 @@
         },
         {
             "file": "kln89/src/data/glossary.ts",
-            "state": "026705ea826cf14415df6f6955c6665d8538e5f6",
+            "state": "3fd57daaa580506cdfded9737ba194101a0d18e7",
             "sources": [
                 {
                     "file": "kln90b/src/data/glossary.ts",

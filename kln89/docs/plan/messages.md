@@ -76,3 +76,11 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 - **Message page messages:** entries for `xxxxx Deleted` / `From FPL 0` (apart from `WPT xxxxx Deleted`, which looks alike), `Redundant WPTs In FPL` / `Edit Enroute WPTs` / `As Necessary` and
   `If Required Select OBS`. Their owners are `/kln89/operation/departures-arrivals/#xxxxx-deleted`, `#redundant-wpts-in-fpl` and `#if-required-select-obs`.
 - **Scratchpad messages:** DME arcs links `/kln89/lists/scratchpad-messages/#no-intcpt`; its owner is `/kln89/operation/dme-arcs/#no-intcpt`.
+
+## Notes from approaches
+
+Checked on the unit or in the code (2026-12-28); Non-precision approaches explains each under a heading of its own, except the last.
+
+- `Press ALT To Set Baro`: at each arming from en route; goes once ALT 1 or ALT 2 has been shown. `Arm GPS Approach`: goes with the arming, more than 3 NM from the FAF, or when the FAF is no longer active.
+- `RAIM Not Available` / `APR Mode Inhibited` / `Predict RAIM on OTH 3`; `Press GPS APR for NAV` (with a small "for"); `Bad Satellite Geometry` / `And RAIM Not Available` (approach active mode without RAIM).
+- Scratchpad messages: `No Apr` / `In Fpl`, `Invald` / `Add`, `Invald` / `Del`.

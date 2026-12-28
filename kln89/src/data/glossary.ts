@@ -34,6 +34,10 @@ export const glossary: Record<string, GlossaryEntry> = {
 		expansion: 'Cursor',
 		text: 'Replaces the page identification in the status column while the cursor is on. Pressing the CRSR button turns the cursor off again.',
 	},
+	RAIM: {
+		expansion: 'Receiver autonomous integrity monitoring',
+		text: 'The receiver checks its own position for errors by comparing more measurements than a position needs.',
+	},
 	SID: {
 		expansion: 'Standard instrument departure',
 		text: 'A published departure procedure from the runways of an airport to the en route structure. The unit lists the SIDs of an airport on APT 7 and loads one into FPL 0.',

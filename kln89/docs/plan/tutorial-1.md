@@ -23,3 +23,8 @@ power-on sequence, other controls, other pages for the same information.
   default and the unit has no almanac data; no entry on the Initialization page shortens it. The page tells the pilot to set `Fast` on SET 12 before
   anything else needs a position, unless the pin has the fix of
   kln90b#640, which makes `Fast` the default (package power-on, 2026-12-27).
+
+## Notes from approaches
+
+- RNAV 17 and RNAV 35 at KTIW via CARRO and RNAV 34 at KFHR via ISLND start at the fix that is also their holding point. With such an approach in FPL 0 a typed direct-to to CARRO or ISLND flies to the holding point (Direct-to, "`Used as`"). Use the
+  cursor on FPL 0 where a step flies there (2026-12-28).

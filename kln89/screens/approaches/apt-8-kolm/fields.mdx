@@ -1,0 +1,27 @@
+<Field id="ident" title="Airport identifier">
+	The airport whose approaches APT 8 shows, the same airport as on the other APT pages, followed by `IAP` for instrument approach procedures. An arrow in front of it means that the airport is the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). To change it, turn the cursor on, turn the outer knob counterclockwise from the first approach until the cursor is on the identifier, and enter the new one.
+</Field>
+
+<Field id="approaches" title="Approaches in the list">
+	The approaches the unit offers for the airport, numbered from 1: first those to a runway, then those without one, each in alphabetical order. Each name has the kind of approach (<Term t="RNAV" />, `GPS`, `VOR`, `VOR/D` for VOR/DME, `NDB`, `NDB/D` for NDB/DME) and the runway; an approach without a runway shows a name such as `VOR-  A`. The letter of an approach such as RNAV (GPS) Y is not shown. ILS approaches and the others the unit leaves out are not in the list ([Which approaches the unit offers](/kln89/operation/approaches/#which-approaches-the-unit-offers)). Press <kbd>CRSR</kbd> to put the cursor on the first approach, and <kbd>ENT</kbd> to select one.
+</Field>
+
+<Field id="last" title="Last approach in the list">
+	The bottom row always shows the last approach of the list, so its number tells you how many there are. The rows above it scroll as you move the cursor with the outer knob.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	Your groundspeed in kt, from the GPS, in whole knots. It shows dashes without a position. It stands here on a page that shows the active waypoint itself; on every other page the identifier of the active waypoint takes its place.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	`APT 8` names the page. With the cursor on, this field shows `*CRSR*`.
+</Field>

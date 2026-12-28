@@ -1,0 +1,50 @@
+<Field id="from" title="From waypoint">
+	The waypoint at the start of the active leg. After a [direct-to](/kln89/operation/direct-to/) the Direct To symbol stands in its place, drawn as a small D right in front of the arrow; the leg then starts where you made the direct-to. The field is blank when the leg has no from waypoint, and in [OBS mode](/kln89/operation/modes-of-operation/#obs-mode), also after a direct-to. It shows no approach suffix.
+</Field>
+
+<Field id="arrow" title="Active waypoint arrow">
+	The arrow marks the waypoint after it as the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting) and is blank when there is no active waypoint.
+</Field>
+
+<Field id="to" title="Active waypoint">
+	The active waypoint. The distance, the time and the bearing refer to it. A waypoint of an approach shows with its suffix. The field is blank when there is no active waypoint.
+</Field>
+
+<Field id="scale" title="CDI scale factor">
+	<p>The [CDI scale factor](/kln89/operation/modes-of-operation/#the-cdi-scale-factor): the cross-track error at which the D-bar and the external indicator reach full scale. The choices are `5.0`, `1.0` and `.30` NM, or `9.3`, `1.9` and `.56` km with kilometers selected on SET 8. With the cursor on it, the inner knob selects another one, which takes effect at once. Which you can select depends on the mode.</p>
+	<p>The line is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> steps to the D-bar, then to the direction to fly with the <Term t="XTK">cross-track error</Term>, and back to this display.</p>
+</Field>
+
+<Field id="dtk" title="Desired track">
+	<p><Term t="DTK">`DTK`</Term> is the magnetic course of the active leg at the point abeam the aircraft, in whole degrees. It shows `---°` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity. The unit gives it with the magnetic variation at the aircraft, or on an approach with that at the airport, not a VOR's published variation, so a leg along a charted VOR radial can read a few degrees off it ([Magnetic variation](/kln89/operation/modes-of-operation/#magnetic-variation)). In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field is blank, because the mode annunciation shows the selected course.</p>
+	<p>The number flashes while an external indicator that the unit reads is more than 10° off it ([The course messages](/kln89/operation/modes-of-operation/#the-course-messages)).</p>
+</Field>
+
+<Field id="tk" title="Actual track">
+	`TK` is your actual track, magnetic, in whole degrees. It shows `---°` without a position, without an active waypoint and at a groundspeed below 2 kt. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the unit uses the magnetic variation of the active waypoint, so that the track compares with the selected course.
+</Field>
+
+<Field id="brg" title="Bearing to the active waypoint">
+	<p>The magnetic bearing from your position to the active waypoint, in whole degrees, with `To` behind it. It shows `---°` without a position or an active waypoint, in approach active mode when the unit has lost its integrity, and while the aircraft is exactly on the waypoint. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) it is the course to the waypoint as measured at the waypoint, with the magnetic variation of the waypoint, so that it equals the selected course while you are on the course line.</p>
+	<p>The field is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> steps to the radial from the active waypoint (`Fr`), then to [VNAV](/kln89/operation/vnav/) (`Vnv`), and back to the bearing.</p>
+</Field>
+
+<Field id="ete" title="Estimated time en route">
+	The time to the active waypoint at your present groundspeed. From one minute it shows hours and minutes (`0:27` is 27 minutes); below one minute it shows seconds after a colon (`:45`). It shows dashes without a position or an active waypoint, while the aircraft barely moves, in approach active mode when the unit has lost its integrity, and from 100 hours.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	Your groundspeed in kt, from the GPS, in whole knots. It shows dashes without a position. It stands here on a page that shows the active waypoint itself; on every other page the identifier of the active waypoint takes its place.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page. A `+` in place of the space (`APT+4`) means that the page has more than one page with this page name. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> replaces the page identification.
+</Field>
