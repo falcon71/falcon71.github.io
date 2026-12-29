@@ -1,0 +1,43 @@
+<Field id="title" title="Advisory altitude">
+	`Vnv Alt` and the advisory altitude: the altitude of the vertical path at the present position of the aircraft, rounded to 100 ft, or to 10 m, as SET 8 selects. It falls toward the selected altitude in a descent and rises toward it in a climb, and VNAV becomes inactive where it reaches it ([Flying the vertical path](/kln89/operation/vnav/#flying-the-vertical-path)).
+</Field>
+
+<Field id="ind" title="Indicated altitude">
+	The indicated altitude from the altitude input of the aircraft, with the [baro setting](/kln89/operation/alerts/#the-baro-setting) applied, rounded to 100 ft, or to 10 m, as SET 8 selects. It shows five digits, or `-` and four digits below 0 ft, and you cannot change it. While VNAV is armed, the unit works out the descent point from it.
+</Field>
+
+<Field id="sel" title="Selected altitude">
+	The altitude the descent or climb ends at. Changing it stops VNAV. The altitude alert reads the selected altitude too ([Altitude alerting](/kln89/operation/alerts/#altitude-alerting)).
+</Field>
+
+<Field id="wpt" title="VNAV waypoint">
+	The waypoint the descent or climb is planned to, the active waypoint until you choose another one with the inner knob. [Which waypoint VNAV can use](/kln89/operation/vnav/#which-waypoint-vnav-can-use) says which waypoints the field offers. A different waypoint stops VNAV.
+</Field>
+
+<Field id="dist" title="Offset">
+	How far from the VNAV waypoint the descent or climb ends, in NM, or in km, as SET 8 selects: `-` before the waypoint, `+` after it. Changing it stops VNAV.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	The groundspeed you plan to fly the descent or climb at, in kt, or in km/h, as SET 8 selects. The vertical speed beside it holds for this groundspeed. It is your entry, not the groundspeed from the GPS. A new groundspeed does not stop VNAV: the path stays, and the vertical speed changes with it ([The vertical speed](/kln89/operation/vnav/#the-vertical-speed)).
+</Field>
+
+<Field id="vs" title="Vertical speed">
+	The vertical speed that follows the path at the groundspeed beside it, negative for a descent. While VNAV is armed or active, moving the cursor onto it changes nothing, and turning it starts VNAV again at the new vertical speed. Turned to `+0000`, it stops VNAV ([The vertical speed](/kln89/operation/vnav/#the-vertical-speed)).
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>

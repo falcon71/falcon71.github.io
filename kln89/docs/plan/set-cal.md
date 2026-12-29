@@ -76,3 +76,15 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 - The title of the column on FPL 0 shows the code of the system time zone while the column gives the ETA, and the inner knob on it changes the zone at once (`controls/FlightplanList.tsx:744-779`). The FPL chapter, `#estimated-time-of-arrival`, links
   `/kln89/pages/set/#the-time-zone` (planned).
 - The figures beside a flight plan are the FPL chapter's, `#the-column-beside-the-waypoints`; Trip planning links there.
+
+## Notes from vnav-alerts
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-29).
+
+- SET 7, headed `SUA ALERT`: `ENABLED` (the default) or `DISABLED`; `Buffer:` 0 to 99,900 ft in steps of 100 ft (0 to 30,440 m in steps of 10 m), 500 ft to start with, wraps at both ends; the buffer line is blank with `DISABLED` (`pages/Set7Page.tsx`).
+  What the alert does is Airspace and altitude alerting, `#the-airspace-alert`, which also has the steps that turn it off.
+- SET 9, headed `Altitude`: `Alert:` `OFF` (the default) or `ON`; with `ON` also `Warn:` 200 to 900 ft in steps of 100 ft (60 to 270 m in steps of 10 m), 300 ft to start with, and `Volume:` 00 to 99, 99 to start with, both wrap; without altitude alerting
+  the page shows `Feature Disabled` (`pages/Set9Page.tsx`). The steps are Airspace and altitude alerting, `#altitude-alerting`; the screen `pages/set/set-9-cursor` exists.
+- SET 8, the baro unit: inches, `mB` or `hP`; the setting is stored in inches and survives a change of the unit (`data/UnitFormat.ts`). In metric units ALT 1 shows `MSA` and `ESA` in meters, rounded up to 10; ALT 2 takes altitudes in steps of 10 m, the offset in km,
+  the groundspeed in km/h and the vertical speed in `mpm` in steps of 10.
+- `ESA` of CAL 1 and CAL 2 comes from the same grid and reach as ALT 1's (`pages/CalTripPage.tsx:199-241`): link `/kln89/pages/alt/#minimum-safe-altitudes`. CAL 4 has a baro setting of its own (`pages/CalAirPages.tsx:149-190`). No CAL page computes a vertical speed.

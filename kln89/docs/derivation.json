@@ -12,6 +12,42 @@
     },
     "files": [
         {
+            "file": "kln89/screens/alerts/airspace-alert/fields.mdx",
+            "state": "af38276eecf353b2f0ff31a5daa4108bb225cd55",
+            "sources": [
+                {
+                    "file": "kln90b/screens/alerts/airspace-alert/fields.mdx",
+                    "state": "068b133fb5be09f8160465eaa57d2a31acb74bb5"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/alerts/alt-1-millibars/fields.mdx",
+            "state": "cda6b00e53b97470ff47fbd698edd3b6fdaa7c94",
+            "sources": [
+                {
+                    "file": "kln90b/screens/alerts/alt-page-millibars/fields.mdx",
+                    "state": "980e5b9ffa22109de6ac6ca3d68041cf292a87c6",
+                    "part": "the baro setting"
+                },
+                {
+                    "file": "kln90b/screens/pages/nav/nav-3/fields.mdx",
+                    "state": "2f32d9c9eebeadc0373f25d4eebaae881b2186cc",
+                    "part": "MSA and ESA"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/alerts/inside-spc-use-airspace/fields.mdx",
+            "state": "dfabdaced0c2689e94b95eea1392233876c8b1a2",
+            "sources": [
+                {
+                    "file": "kln90b/screens/alerts/inside-spc-use-airspace/fields.mdx",
+                    "state": "45055e001106fa3f290e611b171259f2a08579b1"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/approaches/active/fields.mdx",
             "state": "a0e5e7f1ca534dfc80c011cc17ef7095066eb843",
             "sources": [
@@ -618,6 +654,52 @@
                 {
                     "file": "kln90b/screens/pages/act/apt-act-1/fields.mdx",
                     "state": "7bbaf6830bf39a47db3c46d4a4580e7432bd88a3"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/alt/alt-1/fields.mdx",
+            "state": "cda6b00e53b97470ff47fbd698edd3b6fdaa7c94",
+            "sources": [
+                {
+                    "file": "kln90b/screens/alerts/alt-page/fields.mdx",
+                    "state": "a5a1a133a8ac3b21bdfa4c76feb32fc685a5446f",
+                    "part": "the baro setting"
+                },
+                {
+                    "file": "kln90b/screens/pages/nav/nav-3/fields.mdx",
+                    "state": "2f32d9c9eebeadc0373f25d4eebaae881b2186cc",
+                    "part": "MSA and ESA"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/alt/alt-2-cursor/fields.mdx",
+            "state": "fc78a5f1b9aab1cbc5e099d6f4a7dea5f6554790",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-4/fields.mdx",
+                    "state": "ec3c3f0551990605fe14e2dfe657d2922fc3272d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/alt/alt-2-no-altitude/fields.mdx",
+            "state": "78f8d956127712298c6f6483f61daf7bf7aa925d",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-4-no-altitude/fields.mdx",
+                    "state": "28121fe7a045a3f5e250809247f75d1e6c37dcaa"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/alt/alt-2/fields.mdx",
+            "state": "fc40583e968b558df10c2069dc5df793e5a58aec",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-4/fields.mdx",
+                    "state": "ec3c3f0551990605fe14e2dfe657d2922fc3272d"
                 }
             ]
         },
@@ -1604,6 +1686,21 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/set/set-9-cursor/fields.mdx",
+            "state": "3bc7591ff6735c42de7de5098e58430babcc3339",
+            "sources": [
+                {
+                    "file": "kln90b/screens/alerts/alt-page/fields.mdx",
+                    "state": "a5a1a133a8ac3b21bdfa4c76feb32fc685a5446f",
+                    "part": "the alert and the warn altitude"
+                },
+                {
+                    "file": "kln90b/screens/pages/set/set-9/fields.mdx",
+                    "state": "56abce54dded4a29cc908cfb07a0924c20205937"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/usr/usr-0-new-waypoint/fields.mdx",
             "state": "6d3390cf52a016d34075b1e18da50843851175f3",
             "sources": [
@@ -1895,12 +1992,82 @@
             ]
         },
         {
+            "file": "kln89/screens/vnav/alt-2-active/fields.mdx",
+            "state": "c56a8fb21ff3caacf85c4026587fa0beebe9eaf6",
+            "sources": [
+                {
+                    "file": "kln90b/screens/vnav/nav-4-active/fields.mdx",
+                    "state": "2084b5509f17f840d6aa65f0924922e29e786b5d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/vnav/alt-2-countdown/fields.mdx",
+            "state": "5f7e7464bc6cb7e768a9b8261935c45ef0d52cb0",
+            "sources": [
+                {
+                    "file": "kln90b/screens/vnav/nav-4-countdown/fields.mdx",
+                    "state": "86e0ea33fc7671cbd95e2a93598e1cf3252998b3"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/vnav/alt-2-started/fields.mdx",
+            "state": "2ae6b8103db3765158958630d9f0d282d78b8ca9",
+            "sources": [
+                {
+                    "file": "kln90b/screens/vnav/nav-4-active/fields.mdx",
+                    "state": "2084b5509f17f840d6aa65f0924922e29e786b5d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/vnav/nav-1-countdown/fields.mdx",
+            "state": "9e279f429a3f094cc8877361ef8b80219869e08e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/nav-1/fields.mdx",
+                    "state": "89ec4e067792c05f9c53fb5b2b1a2f3e34e4b9cb"
+                },
+                {
+                    "file": "kln90b/screens/pages/nav/nav-3/fields.mdx",
+                    "state": "2f32d9c9eebeadc0373f25d4eebaae881b2186cc",
+                    "part": "the desired track and the actual track"
+                },
+                {
+                    "file": "kln90b/screens/vnav/super-nav-5-field-1/fields.mdx",
+                    "state": "af5f38e54b86f9c63784603662f0a6008c85ac0a",
+                    "part": "the VNAV field"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/vnav/vnv-alert/fields.mdx",
+            "state": "66cd91a30e5a993ae73c1579094e2f7d5fd05ea8",
+            "sources": [
+                {
+                    "file": "kln90b/screens/vnav/vnv-alert/fields.mdx",
+                    "state": "481f2ec8e8863f55406c0e40c9a8e8d390c9a188"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/waypoint/dup-page/fields.mdx",
             "state": "5d1c0f423dcfbb985e1fe2a5a6596caaf984fa47",
             "sources": [
                 {
                     "file": "kln90b/screens/waypoint/dup-page/fields.mdx",
                     "state": "a4e39e0e32cfc4cf66182cf534e45d299da7ccb0"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/AirspaceAlert.astro",
+            "state": "2f7ff73cb6efcbc12b56d789f51ede56426968e3",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/AirspaceAlert.astro",
+                    "state": "5b8e0de5c6a74a7846170ef40430a3981e3c1a23"
                 }
             ]
         },
@@ -1961,6 +2128,16 @@
                 {
                     "file": "kln90b/src/components/drawings/TurnAnticipation.astro",
                     "state": "0d92285a8f0c24eb3843423efbfd21df8149346b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/VnavPath.astro",
+            "state": "a207c90fdcceb574f296cfb241d0432c101d3abe",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/VnavPath.astro",
+                    "state": "75e213dedf5ae2adce5b0089b8b203de99801285"
                 }
             ]
         },
@@ -2145,6 +2322,16 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/operation/alerts.mdx",
+            "state": "e11c34bd695973d68d87c40e6995e9ae219b2759",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/alerts.mdx",
+                    "state": "39b2fb5727c8aa69027635dd4603d9c848c9cd6b"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/operation/approaches.mdx",
             "state": "e1e2e6a7d43383a1375b04f5d3fb5a46d20f8f6e",
             "sources": [
@@ -2207,7 +2394,7 @@
         },
         {
             "file": "kln89/src/content/docs/operation/modes-of-operation.mdx",
-            "state": "8b56ba649919671e1bc88b76a29aa9d53bae0c19",
+            "state": "63bbf93e9b4aa8ecd089db4cb0c039ea080e1503",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/operation/modes-of-operation.mdx",
@@ -2251,6 +2438,16 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/operation/vnav.mdx",
+            "state": "863018dc2174c5747b538e821f6eb8f077bccd80",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/vnav.mdx",
+                    "state": "550ca679bb28aba75e4c84f241fc0d06871c5cf2"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/operation/waypoints.mdx",
             "state": "a5dd8044b67061739f92b93dcf475135b71f6e38",
             "sources": [
@@ -2267,6 +2464,22 @@
                 {
                     "file": "kln90b/src/content/docs/pages/act.mdx",
                     "state": "98cbdb8192c9b88272ed33c72e52c7d26c96ef6c"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/pages/alt.mdx",
+            "state": "37a292eb45982dfba8e7966a130ab2e0dea26fca",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/alerts.mdx",
+                    "state": "39b2fb5727c8aa69027635dd4603d9c848c9cd6b",
+                    "part": "The ALT page"
+                },
+                {
+                    "file": "kln90b/src/content/docs/pages/nav.mdx",
+                    "state": "383c976cee7e5a6975a59cf5b36510646297c045",
+                    "part": "NAV 3 with Minimum safe altitudes; NAV 4 with NAV 4 without an altitude input"
                 }
             ]
         },
@@ -2317,7 +2530,7 @@
         },
         {
             "file": "kln89/src/content/docs/pages/nav.mdx",
-            "state": "c2b61e4365835b360dbdac172e4455ec4edc087f",
+            "state": "cf3e92dadcd22b18a473c711891c284cdf29627d",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/pages/nav.mdx",

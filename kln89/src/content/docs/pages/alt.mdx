@@ -1,0 +1,63 @@
+---
+title: ALT pages
+description: How the ALT button opens ALT 1 with the baro setting and the minimum safe altitudes, and ALT 2 with your altitude and the entries of VNAV.
+sidebar:
+  order: 12
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+
+The ALT pages of the KLN 89 hold the altimeter baro setting, the minimum safe altitudes and the entries of VNAV. ALT 1 shows the baro setting and the minimum safe altitudes, ALT 2 your altitude and VNAV. The <kbd>ALT</kbd> button opens them.
+
+## Opening the ALT pages
+
+The <kbd>ALT</kbd> button opens ALT 1 with the cursor on the baro setting. Press it again for ALT 2, with the cursor on the selected altitude, and a third time to go back to the page you came from; from the Direct To page, the menu of the nearest lists and the pages it opens, <kbd>ALT</kbd> closes that page, and the third press shows the one beneath it. The cursor starts on these fields every time, whatever it was on before. The ALT pages take the place of the page beside the status column, and [no knob reaches them](/kln89/unit/controls-and-display/#pages-that-no-knob-reaches).
+
+With the cursor off, a step of the inner knob, pushed in, changes between ALT 1 and ALT 2, and the new page keeps its cursor off. A step of the outer knob or of the pulled inner knob closes the ALT page and acts on the page beneath.
+
+## ALT 1: baro setting and minimum safe altitudes
+
+ALT 1 holds the altimeter baro setting and shows the minimum safe altitudes of your position and your route. Use it to set the baro setting and to see how high the terrain around you and ahead is.
+
+<KlnScreen screen="pages/alt/alt-1" />
+
+In the example the aircraft is 10 NM out of Seattle-Tacoma toward Yakima. The sector around Seattle-Tacoma has 5,800 ft, but `MSA` already reads 10,300 ft, because the next sector east lies within about 5 NM. `ESA` is higher because the route crosses the Cascades.
+
+The baro setting is the one field of the page ([The baro setting](/kln89/operation/alerts/#the-baro-setting)). Where an air data system supplies the setting, the cursor skips it, and where the unit also reads the selected course from the external indicator, ALT 1 opens with the cursor off.
+
+### Minimum safe altitudes
+
+{/* ahead of the KLN 90B, issue 597: the KLN 90B manual still describes the behavior before the fix */}
+`MSA` is the minimum safe altitude around you, `ESA`, the minimum en route safe altitude, the highest one along your route. Both show whole hundreds of feet.
+
+{/* ahead of the KLN 90B, issues 196 and 597: the KLN 90B manual still describes the behavior before the fix */}
+**The sectors.** The unit holds one minimum safe altitude for every sector of one degree of latitude by one degree of longitude. Each value includes a clearance above the terrain and the mapped obstacles of the sector, about 1,000 ft over low terrain and about 2,000 ft over high terrain. The data covers the world from 60°S to 74°N. `MSA` is the highest value of every sector that reaches within about 5 NM north, south, east or west of you, so it takes a higher neighbor before you cross into it. It shows dashes without a position and outside the data.
+
+{/* ahead of the KLN 90B, issue 597: the KLN 90B manual still describes the behavior before the fix */}
+**The route.** `ESA` is the highest minimum safe altitude of every sector that comes within about 5 NM of your planned path. In leg mode with an active leg of FPL 0, that path is the way from your position to the active waypoint and every leg of FPL 0 after it, up to the destination, or up to the missed approach point where FPL 0 holds an approach. In OBS mode, and on a direct-to to a waypoint that FPL 0 does not hold, it is only the way to the active waypoint. The unit treats every leg as a straight line between its waypoints, DME arcs included. The sectors around you always count, so `ESA` is never lower than `MSA`. It shows dashes without a position or an active waypoint, and when a part of the path lies outside the data.
+
+## ALT 2: altitude and VNAV
+
+ALT 2 shows your altitude and holds the entries of VNAV: the selected altitude, the waypoint, the offset, the groundspeed and the vertical speed of the descent or climb. [Setting up a descent or a climb](/kln89/operation/vnav/#setting-up-a-descent-or-a-climb) explains how you fly a vertical profile with them, and [Altitude alerting](/kln89/operation/alerts/#altitude-alerting) how the selected altitude sets the altitude alert.
+
+<KlnScreen screen="pages/alt/alt-2" />
+
+The inner knob [changes every field directly](/kln89/unit/controls-and-display/#fields-the-knob-changes-directly). Across a power-off the unit keeps the groundspeed, and the altitude to start from where you enter one, and forgets the other entries of VNAV ([What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off)). The cursor arriving on the vertical speed can start VNAV ([Starting VNAV](/kln89/operation/vnav/#starting-vnav)), and the top line shows its state ([Flying the vertical path](/kln89/operation/vnav/#flying-the-vertical-path)).
+
+### ALT 2 without an altitude input
+
+<Callout kind="availability">
+The altitude input depends on how the unit is installed in the aircraft. Not every aircraft has one ([The altitude input](/kln89/operation/gps-receiver/#the-altitude-input)).
+</Callout>
+
+Without an altitude input the unit does not know your altitude, and ALT 2 asks you for it. While VNAV is inactive, the altitude in front of `to` takes a colon and is a field: you enter the altitude to start from ([VNAV without an altitude input](/kln89/operation/vnav/#vnav-without-an-altitude-input)).
+
+<KlnScreen screen="pages/alt/alt-2-no-altitude" />
+
+## Where the ALT pages are used
+
+- [Airspace and altitude alerting](/kln89/operation/alerts/): the baro setting of ALT 1 and the selected altitude of ALT 2 with the altitude alert.
+- [Setting up a descent or a climb](/kln89/operation/vnav/#setting-up-a-descent-or-a-climb): the entries of ALT 2 at work.
+- [Non-precision approaches](/kln89/operation/approaches/#press-alt-to-set-baro): the baro setting before an approach.
+- [Modes of operation](/kln89/operation/modes-of-operation/#obs-mode): what `ESA` covers in OBS mode.

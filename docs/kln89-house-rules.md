@@ -252,6 +252,12 @@ term.
 | user waypoint (a waypoint type of its own on this unit, shown on the USR pages) | supplemental waypoint |
 | waypoint remarks (OTH 5, which lists those of airports and of user waypoints) | airport remarks (for the list of OTH 5) |
 | the altitude alert annunciator (one of the remote mounted annunciators) | |
+| the ALT pages; ALT 1, ALT 2 | the ALT page |
+| the special use airspace alert at the first mention, then the airspace alert (SET 7 heads it `SUA ALERT`) | |
+| terminal area (`TMA`), control area (`CTA`) | terminal control area |
+| offset point (where the vertical path ends: the offset before or after the VNAV waypoint) | |
+| the altitude to start from (the indicated altitude you enter on ALT 2 without an altitude input) | from altitude |
+| the groundspeed of ALT 2 (the entry the vertical speed goes with; the present groundspeed is the GPS's) | planned groundspeed (as a name) |
 | user-defined magnetic variation (the value the pilot enters on SET 2; `Auto` is the unit's own) | manual variation, entered variation (as a name) |
 | the column beside the waypoints, the title of the column (of an FPL page; the manual's own names); the choices of the column | the data field, the label |
 

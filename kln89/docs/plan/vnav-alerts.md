@@ -10,36 +10,70 @@ at the KLN 90B's size: VNAV is the unit's own.
 | Airspace and altitude alerting (`operation/alerts`) | `operation/alerts.mdx` | The airspace alert is the core's (`vendor/kln89/klncore/src/data/navdata/AirspaceAlert.ts`; texts in `vendor/kln89/kln89/src/data/navdata/AirspaceAlertTexts.ts`); altitude alerting too (`vendor/kln89/klncore/src/services/AltAlert.ts`), with its settings on one SET page. The KLN 90B page's section on the height above an airport goes. The baro setting keeps its section |
 | ALT chapter (`pages/alt`) | the ALT page of `operation/alerts.mdx`; the safe altitudes and the altitude and VNAV fields of `pages/nav.mdx` | ALT 1 and ALT 2 (`vendor/kln89/kln89/src/pages/AltPage.tsx`, `vendor/kln89/kln89/src/data/AltitudeMinimums.ts`). The chapter says how the ALT button steps through the pages and back. Minimum safe altitudes are owned here, with the KLN 90B chapter's anchor `#minimum-safe-altitudes` |
 
-## Pin differences to expect
+## Sections
 
-The safe altitudes: the KLN 89's pin has another grid and another reach than the KLN 90B's pin.
+As written (2026-12-29). Headings and anchors are the KLN 90B's where the section exists there.
 
-## Notes from nearest-direct-to
+### VNAV (`operation/vnav.mdx`, `sidebar.order` 10)
 
-Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+Owns VNAV: the setup, the start, the states, the message, the waypoint, the end.
 
-- Which airspaces the airspace alert takes: Class B, Class C, TMA and CTA only with a ceiling of 19,500 ft or lower (`vendor/kln89/klncore/src/data/navdata/TerminalAirspace.ts:4-21`, `SuaRules.ts`). The KLN 90B's Airspace and altitude
-  alerting lists Class B and Class C without a limit; check it there too when the page is made.
-- Nearest links `/kln89/operation/alerts/#the-airspace-alert`.
+- Summary: a descent or a climb to the selected altitude at a waypoint or a set distance before or after it, set up on ALT 2 as a vertical speed at a groundspeed.
+- `#what-vnav-does`: the drawing `VnavPath.astro` with the numbers of the screens (-0700 fpm at 123 kt).
+- `#setting-up-a-descent-or-a-climb`: the procedure on ALT 2, the groundspeed before the vertical speed; the Good to know box on the offset. `#vnav-without-an-altitude-input`.
+- `#starting-vnav`: the cursor arriving on the vertical speed, turning it. `#the-vertical-speed-stays-at-0000` (own heading, since a pilot searches for it): the groundspeed of 0, a descent planned too early.
+- `#flying-the-vertical-path`: the states on ALT 2 and in the last line of NAV 1, the only place of the 60 minutes; another groundspeed than planned. `#vnv-alert`: the only place of the 90 seconds.
+- The Good to know box is the offset's, as in the KLN 90B manual; that the groundspeed comes first and that the unit keeps the last one stands in plain text before the steps.
+- `#the-vertical-speed` in place of the KLN 90B's `#the-angle`: sign, range, the path as a slope, what the groundspeed field does while VNAV runs. No page of the unit computes a vertical speed.
+- `#which-waypoint-vnav-can-use`: chosen with the knob, nothing is refused; the KLN 90B's `#invalid-vnv` goes.
+- `#when-vnav-ends`: with the offset after the waypoint; stopping with a vertical speed of 0. `#where-to-go-next`.
 
-## Notes from navigation
+### Airspace and altitude alerting (`operation/alerts.mdx`, `sidebar.order` 14)
 
-Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
+Owns the baro setting, altitude alerting, the airspace alert. The KLN 90B's `#the-alt-page` goes to the ALT chapter, `#the-height-above-airport-alert` goes for good.
 
-- `ESA` on ALT 1 covers in OBS mode the way to the active waypoint only (`data/navdata/AltitudeMinimums.ts:84-89`); Modes of operation says so and links the ALT chapter without an anchor.
-- A change to OBS mode sets VNAV back to the active waypoint (`data/Vnav.ts:109,335-342`; read in part, to be checked).
+- `#the-baro-setting`: with the procedure on ALT 1 (from the KLN 90B's `#the-alt-page`), SET 8 for the unit, `Press ALT To Set Baro` as a link.
+- `#altitude-alerting`: Availability box; the alert, the warn altitude and the volume on SET 9, the selected altitude on ALT 2. `#the-aural-alarm` (the tones, the altitude alert annunciator, the one Good to know box), `#the-altitude-deviation-alert`.
+- `#the-airspace-alert`: the drawing `AirspaceAlert.astro`; SET 7. `#airspace-alert`, `#inside-sua`. `#where-to-go-next`.
 
-## Notes from nav-pages
+### ALT chapter (`pages/alt.mdx`, `sidebar.order` 12)
 
-Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+Owns how the ALT button opens, steps through and leaves the pages; the fields; the minimum safe altitudes.
 
-- The last line of NAV 1 shows VNAV as `Vnv Off`; `Vnv Armed`; `Vnv --:--` (armed, no time); `Vnv` and minutes and seconds (the countdown); `Vnv` and the advisory altitude without a unit; `Vnv -----` (active, no value)
-  (`pages/Nav1Page.tsx:282-307`). The NAV chapter names the choice, shows no screen of it and links `/kln89/operation/vnav/`.
+- Summary; `#opening-the-alt-pages` (the button, the cursor, the knobs with the cursor off).
+- `#alt-1-baro-setting-and-minimum-safe-altitudes`, with `#minimum-safe-altitudes`.
+- `#alt-2-altitude-and-vnav` (from the KLN 90B's NAV 4), with `#alt-2-without-an-altitude-input`.
+- `#where-the-alt-pages-are-used`.
 
-## Notes from approaches
+The chapter is assembled from sections of two KLN 90B pages and is read as a new page; its first part and the section on ALT 2 have little to compare.
 
-Paths are below `vendor/kln89/` (2026-12-28).
+## Screens
 
-- In approach arm mode and approach active mode the unit raises no airspace alert (`klncore` `AirspaceAlert.ts`, near line 450; from the research, not staged).
-- Non-precision approaches, `#press-alt-to-set-baro`, links `/kln89/operation/alerts/#the-baro-setting` (planned). ALT opens ALT 1 with the cursor on the baro setting, a second press ALT 2, a third returns to the page (`kln89/src/pages/MainPage.tsx`, `altPressed`).
-- The page also links `/kln89/operation/vnav/`.
+- By the writer of VNAV: `pages/alt/alt-2` (entered, inactive, cursor off), `pages/alt/alt-2-cursor` (as the ALT button opens it, the cursor on the selected altitude 09000, inactive; Airspace and altitude alerting shows it), `pages/alt/alt-2-no-altitude`,
+  `vnav/alt-2-started`, `vnav/alt-2-countdown`, `vnav/alt-2-active`, `vnav/nav-1-countdown`, `vnav/vnv-alert`.
+- By the writer of the alerts and the ALT chapter: `pages/alt/alt-1` (cursor on the baro setting, `MSA` and `ESA` different), `alerts/alt-1-millibars`, `pages/set/set-9-cursor` (alerting installed, `Alert: ON`), `alerts/airspace-alert`,
+  `alerts/inside-spc-use-airspace`.
+
+Not staged: `Vnv Armed` (it shows only 60 minutes or more ahead or at 0 kt; the table of the states names it), SET 7, and the tones and the annunciator.
+
+## Pin differences
+
+- Issue 597: `MSA` and `ESA` reach 5 NM beyond the position and the leg. Issue 196: the grid from open data, 60°S to 74°N, with mapped obstacles.
+- Issue 582: the airspace alert also takes TMAs and CTAs. Issue 571: it leaves out Class B, Class C, TMA and CTA above 19,500 ft.
+
+## Notes from other packages
+
+All used (2026-12-29).
+
+## Changes to earlier pages
+
+Made by the seam check: NAV chapter, the `Vnv` line of NAV 1, links `#flying-the-vertical-path`; Modes of operation, `ESA`, links `#minimum-safe-altitudes`. No earlier page had to be cut back.
+
+## Suspected bugs
+
+Presented to the maintainer (2026-12-29), checked at 1acd5b1d, which is also the newest commit of the branch. Paths are below `vendor/kln89/kln89/src/`.
+
+1. `Vnv Alert` is lost when a click of the vertical speed on ALT 2 arms a start 90 s or less ahead on the way to a steeper value (`data/VnavAlert.ts:26-42`); by its code the KLN 90B has it too (`vendor/kln90b/kln90b/services/VnavAlert.ts`). VNAV, `#vnv-alert`, the last sentence.
+2. The knob does nothing on the vertical speed while the path needs less than 50 fpm (`pages/AltPage.tsx:448-453`). VNAV, `#the-vertical-speed-stays-at-0000`, the second cause.
+3. In OBS mode, a course turned so that the unit is on the FROM side ends an armed VNAV with an offset (`data/Vnav.ts:437-441`). No page describes it.
+4. The limit of an offset after the waypoint is not applied when the active waypoint changes by sequencing (`data/Vnav.ts:345-349`). No page describes it.

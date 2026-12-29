@@ -33,3 +33,11 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 ## Notes from approaches
 
 - On NAV 1 the scale line replaces the D-bar, so a step on the final approach watches the ACTV annunciator, not `CDI Scale:`. After `CHANGE APPR?` APT 8 opens with the cursor already on the loaded approach (2026-12-28).
+
+## Notes from vnav-alerts
+
+2026-12-29.
+
+- VNAV is set up on ALT 2 (press ALT twice): the groundspeed before the cursor reaches the vertical speed, because VNAV starts as it arrives. The unit keeps the groundspeed of the last flight.
+- The vertical speed cannot be set while the path needs less than 50 fpm, so the descent is set up not too early (VNAV, `#the-vertical-speed-stays-at-0000`).
+- The countdown shows on ALT 2 and in the last line of NAV 1 (`Vnv`, chosen with CLR); the pilot watches it there and does not rely on `Vnv Alert`.

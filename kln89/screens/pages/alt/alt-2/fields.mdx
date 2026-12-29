@@ -1,0 +1,43 @@
+<Field id="title" title="VNAV state">
+	The state of VNAV, in the top line of the page: `Vnv Inactive` while VNAV is inactive. [Flying the vertical path](/kln89/operation/vnav/#flying-the-vertical-path) says what each state means.
+</Field>
+
+<Field id="ind" title="Indicated altitude">
+	The indicated altitude from the altitude input of the aircraft, with the [altimeter baro setting](/kln89/operation/alerts/#the-baro-setting) applied, rounded to 100 ft, or to 10 m, as SET 8 selects. It shows five digits, or `-` and four digits below 0 ft, and you cannot change it.
+</Field>
+
+<Field id="sel" title="Selected altitude">
+	The altitude to climb or descend to, in steps of 100 ft from 0 to 99,900 ft, or in steps of 10 m, as SET 8 selects. A step takes effect at once. Changing it stops VNAV. The altitude alert reads the selected altitude too ([Altitude alerting](/kln89/operation/alerts/#altitude-alerting)).
+</Field>
+
+<Field id="wpt" title="VNAV waypoint">
+	The waypoint the descent or climb ends at, the active waypoint until you choose another one with the inner knob. [Which waypoint VNAV can use](/kln89/operation/vnav/#which-waypoint-vnav-can-use) says which waypoints the field offers. A different waypoint stops VNAV.
+</Field>
+
+<Field id="dist" title="Offset">
+	Where the descent or climb should end: `-` before the VNAV waypoint, `+` after it, in NM, or in km, as SET 8 selects. It goes from `-99` to `+99`, but after a waypoint that another one follows in FPL 0 only to the length of the next leg in whole NM, less 1. Changing it stops VNAV.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	The groundspeed you plan to fly the descent or climb at, in kt from 0 to 999, or in km/h, as SET 8 selects. The vertical speed beside it holds for this groundspeed. It is your entry, not the groundspeed from the GPS, and the unit keeps it while it is off. With `000` VNAV does not start. A new groundspeed does not stop VNAV: the path stays, and the vertical speed changes with it ([The vertical speed](/kln89/operation/vnav/#the-vertical-speed)).
+</Field>
+
+<Field id="vs" title="Vertical speed">
+	The vertical speed of the path at the groundspeed beside it, in steps of 100 fpm up to 9,900 fpm, or in meters per minute (`mpm`) in steps of 10 up to 3,010, as SET 8 selects, with `-` for a descent and `+` for a climb. Before VNAV starts it shows the vertical speed that takes you from your altitude to the selected altitude at the offset point; `+0000` where that is less than 50 fpm or the groundspeed is `000`, and dashes where it is more than 9,900 fpm or the unit has no position. With the cursor on it, it shows `+0000` while VNAV is inactive. [The vertical speed](/kln89/operation/vnav/#the-vertical-speed) and [Starting VNAV](/kln89/operation/vnav/#starting-vnav) say the rest.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `ALT 2`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> replaces the page identification.
+</Field>

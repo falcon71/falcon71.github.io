@@ -58,3 +58,9 @@ Paths are below `vendor/kln89/` (2026-12-28).
   near line 104); it names no approach mode.
 - The unit is built without receiver failures (`KLN89BCore.ts`, `NO_RECEIVER_FAILURES`), so RAIM never finds an error today; the clauses of the KLN 90B on a found error are left out.
 - The page has the glossary entry `RAIM`.
+
+## Notes from vnav-alerts
+
+2026-12-29.
+
+- VNAV, Airspace and altitude alerting and the ALT chapter link `/kln89/operation/gps-receiver/#the-altitude-input` and VNAV `#losing-the-position-in-flight` (both planned). The altitude input is the indicated altitude with the baro setting of ALT 1 applied (`vendor/kln89/klncore/src/gps/Gps.ts:1068`).

@@ -1,0 +1,19 @@
+<Field id="message" title="Inside special use airspace">
+	The first line of the message. You are inside an area of special use airspace, laterally and, with the vertical buffer, vertically. The next two lines name the area and give its limits. [`Inside SUA`](/kln89/operation/alerts/#inside-sua) explains the message.
+</Field>
+
+<Field id="name" title="Name of the area">
+	The name of the area, cut to 16 characters. A word at the end that only repeats the type, such as `MOA`, is left out.
+</Field>
+
+{/* ahead of the KLN 90B, issue 582: the KLN 90B manual still describes the behavior before the fix */}
+
+<Field id="type" title="Type of the area">
+	The type of the area at the right end of the line: `CL B` for Class B, `CL C` for Class C, `CTA` for a control area, `TMA` for a terminal area, `ALRT` for an alert area, `DNGR` for a danger area, `MOA`, `PROH` for a prohibited area, `REST` for a restricted area, `TRNG` for a training area and `WARN` for a warning area.
+</Field>
+
+{/* ahead of the KLN 90B, issue 582: the KLN 90B manual still describes the behavior before the fix */}
+
+<Field id="limits" title="Limits of the area">
+	The vertical limits of the area above mean sea level, in feet or in meters, as SET 8 selects: `10000ft to 18000ft` with floor and ceiling, `Above 10000ft` with a floor only, `Below 10000ft` with a ceiling only, and `Unlimited` from the surface up. Class B, Class C, CTA and TMA show the ceiling only.
+</Field>

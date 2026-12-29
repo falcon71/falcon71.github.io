@@ -47,3 +47,9 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 
 - FAQ, "Why does the unit not sequence": `Leg` or a course in the status column; say nothing of the TO/FROM indicator changing to FROM at a waypoint with a leg after it, which it never does.
 - FAQ candidate: `Leg` shows although the unit is in OBS mode, when OBS was pressed without an active waypoint (Modes of operation, `#no-act-wpt-in-the-status-column`).
+
+## Notes from vnav-alerts
+
+2026-12-29.
+
+- Known limitations, a candidate: the messages of the airspace alert name no controlling facility and no frequency, because the simulator has no such data (`vendor/kln89/kln89/src/data/navdata/AirspaceAlertTexts.ts`). The KLN 90B's page is the measure for whether it is listed.

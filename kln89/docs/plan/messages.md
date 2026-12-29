@@ -84,3 +84,14 @@ Checked on the unit or in the code (2026-12-28); Non-precision approaches explai
 - `Press ALT To Set Baro`: at each arming from en route; goes once ALT 1 or ALT 2 has been shown. `Arm GPS Approach`: goes with the arming, more than 3 NM from the FAF, or when the FAF is no longer active.
 - `RAIM Not Available` / `APR Mode Inhibited` / `Predict RAIM on OTH 3`; `Press GPS APR for NAV` (with a small "for"); `Bad Satellite Geometry` / `And RAIM Not Available` (approach active mode without RAIM).
 - Scratchpad messages: `No Apr` / `In Fpl`, `Invald` / `Add`, `Invald` / `Del`.
+
+## Notes from vnav-alerts
+
+Paths are below `vendor/kln89/` (2026-12-29).
+
+- `Vnv Alert`: one-time message; the descent or climb of an armed VNAV begins in about 90 seconds; not given while ALT 2 is shown (`kln89/src/data/VnavAlert.ts`). Owner: VNAV, `#vnv-alert`.
+- `Airspace Alert` and `Inside SUA`: three lines each, the second with the name and the type, the third with the limits (`Below`, `Above`, a range or `Unlimited`); they stay while the cause lasts, one for each area (`kln89/src/data/navdata/AirspaceAlertTexts.ts`). Owner: Airspace and altitude
+  alerting, `#airspace-alert`, `#inside-sua`.
+- `Press ALT To Set Baro` goes when an ALT page, 1 or 2, is shown; it does not come where an air data system supplies the baro setting (`klncore/src/data/ApproachMessages.ts:80-145`). Owner: Non-precision approaches.
+- `Altitude Fail`: a unit approved for IFR without an altitude input (`kln89/src/data/ModeMessages.ts:151-166`; from the research, not staged).
+- VNAV links `/kln89/operation/messages/#messages-that-stay-while-their-cause-lasts` (planned).

@@ -1,0 +1,159 @@
+---
+title: VNAV
+description: How to plan a descent or a climb on ALT 2 with the KLN 89, what Vnv Armed, the countdown and the advisory altitude mean, which waypoints VNAV takes, and what ends it.
+sidebar:
+  order: 10
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+import VnavPath from '../../../components/drawings/VnavPath.astro';
+import Term from '../../../components/Term.astro';
+
+VNAV, the vertical navigation of the KLN 89, plans a straight descent or climb to the selected altitude at a waypoint, or a set distance before or after it, and shows you the altitude the vertical path has where you are. It is advisory: you fly the path yourself, and the unit drives nothing. You set it up on ALT 2, and it starts as soon as the cursor reaches the vertical speed.
+
+## What VNAV does
+
+VNAV lays a vertical path at a fixed slope, given by a vertical speed at a groundspeed, that ends at the selected altitude at the offset point, the point the offset lies before or after the VNAV waypoint. From your altitude it works out the descent point, where the path begins, counts down the time to it, and from there shows the advisory altitude: the altitude of the path at your present position. Keep the aircraft at the advisory altitude, and you arrive at the selected altitude at the offset point.
+
+<VnavPath caption="The descent of the screens on this page, seen from the side and not to scale in height: from 7,500 ft at 700 fpm to the selected altitude of 3,000 ft at the offset point 5 NM before KSEA, at 123 kt. The descent point lies 18.2 NM from KSEA. ALT 2 counts down to the descent point, then shows the advisory altitude falling to 3,000 ft at the offset point, where VNAV becomes inactive." />
+
+The same works for a climb, with a selected altitude above you: the vertical speed is then positive, and the advisory altitude rises toward the selected altitude from where the climb starts. When the VNAV waypoint lies beyond the active waypoint, the path is laid along the legs of FPL 0.
+
+The unit takes your altitude from the altitude input with its own altimeter baro setting applied, so keep the baro setting the same as your altimeter's ([The baro setting](/kln89/operation/alerts/#the-baro-setting)). A different setting moves the descent point and changes the vertical speed ALT 2 shows, and the advisory altitude no longer matches your altimeter. Once the path has begun, the unit no longer looks at your altitude and gives no warning when you leave the path; compare the advisory altitude with your altimeter.
+
+## Setting up a descent or a climb
+
+You plan the descent or climb on ALT 2, with the selected altitude, the waypoint, the offset, the groundspeed and the vertical speed. ALT 2 explains each field ([ALT 2: altitude and VNAV](/kln89/pages/alt/#alt-2-altitude-and-vnav)). You need an active waypoint ([Which waypoint VNAV can use](#which-waypoint-vnav-can-use)).
+
+Check the groundspeed, or enter the one you will fly at, before you move the cursor on to the vertical speed: the unit keeps the last groundspeed you entered, and VNAV starts on it the moment the cursor arrives.
+
+To plan a descent or a climb:
+
+1. Press <kbd>ALT</kbd>. ALT 1 appears with the cursor on the baro setting. If it differs from your altimeter's, turn the inner knob until it agrees.
+2. Press <kbd>ALT</kbd> again. ALT 2 appears with the cursor on the selected altitude.
+3. Turn the inner knob until the field shows the selected altitude. Each step takes effect at once ([Fields the knob changes directly](/kln89/unit/controls-and-display/#fields-the-knob-changes-directly)).
+4. Turn the outer knob one step clockwise to the waypoint. It shows the VNAV waypoint, which is the active waypoint unless you chose another one. To end the path at a later waypoint of FPL 0, turn the inner knob clockwise to it.
+5. Turn the outer knob one step clockwise to the offset and set where the path is to end with the inner knob: counterclockwise for a distance before the waypoint (`-05nm` is 5 NM before it), clockwise for a distance after it.
+6. Turn the outer knob one step clockwise to the groundspeed and set the groundspeed at which you will fly the descent or climb.
+7. Turn the outer knob one step clockwise onto the vertical speed. VNAV starts at the vertical speed the field shows, the one that takes you from your altitude to the end of the path ([Starting VNAV](#starting-vnav)).
+8. To fly another vertical speed, turn the inner knob: counterclockwise for a steeper descent, clockwise for a steeper climb. VNAV starts again at each new vertical speed.
+9. Press <kbd>ALT</kbd> to go back to the page you came from. VNAV goes on whatever page is shown.
+
+[When VNAV ends](#when-vnav-ends) says how you stop VNAV, and [Opening the ALT pages](/kln89/pages/alt/#opening-the-alt-pages) how the <kbd>ALT</kbd> button steps through the pages. The selected altitude is the altitude the altitude alert watches ([Altitude alerting](/kln89/operation/alerts/#altitude-alerting)). The unit keeps the groundspeed while it is off and forgets the selected altitude, the waypoint, the offset and the vertical speed at power-on ([What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off)).
+
+<Callout kind="info">
+Plan an offset of at least 1 NM, before or after the waypoint, when the VNAV waypoint is one the unit does not sequence past, such as the last waypoint of FPL 0 or the waypoint of a direct-to that FPL 0 does not hold. With an offset of `+00` VNAV does not end there by itself ([When VNAV ends](#when-vnav-ends)).
+</Callout>
+
+### VNAV without an altitude input
+
+<Callout kind="availability">
+The altitude input depends on how the unit is installed in the aircraft. Not every aircraft has one ([The altitude input](/kln89/operation/gps-receiver/#the-altitude-input)).
+</Callout>
+
+Without an altitude input the unit does not know your altitude, so you enter the altitude to start from, before the selected altitude on ALT 2 ([ALT 2 without an altitude input](/kln89/pages/alt/#alt-2-without-an-altitude-input)). The <kbd>ALT</kbd> button puts the cursor on the selected altitude: turn the outer knob one step counterclockwise to reach it. The unit takes it as your altitude for the vertical speed and for the descent point, so enter the altitude you will fly at until the path begins.
+
+While VNAV is armed or active, the cursor does not stop on this altitude. To change it, stop VNAV first ([When VNAV ends](#when-vnav-ends)).
+
+## Starting VNAV
+
+VNAV starts when the cursor arrives on the vertical speed, or when you turn the vertical speed. While it is inactive, it starts only from a vertical speed of 100 to 9,900 fpm, as the field shows it before the cursor arrives, so the cursor on `+0000` or on dashes starts nothing ([The vertical speed stays at `+0000`](#the-vertical-speed-stays-at-0000)).
+
+- **The cursor arrives on the vertical speed.** VNAV starts at the vertical speed the field shows, which is rounded to 100 fpm, so fly by the advisory altitude and not by the number. That vertical path runs from where you are, so VNAV is active at once, and the advisory altitude is your present altitude. Only the arrival of the cursor starts it: while VNAV is armed or active, the cursor on the vertical speed changes nothing.
+- **You turn the vertical speed.** VNAV starts again at the new vertical speed, whatever its state was. A path steeper than the one from where you are begins ahead of you, and VNAV is armed until you reach the descent point. A shallower one has begun already: VNAV is active at once, with an advisory altitude below yours in a descent.
+
+On this screen the cursor has just moved from the groundspeed onto the vertical speed, and VNAV is active:
+
+<KlnScreen screen="vnav/alt-2-started" />
+
+A vertical speed turned from the one the cursor started with is the usual way to fly the descent you want: the field first shows the vertical speed for where you are, and you change it to the vertical speed you want. Before VNAV starts, the field works the vertical speed out anew all the time, so at a constant altitude it grows as you come closer. You can also wait until it shows the vertical speed you want and then move the cursor onto it.
+
+### The vertical speed stays at `+0000`
+
+`+0000` under the cursor with `Vnv Inactive` in the top line means that VNAV has not started: while VNAV is inactive, the field shows `+0000` whenever the cursor is on it. When the knob does not change it either, there are two usual causes:
+
+- **The groundspeed is `000`.** Turn the outer knob one step counterclockwise to the groundspeed, enter it, and turn the outer knob back onto the vertical speed.
+- **You plan the descent or climb too early.** The path from where you are needs less than 50 fpm, which the unit rounds to 0. A descent of 2,500 ft at 100 kt, for example, starts no earlier than about 83 NM before the offset point. Wait until you are closer.
+
+To see whether VNAV can start, move the cursor to another field: once the vertical speed shows another number, move the cursor back onto it.
+
+## Flying the vertical path
+
+The top line of ALT 2 shows the state of VNAV, and so does the last line of NAV 1 when you choose `Vnv` there with <kbd>CLR</kbd> ([The lines that CLR changes](/kln89/pages/nav/#the-lines-that-clr-changes)).
+
+| ALT 2 | NAV 1 | VNAV is |
+| --- | --- | --- |
+| `Vnv Inactive` | `Vnv Off` | inactive |
+| `Vnv Armed` | `Vnv Armed` | armed, and the descent point lies 60 minutes or more ahead |
+| `Vnv in` and the time | `Vnv` and the time | armed, and the descent point lies less than 60 minutes ahead |
+| `Vnv Alt` and the advisory altitude | `Vnv` and the advisory altitude | active |
+
+While VNAV is armed, hold your altitude. The unit plans the descent point from your present altitude at every moment, so climbing or descending early moves it.
+
+The countdown is the distance to the descent point at your present groundspeed, in minutes and seconds. It runs faster or slower as the groundspeed changes, and at a groundspeed of 0 kt ALT 2 shows `Vnv Armed` again.
+
+<KlnScreen screen="vnav/alt-2-countdown" />
+
+NAV 1 shows the same countdown in its last line.
+
+<KlnScreen screen="vnav/nav-1-countdown" />
+
+At the descent point, or where the climb starts, begin the descent or climb, and keep your altimeter at the advisory altitude, which ALT 2 rounds to 100 ft. It falls or rises with the distance you cover, not with time. In the example the aircraft is 100 ft above the path.
+
+<KlnScreen screen="vnav/alt-2-active" />
+
+At another groundspeed than the one you entered, another vertical speed keeps you on the path, and ALT 2 works it out for you ([The vertical speed](#the-vertical-speed)).
+
+Apart from `Vnv Alert` before the descent point, the start and the end of the path change only what ALT 2 and NAV 1 show.
+
+While the unit flags its navigation, because it has lost its position ([Losing the position in flight](/kln89/operation/gps-receiver/#losing-the-position-in-flight)) or has lost its integrity in approach active mode, VNAV keeps its state and its entries, but the countdown and the advisory altitude show dashes on ALT 2 and on NAV 1. When the navigation returns, VNAV goes on along the same path.
+
+### `Vnv Alert`
+
+`Vnv Alert` on the message page says that VNAV is armed and the path begins in about 90 seconds. Press <kbd>ALT</kbd> twice to watch the countdown on ALT 2, or watch it on NAV 1 with `Vnv` chosen in the last line, and be ready to begin the descent or climb.
+
+<KlnScreen screen="vnav/vnv-alert" />
+
+The message falls due once, when the descent point comes within 90 seconds. The unit gives it only if ALT 2 is not shown at that moment, because ALT 2 shows the countdown itself; NAV 1 does not count, so the message comes while you watch the countdown there. It is a [one-time message](/kln89/operation/messages/#messages-that-stay-while-their-cause-lasts): it stays until you read it, also when you open ALT 2 or VNAV becomes active.
+
+It does not come when you arm VNAV that close to the descent point, which you do on ALT 2. Nor does it come when the countdown was at 90 seconds or less at any moment while you turned the vertical speed.
+
+## The vertical speed
+
+The vertical speed and the groundspeed beside it give the slope of the vertical path: 700 fpm at 123 kt is a path of about 340 ft per NM. The vertical speed is in steps of 100 fpm up to 9,900 fpm: `-` for a descent, `+` for a climb. You set only the number; the unit gives it its sign, a descent when the selected altitude is below your altitude and a climb when it is above. The knob follows the sign: counterclockwise makes a descent steeper and a climb shallower, clockwise a climb steeper and a descent shallower. Turned to `+0000`, the vertical speed stops VNAV.
+
+Before VNAV starts, the field shows the vertical speed that takes you from your altitude to the selected altitude at the offset point at the groundspeed you entered. For more than 9,900 fpm it shows dashes.
+
+The groundspeed on ALT 2 is your entry, and the unit never replaces it with the one from the GPS. The countdown alone runs at your present groundspeed. A new entry while VNAV is armed or active neither stops VNAV nor moves the path: the unit works out the vertical speed that follows the same path at the new groundspeed. When you fly faster or slower than planned, enter your present groundspeed and read the vertical speed to fly.
+
+## Which waypoint VNAV can use
+
+The VNAV waypoint is the active waypoint until you choose another one. In leg mode you can also choose any waypoint of FPL 0 after the active waypoint, the waypoints of a loaded <Term t="SID" />, <Term t="STAR" /> or approach included; the path is then measured along the legs. The unit measures each leg as a straight line from waypoint to waypoint, so a DME arc counts as the straight line between its ends, and the path to a waypoint after an arc begins later than the arc's length needs.
+
+You choose the waypoint with the inner knob, which steps through the waypoints VNAV can use and no others. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode), and during a direct-to to a waypoint that FPL 0 does not hold, that is only the active waypoint. Without an active waypoint the field is blank, and VNAV cannot start ([The active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint)).
+
+A different waypoint stops VNAV, and you start it again on the vertical speed.
+
+## When VNAV ends
+
+VNAV ends at the offset point, where the advisory altitude reaches the selected altitude. ALT 2 shows `Vnv Inactive`, and it clears the plan for the next one: the waypoint goes back to the active waypoint, the offset to `+00` and the vertical speed to the one for where you are; the selected altitude and the groundspeed stay, and without an altitude input the altitude to start from takes the selected altitude, so enter it again for the next descent or climb. If the cursor is on the vertical speed at that moment, VNAV stays inactive; move the cursor away and back to start it again.
+
+With an offset after the waypoint, VNAV goes on past the waypoint. Where the unit sequences there, the path runs on along the next leg to the offset point.
+
+With an offset of `+00` the vertical path can end only when the VNAV waypoint stops being one VNAV can use, because the distance to the waypoint never goes below zero. At a waypoint the unit sequences past, that happens as you pass it. At a waypoint it does not sequence past ([When the unit does not sequence](/kln89/operation/sequencing/#when-the-unit-does-not-sequence)), such as the last waypoint of FPL 0, the waypoint of a direct-to that FPL 0 does not hold, the active waypoint in OBS mode or the missed approach point, VNAV stays active after you pass it, and the advisory altitude rises again as you fly away. End it there by changing the offset or the selected altitude.
+
+VNAV also ends, and ALT 2 clears the plan in the same way, when the VNAV waypoint is no longer one it can use:
+
+- the unit sequences past the VNAV waypoint, unless the offset lies after it; passing an earlier waypoint of FPL 0 keeps VNAV;
+- you make a [direct-to](/kln89/operation/direct-to/) to another waypoint, unless the VNAV waypoint is still ahead in FPL 0 after it;
+- you change to OBS mode while the VNAV waypoint lies after the active waypoint;
+- you delete the VNAV waypoint from FPL 0.
+
+To stop VNAV yourself, turn the vertical speed to `+0000`, change the selected altitude or the offset, or choose a different waypoint. VNAV becomes inactive and keeps the other entries: the field shows the vertical speed for where you are again once the cursor leaves it, and the cursor moved onto it starts VNAV anew.
+
+## Where to go next
+
+- [ALT 2: altitude and VNAV](/kln89/pages/alt/#alt-2-altitude-and-vnav) explains each field of the page.
+- [Airspace and altitude alerting](/kln89/operation/alerts/) explains the baro setting and the alert at the selected altitude.
+- [Flying the active flight plan](/kln89/operation/flight-plans/#flying-the-active-flight-plan) covers the legs VNAV measures along.
