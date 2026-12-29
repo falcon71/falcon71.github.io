@@ -1,0 +1,43 @@
+<Field id="arrow" title="Active waypoint arrow">
+	The arrow marks the airport as the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). When the page shows another waypoint of FPL 0, the arrow is gone.
+</Field>
+
+<Field id="number" title="Number in the flight plan">
+	The number of the airport in the active flight plan. It is blank for a direct-to waypoint that is not in FPL 0.
+</Field>
+
+<Field id="ident" title="Airport identifier">
+	The identifier of the active waypoint. It cannot be changed on the ACT pages.
+</Field>
+
+<Field id="type" title="Waypoint type">
+	`A` for airport, the waypoint type of the active waypoint.
+</Field>
+
+<Field id="approach" title="Approach control frequency">
+	The frequency of approach control (frequency type `APR`), in MHz with two decimals.
+</Field>
+
+<Field id="atis" title="ATIS frequency">
+	The ATIS frequency (frequency type `ATIS`), in MHz with two decimals.
+</Field>
+
+<Field id="ctaf" title="CTAF frequency">
+	The common traffic advisory frequency of the airport (frequency type `CTAF`), in MHz with two decimals.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	Your groundspeed in kt, from the GPS, in whole knots. It shows dashes without a position. It stands here on a page that shows the active waypoint itself; on every other page the identifier of the active waypoint takes its place.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page. `ACT+5` is APT 5 of the active airport, and the `+` means that it has more than one page, because the airport has more than three frequencies; the inner knob steps to the next one.
+</Field>

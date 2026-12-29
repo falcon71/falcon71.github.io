@@ -44,7 +44,10 @@ export default defineConfig({
 				{
 					// Its pages are added here one by one, in the order of the plan's outline
 					label: 'Getting started',
-					items: [{ label: 'Quickstart', slug: 'getting-started/quickstart' }],
+					items: [
+						{ label: 'Quickstart', slug: 'getting-started/quickstart' },
+						{ label: 'Tutorial flight 1', slug: 'getting-started/tutorial-1' },
+					],
 				},
 				{
 					label: 'The unit',

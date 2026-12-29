@@ -13,3 +13,5 @@ section 6). Made from `kln90b/src/content/docs/getting-started/installation.md` 
   after it (house rules, section 7).
 - Known limitations of the KLN 89 has no entry on Xbox yet, because it speaks of installing the package. The KLN 90B's entry "No installation on Xbox" is
   adapted together with this page (package help-quickstart, 2026-12-29).
+- **Tutorial flight 1**, "What you need", tells the pilot to choose another aircraft and has no link to where to find one. When the section
+  `#an-aircraft-that-carries-the-unit` exists, the tutorial gets the KLN 90B's clause and link (package tutorial-1, 2026-12-29).

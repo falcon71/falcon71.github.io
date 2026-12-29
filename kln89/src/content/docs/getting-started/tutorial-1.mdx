@@ -1,0 +1,221 @@
+---
+title: Tutorial flight 1
+description: A flight from Friday Harbor direct to Tacoma Narrows that walks you through turning the KLN 89 on, looking up an airport, flying a direct-to and reading the unit en route and at the arrival.
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+import DirectToKey from '../../../components/DirectToKey.astro';
+import Term from '../../../components/Term.astro';
+
+This flight takes you from Friday Harbor in the San Juan Islands direct to Tacoma Narrows, south of Seattle, with no flight plan. On the way you turn the KLN 89 on from cold and dark, look up an airport with the knobs and the cursor, fly a direct-to, read the navigation pages, answer the special use airspace alert for the Seattle Class B and find the nearest airport.
+
+| Departure | Destination | Distance | Aircraft | Checked with |
+| --- | --- | --- | --- | --- |
+| KFHR, Friday Harbor | KTIW, Tacoma Narrows | 77 NM | A small single-engine propeller aircraft that carries the KLN 89 | The screens show the FAA's data of AIRAC 2610 |
+
+{/* The cell "Checked with" gets the navigation data and the AIRAC cycle the maintainer flies this page with, in front of the data of the screens */}
+
+The flight takes about an hour. After each important step the page says what the unit shows, so that you notice at once when something went differently.
+
+## What you need
+
+You need an aircraft in which the KLN 89 is the main GPS: the KLN 89 must drive your CDI or HSI. That is the normal installation. Where the aircraft has a switch that selects NAV or GPS for the CDI or HSI, set it to GPS. If the needle of your CDI or HSI does not move during the self test or in the first direct-to, choose another aircraft.
+
+The flight flies no procedure, so the charts you need are the FAA's free VFR charts: the Seattle sectional chart and the Seattle-Portland terminal area chart, both on the FAA's [VFR charts](https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/vfr/) page. For the airports, the FAA's [chart search](https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/) finds the KTIW airport diagram, and for KFHR its approach charts, which show the airport diagram.
+
+## Turning the unit on at Friday Harbor
+
+Start cold and dark, parked at Friday Harbor. The unit runs its power-on sequence: you approve the self test, check the position, acknowledge the database, and the unit becomes NAV ready by itself. [Quickstart](/kln89/getting-started/quickstart/#turning-the-unit-on) walks through the same pages, and [Power-on and initialization](/kln89/unit/power-on/) explains each one.
+
+To turn the unit on:
+
+1. Turn on the battery and the avionics of the aircraft.
+2. Turn the unit on with the power knob. The screen stays dark for a few seconds ([Turning the unit on](/kln89/unit/power-on/#turning-the-unit-on)), and then shows a logo and the Power-On page with a flashing `Self-Test in Progress`.
+3. Wait for the Self Test page. Compare your CDI or HSI with the page, as [The Self Test page](/kln89/unit/power-on/#the-self-test-page) describes. This is the first check that the unit drives your indicator.
+
+   <KlnScreen screen="power-on/self-test" />
+
+4. Press <kbd>ENT</kbd>. The cursor is on `Ok?`, so the unit approves the self test. The Initialization page follows and shows the position of Friday Harbor, with `Ref KFHR` as the nearest airport.
+
+   <KlnScreen screen="tutorial-1/initialization-page" />
+
+5. Press <kbd>ENT</kbd> again, with the cursor on `Ok?`. The unit shows the Database page. It shows the end of the database cycle of your simulator, so its date differs from the one on this screen. Depending on the aircraft, a VFR-only warning page can come before the Database page and a Fuel on Board page after it; [The pages after the self test](/kln89/unit/power-on/#the-pages-after-the-self-test) says how to leave each.
+
+   <KlnScreen screen="power-on/database-page" />
+
+6. Press <kbd>ENT</kbd> on `Acknowledge?`. The unit shows its first page, NAV 1 on a new unit.
+
+   <KlnScreen screen="pages/nav/nav-1-no-wpt" />
+
+<Callout kind="info">
+`FLAG` and the dashes on this first NAV 1 are no fault. The unit has no active waypoint yet, so it has nothing to navigate to ([NAV 1 without an active waypoint](/kln89/pages/nav/#nav-1-without-an-active-waypoint)). `FLAG` goes when you make the direct-to to Tacoma Narrows.
+</Callout>
+
+{/* kln90b#641: describes the current behavior; the maintainer checks in the trainer which page follows when the last active waypoint is no airport */}
+The first page depends on your last flight: APT 5 of the waypoint that was active when you turned the unit off, if that was an airport, and otherwise NAV 1 ([The first page](/kln89/unit/power-on/#the-first-page)). Whichever it is, turn the outer knob to the NAV pages and the inner knob to NAV 2.
+
+<KlnScreen screen="tutorial-1/nav-2-start" />
+
+NAV 2 shows where you are: the position of Friday Harbor as a radial and a distance from a nearby VOR. That tells you that the unit is NAV ready. With [`Fast`](/kln89/operation/gps-receiver/#real-and-fast-acquisition), the acquisition setting on SET 12 that the unit starts with, it is usually NAV ready before the Self Test page appears, and you enter nothing on the Initialization page. If NAV 2 shows dashes, the unit is still searching; [Initializing the position and the time](/kln89/unit/power-on/#initializing-the-position-and-the-time) says what to do.
+
+If you loaded the aircraft with the engine running, the unit came up ready and skipped these pages ([An aircraft loaded with the engine running](/kln89/unit/power-on/#an-aircraft-loaded-with-the-engine-running)). To see them, turn the unit off and on again with the power knob: every later power-on runs the whole sequence.
+
+## Looking up Friday Harbor
+
+Before you leave, look up your departure airport on the APT pages. This is the first use of the cursor: <kbd>CRSR</kbd> turns it on, the inner knob changes the character under it, and the outer knob moves it from character to character. [Entering data with the cursor](/kln89/unit/controls-and-display/#entering-data-with-the-cursor) explains how the cursor and the knobs work.
+
+To show Friday Harbor on the APT pages:
+
+1. Turn the outer knob to the APT pages and the inner knob to APT 1. The bottom line of the status column shows `APT 1`. The page shows whichever airport the APT pages showed last.
+2. Press <kbd>CRSR</kbd>. <Term t="CRSR">`*CRSR*`</Term> replaces the page name in the status column, and the cursor is on the first character of the identifier.
+3. Turn the inner knob until the first character is K.
+4. Turn the outer knob one step clockwise, and turn the inner knob to F.
+5. Go on the same way with H and R. The unit fills in the characters to the right of the cursor at each step, so the page can show KFHR before you reach the last character.
+
+   <KlnScreen screen="tutorial-1/apt-1-kfhr" />
+
+6. Check that the page shows `FRIDAY HARBOR`, once as the name of the airport and once as its city, and press <kbd>CRSR</kbd> to turn the cursor off. `APT 1` returns to the status column.
+
+If you turn past a character, turn the inner knob back. The airport you set on APT 1 is the airport of all APT pages ([The APT pages: one airport on every page](/kln89/pages/apt/#the-apt-pages-one-airport-on-every-page)).
+
+Now look at the frequencies. Turn the inner knob clockwise until the status column shows `APT 5`. On the way it passes APT 2 with the position of the airport, APT 3, and APT 4 with the runways.
+
+<KlnScreen screen="tutorial-1/apt-5-kfhr" />
+
+The unit only shows the frequencies; you tune your radios yourself ([APT 5: communication frequencies](/kln89/pages/apt/#apt-5-communication-frequencies)).
+
+## Flying direct to Tacoma Narrows
+
+A direct-to makes Tacoma Narrows the active waypoint, with a course from where you are, and you can make it on the ground before you taxi. [Direct-to](/kln89/operation/direct-to/) explains it in full.
+
+To fly direct to Tacoma Narrows:
+
+1. Press <DirectToKey />. The Direct To page appears in place of the APT page with `KFHR` flashing, and the <Term t="ENT">enter prompt</Term> flashes in the status column. The page offers the airport of the APT page as its [default waypoint](/kln89/operation/direct-to/#the-default-waypoint). Do not press <kbd>ENT</kbd> now, or you fly direct to the airport you are standing on.
+
+   <KlnScreen screen="tutorial-1/direct-to" />
+
+2. Enter KTIW with the knobs: the inner knob selects a character, the outer knob moves to the next one. The first step of the inner knob drops the offered waypoint and starts a new entry, and the unit fills in the rest of the identifier as you go.
+3. Press <kbd>ENT</kbd>. The unit shows APT 1 of Tacoma Narrows for approval, in place of the Direct To page: `TACOMA NARROWS` and its city, `TACOMA`.
+
+   <KlnScreen screen="tutorial-1/direct-to-approve" />
+
+4. Press <kbd>ENT</kbd> again. The direct-to is active, and the unit shows NAV 1.
+
+   <KlnScreen screen="tutorial-1/nav-1-start" />
+
+If APT 1 in step 3 shows another airport, press <kbd>CLR</kbd> and enter the identifier again. If you approved Friday Harbor by mistake, press <DirectToKey /> again and enter KTIW over the waypoint it offers.
+
+NAV 1 now shows the Direct To symbol before `KTIW`, the D-bar centered and the bearing 151°. The distance of 77.5 NM is in the status column. The groundspeed below it is 0 kt, and your actual track and the time to KTIW show dashes until you move. [NAV 1: the navigation situation](/kln89/pages/nav/#nav-1-the-navigation-situation) explains each field.
+
+The number behind <Term t="DTK">`DTK`</Term>, the desired track, flashes where the unit reads the course of your CDI or HSI and that course is well off 151°. Turn the course of your CDI or HSI to 151°, and the number stops flashing ([The course messages](/kln89/operation/modes-of-operation/#the-course-messages)).
+
+If the <Term t="MSG">message prompt</Term> flashes in the status column after the direct-to, press <kbd>MSG</kbd>. The message is `Adj Nav Crs to 151°` or `GPS Course is 151°`: turn the course of your CDI or HSI to 151°. Press <kbd>MSG</kbd> again to close the MSG page. Which of the two appears depends on how the unit is connected to the indicator. [`Adj Nav Crs to nnn°`](/kln89/operation/modes-of-operation/#adj-nav-crs-to-nnn) comes where the unit reads the course, unless you have already set it, and [`GPS Course is nnn°`](/kln89/operation/modes-of-operation/#gps-course-is-nnn) where it does not.
+
+Taxi, take off and turn toward Tacoma Narrows. Fly so that the D-bar on NAV 1 and the needle of your CDI or HSI come back to the center: the bar stands on the side the course lies on. After a departure that takes you well off the line, you can lay a new course from where you are; [Recentering the D-bar](/kln89/operation/direct-to/#recentering-the-d-bar) says how.
+
+## En route
+
+The direct line leaves the islands, crosses the Strait of Juan de Fuca and Admiralty Inlet and runs over the Kitsap Peninsula, close past Bremerton, before it reaches the Narrows. On the peninsula it crosses the prohibited area P-51 over Bangor, which reaches up to 2,500 ft: stay above it. The unit stays on the direct-to the whole way, and you only watch it.
+
+The direct line passes close by the Whidbey Island Class C. If your indicated altitude is about 4,500 ft or less, the message prompt can flash about 10 NM from Friday Harbor with an airspace alert for it; whether it does depends on how far you are from the line. Read it like the [alert for the Seattle Class B](#the-airspace-alert-for-the-seattle-class-b) below; it goes by itself a few miles farther on.
+
+NAV 1 shows how you fly. At 40 NM from Friday Harbor and 110 kt it looks like this:
+
+<KlnScreen screen="tutorial-1/nav-1-en-route" />
+
+The next page shows where you are. Turn the inner knob one step clockwise to NAV 2:
+
+<KlnScreen screen="tutorial-1/nav-2-en-route" />
+
+- **NAV 1** counts the distance down in the status column and shows the time to Tacoma Narrows at your groundspeed. The bearing turns from 151° to 152° on the way.
+- **NAV 2** relates your position to the nearby VOR, and the VOR changes along the way as another one comes nearer: CVV at the start, PAE in the middle of the flight and SEA before the arrival ([NAV 2: the present position](/kln89/pages/nav/#nav-2-the-present-position)).
+
+{/* ahead of the KLN 90B, issue 597: the KLN 90B manual still describes the behavior before the fix */}
+The Olympic Mountains rise just west of the route, so look at the safe altitudes too. Press <kbd>ALT</kbd> for ALT 1. `MSA` is the minimum safe altitude around you, and `ESA` the minimum en route safe altitude, the highest minimum safe altitude along the rest of your way to Tacoma Narrows ([Minimum safe altitudes](/kln89/pages/alt/#minimum-safe-altitudes)).
+
+<KlnScreen screen="tutorial-1/alt-1-en-route" />
+
+ALT 1 opens with the cursor on the baro setting, so a turn of the inner knob changes the setting at once. To leave, press <kbd>ALT</kbd> twice: the first press shows ALT 2, the second the page you came from.
+
+{/* ahead of the KLN 90B, issues 196 and 597: the KLN 90B manual still describes the behavior before the fix */}
+Here both show 5,800 ft. Until about 2.5 NM back, both were higher: 8,800 ft for the first half of the way. That is the value of the sector north of 48°N, which you left 8 NM back, but the unit counts a sector for as long as it is near you. The mountains lie in the next sector to the west, which begins about 8 NM to your right, so here `MSA` rises once you stray about 4 NM west of the route. `MSA` and `ESA` are off-route values: they cover the highest terrain anywhere in a sector.
+
+For a map, turn the inner knob clockwise, past NAV 3, to NAV 4. You recognize it by the map alone: the status column shows your groundspeed where the other pages show their page name. Unless you changed it before, NAV 4 shows north up. In actual track up the map turns with the aircraft, so that what lies ahead of you is up, as through the windshield.
+
+To turn the map to actual track up:
+
+1. Press <kbd>CRSR</kbd>. The cursor comes on at the range scale at the bottom left, and `Menu?` appears above it.
+2. Turn the outer knob one step counterclockwise. The cursor moves to `Menu?`.
+3. Press <kbd>ENT</kbd>. The [pop-up menu](/kln89/pages/nav/#the-pop-up-menu) opens with the cursor on `SUA:`, its first entry.
+4. Turn the outer knob clockwise to the map orientation, the last entry.
+5. Turn the inner knob clockwise until the entry shows `TK^`, actual track up. The map turns at once. If you turn past it, turn the inner knob back.
+
+   <KlnScreen screen="tutorial-1/nav-4-menu" />
+
+6. Press <kbd>CRSR</kbd>. The pop-up menu closes, and the cursor is off.
+
+   <KlnScreen screen="tutorial-1/nav-4-en-route" />
+
+NAV 4 draws the direct-to from Friday Harbor as a line, Tacoma Narrows as a small square with its identifier, and the aircraft as an aircraft symbol three quarters of the way down, so that the map reaches farther ahead of you than behind ([What NAV 4 draws](/kln89/pages/nav/#what-nav-4-draws)). [The map orientation](/kln89/pages/nav/#the-map-orientation) explains the other map orientations. NAV 4 keeps the map orientation while the unit is off, so after the next power-on on the ground the map stays blank until you start to move ([The map is blank in actual track up](/kln89/pages/nav/#the-map-is-blank-in-actual-track-up)).
+
+Unless you changed it before, the range scale is `AUTO`: the unit chooses a range scale that holds Tacoma Narrows, 60 NM on this screen, and takes a smaller one as you come closer. You can also choose a fixed range scale; [The range scale and AUTO](/kln89/pages/nav/#the-range-scale-and-auto) says how.
+
+### The airspace alert for the Seattle Class B
+
+About halfway, the message prompt starts to flash in the status column. The track ahead of you meets the Seattle Class B, and the unit's airspace alert, which is on to start with, tells you so ([The airspace alert](/kln89/operation/alerts/#the-airspace-alert)).
+
+To read the message:
+
+1. Press <kbd>MSG</kbd>. The MSG page covers the whole screen and shows `Airspace Alert` for the Seattle Class B.
+
+   <KlnScreen screen="tutorial-1/msg-airspace-alert" />
+
+2. Press <kbd>MSG</kbd> again. The MSG page closes. The page you left comes back, and the message prompt stays steady in the status column, because the message stays while its cause lasts ([Messages that stay while their cause lasts](/kln89/operation/messages/#messages-that-stay-while-their-cause-lasts)).
+
+The message comes although you may plan to stay below the floor of the Class B; [The airspace alert](/kln89/operation/alerts/#the-airspace-alert) explains why. Further on, the message prompt flashes again when the unit finds you inside the area and `Inside SUA` takes the place of `Airspace Alert`; read it the same way. This message lasts to the end of the flight, because Tacoma Narrows lies inside the Class B. SET 7 turns the airspace alert off, if you prefer; with it off, no messages come.
+
+### The nearest airport
+
+Wherever you are, two presses bring up the nearest airport, which is worth trying once on the way. [Showing a nearest list](/kln89/operation/nearest/#showing-a-nearest-list) explains it.
+
+To show the nearest airport:
+
+1. Press <kbd>NRST</kbd>. The menu of the nearest lists appears, with the cursor on `APT?`.
+2. Press <kbd>ENT</kbd>. The menu closes, and the unit shows APT 1 of the nearest airport, with its rank, a flashing `1`, behind the identifier, and the bearing and distance to it in the bottom line. Near Bremerton it is Bremerton National:
+
+   <KlnScreen screen="tutorial-1/apt-nearest" />
+
+3. Turn the outer knob to the NAV pages and the inner knob to NAV 1.
+
+The APT pages now keep the nearest airport you looked at. With the inner knob pulled out, you can step through the other airports of the nearest list ([Scanning into a nearest list](/kln89/operation/nearest/#scanning-into-a-nearest-list)); push it in again afterward.
+
+## Arriving at Tacoma Narrows
+
+For the arrival you want the pages of Tacoma Narrows. The APT pages do not show it: they show the last airport you put there, Friday Harbor or the nearest airport you looked at. [The Active Waypoint pages](/kln89/operation/waypoints/#the-act-pages), the ACT pages, show the waypoint pages of the active waypoint, and that is Tacoma Narrows.
+
+To show the frequencies of Tacoma Narrows:
+
+1. Turn the outer knob counterclockwise to the ACT pages, one step from NAV 1. ACT 1 shows Tacoma Narrows with the arrow of the active waypoint before its identifier.
+2. Turn the inner knob clockwise to ACT 5, past ACT 2, ACT 3 and ACT 4. ACT 4 shows the runway.
+
+   <KlnScreen screen="tutorial-1/act-5-ktiw" />
+
+3. Turn the inner knob one step further for the second page of frequencies; `ACT+5` in the status column says there is one.
+4. Turn the outer knob one step clockwise to return to NAV 1.
+
+The D-bar keeps its en route scale all the way to the airport: the scale goes down by itself only in an approach, which this flight does not fly ([The CDI scale factor](/kln89/operation/modes-of-operation/#the-cdi-scale-factor)).
+
+Shortly before Tacoma Narrows the arrow before `KTIW` flashes on NAV 1 and on the ACT pages, and on every other page `KTIW` flashes in the status column. This is waypoint alerting: you are about to reach the active waypoint ([Waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting)).
+
+When you pass over the airport, the unit keeps Tacoma Narrows as the active waypoint: a direct-to to a waypoint outside a flight plan has nothing to follow it ([When the unit does not sequence](/kln89/operation/sequencing/#when-the-unit-does-not-sequence)). The TO/FROM indicator in the D-bar changes to FROM, the distance counts up again, and the bearing points back to the airport. One mile past it NAV 1 looks like this:
+
+<KlnScreen screen="tutorial-1/nav-1-past-ktiw" />
+
+Fly the pattern and land as you normally would. After landing, turn the unit off with the power knob. At the next power-on the first page is APT 5 of Tacoma Narrows, the airport that was active ([The first page](/kln89/unit/power-on/#the-first-page)).
+
+## Where to go next
+
+- [Tutorial flight 2](/kln89/getting-started/tutorial-2/) builds a flight plan with a <Term t="SID" />, a <Term t="STAR" /> and an approach.
+- [Direct-to](/kln89/operation/direct-to/) covers the rest of the direct-to: canceling it and flying it in OBS mode.
+- [Nearest](/kln89/operation/nearest/) explains the nearest lists and how to fly to a nearest airport.

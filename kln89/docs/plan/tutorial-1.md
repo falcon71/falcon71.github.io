@@ -17,20 +17,40 @@ power-on sequence, other controls, other pages for the same information.
   anew.
 - The maintainer flies the tutorial in the simulator before it is published.
 
-## Notes from power-on
+## Sections as written (2026-12-29)
 
-- The acquisition setting on SET 12 is `Fast` by default, so the first flight needs no setting for it.
+The headings and anchors are the KLN 90B's; the tutorial owns no topic. The screens are in `kln89/screens/tutorial-1/`, the shared steps in
+`kln89/screens/shared/tut1.ts`; the page also shows `power-on/self-test`, `power-on/database-page` and `pages/nav/nav-1-no-wpt`. All screens could be
+staged. En route they stand at 40 NM from KFHR, 110 kt, with the airspace alert off except where it is the subject.
 
-## Notes from approaches
+- **`#what-you-need`**: no link to where an aircraft is found, because Installation does not exist yet (note in `installation.md`).
+- **`#turning-the-unit-on-at-friday-harbor`**: one press of ENT per page; the Good to know box is `FLAG` on the first NAV 1; the pilot turns to NAV 2 for the
+  position.
+- **`#looking-up-friday-harbor`**: APT 1 and APT 5. No way back to APT 1, because every APT page offers its airport to the Direct To page.
+- **`#flying-direct-to-tacoma-narrows`**: `nav-1-start` is taken before the course is set, so the desired track flashes as the pilot sees it; both course
+  messages.
+- **`#en-route`**: the Whidbey Island Class C, NAV 1, NAV 2, ALT 1 (with the marks for issues 196 and 597), NAV 4 with its pop-up menu and `AUTO`;
+  `#the-airspace-alert-for-the-seattle-class-b`; `#the-nearest-airport` with the NRST button.
+- **`#arriving-at-tacoma-narrows`**, **`#where-to-go-next`** (links Tutorial flight 2 ahead of its package).
 
-- RNAV 17 and RNAV 35 at KTIW via CARRO and RNAV 34 at KFHR via ISLND start at the fix that is also their holding point. With such an approach in FPL 0 a typed direct-to to CARRO or ISLND flies to the holding point (Direct-to, "`Used as`"). Use the
-  cursor on FPL 0 where a step flies there (2026-12-28).
+The cell "Checked with" names only the data of the screens until the maintainer has flown the page.
 
-## Notes from help-quickstart
+## Changes to earlier pages (changes for both, in the KLN 90B's Tutorial flight 1)
 
-(2026-12-29)
+The switch between NAV and GPS; the airport of the APT pages is no longer said to be kept while the unit is off, because after this flight the unit comes
+on with KTIW; the prohibited area P-51; the alert for the Whidbey Island Class C; `INSIDE SPC USE AIRSPACE` replaces the alert and is not added to it.
 
-- The KLN 90B's page says in its power-on that the unit warms up; the KLN 89's gives no reason for the dark screen (house rules, section 6). In a normal
-  installation three presses of ENT lead from the Self Test page to the first page.
-- The logo of the start-up shows a manufacturer's name; the text says "a logo" (style guide, section 3).
-- The Quickstart links `/kln89/getting-started/tutorial-1/` already.
+## For the maintainer's flight in the simulator
+
+What the generator cannot show:
+
+1. The needle of the CDI or HSI: it moves in the self test and follows the D-bar in flight; which of the two course messages comes.
+2. `DTK` flashes after the direct-to until the course is set to 151°.
+3. The message prompt near Whidbey Island at about 4,500 ft or less, and the name of the area.
+4. P-51 at Bangor (from the FAA's data; it is not in the extract, so no screen shows it): whether the simulator has it. If it has, an airspace alert for it
+   comes at about 3,000 ft or less, before the one for Seattle, and the page does not mention that message.
+5. The alert for the Seattle Class B about halfway, then `Inside SUA`, and the names the simulator gives.
+6. `MSA` and `ESA` 5,800 ft at 40 NM, 8,800 ft before.
+7. The frequencies of KFHR and KTIW, and `ACT+5` with its second page.
+8. After power-off and power-on: APT 5 of KTIW.
+9. The navigation data and the AIRAC cycle, for the cell "Checked with".

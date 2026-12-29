@@ -195,7 +195,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 14 | set-cal | SET chapter; CAL chapter with trip planning | done (2026-12-29) |
 | 15 | messages | Messages; Message page messages; Scratchpad messages; the Glossary page | done (2026-12-29) |
 | 16 | help-quickstart | Quickstart; External hardware; FAQ and troubleshooting; Known limitations; Contact | done (2026-12-29) |
-| 17 | tutorial-1 | Tutorial flight 1 | not started |
+| 17 | tutorial-1 | Tutorial flight 1 | in review |
 | 18 | tutorial-2 | Tutorial flight 2 | not started |
 | – | dev-identity | the developer section and the pages of the pilot's manual that give borrowed names, brought to the unit's own names; Bundling the unit with your aircraft | blocked: waits for the unit's own names; to be worked before the final pass |
 | – | final pass | the whole manual, and a reconciliation of every pair of the derivation record | not started |

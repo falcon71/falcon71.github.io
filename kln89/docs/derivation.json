@@ -2590,6 +2590,162 @@
             ]
         },
         {
+            "file": "kln89/screens/tutorial-1/act-5-ktiw/fields.mdx",
+            "state": "3c7e9266712b488ba7a60b155639b6f136950b30",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/act-4-ktiw/fields.mdx",
+                    "state": "46ef9003b68591942f1831dfa783b9d470ac3595"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/alt-1-en-route/fields.mdx",
+            "state": "cda6b00e53b97470ff47fbd698edd3b6fdaa7c94",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/nav-3-en-route/fields.mdx",
+                    "state": "7c23f40ed679f42e057a8665664ae48a2eee2747",
+                    "part": "MSA and ESA"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/apt-1-kfhr/fields.mdx",
+            "state": "9952650c0faa92416788f1944939b93000059505",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/apt-1-kfhr/fields.mdx",
+                    "state": "1d67c92bfa7756775b7af62f968723b047cc217d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/apt-5-kfhr/fields.mdx",
+            "state": "76f80525c67ae74c7fd937a250b4f864df184f50",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/apt-4-kfhr/fields.mdx",
+                    "state": "ae226d7ee5585a2c1db1b328a4be1399abca8ece"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/apt-nearest/fields.mdx",
+            "state": "778d18dbe73e3799cbba3b1a6df9b85139a4db31",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/apt-nearest/fields.mdx",
+                    "state": "aaa53141448c7f8ecb2729a72ddc4bf260987717"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/direct-to-approve/fields.mdx",
+            "state": "de8e986ef149fb250a0eaa5d045995c750abcfec",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/direct-to-approve/fields.mdx",
+                    "state": "df6aeb5ed76a4b290df14203b0b00ed23393f305"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/direct-to/fields.mdx",
+            "state": "c7d4e24cdbae64da5128dfe187b19a623c37e7c1",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/direct-to/fields.mdx",
+                    "state": "640c16c8015043f87538912b2e5a3e5679b04464"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/msg-airspace-alert/fields.mdx",
+            "state": "791bc7e18f8ba7129d9de4025cf01b8f94ffe422",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/msg-airspace-alert/fields.mdx",
+                    "state": "0d95cf44c7aff371102db51a4bd3ae0adea19e30"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/nav-1-en-route/fields.mdx",
+            "state": "7ce650d84c28ab4e85f3b71f684532fddcf0f01f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/nav-en-route/fields.mdx",
+                    "state": "80a5cf2b698b3375a4fe9a768758295c404afbb3",
+                    "part": "NAV 1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/nav-1-past-ktiw/fields.mdx",
+            "state": "c4c2879519d7e07598ae26a74a18393a7853f71a",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/nav-1-past-ktiw/fields.mdx",
+                    "state": "e18cc67d433eeb95cb44bc66826bd3c27fd2d9a3"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/nav-1-start/fields.mdx",
+            "state": "cb70d169aa5f819075d9f7cbbfc3da67696e91cd",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/nav-1-start/fields.mdx",
+                    "state": "f4f6f957cb991b773dd96b145c3b2bd1eba516cc"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/nav-2-en-route/fields.mdx",
+            "state": "a9ae1783cea13f00e6e5d9638f721139104a8b09",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/nav-en-route/fields.mdx",
+                    "state": "80a5cf2b698b3375a4fe9a768758295c404afbb3",
+                    "part": "NAV 2"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/nav-2-start/fields.mdx",
+            "state": "a9ae1783cea13f00e6e5d9638f721139104a8b09",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/first-pages/fields.mdx",
+                    "state": "1262a3ad612780448b31bfa8b2e7b2fcee38099d",
+                    "part": "NAV 2"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/nav-4-en-route/fields.mdx",
+            "state": "3aaf5d699565b32c77f72b9aea17e7f98e7f1f4a",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/nav-5-en-route/fields.mdx",
+                    "state": "561d0eb639af00e6f26b570d002d9c8eb098f66e",
+                    "part": "the map"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-1/nav-4-menu/fields.mdx",
+            "state": "1af0e27610389c137ad2a87a4faa31f8515cfa57",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/nav/super-nav-5-menu/fields.mdx",
+                    "state": "28e3081bc55c50f0bef6e171c6461cfaaf41e865",
+                    "part": "the map and the fields NAV 4 has"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/vnav/alt-2-active/fields.mdx",
             "state": "c56a8fb21ff3caacf85c4026587fa0beebe9eaf6",
             "sources": [
@@ -2966,6 +3122,16 @@
                 {
                     "file": "kln90b/src/content/docs/getting-started/quickstart.mdx",
                     "state": "85c1d058f0a651cd7335373fa66be9bdbab14c70"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/getting-started/tutorial-1.mdx",
+            "state": "904e5f9a031730faafa69b9783b417301d4debb6",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/getting-started/tutorial-1.mdx",
+                    "state": "413fe588707b74accc45ac8db4ef2c15b1e3eee9"
                 }
             ]
         },

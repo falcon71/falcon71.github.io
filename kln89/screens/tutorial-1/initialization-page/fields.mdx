@@ -1,0 +1,40 @@
+<Field id="date" title="Date">
+	The date of the unit: day, month and year in two digits, in the time zone at the end of the line. While the unit is not NAV ready, the cursor can change it, and the new date takes effect with <kbd>ENT</kbd>. The years 88 to 99 are 1988 to 1999 and 00 to 87 are 2000 to 2087. Once the unit is NAV ready, the cursor skips the date, because the satellites supply it.
+</Field>
+
+<Field id="time" title="Time">
+	The time of the unit in hours and minutes, 0000 to 2359, in the time zone beside it. It works like the date: the cursor can change it while the unit is not NAV ready, and the seconds start at 00 after <kbd>ENT</kbd>.
+</Field>
+
+<Field id="zone" title="System time zone">
+	The code of the system time zone, in which the unit shows the date and the time ([The time zone](/kln89/pages/set/#the-time-zone) lists the zones). The inner knob steps through the zones with the cursor on the zone, also when the unit is NAV ready, and the change takes effect at once. The unit keeps the zone while it is off.
+</Field>
+
+<Field id="wpt" title="Waypoint of the position">
+	`WPT:` takes the position from a waypoint: enter its identifier and press <kbd>ENT</kbd> once. The unit shows no waypoint page to approve; it takes the position of the waypoint and moves the cursor to `Ok?`. The field is blank until you enter one.
+</Field>
+
+<Field id="ref" title="Reference airport">
+	`Ref` names the airport nearest to the position on the page, within 200 NM, so that you can check the position. It is blank without one. It belongs to the position that the page showed when it appeared or that you entered last, and so do the radial and the distance.
+	{/* kln90b#639: describes the current behavior; the fix makes the reference follow the position on the page */}
+</Field>
+
+<Field id="lat" title="Latitude">
+	The latitude of the position from which the unit searches for the satellites. You can change it with the cursor, and <kbd>ENT</kbd> on the field gives it to the unit. Once the unit is NAV ready, its measured position takes the place of an entry.
+</Field>
+
+<Field id="radial" title="Radial from the reference airport">
+	The magnetic radial from the reference airport to the position. It shows dashes at the airport itself.
+</Field>
+
+<Field id="lon" title="Longitude">
+	The longitude, entered the same way as the latitude. <kbd>ENT</kbd> on the latitude moves the cursor to it.
+</Field>
+
+<Field id="ok" title="Leave the page">
+	<kbd>ENT</kbd> with the cursor on `Ok?` leaves the page. The unit then shows the next power-on page.
+</Field>
+
+<Field id="distance" title="Distance from the reference airport">
+	The distance from the reference airport to the position, in whole nautical miles or kilometers as SET 8 chooses.
+</Field>
