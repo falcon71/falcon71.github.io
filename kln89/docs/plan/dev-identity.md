@@ -42,4 +42,5 @@ KLN 89 (house rules, section 7).
 ## Notes from help-quickstart
 
 - External hardware of the pilot's manual gives the borrowed names in the table of its events and in its examples; the download files are written by
-  `npm run hardware-files`, which lists each event under a readable name made from its constant (`KLN89_OBS`) (2026-12-29).
+  `npm run hardware-files`, which lists each event under a readable name made from its constant (`KLN89_OBS`) (2026-12-29). The places carry the comment
+  `kln90b#595`.

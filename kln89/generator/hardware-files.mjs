@@ -2,7 +2,7 @@
 // HEvents.ts: public/downloads/KLN89-SPADneXt-Events.xml and public/downloads/myevents.txt.
 // The events are read by readHEvents, which the developer lists use too, so that the files and the Controls page agree.
 // The names of the events are borrowed and do not say what the control is, so the tools list each event by the name of
-// its constant, which does (EVT_OBS becomes KLN89_OBS).
+// its constant, which does (EVT_OBS becomes KLN89_OBS). kln90b#595 gives the unit names of its own; list those then.
 // The site build reads only the two files; run this script (npm run hardware-files) whenever the pin moves.
 import {mkdirSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
