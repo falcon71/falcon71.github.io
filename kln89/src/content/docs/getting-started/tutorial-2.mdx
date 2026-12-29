@@ -1,0 +1,430 @@
+---
+title: Tutorial flight 2
+description: A flight from Yakima to Boeing Field that walks you through building a flight plan with a SID, an airway, a STAR and an RNAV approach, flying a VOR radial and a hold in OBS mode, reading the safe altitudes near Mount Rainier and planning the descent with VNAV.
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import DirectToKey from '../../../components/DirectToKey.astro';
+import Callout from '@shared/components/Callout.astro';
+import Term from '../../../components/Term.astro';
+
+This flight takes you from Yakima across the Cascades to Boeing Field in Seattle on an IFR route. You enter the route into FPL 0 by hand, load a <Term t="SID" />, a <Term t="STAR" /> and an <Term t="RNAV" /> approach, and clean up the waypoints they repeat. In flight you fly the SID along a VOR radial and a hold in OBS mode, read the safe altitudes near Mount Rainier and plan the descent with VNAV.
+
+| Departure | Destination | Distance | Aircraft | Checked with |
+| --- | --- | --- | --- | --- |
+| KYKM, Yakima Air Terminal/McAllister Field, runway 27 | KBFI, Boeing Field/King County International, runway 32L | 100 NM along the flight plan | A small single-engine propeller aircraft that carries the KLN 89 | The screens show the FAA's data of AIRAC 2610 |
+
+The route is `KYKM/27 YKM7 TITON V4 CHINS CHINS5 KBFI/R32LY`: the YAKIMA SEVEN SID from runway 27 to TITON, the airway V4 to CHINS, the CHINS FIVE STAR and the RNAV (GPS) Y approach to runway 32L. With the climb, the turn back to Yakima and the hold, the flight takes about an hour.
+
+## What you need
+
+You need an aircraft in which the KLN 89 is the main GPS: the KLN 89 must drive your CDI or HSI. That is the normal installation. If the needle of your CDI or HSI does not move once FPL 0 is active, choose another aircraft.
+
+<Callout kind="availability">
+The approach at the end of this flight needs a unit installed for non-precision approaches, which has APT 8. Not every aircraft has such an installation. The SID and the STAR are on APT 7, which every installation has, so fly this flight all the same: you load both and fly a visual approach at the end instead of the RNAV approach.
+</Callout>
+
+The flight builds on [Tutorial flight 1](/kln89/getting-started/tutorial-1/): it takes the power-on, the cursor and entering an identifier as known, and starts with the unit on and NAV ready at Yakima.
+
+The unit holds no altitudes, no headings and no holding patterns of the procedures, so fly with the charts. The FAA's [chart search](https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dtpp/search/) finds them by airport:
+
+- for KYKM, the airport diagram and the SID YAKIMA SEVEN;
+- for KBFI, the airport diagram, the STAR CHINS FIVE and the approach RNAV (GPS) Y RWY 32L.
+
+For V4 between TITON and CHINS you need the FAA's [IFR en route low altitude chart](https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/ifr/) L-13, which shows V4 about one third from the top, at the left edge of the chart. Every altitude, and the turns and the courses of the hold at TITON, comes from these charts.
+
+## Entering the flight plan
+
+You enter the route into FPL 0 on the ground at Yakima, waypoint by waypoint: KYKM, TITON, CADED, CHINS and KBFI. [Creating a flight plan](/kln89/operation/flight-plans/#creating-a-flight-plan) explains each step; [Keyboard mode](/kln89/unit/keyboard-mode/) lets you type the identifiers instead.
+
+**The unit cannot load an airway.** FPL 0 holds waypoints only, so you enter V4 fix by fix from the en route chart: TITON where you join it, CADED on the way and CHINS where you leave it. A route loaded from the <Term t="EFB" /> can name an airway, but the unit enters it as its fixes too ([Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb)); this flight enters its route by hand.
+
+FPL 0 must be empty. If it holds an old route, delete it first ([Deleting a flight plan](/kln89/operation/flight-plans/#deleting-a-flight-plan)).
+
+To enter the route:
+
+1. Turn the outer knob to the FPL pages and the inner knob to FPL 0.
+2. Press <kbd>CRSR</kbd>. The cursor is on the blank first waypoint position.
+3. Enter KYKM with the knobs and press <kbd>ENT</kbd>. The unit shows APT 1 of Yakima for approval, in place of FPL 0. Press <kbd>ENT</kbd> again to approve it. FPL 0 returns with the cursor on the next blank waypoint position.
+4. Enter TITON the same way and approve INT 1. With two waypoints in FPL 0, the unit makes the leg from KYKM to TITON active at once. Where the unit reads the course of your CDI or HSI, the <Term t="MSG">message prompt</Term> flashes in the status column a little later for `Adj Nav Crs to 302°`. Leave it for now; the course changes with the next steps.
+5. Enter CADED, CHINS and KBFI the same way.
+6. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+<KlnScreen screen="tutorial-2/fpl-0-route" />
+
+The page shows four rows, so `4:CHINS` is out of view: the last waypoint stays in the bottom row ([The FPL pages: waypoints in a list](/kln89/pages/fpl/#the-fpl-pages-waypoints-in-a-list)). Every waypoint has a colon after its number: you entered it, so it is an en route waypoint. The active leg symbol runs from `1:KYKM` to `2:TITON` ([The active leg symbol](/kln89/pages/fpl/#the-active-leg-symbol)). If an identifier brings up the Duplicate Waypoint page, choose the one in Washington ([Choosing between duplicate identifiers](/kln89/operation/waypoints/#choosing-between-duplicate-identifiers)).
+
+## Loading the SID
+
+The SID goes into FPL 0 on the ground, from APT 7 of Yakima ([Loading a SID](/kln89/operation/departures-arrivals/#loading-a-sid)). YAKIMA SEVEN is listed as `YKM7`.
+
+To load YKM7:
+
+1. Show KYKM on APT 1, as you showed Friday Harbor in Tutorial flight 1.
+2. Turn the inner knob counterclockwise to APT 7. KYKM has SIDs only, so APT 7 has one page.
+3. Press <kbd>CRSR</kbd> and turn the outer knob until the cursor is on `3 YKM7`.
+
+   <KlnScreen screen="tutorial-2/apt-7-sid-procedure" />
+
+4. Press <kbd>ENT</kbd>. The unit shows the waypoints of the SID at once, `YKM` and `TITON`, with the cursor on `ADD TO FPL 0?`. It asks for no runway, because every runway of YKM7 leads to the same waypoints, and for no <Term t="Transition">transition</Term>, because YKM7 has none.
+
+   <KlnScreen screen="tutorial-2/apt-7-sid-load" />
+
+5. Press <kbd>ENT</kbd> on `ADD TO FPL 0?`. The unit loads the SID and shows FPL 0 in place of APT 7.
+
+<KlnScreen screen="tutorial-2/fpl-0-sid" />
+
+The SID stands right after `1:KYKM` under its header `YKM7-SID`, and its waypoints have a period after the number. The page starts at the header, so `1:KYKM` is out of view above it. `TITON` is now in FPL 0 twice: `3.TITON` of the SID and `4:TITON`, the en route waypoint you entered. The unit tells you so with `Redundant WPTs In FPL` ([`Redundant WPTs In FPL`](/kln89/operation/departures-arrivals/#redundant-wpts-in-fpl)); you delete the copies once all procedures are loaded.
+
+The active leg is now the leg from KYKM to YKM, the leg of FPL 0 closest to the aircraft ([Flying a SID or a STAR](/kln89/operation/departures-arrivals/#flying-a-sid-or-a-star)). Press <kbd>MSG</kbd> to read the messages. Where the unit reads your indicator, one is `Adj Nav Crs to 74°`, which comes a little after the other: turn your CDI or HSI to 74°. Press <kbd>MSG</kbd> again to close the MSG page. Where the unit does not read your indicator, turn it to 74° all the same; in flight the unit then tells you a new course with `GPS Course is nnn°` after a direct-to or at a turn ([The course messages](/kln89/operation/modes-of-operation/#the-course-messages)).
+
+Of YKM7 the unit keeps the two waypoints, YKM and TITON. It drops the climb from the runway, which ends at an altitude, and the heading that intercepts the radial to TITON, because neither ends at a waypoint ([What the unit keeps of a procedure](/kln89/operation/departures-arrivals/#what-the-unit-keeps-of-a-procedure)). The navigation data codes no hold in YKM7, so the unit knows nothing of the hold at TITON that the chart shows. You fly the turns toward YKM and TITON as the chart shows, and the hold yourself, as the departure and the hold below describe.
+
+## Loading the STAR
+
+On a real flight you load the STAR en route, once you know which STAR you get. Here you load it on the ground, so that the whole flight plan is ready before takeoff. CHINS FIVE is on APT 7 of Boeing Field as `CHINS5`.
+
+To load CHINS5:
+
+1. Turn the outer knob to the APT pages and the inner knob to APT 1, and enter KBFI.
+2. Turn the inner knob counterclockwise, past APT 8 if the unit has it, to APT 7. KBFI has SIDs and STARs, and this way you come to its STARs first ([APT 7: SID and STAR procedures](/kln89/pages/apt/#apt-7-sid-and-star-procedures)).
+3. Press <kbd>CRSR</kbd>. The cursor comes on at `1 CHINS5`.
+
+   <KlnScreen screen="tutorial-2/apt-7-star-procedure" />
+
+4. Press <kbd>ENT</kbd>. The unit shows the transitions of CHINS5: `1 PDT`, `2 SUNED` and `3 YKM`.
+5. Turn the outer knob until the cursor is on `3 YKM`.
+
+   <KlnScreen screen="tutorial-2/apt-7-star-transition" />
+
+6. Press <kbd>ENT</kbd>. The unit shows the first and the last waypoint of the STAR from YKM, with the cursor on `ADD TO FPL 0?`. It asks for no runway, because every runway of CHINS5 leads to the same waypoints.
+
+   <KlnScreen screen="tutorial-2/apt-7-star-load" />
+
+7. Press <kbd>ENT</kbd> on `ADD TO FPL 0?`. The unit loads the STAR in front of KBFI and shows FPL 0.
+
+**A transition must be selected whenever the procedure has one.** Your route joins CHINS5 at CHINS, but every transition of CHINS5 starts before CHINS, and the list has no entry for the STAR from CHINS alone. This is the unit's correct behavior, not a fault ([A transition must be selected](/kln89/operation/departures-arrivals/#a-transition-must-be-selected)). You select the transition that suits the route best, here YKM, and delete the waypoints that FPL 0 then holds twice.
+
+The STAR goes after `6:CHINS`, in front of KBFI. To see it, press <kbd>CRSR</kbd> and turn the outer knob down the list:
+
+<KlnScreen screen="tutorial-2/fpl-0-star" />
+
+`8.CHINS` repeats the en route waypoint `6:CHINS`, and `Redundant WPTs In FPL` comes again. `7.YKM` raises no message, because the YKM that FPL 0 already holds is in the SID, not among the en route waypoints, yet it would send you from CHINS back to Yakima. Read the message with <kbd>MSG</kbd>, and press <kbd>CRSR</kbd> to turn the cursor off.
+
+## Loading the approach
+
+<Callout kind="availability">
+Approaches are available only if the unit is installed for non-precision approaches. Without such an installation the unit has no APT 8; skip this section and go on with [Deleting the waypoints the flight plan holds twice](#deleting-the-waypoints-the-flight-plan-holds-twice).
+</Callout>
+
+The approach goes into FPL 0 from APT 8 of Boeing Field, which lists RNAV (GPS) Y RWY 32L as `RNAV  32L` ([Loading an approach](/kln89/operation/approaches/#loading-an-approach)). It is the only approach of KBFI that the unit offers ([Which approaches the unit offers](/kln89/operation/approaches/#which-approaches-the-unit-offers)).
+
+To load the approach:
+
+1. Turn the outer knob to the APT pages. The unit shows the SIDs of KBFI on APT 7.
+2. Turn the inner knob two steps clockwise, past the STARs, to APT 8.
+3. Press <kbd>CRSR</kbd>. The cursor comes on at `1 RNAV  32L`.
+
+   <KlnScreen screen="tutorial-2/apt-8-approach" />
+
+4. Press <kbd>ENT</kbd>. The unit lists the <Term t="IAF">initial approach fixes</Term> after `IAF`: `ARVAD`, `HUMPP` and `WOODI`.
+5. Turn the outer knob until the cursor is on `2 HUMPP`.
+
+   <KlnScreen screen="tutorial-2/apt-8-iaf" />
+
+6. Press <kbd>ENT</kbd>. The unit shows the first and the last waypoint of the approach, HUMPP and LOFAL, where the missed approach ends, with the cursor on `ADD TO FPL 0?`.
+
+   <KlnScreen screen="tutorial-2/apt-8-load" />
+
+7. Press <kbd>ENT</kbd> on `ADD TO FPL 0?`. The unit loads the approach after the STAR, in front of KBFI, and shows FPL 0.
+
+**An approach starts only at an IAF.** CHINS5 runs over HUMPP and AUBRN, the IAF and the intermediate fix of the approach, but you cannot start the approach at AUBRN. You select the IAF on the STAR, HUMPP, as the unit requires ([An approach starts only at an IAF](/kln89/operation/approaches/#an-approach-starts-only-at-an-iaf)).
+
+This load raises no message, although HUMPP and AUBRN are now in FPL 0 twice: the copies stand in the STAR, and only copies among the en route waypoints raise one ([Waypoints that FPL 0 holds twice](/kln89/operation/approaches/#waypoints-that-fpl-0-holds-twice)).
+
+## Deleting the waypoints the flight plan holds twice
+
+FPL 0 now holds five waypoints that the procedures repeat. Delete them from the bottom of the list up, so that the numbers of the waypoints above stay as this list gives them:
+
+- **`11.AUBRN` and `10.HUMPP`,** the end of the STAR. The approach starts at HUMPP and runs over AUBRN, and the waypoints of an approach cannot be deleted, so the copies go from the STAR.
+- **`7.YKM`,** the start of the STAR's transition. It lies behind you by the time you reach CHINS.
+- **`6:CHINS`,** the en route copy of the STAR's `8.CHINS`. Delete the en route copy, so that the STAR stays complete.
+- **`4:TITON`,** the en route copy of the SID's `3.TITON`. Delete the en route copy, so that the SID stays complete.
+
+To delete them:
+
+1. Press <kbd>CRSR</kbd> and turn the outer knob until the cursor is on `11.AUBRN`.
+2. Press <kbd>CLR</kbd>. The row asks `Del` and the identifier with `?`.
+
+   <KlnScreen screen="tutorial-2/fpl-0-delete" />
+
+3. Press <kbd>ENT</kbd>. The waypoint is gone, and the rows below it move up. The cursor stays in its row, now on the header of the approach, which reads `CHANGE APPR?`.
+4. Turn the outer knob to the next waypoint of the list above, and delete it the same way.
+
+**Read the row before you press <kbd>CLR</kbd>.** After a deletion the cursor can stand on a header, and there <kbd>CLR</kbd> asks to delete the whole procedure, with `DELETE APPR?` or `DELETE STAR?`. If you get that question, press <kbd>CLR</kbd> again to withdraw it ([Deleting a procedure](/kln89/operation/departures-arrivals/#deleting-a-procedure)).
+
+When all five are gone, press <kbd>CRSR</kbd> to turn the cursor off. [Deleting a waypoint](/kln89/operation/flight-plans/#deleting-a-waypoint) explains the steps, and how to keep a waypoint you selected by mistake. The list stays where the cursor left it until you turn to another page and back. FPL 0 now holds 15 waypoints and reads from the top:
+
+<KlnScreen screen="tutorial-2/fpl-0-done" />
+
+Further down, the STAR `CHINS5-STAR` holds `5.CHINS` and `6.RADDY`, and the approach follows with its header `RNAV  32L  KBFI`:
+
+<KlnScreen screen="tutorial-2/fpl-0-done-approach" />
+
+After `8 COVOG` come `9 AUBRN`, `10 DUANEf`, the runway `11 RW32Lm`, the fence `*NO WPT SEQ`, the missed approach `12 FEVAS`, `13 GRRAM` and `14 LOFALh`, and the airport `15:KBFI` ([The approach in FPL 0](/kln89/operation/approaches/#the-approach-in-fpl-0)). Compare the waypoints with your charts once more before you go on.
+
+The column beside the waypoints helps with that: it shows distances to start with, and it can show the <Term t="DTK">desired track</Term> of each leg instead ([The column beside the waypoints](/kln89/pages/fpl/#the-column-beside-the-waypoints)).
+
+To compare the courses with the charts:
+
+1. Press <kbd>CRSR</kbd>, if the cursor is not on already, and turn the outer knob counterclockwise until the cursor is on `1:KYKM`.
+2. Turn the outer knob one step clockwise. The cursor is on the title of the column, `Dis`.
+3. Press <kbd>CLR</kbd> three times, past the estimated time en route and the estimated time of arrival, to `Dtk`.
+4. Turn the outer knob clockwise down the list. Each row shows the desired track of the leg that ends at its waypoint.
+5. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+<KlnScreen screen="tutorial-2/fpl-0-dtk" />
+
+The leg to TITON shows 291°, not the 284° of the chart; [The departure](#the-departure) explains why.
+
+**Without an approach** in FPL 0, delete only `7.YKM`, `6:CHINS` and `4:TITON`. The STAR keeps HUMPP and AUBRN, and FPL 0 ends with `7.HUMPP`, `8.AUBRN` and `9:KBFI`.
+
+## The flight plan in the EFB
+
+<Callout kind="sim-only">
+The real unit has no EFB. In the simulator, the EFB can ask the unit for FPL 0.
+</Callout>
+
+With FPL 0 complete, you can show it in the simulator's EFB as a reference for the flight ([Sending FPL 0 to the EFB](/kln89/operation/flight-plans/#sending-fpl-0-to-the-efb)). Open the flight planner app of the EFB, select the Route tab, click Import and choose `REQUEST FROM AVIONICS`. The unit sends KYKM and KBFI as the airports, YKM7, CHINS5 with its transition YKM and the approach with HUMPP by name, and CADED as the only en route fix, because every other waypoint belongs to a procedure. FPL 0 stays as it is. The EFB names runway 09 for the SID and runway 14L for the STAR, because the unit asked you for no runway; that changes nothing in FPL 0, and you still depart from runway 27 and land on 32L.
+
+## The departure
+
+YAKIMA SEVEN has you make a climbing right turn from runway 27 direct to YKM, and then follow the radial 284 of YKM to TITON. The unit holds YKM and TITON, so you fly the turns toward them as the chart shows; then OBS mode flies the radial the way a VOR receiver does ([OBS mode](/kln89/operation/modes-of-operation/#obs-mode)).
+
+Before you taxi, turn the outer knob one step counterclockwise from the FPL pages to the NAV pages, and the inner knob to NAV 1. From FPL 0 with the cursor on a waypoint, the Direct To page would offer that waypoint; with NAV 1 it offers the active waypoint ([The default waypoint](/kln89/operation/direct-to/#the-default-waypoint)).
+
+To fly to YKM:
+
+1. Take off from runway 27 and start the climbing right turn toward YKM as the chart says. The unit flies the leg from KYKM to YKM, which the turn takes you away from at first.
+2. Press <DirectToKey />. The Direct To page offers YKM, the active waypoint.
+
+   <KlnScreen screen="tutorial-2/direct-to-ykm" />
+
+3. Press <kbd>ENT</kbd>. The unit shows no waypoint page for a waypoint that the Direct To page offers, so the direct-to is active at once: NAV 1 shows the Direct To symbol before `YKM`, with the D-bar centered on a course from where you are.
+
+The direct-to lays a new course to YKM, the way [Recentering the D-bar](/kln89/operation/direct-to/#recentering-the-d-bar) describes, and because YKM is in FPL 0 the unit goes on along FPL 0 after it ([Flying direct to a waypoint of the flight plan](/kln89/operation/direct-to/#flying-direct-to-a-waypoint-of-the-flight-plan)). If the message prompt flashes, read `Adj Nav Crs to` or `GPS Course is` and turn your CDI or HSI to the course it gives.
+
+To fly the radial in OBS mode:
+
+1. Turn the course of your CDI or HSI to 284°, the radial of the chart.
+2. Press the <kbd>OBS</kbd> button right after that: in leg mode, a unit that reads your indicator would soon ask you to turn it back to the course to YKM. The unit changes to OBS mode, and the mode annunciation shows `284` in place of `Leg`.
+
+   <KlnScreen screen="tutorial-2/nav-1-obs-284" />
+
+3. Fly over YKM and turn right onto the radial, as the chart says. The unit keeps YKM as the active waypoint, because it never sequences in OBS mode, and the D-bar shows how far you are from the radial.
+
+**Where the unit does not read your indicator,** it chooses the course itself in step 2, the course to YKM, and puts the cursor on it. Turn the inner knob until the mode annunciation shows `284`, and press <kbd>CRSR</kbd> to turn the cursor off ([The selected course](/kln89/operation/modes-of-operation/#the-selected-course)). The same holds for every change to OBS mode on this flight: check the course under the cursor, change it if needed, and press <kbd>CRSR</kbd>.
+
+Before YKM the TO/FROM indicator already shows FROM, because the course points away from YKM to the northwest; the D-bar shows where the radial lies and centers once you are on it. Past YKM, on the radial, at 5 NM out, NAV 1 looks like this:
+
+<KlnScreen screen="tutorial-2/nav-radial" />
+
+The mode annunciation shows `284`, `TK` a track of 284°, and the D-bar is centered. The bearing points back to YKM, 104°, the reciprocal of the radial.
+
+Once you are established on the radial, change back to [leg mode](/kln89/operation/modes-of-operation/#leg-mode). Leg mode flies the leg of FPL 0 to TITON and gives you its desired track as the course for your indicator.
+
+To change back to leg mode, press the <kbd>OBS</kbd> button again. The unit changes to leg mode, and the mode annunciation shows `Leg`.
+
+YKM lies behind you, so the unit makes the leg of FPL 0 closest to you active, the leg from YKM to TITON ([Changing between the modes](/kln89/operation/modes-of-operation/#changing-between-the-modes)). On NAV 1 it reads like this:
+
+<KlnScreen screen="tutorial-2/nav-1-leg-titon" />
+
+<Callout kind="info">
+The desired track of the leg to TITON is 290°, not 284°, although the leg runs along the radial. The radial is measured with the published magnetic variation of YKM, 21°E, which VOR 2 shows; the unit measures the desired track with the variation where you are ([Magnetic variation](/kln89/operation/modes-of-operation/#magnetic-variation)), and the selected course at TITON with the variation at TITON, both about 6° less ([The selected course](/kln89/operation/modes-of-operation/#the-selected-course)). Every course along the radial that the chart gives therefore reads about 6° more on the unit wherever YKM is not the active waypoint, the inbound course of the hold at TITON included; with YKM active, the selected course uses YKM's own variation and reads as charted.
+</Callout>
+
+Where the unit reads your indicator, the message prompt flashes for `Adj Nav Crs to 290°`: turn the indicator to 290°. Where it does not read it, no message comes for a change of the course mode; turn the indicator to 290° as `DTK` shows.
+
+## The hold at TITON
+
+YAKIMA SEVEN has a holding pattern at TITON, in which you climb to the altitude the charts give for V4 before you go on; the STAR needs at least 10,000 ft. The chart gives the hold an inbound course of 284°, toward TITON, and an outbound course of 104°; fly the turns as the chart shows them. The unit does not fly the hold, so you fly it in OBS mode with TITON as the active waypoint, and the inbound course reads 290° on the unit, for the reason [The departure](#the-departure) gives for the desired track.
+
+The unit gives you no reminder before TITON, because the navigation data codes no hold in YKM7: change to OBS mode yourself before you reach TITON. Where the data of a procedure has a hold, the unit reminds you of it with `If Required Select OBS` ([`If Required Select OBS`](/kln89/operation/departures-arrivals/#if-required-select-obs)).
+
+To enter the hold:
+
+1. Leave your CDI or HSI on 290°, the desired track of the leg to TITON: it is the inbound course of the hold, 284° on the chart, as the unit counts it at TITON.
+2. Before you reach TITON, press the <kbd>OBS</kbd> button. The unit changes to OBS mode with TITON as the active waypoint and the selected course 290°. The mode annunciation shows `290`, and the D-bar is centered: the course line runs along the radial.
+
+   <KlnScreen screen="tutorial-2/obs-titon" />
+
+3. Fly the hold by the chart. TITON stays the active waypoint the whole time, and the D-bar guides you on the inbound leg.
+
+Where the unit does not read your indicator, it chooses the course of the leg, about 290°, itself and puts the cursor on it: check it, and press <kbd>CRSR</kbd> to turn the cursor off.
+
+With the inbound course as the selected course, the TO/FROM indicator shows FROM only from TITON until you are abeam TITON again in the turn to the outbound leg. The outbound leg lies on the side of TITON you come from, so on it, as on the inbound leg, the indicator shows TO.
+
+When you have reached your altitude, leave the hold on the inbound leg, with TITON ahead of you, and change back to leg mode as on the departure, with the <kbd>OBS</kbd> button, and check that the mode annunciation shows `Leg`. The unit flies to TITON along the selected course and then goes on along FPL 0 to CADED. Change to leg mode before TITON: with TITON behind you, the unit makes the leg of FPL 0 closest to you active, and that can already be a leg after CADED ([Changing between the modes](/kln89/operation/modes-of-operation/#changing-between-the-modes)). If the message prompt flashes, turn your indicator to the course of the message.
+
+## En route
+
+From TITON the unit flies V4 over CADED to CHINS, and then the STAR on to RADDY, in leg mode. It sequences from waypoint to waypoint by itself, with [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting) before each one, and the turns along V4 are a degree or two. The header `CHINS5-STAR` is no waypoint, so the unit goes from CADED straight on to CHINS ([The procedure in FPL 0](/kln89/operation/departures-arrivals/#the-procedure-in-fpl-0)).
+
+Past CHINS the leg to RADDY runs south of Mount Rainier, so look at the safe altitudes. Press <kbd>ALT</kbd> for ALT 1. At 8 NM past CHINS it looks like this:
+
+<KlnScreen screen="tutorial-2/alt-1-cascades" />
+
+{/* ahead of the KLN 90B, issues 196 and 597: the KLN 90B manual still describes the behavior before the fix */}
+`MSA`, the minimum safe altitude around you, shows 16,800 ft: the one-degree sector that holds Mount Rainier begins about 3 NM past CHINS, and the unit counts a sector for as long as it is within about 5 NM of you. `ESA`, the highest minimum safe altitude along the rest of FPL 0, shows the same, and in leg mode it has shown 16,800 ft since Yakima, because the route crosses this sector ([Minimum safe altitudes](/kln89/pages/alt/#minimum-safe-altitudes)). Until shortly before CHINS, `MSA` showed 8,500 ft; about 1 NM past RADDY it falls to 10,300 ft. `MSA` and `ESA` are off-route values: they cover the highest terrain anywhere in a sector, while the route has its own minimum altitudes on the en route chart, such as 7,400 ft on V4 between TITON and CADED.
+
+Press <kbd>ALT</kbd> twice to go back to NAV 1. For a map, turn the inner knob one step counterclockwise from NAV 1 to NAV 4. It is still in actual track up, if you turned it so in Tutorial flight 1, because NAV 4 keeps the map orientation; if it shows north up, turn it to actual track up as you did there ([The map orientation](/kln89/pages/nav/#the-map-orientation)).
+
+<KlnScreen screen="tutorial-2/nav-4-cascades" />
+
+The leg to RADDY runs straight up the map ahead of the aircraft symbol, with CHINS behind you at the bottom edge and HUMPP beyond RADDY at the top edge. The `AUTO` range scale, 40 NM on this screen, holds the active waypoint and the one after it ([The range scale and AUTO](/kln89/pages/nav/#the-range-scale-and-auto)). The status column shows RADDY with its distance, the mode annunciation and your groundspeed ([The status column of NAV 4](/kln89/pages/nav/#the-status-column-of-nav-4)).
+
+Before RADDY, plan the descent for the arrival with [VNAV](/kln89/operation/vnav/) on ALT 2. CHINS FIVE has a propeller aircraft cross RADDY at 10,000 ft, and the approach has you at or above 6,000 ft at COVOG, its waypoint after HUMPP; check both on your charts. VNAV lays a vertical path from 10,000 ft down to 6,000 ft at COVOG. You set its slope with a groundspeed and a vertical speed: 600 fpm at 120 kt is 300 ft per NM, about 3°. The path stays where it is when you fly at another groundspeed than you entered, and then another vertical speed keeps you on it ([The vertical speed](/kln89/operation/vnav/#the-vertical-speed)). VNAV takes your altitude from [the altitude input](/kln89/operation/gps-receiver/#the-altitude-input) with the unit's altimeter baro setting applied, so keep that setting the same as your altimeter's ([The baro setting](/kln89/operation/alerts/#the-baro-setting)).
+
+To plan the descent, at 10,000 ft and 12 NM past CHINS:
+
+1. Press <kbd>ALT</kbd>. ALT 1 appears with the cursor on the baro setting. Check that it is the one on your altimeter, and if not, set it with the inner knob.
+2. Press <kbd>ALT</kbd> again. ALT 2 appears with the cursor on the selected altitude.
+3. Turn the inner knob clockwise until the field shows `06000`, 6,000 ft.
+4. Turn the outer knob one step clockwise to the waypoint. It shows RADDY, the active waypoint.
+5. Turn the inner knob two steps clockwise, past HUMPP, to COVOG. The field offers the waypoints of FPL 0, so you enter no identifier.
+6. Turn the outer knob two steps clockwise, past the offset, which stays `+00`, to the groundspeed, and turn the inner knob until it shows `120`.
+7. Turn the outer knob one step clockwise onto the vertical speed. VNAV starts at once at the vertical speed the field shows, about `-0200`, the one from where you are: it is active, and the top line shows the advisory altitude, your present 10,000 ft. The next step replaces that vertical speed.
+8. Turn the inner knob counterclockwise until the field shows `-0600`. VNAV starts again at 600 fpm, and the top line shows `Vnv in` and the time to the descent point.
+
+   <KlnScreen screen="tutorial-2/alt-2-vnav-covog" />
+
+9. Press <kbd>ALT</kbd> to go back to the page you came from. VNAV goes on whatever page is shown.
+
+[Setting up a descent or a climb](/kln89/operation/vnav/#setting-up-a-descent-or-a-climb) explains each step, and [Which waypoint VNAV can use](/kln89/operation/vnav/#which-waypoint-vnav-can-use) why COVOG, a waypoint of the approach after the active waypoint, will do. Without an altitude input, ALT 2 needs the altitude to start from first: turn the outer knob one step counterclockwise from the selected altitude and enter `10000`, 10,000 ft, there ([VNAV without an altitude input](/kln89/operation/vnav/#vnav-without-an-altitude-input)). Without an approach in FPL 0 there is no COVOG to choose; plan the descent to KBFI instead, as [A visual approach without approaches on the unit](#a-visual-approach-without-approaches-on-the-unit) describes.
+
+The descent point lies about 11 NM past RADDY, about 3 NM before HUMPP and about 27 NM ahead of you. Hold 10,000 ft until then, because the unit plans the descent point from your present altitude; the unit counts down to it, and there VNAV becomes active ([Flying the vertical path](/kln89/operation/vnav/#flying-the-vertical-path)).
+
+## The descent and the arrival
+
+From RADDY the unit flies the STAR on to HUMPP and the approach over COVOG and AUBRN to DUANE, its <Term t="FAF" />, and VNAV guides your descent to 6,000 ft at COVOG. The approach header `RNAV  32L  KBFI` is no waypoint, like the header of the STAR, so the unit goes from RADDY straight on to HUMPP. The STAR and the approach are legs of FPL 0, and leg mode flies all their turns with [turn anticipation](/kln89/operation/sequencing/#turn-anticipation); none needs OBS mode.
+
+Fly the descent on NAV 1: its last line can show the state of VNAV, the countdown and then the advisory altitude, below the D-bar ([The lines that CLR changes](/kln89/pages/nav/#the-lines-that-clr-changes)). NAV 4 cannot show it, and ALT 2 stays the page where you enter the plan.
+
+To show VNAV on NAV 1:
+
+1. Turn the outer knob to the NAV pages and the inner knob to NAV 1.
+2. Press <kbd>CRSR</kbd>. The cursor comes on at the line of the D-bar.
+3. Turn the outer knob one step clockwise. The cursor is on the last line, which shows the bearing to the active waypoint.
+4. Press <kbd>CLR</kbd> twice, past the radial from the waypoint, to `Vnv`. The line shows `Vnv` and the time to the descent point.
+5. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+Shortly past RADDY the message prompt flashes for `Airspace Alert`, as in Tutorial flight 1: your track meets the Seattle Class B, and at 10,000 ft you are at its ceiling, within the vertical buffer of the alert. Read it with <kbd>MSG</kbd>, and press <kbd>MSG</kbd> again. The message stays in the list until the unit arms the approach, near HUMPP, because the airspace alert is silent in the approach modes ([The airspace alert](/kln89/operation/alerts/#the-airspace-alert)).
+
+10 NM before HUMPP and at 120 kt, NAV 1 looks like this:
+
+<KlnScreen screen="tutorial-2/nav-1-vnav-countdown" />
+
+Shortly before the descent point, about 6 NM before HUMPP, the message prompt flashes for `Vnv Alert`. The unit raises it because ALT 2 is not shown when it falls due, and NAV 1 does not count, although it shows the countdown ([`Vnv Alert`](/kln89/operation/vnav/#vnv-alert)). Press <kbd>MSG</kbd> to read it; the MSG page lists the airspace alert with it. Press <kbd>MSG</kbd> again to return to NAV 1.
+
+About 3 NM before HUMPP VNAV becomes active, and shortly after, about 2 NM before HUMPP, the unit arms the approach. The descent point and the arming are independent of each other: the descent point comes from your altitude, the groundspeed and the vertical speed, the arming from the distance to Boeing Field, and on this route, at 10,000 ft, the two happen to lie close together. What you see:
+
+- The last line of NAV 1 shows `Vnv` and the advisory altitude: this is your descent point ([Flying the vertical path](/kln89/operation/vnav/#flying-the-vertical-path)).
+- The ARM annunciator of the GPS APR switch lights. The unit arms the approach by itself as you come near Boeing Field ([Arming the approach](/kln89/operation/approaches/#arming-the-approach)); you do not press the switch. The mode annunciation stays `Leg`.
+- The message prompt flashes for `Press ALT To Set Baro`, which asks you to check the baro setting before the approach ([`Press ALT To Set Baro`](/kln89/operation/approaches/#press-alt-to-set-baro)). Where an air data system supplies the baro setting, the message does not come, and you skip the steps below.
+
+<KlnScreen screen="tutorial-2/nav-1-vnav-arm" />
+
+Start the descent first, and answer the message once you are on the path. The message changes nothing in VNAV, and VNAV changes nothing in the approach.
+
+To check the baro setting:
+
+1. Press <kbd>ALT</kbd>. ALT 1 appears with the cursor on the baro setting. The message prompt stops flashing: the message is answered once an ALT page is shown.
+
+   <KlnScreen screen="tutorial-2/alt-baro" />
+
+2. Check that the baro setting is the one on your altimeter, and if not, set it with the inner knob ([The baro setting](/kln89/operation/alerts/#the-baro-setting)).
+3. Press <kbd>ALT</kbd> twice. ALT 2 appears after the first press, NAV 1 returns with the second. Leave the inner knob alone on ALT 2: the cursor is on the selected altitude, and a change there stops VNAV.
+
+With the arming, the CDI scale factor narrows to ±1.00 NM, so the needle of your CDI or HSI becomes more sensitive; NAV 1 can show the factor in place of the D-bar ([The CDI scale factor along the approach](/kln89/operation/approaches/#the-cdi-scale-factor-along-the-approach)).
+
+Descend so that your altimeter stays at the advisory altitude in the last line of NAV 1. 4 NM before COVOG it looks like this:
+
+<KlnScreen screen="tutorial-2/nav-1-descent" />
+
+As the unit passes COVOG, at 6,000 ft, VNAV ends: NAV 1 shows `Vnv Off`, and ALT 2 clears the plan ([When VNAV ends](/kln89/operation/vnav/#when-vnav-ends)). From COVOG on, fly the altitudes of the approach chart.
+
+For the approach, show NAV 4 with the `AUTO` range scale, which zooms in as the waypoints come closer, and set the bottom field of its status column to the cross-track error ([The status column of NAV 4](/kln89/pages/nav/#the-status-column-of-nav-4)). To set up NAV 4 for the approach:
+
+1. Turn the inner knob one step counterclockwise from NAV 1 to NAV 4.
+2. Press <kbd>CRSR</kbd>. The cursor comes on at the range scale. If the field does not show `AUTO`, turn the inner knob counterclockwise, past 1, until it does.
+3. Turn the outer knob two steps counterclockwise, past `Menu?`, to the bottom field of the status column.
+4. Press <kbd>CLR</kbd> twice, from the groundspeed past the estimated time en route, to the <Term t="XTK">cross-track error</Term>, which has an arrow behind it.
+5. Press <kbd>CRSR</kbd> to turn the cursor off. The map now shows the range scale the unit chooses in place of `AUTO`.
+
+Shortly before AUBRN the course turns right. The message prompt flashes for `Adj Nav Crs to 310°` or `GPS Course is 310°`: read the message with <kbd>MSG</kbd> and turn the indicator to 310°. Before DUANE the course turns by about 5° more; if the message prompt flashes again, turn the indicator to the course the message gives ([The course messages](/kln89/operation/modes-of-operation/#the-course-messages)).
+
+## The approach
+
+<Callout kind="info">
+The KLN 89 gives lateral guidance only: along the approach it has no glidepath and no vertical guidance ([Non-precision approaches](/kln89/operation/approaches/)). VNAV is for the descent: on this flight it ends at COVOG and gives no path for the final approach ([VNAV](/kln89/operation/vnav/)). Fly the altitudes of the approach chart.
+</Callout>
+
+Shortly before DUANE, the FAF, the unit makes the approach active by itself ([Activating the approach](/kln89/operation/approaches/#activating-the-approach)). The ACTV annunciator of the GPS APR switch lights, while the mode annunciation stays `Leg`. On the unit itself, NAV 1 tells you: its second line, set to `CDI Scale:` in place of the D-bar, shows `.30nm` ([The lines that CLR changes](/kln89/pages/nav/#the-lines-that-clr-changes)). The CDI scale factor narrows to ±0.30 NM by DUANE and keeps it on the final approach ([The CDI scale factor along the approach](/kln89/operation/approaches/#the-cdi-scale-factor-along-the-approach)).
+
+1.6 NM before DUANE the `AUTO` range scale shows 10 NM, which holds DUANE and the threshold beyond it:
+
+<KlnScreen screen="tutorial-2/nav-4-apr" />
+
+If the ACTV annunciator is not lit at DUANE, or NAV 1 still shows `CDI Scale:1.0nm`, the approach is not active, and the message page says why ([RAIM in an approach](/kln89/operation/approaches/#raim-in-an-approach)); do not fly the final approach on the unit then, but fly the missed approach.
+
+Past DUANE the active leg runs from DUANE to `RW32L`, the threshold of runway 32L, which is the <Term t="MAP" /> of the approach. Fly the final approach by the chart and land.
+
+The unit does not sequence past the MAP: in FPL 0 the fence `*NO WPT SEQ` follows `RW32L` ([The approach in FPL 0](/kln89/operation/approaches/#the-approach-in-fpl-0)). Past the threshold `RW32L` stays the active waypoint, your CDI or HSI shows FROM, and the distance counts up. NAV 4 draws no legs past the MAP, so it has little left to show there: turn the inner knob one step clockwise to NAV 1. 1 NM past the threshold it looks like this:
+
+<KlnScreen screen="tutorial-2/nav-1-past-threshold" />
+
+{/* kln90b#653: describes the current behavior; the fix makes NAV 4 with the knob pushed in offer the first waypoint of the missed approach like the other pages */}
+Start the missed approach from NAV 1 too: from NAV 4 the Direct To page would still offer `RW32L`, the MAP ([The missed approach](/kln89/operation/approaches/#the-missed-approach)).
+
+To fly the missed approach instead, once you have passed the threshold:
+
+1. Press <DirectToKey />. The Direct To page offers FEVAS, the first waypoint of the missed approach.
+
+   <KlnScreen screen="tutorial-2/direct-to-fevas" />
+
+2. Press <kbd>ENT</kbd>. The unit flies direct to FEVAS and shows NAV 1; turn the inner knob to NAV 4 to bring the map back ([What the unit does](/kln89/operation/direct-to/#what-the-unit-does)). The unit returns to approach arm mode, and the scale widens to ±1.00 NM at once.
+3. Fly the missed approach as the chart says. The unit sequences over FEVAS and GRRAM to LOFAL, the <Term t="MAHP" />, and where the course turns, a course message may ask you to turn your indicator.
+
+Near LOFAL the unit raises `If Required Select OBS` for the holding pattern of the chart ([`If Required Select OBS`](/kln89/operation/departures-arrivals/#if-required-select-obs)). In leg mode the unit flies over LOFAL and on to KBFI, so you hold in OBS mode.
+
+To hold at LOFAL:
+
+1. Turn your CDI or HSI to the inbound course of the hold from the chart.
+2. Before you reach LOFAL, press the <kbd>OBS</kbd> button. The unit changes to OBS mode: the mode annunciation shows the selected course, and the approach stays armed. Where the unit does not read your indicator, set the inbound course with the inner knob, and press <kbd>CRSR</kbd> to turn the cursor off.
+3. Fly the hold by the chart, as at TITON. LOFAL stays the active waypoint the whole time.
+4. To leave the hold, press the <kbd>OBS</kbd> button on the inbound leg, with LOFAL ahead. The unit changes to leg mode: the mode annunciation shows `Leg` again. The unit flies to LOFAL and goes on along FPL 0 to KBFI. `If Required Select OBS` comes again while you are near LOFAL; you need not answer it this time.
+
+## A visual approach without approaches on the unit
+
+On a unit without approaches, FPL 0 ends with the STAR's HUMPP and AUBRN and then KBFI, as [Deleting the waypoints the flight plan holds twice](#deleting-the-waypoints-the-flight-plan-holds-twice) shows, and you fly a visual approach to runway 32L. The unit stays in leg mode and en route all the way, and the D-bar keeps its en route scale to the airport. At AUBRN it goes on to KBFI; the message prompt flashes for `Adj Nav Crs to 313°` or `GPS Course is 313°`, and you turn the indicator to 313°. KBFI, the last waypoint of FPL 0, stays the active waypoint after you pass it ([When the unit does not sequence](/kln89/operation/sequencing/#when-the-unit-does-not-sequence)).
+
+CHINS FIVE gives a propeller aircraft no altitude at AUBRN, its last waypoint, so plan VNAV to KBFI itself, down to the pattern altitude of runway 32L, 700 ft MSL, which the FAA's [Boeing Field pilot page](https://www.faa.gov/flight_deck/bfi) gives. VNAV is advisory: its path is a plan for your descent, not a clearance. Give the path an offset of 3 NM, so that you reach pattern altitude 3 NM before the airport and not over the field.
+
+To plan the descent to KBFI, at 10,000 ft and 12 NM past CHINS, follow the steps of [En route](#en-route) with these entries:
+
+- the selected altitude `00700`, 700 ft;
+- the waypoint KBFI: turn the inner knob three steps clockwise, past HUMPP and AUBRN;
+- the offset `-03`: turn the outer knob one step clockwise from the waypoint and the inner knob three steps counterclockwise; the minus puts the end of the path before the airport;
+- the groundspeed `120`, one step of the outer knob clockwise from the offset, and the vertical speed `-0600`, as in the steps there.
+
+<KlnScreen screen="tutorial-2/alt-2-vnav-kbfi" />
+
+The descent point lies about 6 NM before HUMPP, and VNAV ends 3 NM before KBFI, where the advisory altitude reaches 700 ft. The airspace alert for the Seattle Class B stays, because no approach arms: once you have entered the area, `Inside SUA` takes the place of `Airspace Alert`.
+
+Boeing Field lies close to Seattle-Tacoma, and its VFR arrival is intricate. Read the VFR procedures in the KBFI entry of the Chart Supplement, which the FAA's [Chart Supplement search](https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/search/) finds, and the FAA's [Boeing Field pilot page](https://www.faa.gov/flight_deck/bfi), and fly the arrival and the pattern as they say.
+
+## Where to go next
+
+- [Non-precision approaches](/kln89/operation/approaches/) explains the approach modes, RAIM in an approach and the missed approach in full.
+- [VNAV](/kln89/operation/vnav/) covers climbs, offsets and when VNAV ends.
+- [Storing FPL 0](/kln89/operation/flight-plans/#storing-fpl-0) keeps this route in a numbered flight plan for the next flight.

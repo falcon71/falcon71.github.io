@@ -1,0 +1,39 @@
+<Field id="to" title="Active waypoint">
+	The first waypoint of the <Term t="SID" />, which is the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint), with the head of the active leg symbol in front of it. A period in place of the colon shows that the waypoint belongs to a SID or a <Term t="STAR" />.
+</Field>
+
+<Field id="titon" title="Last waypoint of the SID">
+	The last waypoint of the SID, with a period after the number.
+</Field>
+
+<Field id="caded" title="En route waypoint">
+	An en route waypoint after the SID, with a colon after its number.
+</Field>
+
+<Field id="last" title="Last waypoint">
+	The last waypoint of FPL 0, the destination airport. While the list is longer than the page, the last waypoint stays in the bottom row and the rows between scroll. The numbers count every waypoint of FPL 0, those of procedures included.
+</Field>
+
+<Field id="column" title="Title of the column">
+	The title of the column on the right: `Dtk` stands for the desired tracks of the legs. In OBS mode it reads `OBS`. The `>` marks a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> changes what the column shows. The title hides the value of the waypoint in the top row.
+</Field>
+
+<Field id="values" title="Desired track">
+	The <Term t="DTK">desired track</Term> of the leg that ends at the waypoint of the line, as a magnetic course. On the row of the active waypoint it is the desired track of the active leg.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	`FPL 0`, the active flight plan.
+</Field>

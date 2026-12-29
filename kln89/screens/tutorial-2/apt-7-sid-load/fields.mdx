@@ -1,0 +1,35 @@
+<Field id="title" title="Procedure header">
+	The procedure you selected: its name, a dash and `SID` for a <Term t="SID" />, or `STAR` for a <Term t="STAR" />, and the airport. FPL 0 shows the same name above the procedure's waypoints once it is loaded.
+</Field>
+
+<Field id="ykm" title="First waypoint of the SID">
+	`Waypts` labels the waypoints that the unit loads into FPL 0, numbered from 1 in the order you fly them; this is the first. Legs that end at no waypoint, such as a climb on runway heading to an altitude, are not in the list ([What the unit keeps of a procedure](/kln89/operation/departures-arrivals/#what-the-unit-keeps-of-a-procedure)).
+</Field>
+
+<Field id="titon" title="Last waypoint of the SID">
+	The last waypoint of the SID. The row above `ADD TO FPL 0?` always shows the last waypoint; its number tells you how many waypoints the procedure adds to FPL 0.
+</Field>
+
+<Field id="load" title="Load prompt">
+	`ADD TO FPL 0?` loads the procedure into FPL 0 when you press <kbd>ENT</kbd>. The cursor is on it when the waypoints appear. If the airport is not in FPL 0, or FPL 0 holds a procedure of the same kind, the unit first asks a question on this page.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="prompt" title="Enter prompt">
+	The <Term t="ENT">enter prompt</Term> flashes while <kbd>ENT</kbd> accepts what the cursor is on.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>

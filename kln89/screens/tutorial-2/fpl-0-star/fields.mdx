@@ -1,0 +1,35 @@
+<Field id="header" title="Procedure header">
+	The header of a <Term t="STAR" />: its name, a dash and `STAR`. The STAR stands in front of its airport, after the en route waypoints. A header counts as no waypoint and has no number.
+</Field>
+
+<Field id="ykm" title="First waypoint of the STAR">
+	The first waypoint of the <Term t="Transition">transition</Term> of the STAR, with a period after the number.
+</Field>
+
+<Field id="chins-star" title="Waypoint under the cursor">
+	A waypoint of the STAR, marked by the cursor. A waypoint of a procedure that FPL 0 also holds as an en route waypoint stands in FPL 0 twice, once with a colon and once with a period. <kbd>CLR</kbd> on a waypoint asks whether to delete it ([Deleting a waypoint](/kln89/operation/flight-plans/#deleting-a-waypoint)).
+</Field>
+
+<Field id="last" title="Destination airport">
+	The airport of the STAR, the last waypoint of FPL 0. While the list is longer than the page, the last waypoint stays in the bottom row and the rows between scroll.
+</Field>
+
+<Field id="values" title="Distance to the waypoint">
+	The distance from your present position to the waypoint of the line along the flight plan, in whole NM.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>

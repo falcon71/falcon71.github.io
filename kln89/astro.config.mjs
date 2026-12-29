@@ -47,6 +47,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Quickstart', slug: 'getting-started/quickstart' },
 						{ label: 'Tutorial flight 1', slug: 'getting-started/tutorial-1' },
+						{ label: 'Tutorial flight 2', slug: 'getting-started/tutorial-2' },
 					],
 				},
 				{

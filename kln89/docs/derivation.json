@@ -2757,6 +2757,259 @@
             ]
         },
         {
+            "file": "kln89/screens/tutorial-2/alt-1-cascades/fields.mdx",
+            "state": "cda6b00e53b97470ff47fbd698edd3b6fdaa7c94",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/nav-3-cascades/fields.mdx",
+                    "state": "7bfc2535cbc17e1306ffb41bb16962ee060f1655",
+                    "part": "MSA and ESA"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/alt-2-vnav-covog/fields.mdx",
+            "state": "5f7e7464bc6cb7e768a9b8261935c45ef0d52cb0",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/nav-4-vnav-covog/fields.mdx",
+                    "state": "139c46cf4b0884206e22e93fc9b97e8e2885adbd"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/alt-2-vnav-kbfi/fields.mdx",
+            "state": "5f7e7464bc6cb7e768a9b8261935c45ef0d52cb0",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/nav-4-vnav-kbfi/fields.mdx",
+                    "state": "139c46cf4b0884206e22e93fc9b97e8e2885adbd"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/alt-baro/fields.mdx",
+            "state": "20ba40c6ac35b66438eaad72c0b5554dc5ae6765",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/alt-baro/fields.mdx",
+                    "state": "128049b3c0ab13020733c1f2b5512c1e0635929d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/apt-7-sid-load/fields.mdx",
+            "state": "c491469fa0353526c913b222df2b6f49c032d575",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/apt-7-sid-load/fields.mdx",
+                    "state": "54748a93c6cda83ee5f9974537392885d42425f5"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/apt-7-sid-procedure/fields.mdx",
+            "state": "571161e50d5175d24340fc333bf92e81b44e6530",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/apt-7-sid-procedure/fields.mdx",
+                    "state": "17343a356069d36a013943743b7153afe7aa6f2d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/apt-7-star-load/fields.mdx",
+            "state": "b03ce5f1382cf28656549ea72bd4aaacf9dfebe9",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/apt-7-star-load/fields.mdx",
+                    "state": "94c95aff84a0253aae1511aec7d3731c63dfe102"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/apt-7-star-procedure/fields.mdx",
+            "state": "5753c3acbb49034ab919c7fc41ca3b5cc23aa97a",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/apt-7-star-procedure/fields.mdx",
+                    "state": "5fef1d0506347b6835da40de34a57feb6479a5e1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/apt-7-star-transition/fields.mdx",
+            "state": "c04186af9ab0696b032f5d07ff83a5dc8c915426",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/apt-7-star-transition/fields.mdx",
+                    "state": "073b63d57339666026809fbc372e3b7afff6dc4d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/apt-8-approach/fields.mdx",
+            "state": "5c43c8ff1a659aefe6ddbd6b1370f844077cbaf8",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/apt-8-approach/fields.mdx",
+                    "state": "555dc394c62233f6d4e6f1777f33e59bdcc39dde"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/apt-8-iaf/fields.mdx",
+            "state": "86a55bf3f4941d8b220a71c98617eb24f9eebb5d",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/apt-8-iaf/fields.mdx",
+                    "state": "e422216cee81e3cd74f00007a1f850ed89e66fb4"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/apt-8-load/fields.mdx",
+            "state": "29e0be2410d3cf3a9e65e1abdbe29c6537f9dc48",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/apt-8-load/fields.mdx",
+                    "state": "e80be49a72779ab976921fa327aa0e75df7dced2"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/direct-to-fevas/fields.mdx",
+            "state": "c36320c91aa756cfced05dd361f7eb82cca39975",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/direct-to-fevas/fields.mdx",
+                    "state": "148e55ae4d37a8ebff60afccc775b7add44c5dcc"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/direct-to-ykm/fields.mdx",
+            "state": "c7d4e24cdbae64da5128dfe187b19a623c37e7c1",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/direct-to-ykm/fields.mdx",
+                    "state": "2839b01026a37fc4958f5ae063acba6a459befc8"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/fpl-0-done-approach/fields.mdx",
+            "state": "b0cdd03ab5a78d096937fd6f2d4831cb10dc018f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/fpl-0-done-approach/fields.mdx",
+                    "state": "1b7dafda7a4c402caa00cff1a904fa5c538c55b6"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/fpl-0-done/fields.mdx",
+            "state": "587d634e6c0ad29e978968c723fda3f0602e549d",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/fpl-0-done/fields.mdx",
+                    "state": "7ccef96799f27a8c6e05ba88b08d656ac203ae19"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/fpl-0-route/fields.mdx",
+            "state": "1274aa56d29bb814f11a73382e6a7dd751a0bd46",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/fpl-0-route/fields.mdx",
+                    "state": "e39a1a5737c99c611af576395e5b232b9c3dffeb"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/fpl-0-sid/fields.mdx",
+            "state": "587d634e6c0ad29e978968c723fda3f0602e549d",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/fpl-0-sid/fields.mdx",
+                    "state": "f05e25918e8e335f85766b25755fd705bdb14762"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/fpl-0-star/fields.mdx",
+            "state": "015773750bdd302ed5500a25d01b48fc48fba0c3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/fpl-0-star/fields.mdx",
+                    "state": "1382121f9e84890e1a040c909d8031ed99930d10"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/nav-1-leg-titon/fields.mdx",
+            "state": "5df8d019e5cec1075fdc80b28affbd51781c971f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/nav-radial/fields.mdx",
+                    "state": "aebc2f2e343133ae15e89a1f442f1c604c09b7b8",
+                    "part": "the fields of NAV 1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/nav-1-obs-284/fields.mdx",
+            "state": "025bba9b9eae24624962b84ffef1685ad8dc3c2e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/nav-radial/fields.mdx",
+                    "state": "aebc2f2e343133ae15e89a1f442f1c604c09b7b8",
+                    "part": "the fields of NAV 1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/nav-4-apr/fields.mdx",
+            "state": "30305e9135044290f47425e5bd412aec844f9566",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/super-nav-5-apr/fields.mdx",
+                    "state": "2b84c51915d0cc1dd406656ac7371bcc9537f822"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/nav-4-cascades/fields.mdx",
+            "state": "109e86929c7ac0b3a963e03f23ff966323dcdf0c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/super-nav-5-track-up/fields.mdx",
+                    "state": "c5e81bb75aaec2ec72bdaeb0c2ec13248de9751f"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/nav-radial/fields.mdx",
+            "state": "025bba9b9eae24624962b84ffef1685ad8dc3c2e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/nav-radial/fields.mdx",
+                    "state": "aebc2f2e343133ae15e89a1f442f1c604c09b7b8"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/tutorial-2/obs-titon/fields.mdx",
+            "state": "025bba9b9eae24624962b84ffef1685ad8dc3c2e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-2/obs-titon/fields.mdx",
+                    "state": "9c8007190d1e1b63ea293eed2561d8a19e5b5607"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/vnav/alt-2-active/fields.mdx",
             "state": "c56a8fb21ff3caacf85c4026587fa0beebe9eaf6",
             "sources": [
@@ -3143,6 +3396,16 @@
                 {
                     "file": "kln90b/src/content/docs/getting-started/tutorial-1.mdx",
                     "state": "ff16ee318abadf8091c516071387ca5dd622f9b5"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/getting-started/tutorial-2.mdx",
+            "state": "f7b7de495c5ab5542e81ae343e79cdc1969f6d6d",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/getting-started/tutorial-2.mdx",
+                    "state": "5673b1010ab6084bbf7fe96121d784fcb313d458"
                 }
             ]
         },

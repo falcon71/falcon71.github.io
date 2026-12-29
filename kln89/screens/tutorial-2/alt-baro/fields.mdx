@@ -1,0 +1,32 @@
+<Field id="baro" title="Baro setting">
+	<p>The altimeter baro setting that the unit applies to the pressure altitude of the altitude input to get the indicated altitude: `29.92"` in inches of mercury, or `1013mB` or `1013hP` in millibars or hectopascals, as SET 8 chooses. You change it only with the cursor, and each step of the inner knob takes effect at once, without <kbd>ENT</kbd>.</p>
+	<p>The inner knob changes the whole value, by 0.01 inches from 22.00 to 32.99, or by one millibar or hectopascal from 745 to 1117, and wraps around. Where an air data system supplies the setting, the field follows the setting of the aircraft's altimeter and the cursor skips it. The setting does not reach the altimeter of the aircraft.</p>
+</Field>
+
+{/* ahead of the KLN 90B, issues 196 and 597: the KLN 90B manual still describes the behavior before the fix */}
+
+<Field id="msa" title="Minimum safe altitude">
+	The minimum safe altitude around the aircraft, within about 5 NM, in whole hundreds of feet, or in meters in steps of 10 m, as SET 8 selects. It includes a clearance above the terrain and the mapped obstacles. It shows dashes without a position and outside the data of the unit. [Minimum safe altitudes](/kln89/pages/alt/#minimum-safe-altitudes) explains how the unit finds it.
+</Field>
+
+{/* ahead of the KLN 90B, issue 597: the KLN 90B manual still describes the behavior before the fix */}
+
+<Field id="esa" title="Minimum en route safe altitude">
+	The minimum en route safe altitude: the highest minimum safe altitude within about 5 NM of the way from the aircraft to the active waypoint and, with an active waypoint of FPL 0 in leg mode, of the rest of FPL 0 to the destination or the missed approach point. In OBS mode it covers only the way to the active waypoint. It is never lower than `MSA`. It shows dashes without a position, without an active waypoint and when a part of the way lies outside the data of the unit. [Minimum safe altitudes](/kln89/pages/alt/#minimum-safe-altitudes) explains how the unit finds it.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). A waypoint of an approach shows with its suffix. It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>
