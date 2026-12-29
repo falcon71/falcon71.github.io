@@ -961,7 +961,8 @@ unit.
 
 - They use the real navigation database, so that pilots can fly them. Print the route; never draw a chart of it.
 - Avoid exotic airports, so that the flights work with the simulator's default navigation data and with Navigraph's,
-  which are nearly identical in the US. State which navigation data and which AIRAC cycle the flight was checked with.
+  which are nearly identical in the US. State which AIRAC cycle the flight was checked with, and not whose navigation data it
+  was: the two are too close for that to matter (maintainer, 2026-12-29).
 - The unit drops procedures with RF legs and RNP AR approaches. Choose procedures that the unit offers.
 - Link the free official FAA charts for the airports and procedures instead of drawing anything. The address of a
   chart PDF changes every cycle, so link the FAA's chart search and name each chart exactly (airport and procedure
@@ -1000,6 +1001,10 @@ unit.
   aircraft. Navigation data is no source: it often lacks restrictions that depend on the aircraft type (maintainer,
   2026-11-22: RADDY on CHINS FIVE, 11,000 ft for turbojets in the data, 10,000 ft for props and turboprops on the
   chart).
+- **What depends on the aircraft is an example.** The pilots fly different aircraft, so a groundspeed or a vertical speed of the
+  tutorial's flight is named as an example ("at 120 kt, for example") and never as the value to fly or to enter. Where the pilot
+  has to work out their own, the text gives the rule of thumb: for a descent of 3°, the vertical speed in fpm is the groundspeed
+  in kt times 5 (maintainer, 2026-12-29).
 - **`MSA` and `ESA` are off-route values.** Where a tutorial has the pilot read them, it says so and names the route's
   own minimum altitude from the en route chart beside them (maintainer, 2026-11-22: V4 between TITON and CADED, 7,400 ft).
 - **The aircraft requirement.** Both tutorials need an aircraft in which the KLN 90B is the main GPS, the one that

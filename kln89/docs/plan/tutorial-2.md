@@ -65,14 +65,10 @@ Staged on the KLN 90B too: the airspace alert for the Seattle Class B past RADDY
 `INSIDE SPC USE AIRSPACE` in the visual approach, `IF REQUIRED SELECT OBS` that comes again when the pilot leaves the hold at LOFAL, and the way to
 APT 7 on a unit without APT 8.
 
-## For the maintainer's flight in the simulator
+## The maintainer's flight (2026-12-29, AIRAC 2613)
 
-1. "Checked with" names only the AIRAC of the screens; the flight adds its own.
-2. YKM7, CHINS5 and the approach ask no runway; TITON, CADED and CHINS bring up no Duplicate Waypoint page.
-3. The courses of the `Dtk` column on V4 and the STAR against the charts. The page explains only the leg to TITON.
-4. OBS on the radial: 284 in the status column centers the needle; back in leg mode 290° (each course can differ by 1°).
-5. Airspace alerts near Yakima and on V4: the extract holds only Class B and Class C, the simulator more.
-6. VNAV: the order descent point, then arming; `MSA` and `ESA` 16,800 ft past CHINS.
-7. The ARM and ACTV annunciators, and the message at DUANE (315° or none).
-8. The missed approach from NAV 1, and the reminder that comes again at LOFAL.
-9. The EFB after `REQUEST FROM AVIONICS`.
+The maintainer flew the page and confirmed that no other airspaces lie along the route, and that NAV 1 is right for the descent, because NAV 4
+cannot show VNAV. The groundspeed and the vertical speed of the descent are examples; the page gives the rule of thumb for 3°.
+
+**When kln90b#653 is fixed,** the missed approach is flown from NAV 4, which the maintainer prefers there: `nav-1-past-threshold` gives way to a screen
+of NAV 4 past the threshold, and the turn to NAV 1 goes, as in the KLN 90B's tutorial. The comment on the page says so.

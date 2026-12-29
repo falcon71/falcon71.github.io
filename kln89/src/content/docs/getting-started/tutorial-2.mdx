@@ -12,7 +12,7 @@ This flight takes you from Yakima across the Cascades to Boeing Field in Seattle
 
 | Departure | Destination | Distance | Aircraft | Checked with |
 | --- | --- | --- | --- | --- |
-| KYKM, Yakima Air Terminal/McAllister Field, runway 27 | KBFI, Boeing Field/King County International, runway 32L | 100 NM along the flight plan | A small single-engine propeller aircraft that carries the KLN 89 | The screens show the FAA's data of AIRAC 2610 |
+| KYKM, Yakima Air Terminal/McAllister Field, runway 27 | KBFI, Boeing Field/King County International, runway 32L | 100 NM along the flight plan | A small single-engine propeller aircraft that carries the KLN 89 | Flown with AIRAC 2613; the screens show the FAA's data of AIRAC 2610 |
 
 The route is `KYKM/27 YKM7 TITON V4 CHINS CHINS5 KBFI/R32LY`: the YAKIMA SEVEN SID from runway 27 to TITON, the airway V4 to CHINS, the CHINS FIVE STAR and the RNAV (GPS) Y approach to runway 32L. With the climb, the turn back to Yakima and the hold, the flight takes about an hour.
 
@@ -283,7 +283,7 @@ Press <kbd>ALT</kbd> twice to go back to NAV 1. For a map, turn the inner knob o
 
 The leg to RADDY runs straight up the map ahead of the aircraft symbol, with CHINS behind you at the bottom edge and HUMPP beyond RADDY at the top edge. The `AUTO` range scale, 40 NM on this screen, holds the active waypoint and the one after it ([The range scale and AUTO](/kln89/pages/nav/#the-range-scale-and-auto)). The status column shows RADDY with its distance, the mode annunciation and your groundspeed ([The status column of NAV 4](/kln89/pages/nav/#the-status-column-of-nav-4)).
 
-Before RADDY, plan the descent for the arrival with [VNAV](/kln89/operation/vnav/) on ALT 2. CHINS FIVE has a propeller aircraft cross RADDY at 10,000 ft, and the approach has you at or above 6,000 ft at COVOG, its waypoint after HUMPP; check both on your charts. VNAV lays a vertical path from 10,000 ft down to 6,000 ft at COVOG. You set its slope with a groundspeed and a vertical speed: 600 fpm at 120 kt is 300 ft per NM, about 3°. The path stays where it is when you fly at another groundspeed than you entered, and then another vertical speed keeps you on it ([The vertical speed](/kln89/operation/vnav/#the-vertical-speed)). VNAV takes your altitude from [the altitude input](/kln89/operation/gps-receiver/#the-altitude-input) with the unit's altimeter baro setting applied, so keep that setting the same as your altimeter's ([The baro setting](/kln89/operation/alerts/#the-baro-setting)).
+Before RADDY, plan the descent for the arrival with [VNAV](/kln89/operation/vnav/) on ALT 2. CHINS FIVE has a propeller aircraft cross RADDY at 10,000 ft, and the approach has you at or above 6,000 ft at COVOG, its waypoint after HUMPP; check both on your charts. VNAV lays a vertical path from 10,000 ft down to 6,000 ft at COVOG. You set its slope with the groundspeed you expect in the descent and a vertical speed. For a descent of about 3°, the vertical speed in fpm is the groundspeed in kt times 5: 600 fpm at 120 kt, for example. The path stays where it is when you fly at another groundspeed than you entered, and then another vertical speed keeps you on it ([The vertical speed](/kln89/operation/vnav/#the-vertical-speed)). VNAV takes your altitude from [the altitude input](/kln89/operation/gps-receiver/#the-altitude-input) with the unit's altimeter baro setting applied, so keep that setting the same as your altimeter's ([The baro setting](/kln89/operation/alerts/#the-baro-setting)).
 
 To plan the descent, at 10,000 ft and 12 NM past CHINS:
 
@@ -292,9 +292,9 @@ To plan the descent, at 10,000 ft and 12 NM past CHINS:
 3. Turn the inner knob clockwise until the field shows `06000`, 6,000 ft.
 4. Turn the outer knob one step clockwise to the waypoint. It shows RADDY, the active waypoint.
 5. Turn the inner knob two steps clockwise, past HUMPP, to COVOG. The field offers the waypoints of FPL 0, so you enter no identifier.
-6. Turn the outer knob two steps clockwise, past the offset, which stays `+00`, to the groundspeed, and turn the inner knob until it shows `120`.
-7. Turn the outer knob one step clockwise onto the vertical speed. VNAV starts at once at the vertical speed the field shows, about `-0200`, the one from where you are: it is active, and the top line shows the advisory altitude, your present 10,000 ft. The next step replaces that vertical speed.
-8. Turn the inner knob counterclockwise until the field shows `-0600`. VNAV starts again at 600 fpm, and the top line shows `Vnv in` and the time to the descent point.
+6. Turn the outer knob two steps clockwise, past the offset, which stays `+00`, to the groundspeed, and turn the inner knob until it shows the groundspeed you expect in the descent, `120` in the example on the screen below.
+7. Turn the outer knob one step clockwise onto the vertical speed. VNAV starts at once at the vertical speed the field shows, the one from where you are, `-0200` in the example: it is active, and the top line shows the advisory altitude, your present 10,000 ft. The next step replaces that vertical speed.
+8. Turn the inner knob counterclockwise to the vertical speed for about 3°, your groundspeed times 5, `-0600` in the example. The field goes in steps of 100 fpm, so take the nearest one. VNAV starts again at that vertical speed, and the top line shows `Vnv in` and the time to the descent point.
 
    <KlnScreen screen="tutorial-2/alt-2-vnav-covog" />
 
@@ -302,7 +302,7 @@ To plan the descent, at 10,000 ft and 12 NM past CHINS:
 
 [Setting up a descent or a climb](/kln89/operation/vnav/#setting-up-a-descent-or-a-climb) explains each step, and [Which waypoint VNAV can use](/kln89/operation/vnav/#which-waypoint-vnav-can-use) why COVOG, a waypoint of the approach after the active waypoint, will do. Without an altitude input, ALT 2 needs the altitude to start from first: turn the outer knob one step counterclockwise from the selected altitude and enter `10000`, 10,000 ft, there ([VNAV without an altitude input](/kln89/operation/vnav/#vnav-without-an-altitude-input)). Without an approach in FPL 0 there is no COVOG to choose; plan the descent to KBFI instead, as [A visual approach without approaches on the unit](#a-visual-approach-without-approaches-on-the-unit) describes.
 
-The descent point lies about 11 NM past RADDY, about 3 NM before HUMPP and about 27 NM ahead of you. Hold 10,000 ft until then, because the unit plans the descent point from your present altitude; the unit counts down to it, and there VNAV becomes active ([Flying the vertical path](/kln89/operation/vnav/#flying-the-vertical-path)).
+In the example the descent point lies about 11 NM past RADDY, about 3 NM before HUMPP and about 27 NM ahead of you; where your vertical speed is rounded, it lies a little earlier or later. Hold 10,000 ft until then, because the unit plans the descent point from your present altitude; the unit counts down to it, and there VNAV becomes active ([Flying the vertical path](/kln89/operation/vnav/#flying-the-vertical-path)).
 
 ## The descent and the arrival
 
@@ -320,13 +320,13 @@ To show VNAV on NAV 1:
 
 Shortly past RADDY the message prompt flashes for `Airspace Alert`, as in Tutorial flight 1: your track meets the Seattle Class B, and at 10,000 ft you are at its ceiling, within the vertical buffer of the alert. Read it with <kbd>MSG</kbd>, and press <kbd>MSG</kbd> again. The message stays in the list until the unit arms the approach, near HUMPP, because the airspace alert is silent in the approach modes ([The airspace alert](/kln89/operation/alerts/#the-airspace-alert)).
 
-10 NM before HUMPP and at 120 kt, NAV 1 looks like this:
+10 NM before HUMPP, NAV 1 looks like this in the example:
 
 <KlnScreen screen="tutorial-2/nav-1-vnav-countdown" />
 
-Shortly before the descent point, about 6 NM before HUMPP, the message prompt flashes for `Vnv Alert`. The unit raises it because ALT 2 is not shown when it falls due, and NAV 1 does not count, although it shows the countdown ([`Vnv Alert`](/kln89/operation/vnav/#vnv-alert)). Press <kbd>MSG</kbd> to read it; the MSG page lists the airspace alert with it. Press <kbd>MSG</kbd> again to return to NAV 1.
+Shortly before the descent point, in the example about 6 NM before HUMPP, the message prompt flashes for `Vnv Alert`. The unit raises it because ALT 2 is not shown when it falls due, and NAV 1 does not count, although it shows the countdown ([`Vnv Alert`](/kln89/operation/vnav/#vnv-alert)). Press <kbd>MSG</kbd> to read it; the MSG page lists the airspace alert with it. Press <kbd>MSG</kbd> again to return to NAV 1.
 
-About 3 NM before HUMPP VNAV becomes active, and shortly after, about 2 NM before HUMPP, the unit arms the approach. The descent point and the arming are independent of each other: the descent point comes from your altitude, the groundspeed and the vertical speed, the arming from the distance to Boeing Field, and on this route, at 10,000 ft, the two happen to lie close together. What you see:
+In the example VNAV becomes active about 3 NM before HUMPP, and shortly after, about 2 NM before HUMPP, the unit arms the approach; with a later descent point the arming can come first. The descent point and the arming are independent of each other: the descent point comes from your altitude, the groundspeed and the vertical speed, the arming from the distance to Boeing Field, and on this route, at 10,000 ft, the two happen to lie close together. What you see:
 
 - The last line of NAV 1 shows `Vnv` and the advisory altitude: this is your descent point ([Flying the vertical path](/kln89/operation/vnav/#flying-the-vertical-path)).
 - The ARM annunciator of the GPS APR switch lights. The unit arms the approach by itself as you come near Boeing Field ([Arming the approach](/kln89/operation/approaches/#arming-the-approach)); you do not press the switch. The mode annunciation stays `Leg`.
@@ -383,7 +383,7 @@ The unit does not sequence past the MAP: in FPL 0 the fence `*NO WPT SEQ` follow
 
 <KlnScreen screen="tutorial-2/nav-1-past-threshold" />
 
-{/* kln90b#653: describes the current behavior; the fix makes NAV 4 with the knob pushed in offer the first waypoint of the missed approach like the other pages */}
+{/* kln90b#653: describes the current behavior; the fix makes NAV 4 with the knob pushed in offer the first waypoint of the missed approach like the other pages. Then fly the missed approach from NAV 4, in analogy to the KLN 90B's tutorial, which stays on its map (the maintainer prefers NAV 4 here): drop the turn to NAV 1 past the threshold and the paragraph below, and replace the screen nav-1-past-threshold by one of NAV 4 */}
 Start the missed approach from NAV 1 too: from NAV 4 the Direct To page would still offer `RW32L`, the MAP ([The missed approach](/kln89/operation/approaches/#the-missed-approach)).
 
 To fly the missed approach instead, once you have passed the threshold:
@@ -415,11 +415,11 @@ To plan the descent to KBFI, at 10,000 ft and 12 NM past CHINS, follow the steps
 - the selected altitude `00700`, 700 ft;
 - the waypoint KBFI: turn the inner knob three steps clockwise, past HUMPP and AUBRN;
 - the offset `-03`: turn the outer knob one step clockwise from the waypoint and the inner knob three steps counterclockwise; the minus puts the end of the path before the airport;
-- the groundspeed `120`, one step of the outer knob clockwise from the offset, and the vertical speed `-0600`, as in the steps there.
+- the groundspeed you expect, one step of the outer knob clockwise from the offset, and the vertical speed for about 3°, as in the steps there; the screen shows the same example, `120` and `-0600`.
 
 <KlnScreen screen="tutorial-2/alt-2-vnav-kbfi" />
 
-The descent point lies about 6 NM before HUMPP, and VNAV ends 3 NM before KBFI, where the advisory altitude reaches 700 ft. The airspace alert for the Seattle Class B stays, because no approach arms: once you have entered the area, `Inside SUA` takes the place of `Airspace Alert`.
+In the example the descent point lies about 6 NM before HUMPP, and VNAV ends 3 NM before KBFI, where the advisory altitude reaches 700 ft. The airspace alert for the Seattle Class B stays, because no approach arms: once you have entered the area, `Inside SUA` takes the place of `Airspace Alert`.
 
 Boeing Field lies close to Seattle-Tacoma, and its VFR arrival is intricate. Read the VFR procedures in the KBFI entry of the Chart Supplement, which the FAA's [Chart Supplement search](https://www.faa.gov/air_traffic/flight_info/aeronav/digital_products/dafd/search/) finds, and the FAA's [Boeing Field pilot page](https://www.faa.gov/flight_deck/bfi), and fly the arrival and the pattern as they say.
 
