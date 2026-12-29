@@ -16,6 +16,7 @@ defineScreen(import.meta.url, {
 	fields: [
 		{id: 'copy', find: {re: /Copy FPL 0\?/, area: 'P'}},
 		{id: 'entry', find: {re: /1:KPDX/, area: 'P'}},
+		{id: 'blank', find: {re: /2:_____/, area: 'P'}},
 		{id: 'column', find: {re: />Dis/, area: 'P'}},
 		DIS,
 		ACTIVE,

@@ -16,7 +16,6 @@ defineScreen(import.meta.url, {
 		const aircraft = flyAircraft({...POSITION, altitudeFt: 0, groundspeedKt: 123, trackTrue: courseDeg(POSITION, KSEA)});
 		await wait(ADJUST_COURSE_DELAY + 2000);
 		await answerMessages(u);
-		// NAV 4 is selected while the aircraft moves, and stays when it stops
 		await showNav4(u);
 		aircraft.groundspeedKt = 0;
 		await wait(5000);

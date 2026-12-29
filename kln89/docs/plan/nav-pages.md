@@ -39,7 +39,7 @@ safe altitudes, the runway diagrams, the plus of a waypoint page and heading "Su
    - `### The range scale and AUTO` (screen `pages/nav/nav-4-cursor`).
    - `### The pop-up menu` (screen `pages/nav/nav-4-menu`).
    - `### The map orientation` (screen `pages/nav/nav-4-tk-up`; the Availability box for heading up).
-   - `### The map is blank in actual track up` (the Good to know box; screen `pages/nav/nav-4-tk-up-stopped`): here the knobs also pass over NAV 4 (kln90b#626, fixed after the pin).
+   - `### The map is blank in actual track up` (the Good to know box; screen `pages/nav/nav-4-tk-up-stopped`): the knobs stop at NAV 4 all the same.
    - `### The SUA, VOR and APT selections` (screens `pages/nav/nav-4-layers`, `pages/nav/nav-4-sua`).
    - `### Decluttering` (screen `pages/nav/nav-4-declutter`, the counterpart of `nav-4-layers`).
    - `### The scanning window` (from "The window"; screen `pages/nav/nav-4-window`).
@@ -56,8 +56,6 @@ The ids are above. The map on a DME arc (`ARC` and the radial, `MOVE?`) is stage
 Reviewed in two rounds. Sections, anchors and screens are the ones planned above. The sections on NAV 1, NAV 2 and the map compare well with their sources; "The lines that CLR changes", "Another reference waypoint" and "The status column of NAV 4" are
 largely new, and NAV 3 comes from D/T 4 and Trip planning.
 
-- **kln90b#626** (closed, fixed after the pin in e5f4c6cc): the comment stands on "The map is blank in actual track up", on the paragraph of the map orientation (desired track up without an active waypoint) and in Controls and display,
-  "Selecting a page". With the next pin the knobs stop at NAV 4 at all times, so the Good to know box, the paragraph after it and that sentence change.
 - **`AUTO` and a waypoint beside or behind the aircraft:** outside north up the unit's range scale can leave the active waypoint off the map (`data/Nav4Geometry.ts`, one box for every orientation). The page says so in one sentence, with the comment
   kln90b#662 (open, one issue for both units; the KLN 90B page has the comment too).
 - **`MOVE?` in the scanning window** is the KLN 90B's sentence and the link. Which arcs ask it and above what speed belongs to DME arcs (`sid-star.md`).

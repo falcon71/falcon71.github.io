@@ -84,7 +84,7 @@ its source.
 - **A pin difference:** APT 4 lists every runway (kln90b issue 566, which the KLN 90B's pin lacks); the paragraph has the mark. Everything else that differs is a unit difference.
 - **Changes for both:** the stations that the search for the reference waypoint takes (INT), and the example of an identifier that the unit completes (`KSE` shows `KSEA`; the old
   one held only in the extract of the screens). The site keeps runs of blanks in quoted screen text (`shared/site/styles/theme.css`), which the names of approaches need.
-- **kln90b#635** concerns `Ref` of USR 2 alone: INT 2 is right to open the creation. The USR chapter has a comment for it now.
+- **kln90b#635** concerns `Ref` of USR 2 alone: INT 2 is right to open the creation. It is fixed at the pin.
 - **Filed:** kln90b#649 (the ACT page of the KLN 90B shows `I` for a runway fix); the ACT chapter of the KLN 90B has the comment.
 - **No bug:** the `NaN` on APT 4 of 2S1 comes from the extract, which has the helipad among the runways; the simulator's data codes no runway for a helipad (maintainer, 2026-12-28).
 - Nothing on these pages is said about an airport that the approval leaves behind, a DME-only station as the reference, or an ACT page that keeps its waypoint when nothing is active: a pilot

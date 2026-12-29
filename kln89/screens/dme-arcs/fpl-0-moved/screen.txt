@@ -11,7 +11,7 @@ mask
 |.......................|
 |.......................|
 |.......................|
-field header text 0 8 23
+field header text 0 7 23
 field arc-waypoint text 1 7 17
 field end-fix text 2 9 16
 field last text 3 9 15

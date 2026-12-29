@@ -25,10 +25,7 @@ Paths are below `vendor/kln89/kln89/src/`; found by the research of the package 
 
 ## Notes from power-on
 
-- On the first flight with the unit in an aircraft the search for satellites takes about 25 minutes, because the acquisition setting is `Real` by
-  default and the unit has no almanac data; no entry on the Initialization page shortens it. The page tells the pilot to set `Fast` on SET 12 before
-  anything else needs a position, unless the pin has the fix of
-  kln90b#640, which makes `Fast` the default (package power-on, 2026-12-27).
+- The acquisition setting on SET 12 is `Fast` by default, so the first flight needs no setting for it.
 
 ## Notes from waypoint-pages
 

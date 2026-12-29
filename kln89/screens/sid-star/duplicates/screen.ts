@@ -11,8 +11,8 @@ defineScreen(import.meta.url, {
 		await showPage(u, 'FPL', 0);
 		u.panel.crsr();
 		await u.ticks(4);
-		// From the title of the column over the header and the six waypoints of the SID to the waypoint behind it
-		u.panel.outer(8);
+		// From the header in the top row, where the cursor comes on, over the six waypoints of the SID to the waypoint behind it
+		u.panel.outer(7);
 		await u.ticks(4);
 	},
 	fields: [

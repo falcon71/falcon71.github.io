@@ -13,7 +13,7 @@ mask
 |.......................|
 field change text 0 7 23
 field iaf text 1 7 17
-field next text 2 9 16
+field if text 2 9 16
 field last text 3 9 15
 field values text 1 21 23
 field values text 2 21 23

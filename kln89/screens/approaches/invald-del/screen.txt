@@ -11,8 +11,8 @@ mask
 |.......................|
 |IIIIII.....ccccc.......|
 |IIIIII.................|
-field header text 0 8 23
-field iaf text 1 9 17
+field header text 0 7 23
+field iaf text 1 7 17
 field bosto text 2 9 16
 field last text 3 9 15
 field values text 1 21 23

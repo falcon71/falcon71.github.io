@@ -11,7 +11,7 @@ defineScreen(import.meta.url, {
 		await u.ticks(8);
 	},
 	fields: [
-		{id: 'header', find: {re: /VOR\/D +27 +KYKM/, area: 'P'}},
+		{id: 'header', find: {re: /\u2502 ?VOR\/D +27 +KYKM/, area: 'P'}},
 		{id: 'arc-waypoint', find: {re: /\u2514 ?2 D\d{3}Mi/, area: 'P'}},
 		{id: 'end-fix', find: {re: /3 FAYCE/, area: 'P'}},
 		{id: 'last', find: {re: /\d:KYKM/, area: 'P'}},

@@ -37,8 +37,7 @@ The id of the unit's [flight planner](/kln89/developers/flight-plan/).
 **Values:** `true`, `false`<br />
 **Default:** `true`
 
-{/* kln90b#617: describes the current behavior; the fix makes Altitude Fail and the Self Test page accept the altitude of the air data computer with this key false */}
-`true` = pressure altitude comes from `PRESSURE ALTITUDE`. Keep it `true` with [`Input.Airdata.IsInterfaced`](#inputairdataisinterfaced) `true`. For `Altitude Fail`, `false` still counts as no altitude input.
+`true` = pressure altitude comes from `PRESSURE ALTITUDE`. Ignored with [`Input.Airdata.IsInterfaced`](#inputairdataisinterfaced) `true`.
 
 ### Input.ObsSource
 
@@ -66,7 +65,6 @@ The heading source. A SimVar name reads that SimVar (degrees, magnetic heading, 
 **Values:** Text<br />
 **Default:** `ELECTRICAL MAIN BUS VOLTAGE`
 
-{/* kln90b#630: an empty element does not give the default at the pin and is not reported; the fix rejects it or takes the default */}
 The SimVar of the bus voltage in volts, for SET 10 and the low bus voltage alert. It does not power the unit: [`Input.ElectricitySimVar`](#inputelectricitysimvar) does that.
 
 ### Input.BusVoltageAlert
@@ -123,7 +121,6 @@ The fuel type; used only with `GAL`, `IMP` and `L`.
 **Values:** `true`, `false`<br />
 **Default:** `true`
 
-{/* kln90b#619: describes the current behavior; the fix makes the unit report this key and FuelUsedTransmitted both false */}
 `false` = the fuel management system sends no fuel on board; `FUEL TOTAL QUANTITY WEIGHT EX1` is read only at a start with the engine running. Needs [`Input.FuelComputer.IsInterfaced`](#inputfuelcomputerisinterfaced). Set at most one of this key and [`Input.FuelComputer.FuelUsedTransmitted`](#inputfuelcomputerfuelusedtransmitted) to `false`.
 
 ### Input.FuelComputer.FuelUsedTransmitted
@@ -131,7 +128,6 @@ The fuel type; used only with `GAL`, `IMP` and `L`.
 **Values:** `true`, `false`<br />
 **Default:** `true`
 
-{/* kln90b#619: describes the current behavior; the fix makes the unit report this key and FOBTransmitted both false */}
 `false` = the fuel management system sends no fuel used; `GENERAL ENG FUEL USED SINCE START` is not read. Needs [`Input.FuelComputer.IsInterfaced`](#inputfuelcomputerisinterfaced). Set at most one of this key and [`Input.FuelComputer.FOBTransmitted`](#inputfuelcomputerfobtransmitted) to `false`.
 
 ### Input.FuelComputer.FullFuel
@@ -181,8 +177,7 @@ Only `Input.ObsSource`, `Input.HeadingInput`, `Output.WriteGPSSimVars` and the i
 
 - Keys have no effect and no error page shows: `<Name>` is not exactly `KLN89`.
 - The unit never powers on: `Input.ElectricitySimVar` names a SimVar that does not exist or reads 0.
-- `Altitude Fail` message: `Input.AltimeterInterfaced` is false and `Approval` is not `VFR`; set `Input.AltimeterInterfaced` to true.
-  {/* kln90b#617: describes the current behavior; the fix lets Input.Airdata.IsInterfaced true clear the message as well */}
+- `Altitude Fail` message: `Input.AltimeterInterfaced` and `Input.Airdata.IsInterfaced` are both false and `Approval` is not `VFR`; set one of the first two to true.
 - No APT 8: `Approval` is not `Approach`.
 - No altitude alert tone: `Output.AltitudeAlertEnabled` is false, sound.xml has no `kln_short_beep`, or the alert is off on SET 9. Off is the default.
 - An external LEG/OBS switch bound to `K:GPS_OBS` is undone within a second: the unit sends `K:GPS_OBS_ON` or `K:GPS_OBS_OFF` every second. Bind a push button to `H:KLN90B_LeftLargeKnob_Left`.

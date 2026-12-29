@@ -71,4 +71,4 @@ Approved by the maintainer on 2026-12-28. The page was reviewed in two rounds; s
 2. kln90b#671: the CDI scale factor stays at ±0.30 NM in approach arm mode when the MAP is no longer ahead, as after a canceled direct-to past the MAP (both units). No sentence describes it, so it has no comment.
 3. kln90b#672: a typed direct-to to the first waypoint of an approach that is also its holding point flies to the holding point without a question (KLN 89; comment in Direct-to, "`Used as`").
 
-**Open issues whose fix changes the page or its screens:** kln90b#653 (the missed approach from NAV 4), kln90b#655 (`fpl-0-kolm`, `change-apr`, `delete-apr`).
+**Open issues whose fix changes the page or its screens:** kln90b#653 (the missed approach from NAV 4).

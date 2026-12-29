@@ -79,5 +79,3 @@ after a STAR. DME arcs: the course message at the turns onto and off the arc whe
 **Left out:** `Fpl Is` `Full` when the active waypoint is the copy that the load would delete by itself; a long arc dropped after a sharp turn with turn anticipation off.
 
 **Filed:** kln90b#666 (the computed DME arc waypoint is not computed again at the load; comment in DME arcs of both manuals).
-
-**Open issues whose fix changes the screens:** kln90b#655 (`sid-star/change-sid`, `delete-sid`, `star-header`, `dme-arcs/fpl-0-arc`).

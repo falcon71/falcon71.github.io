@@ -3,23 +3,19 @@
 </Field>
 
 <Field id="before" title="Waypoint before the new row">
-	A waypoint of the plan that stays where it is. The mark in front of it is the tail of the active leg symbol.
+	A waypoint of the plan that stays where it is. While an entry is open, the page shows no active leg symbol.
 </Field>
-
-{/* kln90b#657: describes the current behavior; the fix removes the leg symbols while an entry is open */}
 
 <Field id="entry" title="New waypoint being entered">
 	A new row in front of a waypoint. The cursor marks the identifier, and the plan does not hold it yet. The waypoints behind it move down by one when it is approved.
 </Field>
 
 <Field id="after" title="Waypoints behind the new row">
-	The waypoints that the new waypoint will stand in front of, already numbered as they will be once it is approved. The mark in front of the active waypoint is the head of the active leg symbol.
+	The waypoints that the new waypoint will stand in front of, already numbered as they will be once it is approved.
 </Field>
 
-{/* kln90b#657: describes the current behavior; the fix removes the leg symbols while an entry is open */}
-
 <Field id="dashes" title="Values while an entry is open">
-	The column shows dashes on the new row and on every row after it while the entry is open.
+	The column shows dashes on the new row and on every waypoint after it while the entry is open.
 </Field>
 
 <Field id="dis" title="Distance to the active waypoint">

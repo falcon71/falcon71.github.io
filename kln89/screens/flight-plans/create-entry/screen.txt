@@ -13,6 +13,7 @@ mask
 |.......................|
 field copy text 0 7 18
 field entry text 1 9 15
+field blank text 2 9 16
 field column text 1 19 23
 field dis text 0 0 6
 field active text 1 0 6

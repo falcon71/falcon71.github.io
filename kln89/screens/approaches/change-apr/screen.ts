@@ -11,7 +11,7 @@ defineScreen(import.meta.url, {
 	fields: [
 		{id: 'change', find: {re: /\u2502 ?CHANGE APPR\?/, area: 'P'}},
 		{id: 'iaf', find: {re: /\u2514 ?2 CARROi/, area: 'P'}},
-		{id: 'next', find: {re: /3 BOSTO/, area: 'P'}},
+		{id: 'if', find: {re: /3 BOSTO/, area: 'P'}},
 		{id: 'last', find: {re: /8:KOLM/, area: 'P'}},
 		{id: 'values', find: [{re: /\d+$/, area: 'P', row: 1}, {re: /\d+$/, area: 'P', row: 2}, {re: /\d+$/, area: 'P', row: 3}]},
 		DIS,

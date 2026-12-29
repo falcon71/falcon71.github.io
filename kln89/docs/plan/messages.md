@@ -28,7 +28,7 @@ Paths are below `vendor/kln89/`; found by the research and the review of the pac
 
 - The message of a waypoint that left the database is `WPT  KSEA Deleted`, the identifier right-aligned in five cells (`kln89/src/settings/KLN89BUserFlightplans.ts:29`).
 - The unit posts no message about the first position or about a corrected clock. `Data base Error:Publ` / `Data Not Usable` / `Service Required` comes only when the simulator's data never arrives at a start (`kln89/src/KLN89BCore.ts:865-871,1008-1042`).
-- `NoSuch` / `Wpt` on the Initialization page is the page's own text and no scratchpad message.
+- `NoSuch` / `Wpt` on the Initialization page is the page's own text and no scratchpad message; in `Ref` of USR 2 it is one, for an identifier no waypoint has.
 
 ## Notes from waypoints
 

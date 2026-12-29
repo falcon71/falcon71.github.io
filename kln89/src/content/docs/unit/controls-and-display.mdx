@@ -89,9 +89,6 @@ The outer knob selects, in each page type, the page you last used there. The uni
 If a knob does not select pages, look at the status column. `*CRSR*` in place of a page name means that the cursor is on: press the <kbd>CRSR</kbd> button to turn it off. On NAV 4 the sign is `Menu?` on the map. If the inner knob scans instead of selecting pages, it is pulled out: push it in.
 </Callout>
 
-{/* kln90b#626: describes the current behavior; the fix makes NAV 4 selectable at all times, with an empty map while the direction is unknown */}
-With actual track up chosen on the map, the knobs pass over NAV 4 while the aircraft stands still ([The map is blank in actual track up](/kln89/pages/nav/#the-map-is-blank-in-actual-track-up)).
-
 ### The page tree
 
 The front panel prints the page types under the screen in the order of the outer knob, clockwise from left to right, and the annunciator bar stands above the one you are on. A glance at the front panel tells you which way to turn and how far.
@@ -134,13 +131,13 @@ With the cursor off, a step of the outer knob closes most of these pages and pas
 - **The ALT pages** open with the cursor on. With the cursor off, the inner knob changes between ALT 1 and ALT 2.
 - **The menu of the nearest lists** keeps its cursor on, so no knob closes it. Press <kbd>NRST</kbd> again or <kbd>CLR</kbd> to leave it. A step of the outer knob closes the pages of the airspaces, flight service stations and Centers without turning the page beneath ([Nearest](/kln89/operation/nearest/)).
 - **The waypoint page shown for approval** has its cursor off, so a step of the outer knob leaves it, and the entry is lost ([Approving the waypoint page](/kln89/operation/waypoints/#approving-the-waypoint-page)).
-- **The message page** covers the whole screen, and <kbd>MSG</kbd> pages through it and closes it ([Reading the messages](/kln89/operation/messages/#reading-the-messages)). A step of either knob closes it too, and the same step also turns the page beneath.
+- **The message page** covers the whole screen, and <kbd>MSG</kbd> pages through it and closes it ([Reading the messages](/kln89/operation/messages/#reading-the-messages)). A step of either knob closes it too, and the same step also acts on the page beneath.
 
 ## Entering data with the cursor
 
 The cursor marks one field of a page: the field is underlined and its characters flash. Press the <kbd>CRSR</kbd> button to turn it on and press it again to turn it off. The CRSR annunciation shows while it is on.
 
-The cursor starts on the start field of the page every time you turn it on, usually the first field and never where it was last. On a list of OTH 4 or OTH 5 that has scrolled it starts on the top entry shown, and in FPL 0 with waypoints on the title of the column at the top right. On a page with no field, such as OTH 1, the button does nothing and gives no sign. While the unit does not read the selected course from the external indicator, the mode annunciation is a field as well, in front of the first one, and in OBS mode the cursor starts on it ([Modes of operation](/kln89/operation/modes-of-operation/#the-selected-course)).
+The cursor starts on the start field of the page every time you turn it on, usually the first field and never where it was last. On a list of OTH 4 or OTH 5 that has scrolled it starts on the top entry shown, and in FPL 0 with waypoints usually on the title of the column at the top right. On a page with no field, such as OTH 1, the button does nothing and gives no sign. While the unit does not read the selected course from the external indicator, the mode annunciation is a field as well, in front of the first one, and in OBS mode the cursor starts on it ([Modes of operation](/kln89/operation/modes-of-operation/#the-selected-course)).
 
 With the cursor on, the knobs no longer select pages. The inner knob changes the field and the outer knob moves the cursor to the next or the previous field. It stops at the first and the last field and does not wrap around.
 

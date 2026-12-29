@@ -14,8 +14,8 @@ defineScreen(import.meta.url, {
 		await u.ticks();
 	},
 	fields: [
-		{id: 'header', find: {re: /RNAV +17 +KOLM/, area: 'P'}},
-		{id: 'iaf', find: {re: /2 CARROi/, area: 'P'}},
+		{id: 'header', find: {re: /\u2502 ?RNAV +17 +KOLM/, area: 'P'}},
+		{id: 'iaf', find: {re: /\u2514 ?2 CARROi/, area: 'P'}},
 		{id: 'bosto', find: {re: /3 BOSTO/, area: 'P'}},
 		{id: 'last', find: {re: /8:KOLM/, area: 'P'}},
 		{id: 'values', find: [{re: /\d+$/, area: 'P', row: 1}, {re: /\d+$/, area: 'P', row: 2}, {re: /\d+$/, area: 'P', row: 3}]},

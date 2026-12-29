@@ -195,8 +195,8 @@ The map orientation says which direction points to the top of the map. With the 
 - `TK^`: actual track up. Your actual track is up, and the aircraft is an aircraft symbol.
 - `HDG^`: heading up. Your heading is up, and the aircraft is an aircraft symbol.
 
-{/* kln90b#626: describes the current behavior; the fix draws no map in desired track up without a desired track */}
-With the cursor on another entry, the entry shows `N^` for north up and otherwise the direction that is up, as a magnetic course in whole degrees, so that you can read your actual track from it. It shows `---°` where the unit does not know that direction: in desired track up while there is no active waypoint, and in actual track up while the unit shows no actual track. Desired track up without an active waypoint draws the map pointing north.
+{/* ahead of the KLN 90B, issue 627: the KLN 90B manual still describes the behavior before the fix */}
+With the cursor on another entry, the entry shows `N^` for north up and otherwise the direction that is up, as a magnetic course in whole degrees, so that you can read your actual track from it. It shows `---°` where the unit does not know that direction: in desired track up while there is no active waypoint, and in actual track up while the unit shows no actual track. While it shows `---°`, the unit draws no map.
 
 In the example the aircraft flies the first leg of a route in actual track up. The active leg runs up the map, and the waypoints show their identifiers.
 
@@ -204,13 +204,11 @@ In the example the aircraft flies the first leg of a route in actual track up. T
 
 ### The map is blank in actual track up
 
-{/* kln90b#626: describes the current behavior; the fix makes NAV 4 selectable at all times, with an empty map while the direction is unknown */}
-
 <Callout kind="info">
-With actual track up chosen and a groundspeed below 2 kt, NAV 4 draws no map, and the knobs pass over NAV 4, so you cannot select it while the aircraft stands still. This is no failure; the page and its map are back at 2 kt or more.
+With actual track up chosen and a groundspeed below 2 kt, NAV 4 draws no map: no flight plan, no aircraft, nothing. This is no failure; the map is back at 2 kt or more, or when you choose another map orientation.
 </Callout>
 
-An aircraft that stands on the ground has no track, and the map cannot be turned to it. The inner knob then goes from NAV 3 to NAV 1. If NAV 4 was the NAV page you left last, the outer knob passes over the NAV pages altogether. The same holds without a position. A NAV 4 that already shows stays, with a blank map; to keep the map on the ground, choose another map orientation in its pop-up menu while NAV 4 is still there.
+An aircraft that stands on the ground has no track, and the map cannot be turned to it.
 
 <KlnScreen screen="pages/nav/nav-4-tk-up-stopped" />
 

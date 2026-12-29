@@ -55,16 +55,13 @@ With `User Pos R/D?` you define the position relative to another waypoint, the r
 To create a user waypoint from a reference waypoint:
 
 1. Enter the identifier as above, turn the outer knob clockwise to `User Pos R/D?` and press <kbd>ENT</kbd>. USR 2 appears with the cursor on `Ref`.
-2. Enter the identifier of the reference waypoint, which can be a waypoint of any type, and press <kbd>ENT</kbd>. The unit shows its waypoint page for approval; press <kbd>ENT</kbd> again ([Approving the waypoint page](/kln89/operation/waypoints/#approving-the-waypoint-page)). The cursor moves to `Rad`.
+2. Enter the identifier of the reference waypoint, which can be a waypoint of any type, and press <kbd>ENT</kbd>. The unit shows its waypoint page for approval; press <kbd>ENT</kbd> again ([Approving the waypoint page](/kln89/operation/waypoints/#approving-the-waypoint-page)). The cursor moves to `Rad`. An identifier that matches no waypoint gives `NoSuch` `Wpt`.
 3. Enter the radial in degrees magnetic and press <kbd>ENT</kbd>. The radial is magnetic with the variation of the reference waypoint.
 4. Enter the distance in NM, or in km if SET 8 selects it, and press <kbd>ENT</kbd>. The unit creates the waypoint at that place and turns the cursor off. USR 1 shows its latitude and longitude.
 
 <KlnScreen screen="pages/usr/usr-2-create-by-radial" />
 
 A reference that you approve after a radial or a distance blanks them; enter them again as in steps 3 and 4. The reference is not stored with the waypoint ([The reference waypoint](/kln89/pages/int/#the-reference-waypoint)). A duplicate identifier of the reference brings up the [Duplicate Waypoint page](/kln89/operation/waypoints/#duplicate-identifiers).
-
-{/* kln90b#635: describes the current behavior; the fix makes the unit refuse the identifier with NoSuch / Wpt */}
-A reference identifier that matches no waypoint brings up the choices to create another user waypoint under that identifier. <kbd>CLR</kbd> returns you to the reference.
 
 ### Creating a waypoint from the Direct To page or a flight plan
 

@@ -44,7 +44,6 @@ The page holds fixed test values that the unit sends to the instruments of the a
 
 The cursor is on `Ok?` when the page appears, and one step of the outer knob counterclockwise puts it on the baro setting ([Entering data with the cursor](/kln89/unit/controls-and-display/#entering-data-with-the-cursor)). The baro setting takes effect with every change, and the altitude follows ([The baro setting](/kln89/operation/alerts/#the-baro-setting)). Where the aircraft supplies the setting, the cursor does not stop on it.
 
-{/* kln90b#617: describes the current behavior; the fix makes the unit show the altitude of an air data computer without Input.AltimeterInterfaced */}
 Without an altitude input the page shows `No Altitude Input` in place of the baro setting and the altitude.
 
 To approve the self test:
@@ -129,13 +128,7 @@ After the last of the power-on pages the unit shows APT 5 of the last active way
 
 ## Initializing the position and the time
 
-{/* kln90b#640: describes the current behavior; the fix makes Fast the default of SET 12 */}
-<Callout kind="info">
-On the first flight with the unit in an aircraft, the search takes far longer with the default setting `Real`, because the unit does not yet know where the satellites are. No entry shortens it, and each position, date or time that you enter makes it start over. Set the acquisition to `Fast` on SET 12 instead ([Acquiring satellites](/kln89/operation/gps-receiver/#acquiring-satellites) gives the times).
-</Callout>
-
-{/* kln90b#640: describes the current behavior; the fix makes Fast the default of SET 12 */}
-The unit finds its position from the satellites by itself, and you enter a position, a date or a time only to shorten the search when what the unit remembers is wrong. With the default setting `Real` on SET 12 the search starts at the power-on from the position and the clock that the unit stored, and it can still be going on when the Initialization page appears; with `Fast` the unit starts from the true position and time ([Real and fast acquisition](/kln89/operation/gps-receiver/#real-and-fast-acquisition)).
+The unit finds its position from the satellites by itself, and you enter a position, a date or a time only to shorten the search when what the unit remembers is wrong. With the default setting `Fast` on SET 12 the unit is usually NAV ready before the Self Test page appears and you enter nothing; with `Real` the search starts from the position and the clock that the unit stored ([Real and fast acquisition](/kln89/operation/gps-receiver/#real-and-fast-acquisition)).
 
 What the unit remembers is wrong when you load the aircraft at another airport than the one where it was last turned off, or when someone entered a wrong date or time. The clock itself follows the date and time of the simulator while the unit is off.
 
@@ -194,7 +187,7 @@ A corrected date raises `Data base Outdated` when it turns a current database in
 If the unit does not become NAV ready:
 
 1. Look at OTH 1. `ACQ` and `INIT` mean that the search goes on, and the time it takes under `Real` depends on what the unit remembers.
-2. Unless this is the first flight with the unit in the aircraft, correct the position, the date and the time as above where one of them is wrong.
+2. Correct the position, the date and the time as above where one of them is wrong.
 3. Set the acquisition to `Fast` on SET 12, which makes the unit start from the true position and time ([Real and fast acquisition](/kln89/operation/gps-receiver/#real-and-fast-acquisition)).
 
 ## What the unit keeps while it is off

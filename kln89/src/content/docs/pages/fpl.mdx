@@ -19,11 +19,7 @@ A row holds, from the left, the active leg symbol (FPL 0 only), the number of th
 
 The limits of a flight plan are in [The flight plans of the unit](/kln89/operation/flight-plans/#the-flight-plans-of-the-unit), and what the unit does when one is full in [A full flight plan](/kln89/operation/flight-plans/#a-full-flight-plan).
 
-When the plan is longer than the page, the last waypoint stays in the bottom row and the rows between scroll, until the list is scrolled to its end, where the blank waypoint position takes that row. With the cursor on, the page scrolls with the cursor. With the cursor off and a waypoint of FPL 0 active, FPL 0 scrolls by itself so that the from waypoint stands in the top row and the active waypoint below it, or during a direct-to the row before the active waypoint in the top row, as far as the blank waypoint position allows; a numbered flight plan stays where it is. A view that you scrolled with the cursor stays when you turn the cursor off until you select another page, and on FPL 0 until the active leg changes too.
-
-{/* kln90b#648: describes the current behavior; the fix makes `Delete FPL?` give up a scrolled view */}
-{/* kln90b#650: describes the current behavior; the fix stops the view that follows the active leg with the last waypoint in the bottom row */}
-{/* kln90b#656: describes the current behavior; the fix puts the fence in the top row while the waypoint behind it is active */}
+When the plan is longer than the page, the last waypoint stays in the bottom row and the rows between scroll, until the list is scrolled to its end, where the blank waypoint position takes that row. With the cursor on, the page scrolls with the cursor. With the cursor off and a waypoint of FPL 0 active, FPL 0 scrolls by itself so that the from waypoint stands in the top row and the active waypoint below it, or during a direct-to the row before the active waypoint in the top row, as far as the last waypoint allows; a numbered flight plan stays where it is. A view that you scrolled with the cursor stays when you turn the cursor off until the unit shows another page, and on FPL 0 until the active leg changes too.
 
 <KlnScreen screen="pages/fpl/fpl-0-long" />
 
@@ -35,15 +31,13 @@ FPL 0 is the flight plan that the unit flies, and it is the only one that draws 
 
 ### The active leg symbol
 
-The active leg symbol is an arrow in the first column of the rows. Its tail stands in front of the waypoint the leg starts from, the from waypoint, and its head stands in front of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint), which the arrow points at. Where a procedure header lies between the two, the row of the header carries no part of the arrow while the from waypoint is on the page, and the tail when the from waypoint is scrolled out of view. The symbol does not flash during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting); only the single arrow of a direct-to or of OBS mode does. The symbol moves on by itself as the unit sequences to the next leg.
+The active leg symbol is an arrow in the first column of the rows. Its tail stands in front of the waypoint the leg starts from, the from waypoint, and its head stands in front of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint), which the arrow points at. Where a procedure header lies between the two, the shaft of the arrow runs through the header. The head flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting), and the symbol moves on by itself as the unit sequences to the next leg.
 
-{/* kln90b#658: describes the current behavior; the fix makes the head of the active leg symbol flash during the waypoint alert */}
-{/* kln90b#655: describes the current behavior; the fix draws the shaft of the arrow on the row of a header that stands between the two waypoints */}
-
-During a [direct-to](/kln89/operation/direct-to/) and in [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) FPL 0 shows a single arrow in front of the active waypoint instead, with no tail, because the leg starts at no waypoint ([FPL 0 during a direct-to and in OBS mode](#fpl-0-during-a-direct-to-and-in-obs-mode)).
+During a [direct-to](/kln89/operation/direct-to/) and in [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) FPL 0 shows a single arrow in front of the active waypoint instead, with no tail and no shaft, because the leg starts at no waypoint ([FPL 0 during a direct-to and in OBS mode](#fpl-0-during-a-direct-to-and-in-obs-mode)).
 
 The symbol is gone in these cases:
 
+- **An entry is open on the page:** a new waypoint that you are entering.
 - **The unit is not NAV ready,** or it has no active leg, which includes an FPL 0 of fewer than two waypoints.
 - **The page is a numbered flight plan:** FPL 1 to FPL 25 never show it.
 
@@ -53,9 +47,7 @@ A direct-to to a waypoint that FPL 0 does not hold marks nothing: the active way
 
 ### Procedure headers
 
-A SID, a STAR and an approach that you load stand in FPL 0 as a header and the waypoints of the procedure: `BANGR9-SID` for a SID, `CHINS5-STAR` for a STAR and `RNAV  32L  KBFI` for an approach. The header counts as no waypoint and has no number. When the active waypoint is the first of a procedure, FPL 0 with the cursor off shows the header in the top row: the from waypoint is scrolled out of view, and the header carries the tail of the active leg symbol. Loading, changing and deleting procedures, and what the unit does with them in flight, are in [SID and STAR procedures](/kln89/operation/departures-arrivals/).
-
-{/* kln90b#655: describes the current behavior; the fix draws the shaft of the arrow on the row of a header that stands between the two waypoints */}
+A SID, a STAR and an approach that you load stand in FPL 0 as a header and the waypoints of the procedure: `BANGR9-SID` for a SID, `CHINS5-STAR` for a STAR and `RNAV  32L  KBFI` for an approach. The header counts as no waypoint and has no number. When the active waypoint is the first of a procedure, FPL 0 with the cursor off shows the header in the top row, and the from waypoint is scrolled out of view. Loading, changing and deleting procedures, and what the unit does with them in flight, are in [SID and STAR procedures](/kln89/operation/departures-arrivals/).
 
 <KlnScreen screen="pages/fpl/fpl-0-procedures" />
 
@@ -174,15 +166,11 @@ While the unit flags its navigation, the row of the active waypoint and each lat
 
 ## The cursor on an FPL page
 
-[Entering data with the cursor](/kln89/unit/controls-and-display/#entering-data-with-the-cursor) explains the cursor as it works everywhere. On an FPL page it reaches the rows in the order of the list: on a numbered flight plan the top line first, then the waypoints, the procedure headers of FPL 0 between them, and last the blank waypoint position. The title of the column is a stop too, after the first row that the page shows. The cursor comes on at `Use?` of a plan that has waypoints, at the blank waypoint position of an empty plan, and on FPL 0 with waypoints at the title of the column, from where one step of the outer knob counterclockwise reaches the waypoint in the row of the title and one step clockwise the one below it. In OBS mode it can start on the selected course instead.
-
-{/* kln90b#644: describes the current behavior; the fix puts the cursor on the header when a procedure header stands in the top row */}
+[Entering data with the cursor](/kln89/unit/controls-and-display/#entering-data-with-the-cursor) explains the cursor as it works everywhere. On an FPL page it reaches the rows in the order of the list: on a numbered flight plan the top line first, then the waypoints, the procedure headers of FPL 0 between them, and last the blank waypoint position. The title of the column is a stop too, after the first row that the page shows. The cursor comes on at `Use?` of a plan that has waypoints, at the blank waypoint position of an empty plan, and on FPL 0 with waypoints at the title of the column, from where one step of the outer knob counterclockwise reaches the waypoint in the row of the title and one step clockwise the one below it. While a procedure header stands in the top row of FPL 0, the cursor comes on at the header, and the title is no stop. One step of the outer knob counterclockwise then scrolls in the row in front of the header, and the title with it. In OBS mode the cursor can start on the selected course instead. The active leg symbol stays while the cursor only rests on a row.
 
 <KlnScreen screen="pages/fpl/fpl-0-cursor" />
 
-A step of the inner knob on a waypoint opens a new entry in front of it. While the entry is open, its row and every row below it show dashes in the column. The active leg symbol stays, also while an entry is open.
-
-{/* kln90b#657: describes the current behavior; the fix removes the leg symbols while an entry is open */}
+A step of the inner knob on a waypoint opens a new entry in front of it. While the entry is open, its row and every waypoint below it show dashes in the column, and the page shows no active leg symbol.
 
 <KlnScreen screen="pages/fpl/fpl-0-insert" />
 

@@ -14,10 +14,7 @@ The example of a developer page made from the KLN 90B's.
 - The unit resets no key. The error page lists the rejected values and the keys whose `IsInterfaced` is off.
 - The KLN 90B's extra anchor `changing-keys-at-run-time` is not carried over: it serves old links.
 - The entry of `Input.FuelComputer.FullFuel` says "without the key", because an empty element is rejected although the Default line reads "empty".
-- Comments: kln90b#617 at `Input.AltimeterInterfaced` and at the `Altitude Fail` entry of Troubleshooting; kln90b#619 at `FOBTransmitted` and
-  `FuelUsedTransmitted`. The sample's comment on `AltimeterInterfaced` ("Irrelevant when Airdata.IsInterfaced is true") contradicts the entry
-  until #617 is fixed; the sample is shown unedited.
-- kln90b#630 at `Input.BusVoltageSimVar`; kln90b#629 at `L:KLN90B_ElectricitySimVarIndex` on the Variables page of both sites (both filed 2026-12-27).
+- kln90b#629 is fixed at the KLN 89's pin and not at the KLN 90B's, whose Variables page keeps the comment.
 
 ## Controls (`developers/controls`), as written
 

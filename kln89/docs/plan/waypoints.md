@@ -46,8 +46,7 @@ position and a remark, nothing else. That is the reason of nearly every changed 
 1. Summary: what a user waypoint is, the limit.
 2. `#creating-a-user-waypoint`: the ways in one paragraph or list, then
    `#creating-a-waypoint-on-the-usr-pages` (USR 0 and its three choices; the present position; a latitude and longitude; how a creation is
-   given up), `#creating-a-waypoint-from-a-reference-waypoint` (`User Pos R/D?`; the paragraph on an unknown `Ref` carries kln90b#635, fixed on
-   the branch and not at the pin), `#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan` (and from every other field that offers it).
+   given up), `#creating-a-waypoint-from-a-reference-waypoint` (`User Pos R/D?`), `#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan` (and from every other field that offers it).
    "Creating a user VOR or a user NDB" goes.
 3. **New** `#saving-the-present-position`: from NAV 2, the offered identifier, the question to overwrite.
 4. `#usr-db-full`.
@@ -98,8 +97,7 @@ text; read them as new pages. Waypoints and the database compares well with its 
 - `Recycle Power to Use`, the nearest of several waypoints with one identifier, CLR on the approval, the ACT scan that wraps and the nearest list of all five types
   are unit differences: each unit has its own code for them. The package has no pin difference.
 - A change for both: the VORs of the database include DME-only stations (the bullet on VORs of both sites).
-- Two places carry kln90b#635 (the bullet "None" of `#in-a-field-of-another-page`, the unknown reference of `#creating-a-waypoint-from-a-reference-waypoint`), which
-  is fixed on the branch and not at the pin; one carries kln90b#638 (the approval).
+- One place carries kln90b#638 (the approval).
 - Filed: kln90b#642 (the scan from an unmatched identifier never gets back to the only user waypoint). No paragraph describes the case, so none has a comment.
 - A change for both, from the maintainer's review: the Simulator only box in `#waypoints-the-unit-creates-by-itself`.
 - A user waypoint named `0`, made with `Present Pos?` while none is stored, is no bug (review); the USR chapter says it in a clause.

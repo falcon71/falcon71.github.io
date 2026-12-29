@@ -27,13 +27,10 @@ No page shows a screen, and none has a version history or a troubleshooting sect
 - Left out: that `L:KLN90B_AltAlert` still lights for a few seconds at an alert when the sound is missing from sound.xml; that a disabled unit
   still follows `Input.ElectricitySimVar`; that it does not answer the EFB (on the KLN 90B site in the version history only).
 
-## The paragraph on loading in Hot swapping (kln90b#609)
+## The paragraph on loading in Hot swapping (kln90b issue 609)
 
-The unit reads `L:KLN90B_Disabled` only after its boot. Until then it also writes FPL 0 to the planner and live GPS SimVars, when the engine
-runs at load (run in the unit's test harness). It is the cause of kln90b#609 and got no issue of its own. The issue was closed on
-2026-12-27, but no pushed commit had the fix. **At the next pin move:** check that the fix covers the KLN 89, the planner
-(`WTFlightplanSync` in `kln89/src/KLN89BCore.ts`) as well as the claim, then take the paragraph out. The KLN 90B's page says "Right after"
-at the same place; its paragraph goes with the same fix.
+At the pin of 2026-12-29 the unit reads `L:KLN90B_Disabled` at the start of the load and again after it, so the paragraph now covers only a `1`
+that the aircraft writes in between. The KLN 90B's pin lacks the change; the paragraph has the mark.
 
 ## The seam check of the section
 
