@@ -2746,6 +2746,17 @@
             ]
         },
         {
+            "file": "kln89/screens/tutorial-1/nav-4-sua/fields.mdx",
+            "state": "8d081411221d7b68998c6ba4979a7f5bdaaed2e1",
+            "sources": [
+                {
+                    "file": "kln90b/screens/tutorial-1/nav-5-en-route/fields.mdx",
+                    "state": "561d0eb639af00e6f26b570d002d9c8eb098f66e",
+                    "part": "the map"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/vnav/alt-2-active/fields.mdx",
             "state": "c56a8fb21ff3caacf85c4026587fa0beebe9eaf6",
             "sources": [
@@ -3127,11 +3138,11 @@
         },
         {
             "file": "kln89/src/content/docs/getting-started/tutorial-1.mdx",
-            "state": "904e5f9a031730faafa69b9783b417301d4debb6",
+            "state": "b2489213ece8fcf57734836cf23879e05b4abfef",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/getting-started/tutorial-1.mdx",
-                    "state": "413fe588707b74accc45ac8db4ef2c15b1e3eee9"
+                    "state": "ff16ee318abadf8091c516071387ca5dd622f9b5"
                 }
             ]
         },

@@ -988,6 +988,10 @@ unit.
 - **Explain a surprise where the pilot first sees it.** When a screen of the tutorial shows a value the pilot does not
   expect, the explanation stands at that screen or before it, not at a later step that needs the value (maintainer,
   2026-11-22: the desired track 290° on the radial 284 of YKM, explained only at the hold at TITON).
+- **In the order of the flight.** What the pilot passes on the way (an airspace, a message, high terrain) stands in the text in
+  the order they meet it. A paragraph that gives an overview of the route names no single hazard ahead of an earlier one
+  (maintainer, 2026-12-29: P-51 stood before the Whidbey Island Class C, which the flight passes first). An area that lies on the
+  route is named with its limits, and with the altitude below which the unit alerts for it.
 - **Procedures in the chart's terms.** Describe a charted hold or turn as the chart gives it (the inbound and outbound
   course of a hold, not "the radial itself") and claim nothing the chart or the data does not show, such as the side
   or the turn direction of a hold the data does not code (maintainer, 2026-11-22).

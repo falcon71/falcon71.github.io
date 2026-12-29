@@ -314,6 +314,9 @@ Sections 2, 3 and 17 of the style guide hold. What follows from the state of the
   where a screen is the counterpart of a KLN 90B screen.
 - **The tutorial flights fly the KLN 90B's two routes** (maintainer, 2026-12-18; style guide, section 17), so that
   the narrative, the charts and the altitudes are the same and only the steps and the screens differ.
+  **A feature that only the KLN 89 has is taught where the flight gives a use for it** (maintainer, 2026-12-29: the arrow of the
+  nearest special use airspaces and the airspaces on NAV 4, at the airspace alert for the Seattle Class B). The plan of a tutorial
+  goes through the features the KLN 90B lacks and says for each where the flight can use it, or that it cannot.
 - **Known limitations follows the KLN 90B's rules** (maintainer, 2026-12-18; style guide, section 10): what the
   simulation does not do that a pilot might expect, one short entry each, in pilot terms. What the unit has not
   built is listed there and mentioned nowhere else.

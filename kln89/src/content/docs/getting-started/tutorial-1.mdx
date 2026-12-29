@@ -8,13 +8,11 @@ import Callout from '@shared/components/Callout.astro';
 import DirectToKey from '../../../components/DirectToKey.astro';
 import Term from '../../../components/Term.astro';
 
-This flight takes you from Friday Harbor in the San Juan Islands direct to Tacoma Narrows, south of Seattle, with no flight plan. On the way you turn the KLN 89 on from cold and dark, look up an airport with the knobs and the cursor, fly a direct-to, read the navigation pages, answer the special use airspace alert for the Seattle Class B and find the nearest airport.
+This flight takes you from Friday Harbor in the San Juan Islands direct to Tacoma Narrows, south of Seattle, with no flight plan. On the way you turn the KLN 89 on from cold and dark, look up an airport with the knobs and the cursor, fly a direct-to, read the navigation pages, answer the special use airspace alert for the Seattle Class B, show the airspace on the map and find the nearest airport.
 
 | Departure | Destination | Distance | Aircraft | Checked with |
 | --- | --- | --- | --- | --- |
-| KFHR, Friday Harbor | KTIW, Tacoma Narrows | 77 NM | A small single-engine propeller aircraft that carries the KLN 89 | The screens show the FAA's data of AIRAC 2610 |
-
-{/* The cell "Checked with" gets the navigation data and the AIRAC cycle the maintainer flies this page with, in front of the data of the screens */}
+| KFHR, Friday Harbor | KTIW, Tacoma Narrows | 77 NM | A small single-engine propeller aircraft that carries the KLN 89 | Flown with AIRAC 2613; the screens show the FAA's data of AIRAC 2610 |
 
 The flight takes about an hour. After each important step the page says what the unit shows, so that you notice at once when something went differently.
 
@@ -116,9 +114,11 @@ Taxi, take off and turn toward Tacoma Narrows. Fly so that the D-bar on NAV 1 an
 
 ## En route
 
-The direct line leaves the islands, crosses the Strait of Juan de Fuca and Admiralty Inlet and runs over the Kitsap Peninsula, close past Bremerton, before it reaches the Narrows. On the peninsula it crosses the prohibited area P-51 over Bangor, which reaches up to 2,500 ft: stay above it. The unit stays on the direct-to the whole way, and you only watch it.
+The direct line leaves the islands, crosses the Strait of Juan de Fuca and Admiralty Inlet and runs over the Kitsap Peninsula, close past Bremerton, before it reaches the Narrows. The unit stays on the direct-to the whole way, and you only watch it.
 
 The direct line passes close by the Whidbey Island Class C. If your indicated altitude is about 4,500 ft or less, the message prompt can flash about 10 NM from Friday Harbor with an airspace alert for it; whether it does depends on how far you are from the line. Read it like the [alert for the Seattle Class B](#the-airspace-alert-for-the-seattle-class-b) below; it goes by itself a few miles farther on.
+
+Farther on, over the Kitsap Peninsula, the direct line crosses the prohibited area P-51 over Bangor, which reaches up to 2,500 ft: stay above it. At an indicated altitude of about 3,000 ft or less you get an airspace alert for it too.
 
 NAV 1 shows how you fly. At 40 NM from Friday Harbor and 110 kt it looks like this:
 
@@ -175,13 +175,41 @@ To read the message:
 
 The message comes although you may plan to stay below the floor of the Class B; [The airspace alert](/kln89/operation/alerts/#the-airspace-alert) explains why. Further on, the message prompt flashes again when the unit finds you inside the area and `Inside SUA` takes the place of `Airspace Alert`; read it the same way. This message lasts to the end of the flight, because Tacoma Narrows lies inside the Class B. SET 7 turns the airspace alert off, if you prefer; with it off, no messages come.
 
+The unit can also show you where the Class B lies from you. SUA 1, the page of the nearest special use airspaces, gives the direction and the distance to the nearest point of its edge ([SUA 1 and SUA 2: nearest special use airspaces](/kln89/operation/nearest/#sua-1-and-sua-2-nearest-special-use-airspaces)).
+
+To see where the Class B lies:
+
+1. Press <kbd>NRST</kbd>. The menu of the nearest lists appears.
+2. Turn the outer knob clockwise to `SUA?`.
+3. Press <kbd>ENT</kbd>. SUA 1 shows the nearest special use airspace.
+4. If that is another one, such as P-51, pull the inner knob and turn it clockwise until the page shows `SEATTLE CLASS B`. Push the inner knob in again.
+
+   <KlnScreen screen="tutorial-1/sua-1-seattle" />
+
+5. Turn the outer knob one step. SUA 1 closes, and the page you came from shows again.
+
+On this screen, 40 NM from Friday Harbor, the Class B begins 10.2 NM away on a bearing of 110°. The arrow points to it relative to your track, to the nearest of four directions: up is ahead of you, down behind you, and the other two are left and right. The bearing says it more exactly: 110° is 42° left of your track of 152°, so the Class B lies ahead and to the left. Once you are inside it, `*A/C INSIDE SUA*` takes the place of the bearing and the distance.
+
+The map can draw the airspaces as well, with the SUA selection of the pop-up menu.
+
+To show the airspaces on NAV 4:
+
+1. Turn the outer knob to the NAV pages and the inner knob to NAV 4.
+2. Open the pop-up menu as you did for the map orientation. The cursor is on `SUA:`.
+3. Turn the inner knob one step. The entry shows `on`.
+4. Press <kbd>CRSR</kbd>. The pop-up menu closes, and the cursor is off.
+
+   <KlnScreen screen="tutorial-1/nav-4-sua" />
+
+NAV 4 now draws the outlines of the airspaces that SUA 1 lists. On this screen the large one ahead and to the left is the Seattle Class B, of which you see only the outer edge, not the shelves inside it with their floors, and the one at the bottom is the Whidbey Island Class C, behind you. Your map shows more: P-51 is the small outline close to your line, and others lie behind you. The selection stays on until you turn the unit off ([The SUA, VOR and APT selections](/kln89/pages/nav/#the-sua-vor-and-apt-selections)).
+
 ### The nearest airport
 
 Wherever you are, two presses bring up the nearest airport, which is worth trying once on the way. [Showing a nearest list](/kln89/operation/nearest/#showing-a-nearest-list) explains it.
 
 To show the nearest airport:
 
-1. Press <kbd>NRST</kbd>. The menu of the nearest lists appears, with the cursor on `APT?`.
+1. Press <kbd>NRST</kbd>. The menu of the nearest lists appears again, with the cursor on `APT?`.
 2. Press <kbd>ENT</kbd>. The menu closes, and the unit shows APT 1 of the nearest airport, with its rank, a flashing `1`, behind the identifier, and the bearing and distance to it in the bottom line. Near Bremerton it is Bremerton National:
 
    <KlnScreen screen="tutorial-1/apt-nearest" />
