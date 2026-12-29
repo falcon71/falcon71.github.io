@@ -53,3 +53,10 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 2026-12-29.
 
 - Known limitations, a candidate: the messages of the airspace alert name no controlling facility and no frequency, because the simulator has no such data (`vendor/kln89/kln89/src/data/navdata/AirspaceAlertTexts.ts`). The KLN 90B's page is the measure for whether it is listed.
+
+## Notes from set-cal
+
+2026-12-29.
+
+- FAQ, `#how-do-i-update-the-database`: SET 3 links this planned anchor. SET 3 loads nothing and ends in `Data Loader` `Not Ready`.
+- FAQ, a candidate: the time east of UTC, or half an hour off it, is the zone `LCL` with its offset (`/kln89/pages/set/#the-time-zone`).

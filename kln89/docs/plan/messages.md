@@ -104,3 +104,11 @@ Paths are below `vendor/kln89/` (2026-12-29). Owner: GPS reception and RAIM, `#m
   are lasting messages.
 - The unit has no message for a lost position, an error found by RAIM, a corrected clock or a distant first position, and none about the fuel on board.
 - Links planned here: `/kln89/operation/messages/#reading-the-messages`, `#messages-that-stay-while-their-cause-lasts`, `/kln89/lists/messages/#altitude-fail`, `/kln89/lists/scratchpad-messages/#active-wpt`, `#used-in-fpl`.
+
+## Notes from set-cal
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-29).
+
+- `Timer Expired`: the alarm of CAL 3 (`data/CalTimers.ts`), one-time, no tone; explained in `/kln89/pages/cal/#timer-expired`.
+- `Low Bus Voltage` / `Check Charging System`: the bus voltage monitor of SET 10 (`data/BusMonitor.ts`), stays while the voltage is below the alert voltage; explained in `/kln89/pages/set/#low-bus-voltage`.
+- `Invald` / `Ent` also for a date on SET 2 and CAL 8 that does not exist.

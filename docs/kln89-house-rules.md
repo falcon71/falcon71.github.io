@@ -262,6 +262,11 @@ term.
 | the groundspeed of ALT 2 (the entry the vertical speed goes with; the present groundspeed is the GPS's) | planned groundspeed (as a name) |
 | user-defined magnetic variation (the value the pilot enters on SET 2; `Auto` is the unit's own) | manual variation, entered variation (as a name) |
 | the column beside the waypoints, the title of the column (of an FPL page; the manual's own names); the choices of the column | the data field, the label |
+| default first character (of a waypoint identifier, SET 5) | first character (as a name) |
+| the bus voltage monitor (SET 10); its voltage alert, the alert voltage, the alert delay | bus voltage alert |
+| database key (SET 3) | key number |
+| time interval (of the alarm on CAL 3, `in:`) | period |
+| `Headwind`, `Tailwind` of CAL 7 and OTH 11: a headwind or tailwind, the groundspeed less the true airspeed | headwind component |
 
 ## 5. Bugs
 

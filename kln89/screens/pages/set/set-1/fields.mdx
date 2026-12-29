@@ -1,0 +1,27 @@
+<Field id="wpt" title="Waypoint of the position">
+	`INIT POS:` heads the page for the initial position: where the unit believes the aircraft is, kept up to date until you enter a value. Behind it stands the identifier of a waypoint to take the position from. The field is blank until you enter one. When you have entered an identifier and approved its waypoint page, the latitude and longitude below take the position of the waypoint, and the cursor moves to `Ok?`. An identifier that no waypoint has brings the offer to create a user waypoint. After `Ok?` the field is blank again.
+</Field>
+
+<Field id="lat" title="Latitude">
+	The latitude of the position, `N` or `S`, in degrees and minutes with two decimals. It is an entry: the first step of the inner knob opens it, and <kbd>ENT</kbd> accepts it. The degrees go up to 89.
+</Field>
+
+<Field id="lon" title="Longitude">
+	The longitude of the position, `E` or `W`, in degrees and minutes with two decimals. It is entered like the latitude. The degrees go up to 179.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page. A `+` in place of the space (`APT+4`) means that the page has more than one page with this page name. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> replaces the page identification.
+</Field>

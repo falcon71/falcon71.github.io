@@ -1,0 +1,31 @@
+<Field id="cas" title="Calibrated airspeed">
+	`CAS:` is the calibrated airspeed that the airspeed indicator shows, in kt or km/h as SET 8 selects, from 000 to 999. You enter it with the cursor, and the value counts at once, without <kbd>ENT</kbd>.
+</Field>
+
+<Field id="prs" title="Pressure altitude">
+	`Prs:` is the pressure altitude, in feet or meters as SET 8 selects, from -9,900 to 99,900 ft in steps of 100 ft. CAL 4 puts its result here every time it is shown, or you enter one. CAL 5 and CAL 6 share it.
+</Field>
+
+<Field id="temp" title="Static air temperature">
+	`Temp:` is the static air temperature in °C, from -99 to 99. The first cell is the sign, a choice of `-` and `0`, so a temperature above zero shows with a leading zero (`025°C`) and a temperature below zero with a minus (`-05°C`). The value counts at once. CAL 5 and CAL 6 share it.
+</Field>
+
+<Field id="tas" title="True airspeed">
+	`TAS` is the true airspeed that the calibrated airspeed gives at the pressure altitude and the temperature above, in the unit of `CAS:`, without the fraction. The unit works it out, and it shows dashes above 999. Every time CAL 6 is shown, the unit also puts this value into the `TAS:` of CAL 7. The cursor skips it.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `CAL 6`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

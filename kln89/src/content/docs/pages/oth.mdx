@@ -76,7 +76,7 @@ OTH 3 predicts whether RAIM will be available at a destination at a time you cho
 
 The prediction is for the destination and the time at the top of the page, which the page fills in for you when it can. The destination is the last waypoint of the active flight plan, counted from the active leg; when FPL 0 holds an approach, that is the <Term t="MAP">missed approach point</Term> while it lies ahead. With a direct-to to a waypoint outside the flight plan, or in OBS mode with such an active waypoint, it is that waypoint. The field is blank when nothing is active. The ETA is the present time plus the estimated time en route to the destination, which does not exist at a groundspeed of 2 kt or less: on the ground the ETA shows dashes, and you enter it yourself. The page fills in the destination and the ETA when you select it, and it keeps them up to date while it is shown, until you enter the destination or the ETA: the destination follows the flight plan, the ETA moves once it is more than 2 minutes off, and each update starts the prediction anew. A time that has already passed today counts as tomorrow.
 
-You can change the destination, the ETA and the system time zone with the cursor; a change of the zone here changes it on every page ([The time zone](/kln89/pages/set/#the-time-zone)). With a destination of your own, the ETA becomes the time of a direct flight from the present position; on the ground it goes to dashes, and you enter it yourself. The page does not keep your entries: when you leave it and select it again, it starts anew with the defaults.
+You can change the destination, the ETA and the system time zone with the cursor; a change of the zone here changes it on every page that shares it ([The time zone](/kln89/pages/set/#the-time-zone)). With a destination of your own, the ETA becomes the time of a direct flight from the present position; on the ground it goes to dashes, and you enter it yourself. The page does not keep your entries: when you leave it and select it again, it starts anew with the defaults.
 
 The result is given as `Available` or `Not Available` over the times from and to which it holds. The unit predicts at the ETA and every 5 minutes around it, seven times in all, and joins neighboring times with the same answer into one interval. The time at which two intervals meet belongs to the later one. The prediction works without a position, so you can make it on the ground before you start.
 
@@ -167,7 +167,7 @@ OTH 7 shows the fuel on board, the fuel you need to reach the destination waypoi
 
 The destination waypoint is the last waypoint of the active flight plan. Where the plan holds an approach, it is the missed approach point of the approach, until you fly direct to a waypoint of the missed approach; then it is the last waypoint of the plan. During a direct-to to a waypoint that the flight plan does not hold, it is that waypoint ([The active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint)).
 
-CAL 2 keeps its own fuel flow and reserve fuel, which you enter and which are separate from these ([Planning a trip](/kln89/operation/trip-planning/#planning-a-trip)).
+CAL 2 keeps its own fuel flow and reserve fuel, which you enter and which are separate from these ([CAL 2: fuel of a trip](/kln89/pages/cal/#cal-2-fuel-of-a-trip)).
 
 ### Entering the fuel on board
 
@@ -235,7 +235,7 @@ OTH 11 shows the true airspeed and the Mach number and, with a heading input, th
 
 <KlnScreen screen="pages/oth/oth-11" />
 
-Without a heading input the page has no wind rows at all, and CAL 7 finds the wind when you enter the heading ([Finding the wind in flight](/kln89/operation/trip-planning/#finding-the-wind-in-flight)):
+Without a heading input the page has no wind rows at all, and CAL 7 finds the wind when you enter the heading ([Finding the wind in flight](/kln89/pages/cal/#finding-the-wind-in-flight)):
 
 <KlnScreen screen="pages/oth/oth-11-no-heading" />
 
@@ -263,5 +263,5 @@ Everything this chapter says about OTH 11 holds for the page shown as `OTH 7`, a
 - [GPS reception and RAIM](/kln89/operation/gps-receiver/): reading the receiver on OTH 1 and OTH 2, and predicting RAIM on OTH 3.
 - [Non-precision approaches](/kln89/operation/approaches/#raim-in-an-approach): RAIM before and during an approach.
 - [Power-on and initialization](/kln89/unit/power-on/#initializing-the-position-and-the-time): the receiver after power-on.
-- [Trip planning and calculators](/kln89/operation/trip-planning/): the CAL pages with their own fuel entries.
+- [CAL 2: fuel of a trip](/kln89/pages/cal/#cal-2-fuel-of-a-trip): the fuel of a trip, with fuel entries of its own.
 - APT 6 and USR 3 hold the remarks that OTH 5 lists.

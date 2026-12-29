@@ -1,0 +1,35 @@
+<Field id="tas" title="True airspeed">
+	`TAS:` is the true airspeed in kt or km/h as SET 8 selects, from 000 to 999, which the wind calculation uses. Showing CAL 6 puts its true airspeed here; you can also enter one with the cursor, and it then stays until CAL 6 is shown again. The value counts at once.
+</Field>
+
+<Field id="hdg" title="Heading">
+	`Hdg:` is your magnetic heading, from 000 to 359°. You enter it with the cursor, and the value counts at once. The unit turns it into a true heading with its magnetic variation.
+</Field>
+
+<Field id="component" title="Headwind or tailwind">
+	`Headwind` or `Tailwind` is the groundspeed less the true airspeed: `Tailwind` when the groundspeed is the higher or the same, `Headwind` when it is the lower. It is not the part of the wind along your heading. The value follows your true airspeed and the groundspeed of the GPS, and it shows dashes without a position.
+</Field>
+
+<Field id="direction" title="Wind direction">
+	The direction that the wind blows from, in degrees true, as `True` says. It shows dashes without a position.
+</Field>
+
+<Field id="speed" title="Wind speed">
+	The speed of the wind in kt or km/h as SET 8 selects, worked out from the same values as the direction. It shows dashes without a position.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `CAL 7`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

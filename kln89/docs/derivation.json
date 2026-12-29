@@ -323,7 +323,7 @@
             "sources": [
                 {
                     "file": "kln90b/screens/pages/set/set-2/fields.mdx",
-                    "state": "91e3b500a0135cab67b10ddb6c51adb432603283"
+                    "state": "e705d8f49228551cfb7985a3b881dbe7dc381cca"
                 }
             ]
         },
@@ -599,7 +599,7 @@
         },
         {
             "file": "kln89/screens/navigation/set-2-magvar/fields.mdx",
-            "state": "922a5acafcca1a98af7468f462e7e4d7d28ae9ca",
+            "state": "51eee3257954dae179e61e5f77c3c9c16d31dcd6",
             "sources": [
                 {
                     "file": "kln90b/screens/navigation/set-2-magvar/fields.mdx",
@@ -1004,6 +1004,159 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/cal/cal-1-fpl/fields.mdx",
+            "state": "e3f01e5254a4f094d03f8c73894c58d80e7023c5",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/tri/tri-5/fields.mdx",
+                    "state": "e144f2b8d33ced169ad4fcce48200ea57bcba7e1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-1-present-position/fields.mdx",
+            "state": "b433d9b9fb5121b92272be275248073ff20897c4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/tri/tri-1/fields.mdx",
+                    "state": "bfe61061d28732dcf39a67f9b2d4f0a7b42cab38"
+                },
+                {
+                    "file": "kln90b/screens/pages/tri/tri-3/fields.mdx",
+                    "state": "373705822ae1dd01aeea9b45b33d7bbe7e691753"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-1/fields.mdx",
+            "state": "6734b2d255083c4c2f8dd6475c76d573bf5c0f5f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/tri/tri-1/fields.mdx",
+                    "state": "bfe61061d28732dcf39a67f9b2d4f0a7b42cab38"
+                },
+                {
+                    "file": "kln90b/screens/pages/tri/tri-3/fields.mdx",
+                    "state": "373705822ae1dd01aeea9b45b33d7bbe7e691753"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-2/fields.mdx",
+            "state": "80a2c306ed14ae6adf86d638f1dc6561d2fff7d8",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/tri/tri-1/fields.mdx",
+                    "state": "bfe61061d28732dcf39a67f9b2d4f0a7b42cab38",
+                    "part": "the fuel flow, the reserve fuel and the fuel required"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-4-mb/fields.mdx",
+            "state": "302b78c74a6949692563ee14aacbd59bbde37355",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/cal/cal-1-mb/fields.mdx",
+                    "state": "42295301874d7595c5a50eaffbb53df35d57fd18",
+                    "part": "the title, the indicated altitude, the altimeter setting and the pressure altitude"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-4/fields.mdx",
+            "state": "302b78c74a6949692563ee14aacbd59bbde37355",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/cal/cal-1/fields.mdx",
+                    "state": "42295301874d7595c5a50eaffbb53df35d57fd18",
+                    "part": "the title, the indicated altitude, the altimeter setting and the pressure altitude"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-5-cursor/fields.mdx",
+            "state": "d6e1651e5a14347703d05e148878ad859ce4f1cf",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/cal/cal-1-cursor/fields.mdx",
+                    "state": "ab1a713459d13338dc468aaf6d87b479ff967cc1",
+                    "part": "the temperature and the density altitude"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-5/fields.mdx",
+            "state": "aa344c342c5f6fac111b23ddd25b6c021590aac4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/cal/cal-1/fields.mdx",
+                    "state": "42295301874d7595c5a50eaffbb53df35d57fd18",
+                    "part": "the temperature and the density altitude"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-6/fields.mdx",
+            "state": "826abf3cafcf1118818b3a22442e20371f023c55",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/cal/cal-2/fields.mdx",
+                    "state": "867e4475d3991755f146d37c3444730a856bfefc"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-7-heading/fields.mdx",
+            "state": "0a356f1870893ac11539d9df3d3b581dc4395c41",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/cal/cal-3-heading/fields.mdx",
+                    "state": "4f5a158e3ca40880b5eaee08abd4bbf95495c09d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-7/fields.mdx",
+            "state": "ef79d6086ce86a1daf6f907ea40f4770272d0119",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/cal/cal-3/fields.mdx",
+                    "state": "6a4f4019c64acb3a938559d6fd7de8a2e60fac1a"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-8-blank/fields.mdx",
+            "state": "773080d6f5c0b1fe0a9ccb720d616d202b1491ac",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/cal/cal-7-blank/fields.mdx",
+                    "state": "886edb272d8d8fd6e1aad8d5cf8efffb98b3734b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-8-date-entry/fields.mdx",
+            "state": "e8be6fb7c9581a9199498c4d142e5cb1e6a77ffc",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/cal/cal-7-date-entry/fields.mdx",
+                    "state": "fd6a16bbe3b9f94a66adfd094d72148c6f0d366d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/cal/cal-8/fields.mdx",
+            "state": "773080d6f5c0b1fe0a9ccb720d616d202b1491ac",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/cal/cal-7/fields.mdx",
+                    "state": "b6a45e544e195f2ab1374c8f15f1899431a1f818"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/ctr/ctr/fields.mdx",
             "state": "b601a5ca8fdc004f282055f4caa1b33c7bc1ee78",
             "sources": [
@@ -1109,7 +1262,7 @@
             "sources": [
                 {
                     "file": "kln90b/screens/pages/dt/dt-2-fpl-0/fields.mdx",
-                    "state": "c1aa548e244558910f2757c3a7d5cb086735ee5c"
+                    "state": "b0081ba532e465611afde4857ac578b9d580763c"
                 }
             ]
         },
@@ -1433,7 +1586,7 @@
             "sources": [
                 {
                     "file": "kln90b/screens/pages/dt/dt-4/fields.mdx",
-                    "state": "b7741105895887f0ce7a056831354160a29bbcd6"
+                    "state": "b5f2fb7277c3c2a32feb08bb3766a032fef7fc57"
                 }
             ]
         },
@@ -1443,7 +1596,7 @@
             "sources": [
                 {
                     "file": "kln90b/screens/pages/dt/dt-4/fields.mdx",
-                    "state": "b7741105895887f0ce7a056831354160a29bbcd6"
+                    "state": "b5f2fb7277c3c2a32feb08bb3766a032fef7fc57"
                 }
             ]
         },
@@ -1744,7 +1897,7 @@
             "sources": [
                 {
                     "file": "kln90b/screens/pages/sta/sta-5-entry/fields.mdx",
-                    "state": "cd83f62f820703fe328f533160d6959a18cc12e1"
+                    "state": "6fc9e5d62dc154c62d7321675edfb02f3409490a"
                 }
             ]
         },
@@ -1761,7 +1914,7 @@
         },
         {
             "file": "kln89/screens/pages/oth/oth-3-no-info/fields.mdx",
-            "state": "9d4c44b38fdeb4c73c89bd68e28a7338fdc4f78b",
+            "state": "2da828198a2a5fa0fa65edcca7180b0194cdedf9",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/sta/sta-5-result/fields.mdx",
@@ -1935,12 +2088,88 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/set/set-1/fields.mdx",
+            "state": "015119e86e03b09bb0d6776437bd27be42e8e6d8",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-1/fields.mdx",
+                    "state": "6285071d9d3ca7522ddc539ab629a354ce4a1437"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-12/fields.mdx",
+            "state": "de3704c44f09ab900dd39d2099ba23c0761b3992",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-10/fields.mdx",
+                    "state": "8ec16418d73dc562c918117932599231b5af621d",
+                    "part": "the acquisition mode"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/set/set-2-date-entry/fields.mdx",
-            "state": "9ae98f9abab4b6e15b7961c494a7194ab9c4364d",
+            "state": "22c4ee335090840035fd04a4588bf820edb8097f",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/set/set-2-date-entry/fields.mdx",
-                    "state": "bbaeb79f1319981613168fbf0aaffc49166c3906"
+                    "state": "acdf9b99c85b4567d41e65c008f9c66a6cc48f28"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-2-lcl/fields.mdx",
+            "state": "8e6d00c2d3b04f4969547d94666503b112e24b92",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-2/fields.mdx",
+                    "state": "e705d8f49228551cfb7985a3b881dbe7dc381cca"
+                },
+                {
+                    "file": "kln90b/screens/trip-planning/time-zone/fields.mdx",
+                    "state": "78a6898e6f056dd61ee06f4920d177d8ad05c9e4"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-2/fields.mdx",
+            "state": "853fe7b00b72a2a7d464d06ecb9c170343c148cc",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-2/fields.mdx",
+                    "state": "e705d8f49228551cfb7985a3b881dbe7dc381cca"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-3-approve/fields.mdx",
+            "state": "7e1185050b6ec592a15d86545dc1c7676aff52df",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-0-expiry/fields.mdx",
+                    "state": "ed03ed5442f2a2acc9022605a50b7d8bc94f13ec",
+                    "part": "the question"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-3-loader-not-ready/fields.mdx",
+            "state": "da22d95cd87876da7ca8ebaaf559c15cdc5f2ac6",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-0-loader-not-ready/fields.mdx",
+                    "state": "49f7fc9b60e630936412413baa5cee2006c19a7e"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-3/fields.mdx",
+            "state": "e95829aea471c7658bc6d4f861d6ecac9fca83b1",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-0/fields.mdx",
+                    "state": "2bbcab5881187c4cab721bf545699982ecfb80ef"
                 }
             ]
         },
@@ -1966,11 +2195,61 @@
         },
         {
             "file": "kln89/screens/pages/set/set-6-cursor/fields.mdx",
-            "state": "73eabd87010fc7054ef4d0ba170976c51e6d039f",
+            "state": "3a258b598e856d471d2ff2bae547517a15c5ac28",
             "sources": [
                 {
                     "file": "kln90b/screens/pages/set/set-3-cursor/fields.mdx",
                     "state": "d4a52d3d62628abf8df675e440cfa572d7a1038f"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-6/fields.mdx",
+            "state": "975e26d594251b8dd677c381c06116e45cc0a752",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-3/fields.mdx",
+                    "state": "271f54e583cf4fcb79f73dd3ce83bd3a49e061ce"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-7-disabled/fields.mdx",
+            "state": "c97949804e07bdf9d8bcadc9102b8f0652ed6329",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-8-disabled/fields.mdx",
+                    "state": "062a4be727abca41eea67e90f9b172dcfae233cd"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-7/fields.mdx",
+            "state": "6d7744daef773021463a77a58d1fc89178a4c32c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-8/fields.mdx",
+                    "state": "dcce943bd9ce319ef3a94675517c8eb7d188498d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-8-cursor/fields.mdx",
+            "state": "bfe2a9f160ef6a2b712cd14988301cd2ded48df9",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-7-cursor/fields.mdx",
+                    "state": "e55cc769d361b9bbf03a7300262f3c60d7adc4a1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-8/fields.mdx",
+            "state": "5da54bc8c08ba5936fdd0a36068dcdc8a9b47b0e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-7/fields.mdx",
+                    "state": "3f79bdb39feddc3e7b3ab6d42383c051588939d1"
                 }
             ]
         },
@@ -1986,6 +2265,16 @@
                 {
                     "file": "kln90b/screens/pages/set/set-9/fields.mdx",
                     "state": "56abce54dded4a29cc908cfb07a0924c20205937"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/set/set-9-disabled/fields.mdx",
+            "state": "cab9d7b764dfe935f03e81eda0620f01ac881dfe",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/set/set-9-disabled/fields.mdx",
+                    "state": "aee045e619d833c660230d24bcd2cbbb1412709c"
                 }
             ]
         },
@@ -2612,7 +2901,7 @@
         },
         {
             "file": "kln89/src/content/docs/developers/panel-xml.mdx",
-            "state": "fb3f2c49d8b7169599a49919ba64bc7be2fef994",
+            "state": "2bdb94179dbb93a1432a07aa066238c751a68eb7",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/developers/panel-xml.mdx",
@@ -2884,8 +3173,29 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/pages/cal.mdx",
+            "state": "dbcc031a502ed5723617aaad11d2fd40f2960854",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/cal.mdx",
+                    "state": "559084e280cb4e2035cc040221087260417fe90e",
+                    "part": "all but CAL 4 to CAL 6"
+                },
+                {
+                    "file": "kln90b/src/content/docs/pages/tri.mdx",
+                    "state": "cd57e169a8af3cffa7a5c07c18aed45718a0fb5d",
+                    "part": "planning a trip, TRI 1, TRI 3 and TRI 5"
+                },
+                {
+                    "file": "kln90b/src/content/docs/operation/trip-planning.mdx",
+                    "state": "82252e6ebbd883e8e8420bb59390532e957499e8",
+                    "part": "Planning a trip without the true airspeed, the wind and the airspaces; The calculators; Finding the wind in flight"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/pages/fpl.mdx",
-            "state": "db6dc2ac45edcdee6e1970f54eb6a85b2c4a0c26",
+            "state": "f9727fe42418c5092e889d2925a7685df4e91206",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/pages/fpl.mdx",
@@ -2893,7 +3203,7 @@
                 },
                 {
                     "file": "kln90b/src/content/docs/pages/dt.mdx",
-                    "state": "14c5cd38097519e962f98c62bb2047fca5ceeec2",
+                    "state": "8ab7989498d24f59aaf5747d41d47c51cc9fa988",
                     "part": "D/T 1 to D/T 3 beside an FPL page, the time zone, dashes and blank rows"
                 }
             ]
@@ -2929,7 +3239,7 @@
                 },
                 {
                     "file": "kln90b/src/content/docs/pages/dt.mdx",
-                    "state": "14c5cd38097519e962f98c62bb2047fca5ceeec2",
+                    "state": "8ab7989498d24f59aaf5747d41d47c51cc9fa988",
                     "part": "D/T 4 and the dashes that concern it"
                 },
                 {
@@ -2951,7 +3261,7 @@
         },
         {
             "file": "kln89/src/content/docs/pages/oth.mdx",
-            "state": "d1e2a9c6dd365c9f881569f27deba0104d3feb6e",
+            "state": "0492d3e36486f531929ad5ab461345d283bfc8f0",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/pages/oth.mdx",
@@ -2960,8 +3270,23 @@
                 },
                 {
                     "file": "kln90b/src/content/docs/pages/sta.mdx",
-                    "state": "c15dfc172933e1377e105f006e26903bc6a85e88",
+                    "state": "47361b0773cd478544dca4692277ca8ce642cfcb",
                     "part": "STA 1, STA 2, STA 3, STA 5"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/pages/set.mdx",
+            "state": "c8247ddd4a16fee56abc73ecc494ba286362f9a8",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/set.mdx",
+                    "state": "c824d9017f9886c3208fb0ce79f2b77098fe8677"
+                },
+                {
+                    "file": "kln90b/src/content/docs/operation/trip-planning.mdx",
+                    "state": "82252e6ebbd883e8e8420bb59390532e957499e8",
+                    "part": "The time zone"
                 }
             ]
         },
@@ -3032,7 +3357,7 @@
         },
         {
             "file": "kln89/src/content/docs/unit/power-on.mdx",
-            "state": "54ad7f8c4ec5a0d15b1e08af14acddfc6efead3b",
+            "state": "7fd4a38796fe3af2c7512dade8eccce5b3fe158c",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/unit/power-on.mdx",

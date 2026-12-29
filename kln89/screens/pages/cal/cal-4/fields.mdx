@@ -1,0 +1,31 @@
+<Field id="title" title="Page title">
+	`PRESSURE ALT` heads the page that works out the pressure altitude from an indicated altitude and an altimeter setting.
+</Field>
+
+<Field id="ind" title="Indicated altitude">
+	`Ind:` is the altitude that the altimeter shows, in feet or meters as SET 8 selects. You enter it with the cursor in steps of 100 ft, from -9,900 to 99,900 ft (10 m a step, from -3,020 to 30,450 m), and the value counts at once, without <kbd>ENT</kbd>. The unit takes no altitude from the aircraft here.
+</Field>
+
+<Field id="baro" title="Altimeter setting">
+	`Baro:` is the altimeter setting that the altimeter has, in inches (22.00 to 32.99), in millibars (`mB`) or hectopascals (`hP`, both 745 to 1117), as SET 8 selects. The inner knob changes it at once. It is not the baro setting of the unit that ALT 1 holds: the two do not change each other.
+</Field>
+
+<Field id="prs" title="Pressure altitude">
+	`Prs` is the pressure altitude: the altitude that the standard setting of 29.92" would show at the indicated altitude and the altimeter setting above. The unit works it out, rounds it to 100 ft and puts it into CAL 5 and CAL 6 every time the page is shown. The cursor skips it.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `CAL 4`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

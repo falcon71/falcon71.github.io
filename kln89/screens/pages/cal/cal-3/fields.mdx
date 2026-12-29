@@ -1,0 +1,35 @@
+<Field id="zone" title="Time zone">
+	The code of the system time zone ([The time zone](/kln89/pages/set/#the-time-zone) lists them), in which `Time` and `Alarm at:` are shown. With the cursor on the zone, the inner knob chooses another zone, which applies at once, also on the other pages that share the system time zone.
+</Field>
+
+<Field id="time" title="Present time">
+	The present time in hours and minutes, in the zone beside it. The cursor skips it.
+</Field>
+
+<Field id="alarm" title="Time of the alarm">
+	`Alarm at:` is the time of day of the alarm, in hours and minutes of the system time zone, and `----` with no alarm. The cursor stops on the hours and on the minutes. The inner knob changes them at once, without <kbd>ENT</kbd>; with no alarm, the first step starts from the present time, and the minutes go around within their hour.
+</Field>
+
+<Field id="in" title="Time to the alarm">
+	`in:` is the time until the alarm, in hours and minutes, up to 9:59. The cursor stops on the hours and on the minutes, and each goes around on its own. It shows `-:--` with no alarm, and while the alarm is more than 9:59 away, which only `Alarm at:` can set.
+</Field>
+
+<Field id="elapsed" title="Elapsed time">
+	`Elapsed` is the time since the power-on or since you reset it, in hours and minutes. It steps on with each minute of the clock, on the ground too. With the cursor on it, <kbd>CLR</kbd> sets it to `0:00`.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `CAL 3`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

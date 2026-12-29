@@ -1,0 +1,31 @@
+<Field id="title" title="Page title">
+	`BUS MONITOR` heads the page of the bus voltage monitor.
+</Field>
+
+<Field id="voltage" title="Bus voltage">
+	The voltage of the bus that the unit reads, to a tenth of a volt. It shows `--.-V` without a usable reading, at 0 V or less or above 99.9 V. You cannot change it.
+</Field>
+
+<Field id="alert" title="Alert voltage">
+	`OFF`, or the voltage below which the unit raises the message, which depends on the installation. With the cursor on, the inner knob switches between the two at once, without <kbd>ENT</kbd>. The unit starts with `OFF` and keeps your choice.
+</Field>
+
+<Field id="delay" title="Alert delay">
+	The time in seconds for which the voltage must stay below the alert voltage before the unit raises the message. It depends on the installation and cannot be changed. The line is on the page only while the alert is on.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>

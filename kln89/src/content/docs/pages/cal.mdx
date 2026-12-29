@@ -1,0 +1,268 @@
+---
+title: CAL pages
+description: What the CAL pages calculate (the distance, time, fuel and safe altitude of a trip, pressure and density altitude, true airspeed, wind, sunrise and sunset), how you set the alarm, which values you enter and which the pages share.
+sidebar:
+  order: 9
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+import Term from '../../../components/Term.astro';
+
+The Calculator pages of the KLN 89, the CAL pages, work out the answer as you enter the values. They give the distance, the time and the safe altitude of a trip (CAL 1), the fuel of the trip (CAL 2), the pressure altitude (CAL 4), the density altitude (CAL 5), the true airspeed (CAL 6), the wind (CAL 7), and the times of sunrise and sunset (CAL 8). CAL 3 holds an alarm and the time since power-on.
+
+## The CAL pages: calculators
+
+The table says which page answers your question.
+
+| Question | Page |
+| --- | --- |
+| How far is a trip, how long does it take and how high is its safe altitude? | CAL 1 |
+| How much fuel does the trip need? | CAL 2 |
+| How does the unit remind me at a time, and how long has it been on? | CAL 3 |
+| What is the pressure altitude at this indicated altitude and altimeter setting? | CAL 4 |
+| What is the density altitude at this pressure altitude and temperature? | CAL 5 |
+| What true airspeed does this calibrated airspeed give at this pressure altitude and temperature? | CAL 6 |
+| What wind blows now, with the true airspeed and the heading I fly and the groundspeed and the track the unit measures? | CAL 7 |
+| When does the sun rise and set at a waypoint on a date? | CAL 8 |
+
+Except for the waypoints of CAL 1, CAL 2 and CAL 8 and the date of CAL 8, the value you enter counts at once, without <kbd>ENT</kbd>, and the answer changes with every step ([Fields the knob changes directly](/kln89/unit/controls-and-display/#fields-the-knob-changes-directly)). Those waypoints and that date take <kbd>ENT</kbd> ([Entries that take effect with ENT](/kln89/unit/controls-and-display/#entries-that-take-effect-with-ent)).
+
+The pages take almost nothing from the aircraft. You enter the altitude, the altimeter setting, the temperature and the speeds yourself, even in an installation with an air data system. Only CAL 7 reads the groundspeed and the track from the GPS, and the heading where the unit has a heading input, and CAL 1 and CAL 2 read the present position when an end of the trip is `P.Pos`. CAL 3 and CAL 8 use the clock of the unit, and CAL 8 starts from the destination waypoint.
+
+The unit keeps the entries of CAL 1, CAL 2 and CAL 4 to CAL 7 while it is off. CAL 3 and CAL 8 forget theirs at every power-on: the alarm is gone, the elapsed time starts at zero, and CAL 8 starts again from the destination waypoint and the date of the unit.
+
+Some entries are shared:
+
+- CAL 1 and CAL 2 share the trip: the choice between waypoints and a flight plan, the waypoints or the number of the flight plan, and the groundspeed.
+- CAL 4 passes its pressure altitude to CAL 5 and CAL 6 every time you show it. CAL 5 and CAL 6 share the pressure altitude and the temperature.
+- CAL 6 passes its true airspeed to CAL 7 every time you show it.
+- CAL 8 takes the system time zone as its start and then keeps its own ([The time zone](/kln89/pages/set/#the-time-zone)). Choosing a zone there changes no other page. CAL 3 shows and changes the system time zone itself.
+
+<Callout kind="info">
+Turning the inner knob past CAL 4 or CAL 6 replaces values on the pages after it, also when you change nothing. From CAL 3 to CAL 5 you pass CAL 4, which replaces the pressure altitude; from CAL 5 to CAL 7 you pass CAL 6, which replaces the true airspeed, with `000` if you never entered a calibrated airspeed. CAL 7 reached from CAL 8, turning counterclockwise, does not pass CAL 6 and keeps the true airspeed you typed.
+</Callout>
+
+Nothing else is shared. The altimeter setting of CAL 4 is its own entry, not the baro setting of the unit. The unit uses the one you set on ALT 1, and neither changes the other ([The baro setting](/kln89/operation/alerts/#the-baro-setting)).
+
+## CAL 1: distance, time and safe altitude of a trip
+
+CAL 1 gives the distance, the bearing, the minimum en route safe altitude and the estimated time en route of a trip between two waypoints, from your present position or along a flight plan. You use it to plan a leg or a whole flight, and in flight to see what is left to a destination or an alternate.
+
+<KlnScreen screen="pages/cal/cal-1" />
+
+CAL 1 plans with what you enter: the groundspeed comes from you, not from the GPS. Nothing you enter on it changes the navigation, so you can plan an alternate in flight. A trip you plan before the flight is still there after the power-on.
+
+The choice between `Wpt` and `Fpl` is a cyclic field: with `Wpt` the trip runs from `Fr` to `To`, with `Fpl` along a flight plan, and <kbd>CLR</kbd> with the cursor on it changes between them ([Fields that CLR changes](/kln89/unit/controls-and-display/#fields-that-clr-changes)). You enter a waypoint as in any field of another page ([In a field of another page](/kln89/operation/waypoints/#in-a-field-of-another-page)). <kbd>CLR</kbd> on `Fr` or `To` puts `P.Pos`, your present position, in its place, and <kbd>CLR</kbd> again brings back the waypoint that was there.
+
+`ESA` is no clearance for your route. Use it to see whether a trip crosses high terrain, and fly the altitudes of your charts ([Minimum safe altitudes](/kln89/pages/alt/#minimum-safe-altitudes)).
+
+### Planning between two waypoints
+
+CAL 1 plans a route between any two waypoints. It needs no GPS fix, so you can plan on the ground before the unit has a fix, and between waypoints that are in no flight plan.
+
+To plan a trip between two waypoints:
+
+1. Turn the outer knob to the CAL pages and the inner knob to CAL 1.
+2. Press <kbd>CRSR</kbd>. The cursor is on `Wpt` or `Fpl`. If it shows `Fpl`, press <kbd>CLR</kbd>.
+3. Turn the outer knob one step clockwise to `Fr`.
+4. Enter the identifier of the waypoint the route starts from and press <kbd>ENT</kbd>. The unit shows its waypoint page so that you can check it. If it is the wrong waypoint, press <kbd>CLR</kbd> and enter the identifier again.
+5. Press <kbd>ENT</kbd> again to approve it. The cursor moves on to `To`.
+6. Enter the identifier of the waypoint the route ends at the same way. The distance, the bearing and `ESA` appear, and the cursor moves on to the groundspeed.
+7. Turn the inner knob to the groundspeed you expect. The estimated time en route follows.
+8. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+### Planning from the present position
+
+With `P.Pos` in `Fr`, CAL 1 gives the distance, the bearing and the time from where the aircraft is to a waypoint. The bearing is magnetic, with the variation at your present position. The figures follow the aircraft about once a second while the page is shown. It needs a GPS fix; without one the page shows dashes for the distance, the bearing, `ESA` and the time. On the ground before the first fix, plan between two waypoints.
+
+To plan a trip from the present position:
+
+1. Turn the outer knob to the CAL pages and the inner knob to CAL 1.
+2. Press <kbd>CRSR</kbd>. The cursor is on `Wpt` or `Fpl`. If it shows `Fpl`, press <kbd>CLR</kbd>.
+3. Turn the outer knob one step clockwise to `Fr`.
+4. Press <kbd>CLR</kbd>, unless `P.Pos` shows already.
+5. Turn the outer knob one step clockwise to `To`.
+6. Enter the identifier of the destination and press <kbd>ENT</kbd>.
+7. Press <kbd>ENT</kbd> again to approve the waypoint page. The distance, the bearing and `ESA` appear, and the cursor moves on to the groundspeed.
+8. Turn the inner knob to the groundspeed you expect.
+9. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+<KlnScreen screen="pages/cal/cal-1-present-position" />
+
+### Planning along a flight plan
+
+With `Fpl`, CAL 1 plans a whole flight plan: the total distance and the total time from its first waypoint to its last. It works with the active flight plan, FPL 0, or with a numbered flight plan, FPL 1 to FPL 25. It needs no GPS fix.
+
+To plan a flight plan:
+
+1. Turn the outer knob to the CAL pages and the inner knob to CAL 1.
+2. Press <kbd>CRSR</kbd>. The cursor is on `Wpt` or `Fpl`.
+3. If it shows `Wpt`, press <kbd>CLR</kbd>.
+4. Turn the outer knob one step clockwise to the number of the flight plan, where `0` is the active flight plan.
+5. Turn the inner knob to the number of the flight plan. The figures follow at once, and the page names the first and the last waypoint of the plan.
+6. Turn the outer knob one step clockwise to the groundspeed, and turn the inner knob to the groundspeed you expect.
+7. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+<KlnScreen screen="pages/cal/cal-1-fpl" />
+
+The flight plan does not have to be active, and CAL 1 always plans the whole of it: not from your present position, not from the active leg. The waypoints of a <Term t="SID" />, a <Term t="STAR" /> and an approach count like any others, and so do the legs of the missed approach, so the distance and the time of an approach in the flight plan run past the <Term t="MAP">missed approach point</Term>. A waypoint that follows itself adds nothing. `ESA` covers every leg. A flight plan with fewer than two waypoints has no distance, and `-----` stands where a waypoint is missing.
+
+For what is left of the flight, NAV 3 gives the time you reach the destination waypoint at your present groundspeed. CAL 1 with `P.Pos` gives the direct route from where you are to the destination or to an alternate.
+
+## CAL 2: fuel of a trip
+
+CAL 2 gives the fuel that a trip needs, from a fuel flow and a reserve fuel that you enter. The trip is that of CAL 1: the same waypoints or flight plan and the same groundspeed, which you can change on either page.
+
+<KlnScreen screen="pages/cal/cal-2" />
+
+Enter the fuel flow and the reserve fuel in the same unit, whichever you like; the fuel required, `Fuel Req`, comes out in that unit. They are CAL 2's own entries, separate from the fuel management pages OTH 7 to OTH 10. After you approve `Fr`, the cursor moves to the groundspeed, and after `To` to the fuel flow.
+
+To add the fuel to a trip that you planned on CAL 1:
+
+1. Turn the inner knob to CAL 2.
+2. Press <kbd>CRSR</kbd>. The cursor is on `Wpt` or `Fpl`.
+3. Turn the outer knob clockwise to `FF` and turn the inner knob to the fuel flow per hour.
+4. Turn the outer knob one step clockwise to `Res` and turn the inner knob to the reserve fuel.
+5. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+## CAL 3: alarm and elapsed time
+
+CAL 3 holds an alarm, which tells you when a time of day has come or a time interval has passed, and the time since the power-on. Use the alarm, for example, to remind yourself to check your fuel or to listen to the weather of your destination.
+
+<KlnScreen screen="pages/cal/cal-3" />
+
+The elapsed time runs from the power-on, on the ground too. It is not the flight timer of NAV 3 ([The flight timer](/kln89/pages/nav/#the-flight-timer)). <kbd>CLR</kbd> with the cursor on `Elapsed` starts it again from zero.
+
+### Setting the alarm
+
+You set the alarm as a time of day on `Alarm at:` or as a time from now on `in:`. Both lines are one alarm, so setting one changes the other. Every step counts at once, without <kbd>ENT</kbd>. The alarm goes off when the clock reaches its minute, so an alarm that you set on `in:` can go off up to a minute before the time interval has passed.
+
+To set an alarm a time interval from now:
+
+1. Turn the outer knob to the CAL pages and the inner knob to CAL 3.
+2. Press <kbd>CRSR</kbd>. The cursor is on the time zone.
+3. Turn the outer knob three steps clockwise to the hours of `in:` and turn the inner knob to the hours.
+4. Turn the outer knob one step clockwise to the minutes and turn the inner knob to the minutes.
+5. Press <kbd>CRSR</kbd> to turn the cursor off.
+
+To set an alarm for a time of day, turn the outer knob one step clockwise in step 3, to the hours of `Alarm at:`, and set the hours and then the minutes there.
+
+<KlnScreen screen="pages/cal/cal-3-alarm" />
+
+`in:` reaches 9:59. An alarm that you set on `Alarm at:` can lie further ahead, and `in:` shows `-:--` until it is that close.
+
+To cancel an alarm, set `in:` to `0:00`. `Alarm at:` then keeps the present time, and it shows `----` again only after the next power-on.
+
+### `Timer Expired`
+
+When the time of the alarm comes, the unit shows the message `Timer Expired` and the message prompt flashes, on whatever page you are. The unit gives no tone.
+
+<KlnScreen screen="pages/cal/cal-3-timer-expired" />
+
+Press <kbd>MSG</kbd> to read it. The alarm goes off once and does not return the next day. `in:` shows `0:00` for the rest of that minute and `-:--` after it, and `Alarm at:` keeps the time. Changing either line sets the alarm again.
+
+## CAL 4: pressure altitude
+
+CAL 4 works out the pressure altitude from the indicated altitude and the altimeter setting. CAL 5 and CAL 6 take their pressure altitude from here.
+
+<KlnScreen screen="pages/cal/cal-4" />
+
+SET 8 chooses the unit of the altimeter setting, inches, millibars or hectopascals, and the page shows it in that unit.
+
+<KlnScreen screen="pages/cal/cal-4-mb" />
+
+The unit rounds the answer to 100 ft.
+
+## CAL 5: density altitude
+
+CAL 5 works out the density altitude from the pressure altitude and the static air temperature. You use it to find how high the air feels to the aircraft, for example before a takeoff from a high airport.
+
+<KlnScreen screen="pages/cal/cal-5" />
+
+The unit rounds the answer to 100 ft. Cold air at a low altitude can give a density altitude below zero, which shows as it is.
+
+With the cursor on the sign of the temperature, the page looks like this:
+
+<KlnScreen screen="pages/cal/cal-5-cursor" />
+
+## CAL 6: true airspeed
+
+CAL 6 works out the true airspeed from the calibrated airspeed, the pressure altitude and the static air temperature. It shares the pressure altitude and the temperature with CAL 5, so a pressure altitude or a temperature that you entered there is already here.
+
+<KlnScreen screen="pages/cal/cal-6" />
+
+The true airspeed is shown in whole knots, or km/h as SET 8 selects, without the fraction.
+
+## CAL 7: wind
+
+<Callout kind="availability">
+The unit takes the heading from the aircraft only if it is installed with a heading input. Not every aircraft has one. Without one, you enter the heading yourself.
+</Callout>
+
+CAL 7 works out the wind from your true airspeed, your heading and your movement over the ground. It shows a headwind or tailwind, the direction the wind blows from and its speed. You use it in flight, to find out what the wind does to your groundspeed.
+
+<KlnScreen screen="pages/cal/cal-7" />
+
+The page recalculates the wind as the groundspeed and the track of the GPS change. The direction is a true direction, the direction the wind blows from. `Headwind` and `Tailwind` are the difference between your groundspeed and your true airspeed, not the part of the wind along your heading.
+
+With a heading input, the heading line is blank and the unit uses the heading of the aircraft:
+
+<KlnScreen screen="pages/cal/cal-7-heading" />
+
+Without a GPS fix, the wind and the headwind or tailwind show dashes. On the ground, with the aircraft standing still, the wind it shows is as strong as the true airspeed and blows from your heading. Read the wind only in flight, with the unit NAV ready.
+
+### Finding the wind in flight
+
+CAL 7 works out the wind from the difference between the speed you fly through the air and the speed over the ground. It needs the true airspeed, which CAL 6 calculates from the calibrated airspeed, the pressure altitude and the static air temperature, and CAL 4 gives the pressure altitude. You need a GPS fix and the aircraft in steady flight, because the wind is worked out from the groundspeed and the track at that moment.
+
+Where CAL 7 shows a `Hdg` line, you enter the heading in steps 10 to 12. Where the unit takes the heading from the aircraft, that line stays blank, and you go on with step 13.
+
+To find the wind in flight:
+
+1. Turn the outer knob to the CAL pages and the inner knob to CAL 4.
+2. Press <kbd>CRSR</kbd>. The cursor is on the indicated altitude.
+3. Enter the indicated altitude with the inner knob, turn the outer knob one step clockwise and enter the altimeter setting.
+4. Press <kbd>CRSR</kbd> to turn the cursor off.
+5. Turn the inner knob two steps clockwise to CAL 6. CAL 4 has handed its pressure altitude to CAL 6.
+6. Press <kbd>CRSR</kbd>. Enter the calibrated airspeed with the inner knob.
+7. Turn the outer knob two steps clockwise to the sign of the temperature, and enter the sign and then the static air temperature.
+
+   <KlnScreen screen="pages/cal/cal-6" rows="3-4" />
+
+8. Press <kbd>CRSR</kbd> to turn the cursor off.
+9. Turn the inner knob one step clockwise to CAL 7. CAL 6 hands its true airspeed to CAL 7 whenever it is shown, so the true airspeed on CAL 7 is now the one you found.
+10. Press <kbd>CRSR</kbd> and turn the outer knob one step clockwise. The cursor is on the heading.
+11. Enter the magnetic heading you are flying with the inner knob.
+12. Press <kbd>CRSR</kbd> to turn the cursor off.
+13. Read the wind. The unit works it out again every second, so keep the heading steady until the figures settle.
+
+<KlnScreen screen="pages/cal/cal-7" rows="3-4" />
+
+## CAL 8: sunrise and sunset
+
+CAL 8 gives the times of sunrise and sunset at a waypoint on a date. You use it to find out whether you reach your destination in daylight.
+
+<KlnScreen screen="pages/cal/cal-8" />
+
+Until you enter a waypoint, CAL 8 shows the destination waypoint of the active flight plan, or the waypoint of a [direct-to](/kln89/operation/direct-to/) outside the flight plan, and follows it when it changes. Where FPL 0 holds an approach, the destination is its missed approach point while that lies ahead, not the airport. Without a flight plan or a direct-to, the waypoint shows `_____`, and `SUNRISE` and `SUNSET` show `Never`. The first time you show the page after power-on, it starts with today's date in the time zone that the page shows, and with the system time zone.
+
+<KlnScreen screen="pages/cal/cal-8-blank" />
+
+You enter a waypoint as in any field of another page ([In a field of another page](/kln89/operation/waypoints/#in-a-field-of-another-page)); a waypoint that you enter stays until you turn the unit off, whatever the destination does. <kbd>CLR</kbd> does not empty the field, so the destination comes back only after the next power-on. The unit works out the times for the waypoint, not for the position of the aircraft. It shows them in the time zone of the page, to the minute, so a sunrise that falls on another day in UTC shows only its clock time. The page starts in the system time zone whatever the waypoint is, so choose the zone of the waypoint to read its local times; changing the zone changes the times and keeps the date.
+
+The times change only after <kbd>ENT</kbd> takes the date.
+
+<KlnScreen screen="pages/cal/cal-8-date-entry" />
+
+The date accepts the years 1988 to 2087. A date that does not exist, such as 30 FEB, shows `Invald` `Ent` and leaves the old date. The date does not follow the clock: after midnight it stays on the day you started with, until you enter another.
+
+Where the sun does not rise or does not set on the date, in the far north in summer or in winter, both lines show `Never`; the page does not tell the two cases apart.
+
+## Where the CAL pages are used
+
+- [Minimum safe altitudes](/kln89/pages/alt/#minimum-safe-altitudes): where the `ESA` of CAL 1 comes from.
+- [Flight plans](/kln89/operation/flight-plans/): building the flight plan that CAL 1 and CAL 2 plan.
+- [The fuel management pages](/kln89/pages/oth/#oth-7-fuel-on-board-and-fuel-required): the fuel on board, the endurance and the fuel flow of the aircraft.
+- [The baro setting](/kln89/operation/alerts/#the-baro-setting): the baro setting of the unit, which CAL 4 does not use.
+- [The time zone](/kln89/pages/set/#the-time-zone): the time zone that CAL 3 shows and CAL 8 starts from.

@@ -1,0 +1,35 @@
+<Field id="wpt" title="Waypoint">
+	The waypoint whose sunrise and sunset the page gives. Until you enter one of your own, it follows the destination waypoint of the active flight plan (where FPL 0 holds an approach, its missed approach point while that lies ahead), or the waypoint of a direct-to outside the flight plan; it shows `_____` where there is neither. You enter another waypoint as in [any field of another page](/kln89/operation/waypoints/#in-a-field-of-another-page); an identifier that no waypoint has opens the [creation of a user waypoint](/kln89/operation/user-waypoints/#creating-a-user-waypoint). A waypoint that you enter stays until the unit is turned off, whatever the destination does.
+</Field>
+
+<Field id="date" title="Date">
+	The date for which the page gives sunrise and sunset: day, month and year. The first time CAL 8 is shown after power-on, it is today's date in the time zone that the page shows. You enter another with the cursor, and it takes effect with <kbd>ENT</kbd>; a date that does not exist, such as 30 FEB, shows `Invald` `Ent`. The years 88 to 99 are 1988 to 1999 and 00 to 87 are 2000 to 2087. The date does not follow the clock past midnight. An entry that is open shows underscores in the cells that you have not entered yet.
+</Field>
+
+<Field id="zone" title="Time zone">
+	The code of the time zone ([The time zone](/kln89/pages/set/#the-time-zone) lists them). With the cursor on the zone, the inner knob steps through them around the list, and the times move with the zone while the date stays. The unit starts the page with the system time zone, and choosing another zone here does not change the system time zone.
+</Field>
+
+<Field id="rise" title="Time of sunrise">
+	`SUNRISE` is the time of sunrise at the waypoint on the date, in the time zone shown, to the minute. It shows `Never` where the page has no waypoint and where the sun does not rise on that date.
+</Field>
+
+<Field id="set" title="Time of sunset">
+	`SUNSET` is the time of sunset at the waypoint on the date, in the time zone shown, to the minute. It shows `Never` where the page has no waypoint and where the sun does not set on that date.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `CAL 8`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

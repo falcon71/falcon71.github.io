@@ -1,0 +1,39 @@
+<Field id="date" title="Date">
+	The date of the unit: day, month and year in two digits, in the time zone shown below it. While the unit is not NAV ready, the cursor can change it, and the new date takes effect with <kbd>ENT</kbd>. Once the unit is NAV ready, the cursor skips the date, because the satellites supply it. A date that does not exist, such as 30 FEB, is refused with `Invald` `Ent`. The years 88 to 99 are 1988 to 1999 and 00 to 87 are 2000 to 2087.
+</Field>
+
+<Field id="time" title="Time">
+	The time of the unit in hours and minutes, 0000 to 2359, in the time zone beside it. It works like the date: the cursor can change it while the unit is not NAV ready, and the seconds start at 00 after <kbd>ENT</kbd>.
+</Field>
+
+<Field id="seconds" title="Seconds">
+	The seconds of the time. They cannot be entered. While the cursor is on the date or the time, the date and the time shown stand still, the seconds included, and show the running clock again when the cursor moves on, because the clock runs on behind the page.
+</Field>
+
+<Field id="zone" title="Time zone">
+	The code of the system time zone, in which the unit shows the date and the time ([The time zone](/kln89/pages/set/#the-time-zone) lists the zones). The inner knob steps through the zones with the cursor on the zone, also when the unit is NAV ready, and the change takes effect at once. The same zone applies on the other pages that share the system time zone.
+</Field>
+
+<Field id="offset" title="Offset of LCL from UTC">
+	`Local=UTC` and the offset of the zone `LCL` from UTC, -12:00 to +12:00, the minutes `00` or `30`, +00:00 to start with. It is an entry: the first step of the inner knob opens it with `+`, and <kbd>ENT</kbd> accepts it. The unit keeps the offset while another zone is chosen.
+</Field>
+
+<Field id="magvar" title="Magnetic variation">
+	`Mag Var` is the [magnetic variation](/kln89/operation/modes-of-operation/#magnetic-variation) that the unit uses: `Auto`, its own, or a value that you enter, 0° to 99° east (`E`) or west (`W`). The `>` marks a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> changes between `Auto` and the value entered last, and the inner knob opens an entry, which takes effect with <kbd>ENT</kbd>.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>
