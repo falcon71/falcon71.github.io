@@ -69,11 +69,11 @@ All used (2026-12-29).
 
 Made by the seam check: NAV chapter, the `Vnv` line of NAV 1, links `#flying-the-vertical-path`; Modes of operation, `ESA`, links `#minimum-safe-altitudes`. No earlier page had to be cut back.
 
-## Suspected bugs
+## Issues filed
 
-Presented to the maintainer (2026-12-29), checked at 1acd5b1d, which is also the newest commit of the branch. Paths are below `vendor/kln89/kln89/src/`.
+kln90b#677 to kln90b#680 (2026-12-29), found at 1acd5b1d; the maintainer checks them in the trainer. Paths are below `vendor/kln89/kln89/src/`.
 
-1. `Vnv Alert` is lost when a click of the vertical speed on ALT 2 arms a start 90 s or less ahead on the way to a steeper value (`data/VnavAlert.ts:26-42`); by its code the KLN 90B has it too (`vendor/kln90b/kln90b/services/VnavAlert.ts`). VNAV, `#vnv-alert`, the last sentence.
-2. The knob does nothing on the vertical speed while the path needs less than 50 fpm (`pages/AltPage.tsx:448-453`). VNAV, `#the-vertical-speed-stays-at-0000`, the second cause.
-3. In OBS mode, a course turned so that the unit is on the FROM side ends an armed VNAV with an offset (`data/Vnav.ts:437-441`). No page describes it.
-4. The limit of an offset after the waypoint is not applied when the active waypoint changes by sequencing (`data/Vnav.ts:345-349`). No page describes it.
+- kln90b#677: `Vnv Alert` is lost when a click of the vertical speed on ALT 2 arms a start 90 s or less ahead on the way to a steeper value (`data/VnavAlert.ts:26-42`); by its code the KLN 90B has it too (`vendor/kln90b/kln90b/services/VnavAlert.ts`). VNAV, `#vnv-alert`, the last sentence.
+- kln90b#678: the knob does nothing on the vertical speed while the path needs less than 50 fpm (`pages/AltPage.tsx:448-453`). VNAV, `#starting-vnav`, the first paragraph, and `#the-vertical-speed-stays-at-0000`, the second cause.
+- kln90b#679: in OBS mode, a course turned so that the unit is on the FROM side ends an armed VNAV with an offset (`data/Vnav.ts:437-441`). No page describes it.
+- kln90b#680: the limit of an offset after the waypoint is not applied when the active waypoint changes by sequencing (`data/Vnav.ts:345-349`). No page describes it.

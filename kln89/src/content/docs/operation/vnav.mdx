@@ -58,6 +58,7 @@ While VNAV is armed or active, the cursor does not stop on this altitude. To cha
 
 ## Starting VNAV
 
+{/* kln90b#678: describes the current behavior; the fix lets you start VNAV by turning the vertical speed from +0000 */}
 VNAV starts when the cursor arrives on the vertical speed, or when you turn the vertical speed. While it is inactive, it starts only from a vertical speed of 100 to 9,900 fpm, as the field shows it before the cursor arrives, so the cursor on `+0000` or on dashes starts nothing ([The vertical speed stays at `+0000`](#the-vertical-speed-stays-at-0000)).
 
 - **The cursor arrives on the vertical speed.** VNAV starts at the vertical speed the field shows, which is rounded to 100 fpm, so fly by the advisory altitude and not by the number. That vertical path runs from where you are, so VNAV is active at once, and the advisory altitude is your present altitude. Only the arrival of the cursor starts it: while VNAV is armed or active, the cursor on the vertical speed changes nothing.
@@ -74,7 +75,7 @@ A vertical speed turned from the one the cursor started with is the usual way to
 `+0000` under the cursor with `Vnv Inactive` in the top line means that VNAV has not started: while VNAV is inactive, the field shows `+0000` whenever the cursor is on it. When the knob does not change it either, there are two usual causes:
 
 - **The groundspeed is `000`.** Turn the outer knob one step counterclockwise to the groundspeed, enter it, and turn the outer knob back onto the vertical speed.
-- **You plan the descent or climb too early.** The path from where you are needs less than 50 fpm, which the unit rounds to 0. A descent of 2,500 ft at 100 kt, for example, starts no earlier than about 83 NM before the offset point. Wait until you are closer.
+- {/* kln90b#678: describes the current behavior; the fix lets you turn the vertical speed at any distance */} **You plan the descent or climb too early.** The path from where you are needs less than 50 fpm, which the unit rounds to 0. A descent of 2,500 ft at 100 kt, for example, starts no earlier than about 83 NM before the offset point. Wait until you are closer.
 
 To see whether VNAV can start, move the cursor to another field: once the vertical speed shows another number, move the cursor back onto it.
 
@@ -117,7 +118,7 @@ While the unit flags its navigation, because it has lost its position ([Losing t
 
 The message falls due once, when the descent point comes within 90 seconds. The unit gives it only if ALT 2 is not shown at that moment, because ALT 2 shows the countdown itself; NAV 1 does not count, so the message comes while you watch the countdown there. It is a [one-time message](/kln89/operation/messages/#messages-that-stay-while-their-cause-lasts): it stays until you read it, also when you open ALT 2 or VNAV becomes active.
 
-It does not come when you arm VNAV that close to the descent point, which you do on ALT 2. Nor does it come when the countdown was at 90 seconds or less at any moment while you turned the vertical speed.
+It does not come when you arm VNAV that close to the descent point, which you do on ALT 2. {/* kln90b#677: describes the current behavior; the fix makes the alert come for the final path */} Nor does it come when the countdown was at 90 seconds or less at any moment while you turned the vertical speed.
 
 ## The vertical speed
 
