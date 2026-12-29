@@ -48,6 +48,6 @@ Audited: every entry is used, and every wording that differs from the KLN 90B's 
 
 - `kln90b#668` on Messages (the cursor beneath the MSG page), `kln90b#681` on `RAIM Not Available` `Cross Check Position`, `kln90b#654` on
   `No` `Nrst`; the mark of issue 603 on `Invald` `Del` and `No` `Intcpt`.
-- Shown to the maintainer, not filed: `Press ALT To Set Baro` stays listed after the approach was disarmed or deleted, until an ALT page is
-  shown, and a new arming meanwhile does not make it flash again (`klncore/src/data/ApproachMessages.ts`, both units). No source says
-  what the real unit does: a question for the trainer.
+- `kln90b#695` (filed 2026-12-29, both units): `Press ALT To Set Baro` stays listed after the approach was disarmed or deleted, until an ALT
+  page is shown, and a new arming meanwhile does not make it flash again. A trainer check in another session decides whether it is a bug;
+  if the real unit does the same, the comments go. Marked on Non-precision approaches and in the list entry of both manuals.

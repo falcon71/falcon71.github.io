@@ -192,7 +192,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 12 | vnav-alerts | VNAV; Airspace and altitude alerting; ALT chapter | done (2026-12-29) |
 | 13 | receiver-oth | GPS reception and RAIM; Inside the GPS simulation; OTH chapter | done (2026-12-29) |
 | 14 | set-cal | SET chapter; CAL chapter with trip planning | done (2026-12-29) |
-| 15 | messages | Messages; Message page messages; Scratchpad messages; the Glossary page | in review (2026-12-29) |
+| 15 | messages | Messages; Message page messages; Scratchpad messages; the Glossary page | done (2026-12-29) |
 | 16 | help-quickstart | Quickstart; External hardware; FAQ and troubleshooting; Known limitations; Contact | not started |
 | 17 | tutorial-1 | Tutorial flight 1 | not started |
 | 18 | tutorial-2 | Tutorial flight 2 | not started |
