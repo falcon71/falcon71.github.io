@@ -1,0 +1,35 @@
+<Field id="sv" title="Satellite number">
+	The number of the satellite as two digits, under the heading `SV`. The list is sorted by number, holds up to eight satellites, three on a page, and is read from the receiver as it changes. A `*` behind the number means that the receiver does not track the satellite now; a blank means that it does.
+</Field>
+
+<Field id="health" title="Satellite health">
+	`Hlt` and the health of the satellite: `Gd` for a satellite that the receiver has tracked since power-on, `Ds` for one that you have deselected, and `--` for one it has not tracked yet.
+</Field>
+
+<Field id="signal" title="Signal strength">
+	`Sg`, the strength of the signal as one digit from 0 to 9; a satellite in clear sky mostly reads 7 to 9, and at 4 the receiver can still use it. It shows `-` for a satellite not tracked since power-on.
+</Field>
+
+<Field id="elevation" title="Elevation of the satellite">
+	`El`, the height of the satellite above the horizon in whole degrees. It shows `--` for a satellite below the horizon or whose place the unit does not know.
+</Field>
+
+<Field id="azimuth" title="Azimuth of the satellite">
+	`Az`, the true bearing of the satellite from the aircraft in whole degrees. It shows `---` while the unit does not know the satellite's place.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `OTH 2`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place. A `+` in place of the space (`OTH+2`) means that there is more than one OTH 2 page; the inner knob turns through them while the cursor is off.
+</Field>

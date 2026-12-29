@@ -21,7 +21,19 @@ import {decimalYear, declination, screenModel, SCREEN_DEGREE} from '../../../sha
 export interface ScreenDescription {
 	title: string;
 	/** Where and when the unit starts, and what an earlier session stored; default: the harness's start time and seed 1 */
-	boot?: {position?: {lat: number; lon: number}; start?: Date; seed?: number; storage?: Record<string, unknown>; panelXml?: string};
+	boot?: {
+		position?: {lat: number; lon: number};
+		start?: Date;
+		seed?: number;
+		storage?: Record<string, unknown>;
+		panelXml?: string;
+		/**
+		 * SimVars set before the unit's init, after the ones the harness sets itself (so they win), for values the unit reads
+		 * only while it starts: the fuel computer reads NUMBER OF ENGINES when it is built, and the engine-running start takes
+		 * the fuel in the tanks
+		 */
+		simVars?: {name: string; unit: string; value: number | boolean | string}[];
+	};
 	/**
 	 * Facilities that only this screen has, next to those of the extract, for a case no place of the extract shows. A
 	 * function, because the SDK's globals exist only once the harness has set them up.
@@ -80,8 +92,13 @@ async function generate(dir: string, id: string, d: ScreenDescription): Promise<
 	// screen sets it here, before the boot, from its own start date.
 	const year = decimalYear(d.boot?.start ?? DEFAULT_START);
 	coreSimEnv().magvar = (lat, lon) => declination(screenModel(), lat, lon, year, 0, SCREEN_DEGREE);
+	const {simVars, ...boot} = d.boot ?? {};
 	const unit = await bootUnit({
-		...d.boot, storage: screenStorage(d.boot?.storage), engineRunning: true, almanac: true,
+		...boot,
+		beforeInit: () => {
+			for (const v of simVars ?? []) coreSimEnv().sim.set(v.name, v.unit, v.value);
+		},
+		storage: screenStorage(d.boot?.storage), engineRunning: true, almanac: true,
 		facilities: [...facilitiesOf(extract, loadProcedures()), ...d.extraFacilities?.() ?? []], airspaces: airspacesOf(loadAirspaces(), extract),
 	});
 	// The receiver's forced fix of the engine-running start, as poweredUnit waits for it

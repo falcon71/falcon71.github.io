@@ -1,0 +1,29 @@
+<Field id="state" title="GPS state">
+	`State` and the GPS state: `INIT`, `ACQ`, `TRAN`, `NAV`, `NAV A`, `NAV D` or `DEGRD`. The unit has a position in the four navigation states and in none of the others; `DEGRD` means that the geometry of the satellites is too poor for <Term t="RAIM" /> in the present phase of flight.
+
+	`DEGRD` takes precedence over `NAV D`, and `NAV D` over `NAV A`: `NAV A` does not show while either of the others does, although the altitude input is still in use. [The GPS states](/kln89/operation/gps-receiver/#the-gps-states) says what each state means and how one follows another.
+</Field>
+
+<Field id="altitude" title="GPS altitude">
+	`GPS Alt` and the altitude that the receiver works out, in feet or meters as set on SET 8. It shows dashes without a position.
+</Field>
+
+<Field id="error" title="Estimated position error">
+	`Estimated Posn` `Error` heads the <Term t="EPE" />, in NM or km as set on SET 8, with two decimals. The unit accepts no position with an error above 3.8 NM, so that is the largest the page shows. Without a position the page shows dashes instead of the number. [The estimated position error](/kln89/operation/gps-receiver/#the-estimated-position-error) explains what the number is made of and what makes it large or small.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `OTH 1`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

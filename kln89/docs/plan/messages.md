@@ -95,3 +95,12 @@ Paths are below `vendor/kln89/` (2026-12-29).
 - `Press ALT To Set Baro` goes when an ALT page, 1 or 2, is shown; it does not come where an air data system supplies the baro setting (`klncore/src/data/ApproachMessages.ts:80-145`). Owner: Non-precision approaches.
 - `Altitude Fail`: a unit approved for IFR without an altitude input (`kln89/src/data/ModeMessages.ts:151-166`; from the research, not staged).
 - VNAV links `/kln89/operation/messages/#messages-that-stay-while-their-cause-lasts` (planned).
+
+## Notes from receiver-oth
+
+Paths are below `vendor/kln89/` (2026-12-29). Owner: GPS reception and RAIM, `#messages-of-the-receiver`.
+
+- `RAIM Not Available` / `Cross Check Position`: en route or in approach arm mode, RAIM missing for more than 10 seconds; `Bad Satellite Geometry` / `See EPE on OTH 1 page` comes with it when the geometry is the cause (`klncore/src/data/ReceiverIntegrityMessages.ts`; staged). Both
+  are lasting messages.
+- The unit has no message for a lost position, an error found by RAIM, a corrected clock or a distant first position, and none about the fuel on board.
+- Links planned here: `/kln89/operation/messages/#reading-the-messages`, `#messages-that-stay-while-their-cause-lasts`, `/kln89/lists/messages/#altitude-fail`, `/kln89/lists/scratchpad-messages/#active-wpt`, `#used-in-fpl`.

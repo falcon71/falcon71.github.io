@@ -1,0 +1,267 @@
+---
+title: OTH pages
+description: What the OTH pages show (the GPS state and the satellites, the RAIM prediction, user waypoints, waypoint remarks, the software status, fuel and air data), how to enter the fuel on board and the fuel reserve, which pages your unit has and how the air data pages are named.
+sidebar:
+  order: 11
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import Callout from '@shared/components/Callout.astro';
+import Term from '../../../components/Term.astro';
+
+The OTH pages of the KLN 89 are the pages for what belongs nowhere else: the GPS receiver (OTH 1 to OTH 3), your user waypoints (OTH 4), your waypoint remarks (OTH 5) and the software status (OTH 6). With a fuel management system the unit also has the fuel management pages OTH 7 to OTH 10, and with an air data system the air data pages. You enter the fuel reserve here and, where the aircraft does not send it, the fuel on board.
+
+## The OTH pages: which pages your unit has
+
+OTH 1 to OTH 6 are on every unit. The other pages depend on how the unit is installed in the aircraft, and an air data page takes its name from the fuel management pages:
+
+| The unit is installed with | Pages |
+| --- | --- |
+| Neither a fuel management system nor an air data system | OTH 1 to OTH 6 |
+| A fuel management system | OTH 1 to OTH 10 |
+| An air data system | OTH 1 to OTH 6, then the air data pages as `OTH 7` and `OTH 8` |
+| Both | OTH 1 to OTH 10, then the air data pages as OTH 11 and OTH 12 |
+
+You reach them with the outer knob and step through them with the inner knob, as with every page type ([Selecting a page](/kln89/unit/controls-and-display/#selecting-a-page)). OTH 2 to OTH 5, OTH 7 and OTH 8 have a cursor; the other pages have nothing to change. Where the aircraft sends the fuel on board, the first OTH 7 page has no field either. This chapter names the air data pages OTH 11 and OTH 12, as they are with both systems; [the air data pages without a fuel management system](#the-air-data-pages-without-a-fuel-management-system) shows how they look otherwise.
+
+## OTH 1: GPS state and estimated position error
+
+OTH 1 shows the GPS state, the altitude that the receiver works out and the <Term t="EPE">estimated position error</Term>, the unit's own estimate of how far its position can be off. It is the first page to open when the unit does not navigate: the state in the top line says whether the unit has a position. Look at it too when the unit raises `Bad Satellite Geometry` `See EPE on OTH 1 page`, which happens en route or in the approach arm mode; in the approach active mode the unit raises `Bad Satellite Geometry` `And RAIM Not Available`, which does not name OTH 1.
+
+<KlnScreen screen="pages/oth/oth-1-nav" />
+
+OTH 1 follows the receiver and changes as it does. [The GPS states](/kln89/operation/gps-receiver/#the-gps-states) says what each state means, and [The estimated position error](/kln89/operation/gps-receiver/#the-estimated-position-error) what the EPE is made of. `GPS Alt` is the receiver's own measurement of your height above sea level, not the reading of your altimeter: it can be some tens of feet off, drifts slowly and changes by a few feet from second to second, so it is no altitude to fly by.
+
+### While the unit has no position
+
+When the unit has no position, the state reads `ACQ`, `INIT` or `TRAN`, and the altitude and the error are dashes.
+
+<KlnScreen screen="pages/oth/oth-1-acq" />
+
+During the acquisition after power-on, OTH 2 shows the satellites that the unit expects to find, from the position and the time it remembers, with the elevation and the azimuth it predicts for them. Every satellite starts with a `*`, and its health and signal strength are dashes; each loses the `*` and gains them when the receiver tracks it.
+
+<KlnScreen screen="pages/oth/oth-2-acq" />
+
+During `INIT` after power-on the list shows the satellites that the receiver searches without knowing where they stand, so their elevations and azimuths are dashes until the unit has the ephemeris data of the satellite. [Losing the position in flight](/kln89/operation/gps-receiver/#losing-the-position-in-flight) describes what the unit does when it loses its position in flight.
+
+## OTH 2: satellites
+
+OTH 2 lists the satellites of the receiver with their health, signal strength, elevation and azimuth. It says which satellites the unit receives and how well.
+
+<KlnScreen screen="pages/oth/oth-2-nav" />
+
+The list holds up to eight satellites in the order of their numbers, three on a page. With more than three there is more than one OTH 2 page: the page identification reads `OTH+2` and the inner knob steps through them before it goes on to OTH 3 ([Pages with a plus sign](/kln89/unit/controls-and-display/#pages-with-a-plus-sign)). When the list shrinks so far that the page shown has no satellite left, the unit shows the last one that has a satellite. A `*` marks a satellite that the receiver does not track now.
+
+### Deselecting a satellite
+
+You can take a satellite out of the position calculation on OTH 2.
+
+To deselect a satellite:
+
+1. Turn the outer knob to the OTH pages and the inner knob to the OTH 2 page that shows the satellite.
+2. Press the <kbd>CRSR</kbd> button. The cursor is on the first satellite number of the page.
+3. Turn the outer knob to the number of the satellite.
+4. Turn the inner knob one step in either direction. `Ds` appears beside the number. One more step selects the satellite again.
+5. Press the <kbd>CRSR</kbd> button to turn the cursor off.
+
+<KlnScreen screen="pages/oth/oth-2-deselected" />
+
+The receiver goes on tracking a deselected satellite but leaves it out of the position. <Term t="RAIM" /> and the estimated position error follow the satellites that are left. With fewer than four measurements the unit loses its position; the [altitude input](/kln89/operation/gps-receiver/#the-altitude-input) counts as one. The deselection lasts until you turn the unit off, and the RAIM prediction of OTH 3 does not know about it.
+
+## OTH 3: RAIM prediction
+
+OTH 3 predicts whether RAIM will be available at a destination at a time you choose, from 15 minutes before to 15 minutes after. You use it before an approach, and the unit sends you here when it cannot activate an approach for lack of RAIM.
+
+<KlnScreen screen="pages/oth/oth-3-result" />
+
+The prediction is for the destination and the time at the top of the page, which the page fills in for you when it can. The destination is the last waypoint of the active flight plan, counted from the active leg; when FPL 0 holds an approach, that is the <Term t="MAP">missed approach point</Term> while it lies ahead. With a direct-to to a waypoint outside the flight plan, or in OBS mode with such an active waypoint, it is that waypoint. The field is blank when nothing is active. The ETA is the present time plus the estimated time en route to the destination, which does not exist at a groundspeed of 2 kt or less: on the ground the ETA shows dashes, and you enter it yourself. The page fills in the destination and the ETA when you select it, and it keeps them up to date while it is shown, until you enter the destination or the ETA: the destination follows the flight plan, the ETA moves once it is more than 2 minutes off, and each update starts the prediction anew. A time that has already passed today counts as tomorrow.
+
+You can change the destination, the ETA and the system time zone with the cursor; a change of the zone here changes it on every page ([The time zone](/kln89/pages/set/#the-time-zone)). With a destination of your own, the ETA becomes the time of a direct flight from the present position; on the ground it goes to dashes, and you enter it yourself. The page does not keep your entries: when you leave it and select it again, it starts anew with the defaults.
+
+The result is given as `Available` or `Not Available` over the times from and to which it holds. The unit predicts at the ETA and every 5 minutes around it, seven times in all, and joins neighboring times with the same answer into one interval. The time at which two intervals meet belongs to the later one. The prediction works without a position, so you can make it on the ground before you start.
+
+### Calculating
+
+Selecting the page and every new destination or ETA start a calculation, which takes a few seconds. Until it is done, the page reads `RAIM Calc` `In Progress`:
+
+<KlnScreen screen="pages/oth/oth-3-computing" />
+
+A new system time zone changes only how the times are shown and starts no calculation.
+
+### Without a destination or an ETA
+
+While the page has no destination or no ETA, it calculates nothing and reads `RAIM Info` `Not Available`:
+
+<KlnScreen screen="pages/oth/oth-3-no-info" />
+
+Enter the missing destination or ETA in its field at the top of the page, as [Predicting RAIM](/kln89/operation/gps-receiver/#predicting-raim) describes:
+
+<KlnScreen screen="pages/oth/oth-3-entry" />
+
+### More than one interval
+
+When the answer changes within the half hour, the first interval stands below the ETA, and further OTH 3 pages hold two intervals each. The page identification then reads `OTH+3`, and with the cursor off the inner knob turns to them before it goes on. The destination, the ETA and the time zone are on the first one only.
+
+<KlnScreen screen="pages/oth/oth-3-intervals" />
+
+<KlnScreen screen="pages/oth/oth-3-intervals-2" />
+
+### What the result means for an approach
+
+The prediction uses the limit of an approach, whatever the unit is doing now. When the unit refuses to activate an approach because of RAIM, it raises `RAIM Not Available` `APR Mode Inhibited`, which sends you to OTH 3. [Predicting RAIM](/kln89/operation/gps-receiver/#predicting-raim) describes the task, and [Non-precision approaches](/kln89/operation/approaches/#raim-in-an-approach) what RAIM decides in an approach.
+
+## OTH 4: user waypoints
+
+OTH 4 lists every user waypoint you have made, with the flight plan that holds it, and it is where you delete one. Waypoints of a route from the EFB are not in the list.
+
+<KlnScreen screen="pages/oth/oth-4-user-waypoints" />
+
+With the cursor on, the outer knob moves from row to row and scrolls the list. <kbd>CLR</kbd> on a row refuses the active waypoint with [`Active` `Wpt`](/kln89/lists/scratchpad-messages/#active-wpt) and a waypoint that a flight plan holds with [`Used` `In Fpl`](/kln89/lists/scratchpad-messages/#used-in-fpl).
+
+<KlnScreen screen="pages/oth/oth-4-used-in-fpl" />
+
+Any other waypoint turns its row into the question to delete it.
+
+<KlnScreen screen="pages/oth/oth-4-delete-question" />
+
+[Deleting a user waypoint](/kln89/operation/user-waypoints/#deleting-a-user-waypoint) lists the steps and the answers.
+
+## OTH 5: waypoints with remarks
+
+OTH 5 lists, sorted by identifier, the airports and user waypoints for which you wrote remarks on [APT 6](/kln89/pages/apt/#apt-6-airport-remarks) or [USR 3](/kln89/pages/usr/#usr-3-waypoint-remarks), and it is where you delete them. A waypoint whose remark lines you blanked out stays on the list until you delete it here.
+
+<KlnScreen screen="pages/oth/oth-5-remarks" />
+
+To delete the remarks of one waypoint:
+
+1. Turn the outer knob to the OTH pages and the inner knob to OTH 5.
+2. Press the <kbd>CRSR</kbd> button. The cursor is on the top row shown.
+3. Turn the outer knob to the waypoint.
+4. Press <kbd>CLR</kbd>. The row turns into the question `Del` and the identifier.
+5. Press <kbd>ENT</kbd> to delete all three remark lines of the waypoint, or <kbd>CLR</kbd> to keep them.
+6. Press the <kbd>CRSR</kbd> button to turn the cursor off.
+
+<KlnScreen screen="pages/oth/oth-5-delete-question" />
+
+Moving the cursor with the outer knob also withdraws the question ([Questions in lists](/kln89/unit/controls-and-display/#questions-in-lists)). The waypoint itself stays, and its APT 6 or USR 3 shows `[Remarks]` again.
+
+## OTH 6: software status
+
+OTH 6 shows the software status under `SW REVISION`: the software revision of the unit, the number of the receiver's software and the number of the database. You need it only to check which release of the KLN 89 your aircraft runs, for example after an update.
+
+<KlnScreen screen="pages/oth/oth-6" />
+
+Nothing on the page can be changed, and the revision of the unit is that of the release you installed.
+
+## OTH 7: fuel on board and fuel required
+
+<Callout kind="availability">
+The fuel management pages OTH 7 to OTH 10 are available only if the unit is installed with a fuel management system. Not every aircraft has one, and the installation decides whether the aircraft sends the fuel on board and the fuel used.
+</Callout>
+
+OTH 7 shows the fuel on board, the fuel you need to reach the destination waypoint and what that leaves you, so that you see at a glance whether the fuel is enough. There are two OTH 7 pages: the page identification reads `OTH+7` and the inner knob turns through them ([Pages with a plus sign](/kln89/unit/controls-and-display/#pages-with-a-plus-sign)); the first holds the fuel on board, the fuel required and the landing fuel on board, the second the fuel reserve and the extra fuel. The other fuel management pages need no destination waypoint; OTH 7 needs a flight plan or a direct-to to give it one.
+
+<KlnScreen screen="pages/oth/oth-7" />
+
+<KlnScreen screen="pages/oth/oth-7-reserve" />
+
+The destination waypoint is the last waypoint of the active flight plan. Where the plan holds an approach, it is the missed approach point of the approach, until you fly direct to a waypoint of the missed approach; then it is the last waypoint of the plan. During a direct-to to a waypoint that the flight plan does not hold, it is that waypoint ([The active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint)).
+
+CAL 2 keeps its own fuel flow and reserve fuel, which you enter and which are separate from these ([Planning a trip](/kln89/operation/trip-planning/#planning-a-trip)).
+
+### Entering the fuel on board
+
+Where the aircraft does not send the fuel on board, the page shows a colon after `Fuel OB` and you enter the figure yourself, before the flight and after refueling. You can also enter it on the [Fuel on Board page](/kln89/unit/power-on/#the-fuel-on-board-page) at power-on.
+
+To enter the fuel on board:
+
+1. Turn the outer knob to the OTH pages and the inner knob to the first OTH 7 page, the one with `Fuel OB`.
+2. Press the <kbd>CRSR</kbd> button. The cursor is on the fuel on board.
+3. Turn the inner knob until the field shows your fuel in the fuel units of the page, clockwise to raise it and counterclockwise to lower it. Each step changes it by 1, from 0 to 9999, and goes from one end to the other. If you turned too far, turn the knob back.
+4. Press the <kbd>CRSR</kbd> button to turn the cursor off.
+
+<KlnScreen screen="pages/oth/oth-7-fob-entry" />
+
+[Fields the knob changes directly](/kln89/unit/controls-and-display/#fields-the-knob-changes-directly) explains such fields.
+
+<Callout kind="info">
+The landing fuel on board, the extra fuel, the endurance and the range are worked out from the figure you entered. The unit counts it down by the fuel used that the aircraft sends and keeps it while it is off, but it cannot know about refueling, so enter it again after you refuel. Where the aircraft sends no fuel used, the figure stays as you entered it until you change it.
+</Callout>
+
+### Setting the fuel reserve
+
+The fuel reserve is the fuel you want to land with: the unit takes it off the landing fuel on board to give the extra fuel on OTH 7, and off the fuel on board to give the endurance on OTH 8. You always enter it yourself.
+
+To set the fuel reserve:
+
+1. Turn the outer knob to the OTH pages and the inner knob to the second OTH 7 page, the one with `Fuel Reserv`.
+2. Press the <kbd>CRSR</kbd> button. The cursor is on the fuel reserve.
+3. Turn the inner knob to set the figure, from 0000 to 9999. Each step changes it by 1, and it goes from one end to the other.
+4. Press the <kbd>CRSR</kbd> button to turn the cursor off.
+
+<KlnScreen screen="pages/oth/oth-7-reserve-entry" />
+
+OTH 8 shows the same fuel reserve and takes it the same way.
+
+## OTH 8: endurance and range
+
+OTH 8 shows how long and how far the fuel on board takes you, and the fuel efficiency. The range is the endurance flown at the present groundspeed, so it follows the wind.
+
+<KlnScreen screen="pages/oth/oth-8" />
+
+## OTH 9: fuel flow
+
+OTH 9 shows the present fuel flow per hour. A twin shows each engine and the total; any other aircraft shows the total only, which for three or more engines is the total of all of them.
+
+<KlnScreen screen="pages/oth/oth-9-twin" />
+
+<KlnScreen screen="pages/oth/oth-9-single" />
+
+## OTH 10: fuel used
+
+OTH 10 shows the fuel the engines have used, laid out as OTH 9: each engine and the total for a twin, the total only otherwise. It follows the aircraft live, and turning the unit off and on does not clear it. Where the aircraft does not send the fuel used, the page shows dashes instead of every figure.
+
+<KlnScreen screen="pages/oth/oth-10-twin" />
+
+<KlnScreen screen="pages/oth/oth-10-single" />
+
+## OTH 11: true airspeed and wind
+
+<Callout kind="availability">
+The air data pages are available only if the unit is installed with an air data system. Not every aircraft has one. The wind rows of OTH 11 need a heading input as well.
+</Callout>
+
+OTH 11 shows the true airspeed and the Mach number and, with a heading input, the headwind or tailwind and the direction and the speed of the wind.
+
+<KlnScreen screen="pages/oth/oth-11" />
+
+Without a heading input the page has no wind rows at all, and CAL 7 finds the wind when you enter the heading ([Finding the wind in flight](/kln89/operation/trip-planning/#finding-the-wind-in-flight)):
+
+<KlnScreen screen="pages/oth/oth-11-no-heading" />
+
+The true airspeed here is the one the air data system measures, not one you enter on the CAL pages. OTH 11 passes nothing to them.
+
+## OTH 12: temperatures and altitudes
+
+OTH 12 shows the static and the total air temperature, the pressure altitude and the density altitude. The unit works the density altitude out itself.
+
+<KlnScreen screen="pages/oth/oth-12" />
+
+The pressure altitude of the air data system is also the altitude input of the receiver ([The altitude input](/kln89/operation/gps-receiver/#the-altitude-input)).
+
+## The air data pages without a fuel management system
+
+A unit with an air data system and no fuel management system has no fuel management pages, so the air data pages move up: the page of OTH 11 appears as `OTH 7`, and the page of OTH 12 as `OTH 8`. The pages and their fields are the same.
+
+<KlnScreen screen="pages/oth/oth-7-air-data" />
+
+Everything this chapter says about OTH 11 holds for the page shown as `OTH 7`, and everything about OTH 12 for the page shown as `OTH 8`. A mention of OTH 7 or OTH 8 elsewhere in the manual means the fuel management pages.
+
+## Where the OTH pages are used
+
+- [User waypoints](/kln89/operation/user-waypoints/): deleting a user waypoint with OTH 4.
+- [GPS reception and RAIM](/kln89/operation/gps-receiver/): reading the receiver on OTH 1 and OTH 2, and predicting RAIM on OTH 3.
+- [Non-precision approaches](/kln89/operation/approaches/#raim-in-an-approach): RAIM before and during an approach.
+- [Power-on and initialization](/kln89/unit/power-on/#initializing-the-position-and-the-time): the receiver after power-on.
+- [Trip planning and calculators](/kln89/operation/trip-planning/): the CAL pages with their own fuel entries.
+- APT 6 and USR 3 hold the remarks that OTH 5 lists.

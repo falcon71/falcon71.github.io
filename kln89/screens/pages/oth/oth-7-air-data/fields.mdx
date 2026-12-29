@@ -1,0 +1,31 @@
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="tas" title="True airspeed">
+	`TAS` is the true airspeed in kt, or in km/h where SET 8 has speeds in km/h, from 0 to 999. Dashes while the value is missing.
+</Field>
+
+<Field id="mach" title="Mach number">
+	`Mach` is the Mach number, two decimals. Dashes while the value is missing.
+</Field>
+
+<Field id="component" title="Headwind or tailwind">
+	`Headwind` or `Tailwind` is the groundspeed less the true airspeed: `Tailwind` while the groundspeed is at least the true airspeed, `Headwind` while it is less. The speed unit is that of `TAS`. The field shows dashes, with `Headwind`, without a position or a true airspeed.
+</Field>
+
+<Field id="wind" title="Wind direction and speed">
+	`Wind` is the direction that the wind blows from, in degrees, and its speed. The symbol and `t` after the direction mark it as a true direction, not a magnetic one. The unit works both out from the true airspeed, the heading of the aircraft and the groundspeed and track of the GPS. Dashes without a position or a true airspeed.
+</Field>
+
+<Field id="page" title="Page identification">
+	An installation with a fuel management system calls the first air data page `OTH 11`; one without calls it `OTH 7`.
+</Field>

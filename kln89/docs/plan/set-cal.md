@@ -88,3 +88,15 @@ Paths are below `vendor/kln89/kln89/src/` (2026-12-29).
 - SET 8, the baro unit: inches, `mB` or `hP`; the setting is stored in inches and survives a change of the unit (`data/UnitFormat.ts`). In metric units ALT 1 shows `MSA` and `ESA` in meters, rounded up to 10; ALT 2 takes altitudes in steps of 10 m, the offset in km,
   the groundspeed in km/h and the vertical speed in `mpm` in steps of 10.
 - `ESA` of CAL 1 and CAL 2 comes from the same grid and reach as ALT 1's (`pages/CalTripPage.tsx:199-241`): link `/kln89/pages/alt/#minimum-safe-altitudes`. CAL 4 has a baro setting of its own (`pages/CalAirPages.tsx:149-190`). No CAL page computes a vertical speed.
+
+## Notes from receiver-oth
+
+Paths are below `vendor/kln89/kln89/src/` (2026-12-29).
+
+- SET 12, headed `SIM SETTINGS`: `GPS Acq:` with `Fast` (the default) and `Real`; the inner knob changes it at once with the cursor on. `Fast` chosen while the unit has no position starts the search over at once; chosen with a position, and `Real` at any time, it takes effect at the
+  next power-on (`pages/Set12Page.tsx`). Its meaning and the steps are GPS reception and RAIM, `#real-and-fast-acquisition`; the page has no screen yet.
+- Links planned here: `/kln89/pages/set/#the-time-zone` (OTH 3 changes the system time zone with the cursor on it), `/kln89/operation/trip-planning/#planning-a-trip`, `#finding-the-wind-in-flight`. If Trip planning is folded into the CAL chapter, the OTH chapter's links change.
+- CAL 2 keeps its own fuel flow and reserve fuel (`calFuelFlow`, `calReserve`, three digits); no CAL page takes a value of the air data pages. CAL 7 finds the wind; without a heading input its heading is entered. `Headwind` and `Tailwind` of OTH 11 are the groundspeed less the
+  true airspeed, as on CAL 7, not the component along the heading.
+- SET 8 sets the unit of the GPS altitude and the error on OTH 1, of range and fuel efficiency on OTH 8, of the speeds on OTH 11 and of the altitudes on OTH 12. The fuel unit is the installation's.
+- The generator takes `boot.simVars` now, for what the unit reads once at the boot, such as the number of engines.

@@ -95,6 +95,8 @@ holds no other screen. See `screens/pages/nav/home-nav-1/`, whose state other sc
   flight plans, which is how the unit starts on a route (`facility(ident)` is the extract's facility of an ident).
   `setting('nav4Range')` is the key of a user setting (`{[setting('nav4Range')]: 100}`).
 - `boot.start`, `boot.seed` and `boot.panelXml` change the defaults (below).
+- `boot.simVars`: SimVars (`{name, unit, value}`) set before the unit's init, after the ones the harness sets itself, for
+  values the unit reads only while it starts, such as `NUMBER OF ENGINES`. They last as long as the screen's test.
 - `extraFacilities`: a function that returns facilities only this screen has, such as `() => [airport('HOME', lat, lon,
   {name: 'HOME'})]`. It is for a case that no place of the extract shows; the maintainer approves each invented place
   (`docs/style-guide.md`, section 13).

@@ -12,55 +12,72 @@ pages are built.
 
 The RAIM prediction shows its result in another form than the KLN 90B's page; its section is written anew.
 
-## Likely split
+## Sections
 
-The OTH chapter as a package of its own.
+As written (2026-12-29). Headings and anchors are the KLN 90B's where the section exists there. The package was worked in one session, with one
+writer per page.
 
-## Notes from power-on
+### GPS reception and RAIM (`operation/gps-receiver.mdx`, `sidebar.order` 11)
 
-Paths are below `vendor/kln89/`; found by the research and the review of the package power-on (2026-12-27).
+Owns the GPS states, the acquisition and its times, NAV ready as a state, losing the position, real and fast acquisition, the altitude
+input, the estimated position error, RAIM, its prediction as a task, the receiver's messages.
 
-- The acquisition setting is `GPS Acq:` with `Real` and `Fast` on SET 12, headed `SIM SETTINGS`; the default is `Fast` (`kln89/src/settings/KLN89BUserSettings.ts`). `Fast` sets the memory to the truth at every power-on, and at once when it is chosen while the unit has no position.
-- A unit that has never navigated in the aircraft has no almanac data. Staged with `Real`: `INIT` on OTH 1 and the first position after about 25 minutes (the KLN 90B page says about 20), against 8 seconds with `Fast`; each position, date or time entered starts that search over (`klncore/src/gps/Gps.ts` reinitializeSearch, `GpsSearch.ts` begin). Only a pilot who chooses `Real` meets this case. Power-on and initialization no longer has a box on it.
-- Staged: 10 to 25 seconds with current ephemeris data, 42 to 105 seconds without. `GpsSearch.ts` is the same at both pins.
-- The unit has no message for a first position far from the stored one and none for a corrected clock (`kln89/src/KLN89BCore.ts:454-459`), so those sections of the KLN 90B page go.
-- The states on OTH 1: `INIT`, `ACQ`, `TRAN`, `NAV`, `NAV A`, `NAV D`, `DEGRD`; `FAILR` never comes, because nothing fails (`kln89/src/pages/Oth1Page.tsx:13-22`).
-- The satellites deselected on OTH 2 are back after every power-on (`klncore/src/gps/Gps.ts` powerChanged).
-- OTH chapter: the Fuel on Board page of the power-on offers the amount the unit last had, `Full?` and `Ok?`, 0000 to 9999 in the installation's fuel unit (`kln89/src/pages/startup/FuelOnBoardPage.tsx`); a start with the engine running takes the fuel in the tanks instead. The amount is counted down only where the fuel management system sends the fuel used. OTH 7 takes the same entry; the page is explained on Power-on and initialization, which links the chapter.
-- Power-on and initialization links the KLN 90B's anchors `#acquiring-satellites`, `#the-gps-states` and `#real-and-fast-acquisition`.
+- Every section of the KLN 90B page: `#acquiring-satellites`, `#the-gps-states`, `#losing-the-position-in-flight`,
+  `#real-and-fast-acquisition` (SET 12), `#the-altitude-input`, `#the-estimated-position-error`, `#raim`, `#predicting-raim`,
+  `#messages-of-the-receiver`, `#checking-the-receiver-in-flight`.
+- The clauses and messages on found errors, failures, lost coverage, a corrected clock and a distant first position go.
+- The deselection of a satellite: one sentence and the link to the OTH chapter.
+- A unit that has never navigated under `Real` was measured on both units at three places (20 to 27 minutes, outliers to 43). In the table, almanac data 6 months old stays at about 20 minutes.
 
-## Notes from waypoints
+### Inside the GPS simulation (`operation/gps-simulation.mdx`, `sidebar.order` 12)
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoints (2026-12-28).
+The KLN 90B's sections without `#the-simulated-failures-in-the-model`; `#the-prediction-on-oth-3`. Eight drawings.
 
-- OTH 4 (`pages/Oth4Page.tsx`): the screens `pages/oth/oth-4-user-waypoints`, `oth-4-delete-question` and `oth-4-used-in-fpl` exist; deleting is User waypoints, `#deleting-a-user-waypoint`. The page has no type column and does not list the waypoints of a route from the EFB.
-- OTH 5 lists the waypoints with remarks and marks a user waypoint with `U`.
-- An unknown identifier in the destination field of OTH 3 shows `Invald` / `Ent` and closes the entry; Waypoints and the database says so.
+### OTH chapter (`pages/oth.mdx`, `sidebar.order` 11)
 
-## Notes from waypoint-pages
+Owns the pages, their fields, which pages a unit has, how OTH 3 behaves, deselecting a satellite, the fuel on board and the fuel reserve.
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
+1. `The OTH pages: which pages your unit has`: the table of the installations.
+2. `OTH 1: GPS state and estimated position error`, with `While the unit has no position` (OTH 1 and OTH 2).
+3. `OTH 2: satellites`, with `Deselecting a satellite`.
+4. `OTH 3: RAIM prediction`, with `Calculating`, `Without a destination or an ETA`, `More than one interval`, `What the result means for an approach`.
+5. `OTH 4: user waypoints` (the task stays on User waypoints); `OTH 5: waypoints with remarks` (deleting remarks).
+6. `OTH 6: software status`, the official term of this unit.
+7. `OTH 7: fuel on board and fuel required`, with `Entering the fuel on board`, `Setting the fuel reserve`; `OTH 8: endurance and range`;
+   `OTH 9: fuel flow`; `OTH 10: fuel used`.
+8. `OTH 11: true airspeed and wind`; `OTH 12: temperatures and altitudes`; `The air data pages without a fuel management system`.
+9. `Where the OTH pages are used`.
 
-- OTH 5 lists the airports and the user waypoints with remarks, those with blanked lines too, and is the only place to delete them; the rules are the APT chapter's, `#apt-6-airport-remarks`.
+## Screens
 
-## Notes from nav-pages
+In `pages/oth/` unless said. By the writer of GPS reception and RAIM: `oth-1-nav`, `oth-1-acq`, `oth-2-nav`, `oth-2-acq`,
+`oth-2-deselected`, `oth-3-computing`, `oth-3-result`, `oth-3-entry`, `oth-3-no-info`, `oth-3-intervals`, `oth-3-intervals-2` (the unit's
+prediction set up in the description), `oth-6`, `gps/raim-not-available`. By the writer of the OTH chapter: `oth-5-remarks`,
+`oth-5-delete-question`, `oth-7`, `oth-7-reserve`, `oth-7-fob-entry`, `oth-7-reserve-entry`, `oth-8`, `oth-9-single`, `oth-9-twin`,
+`oth-10-single`, `oth-10-twin`, `oth-11`, `oth-11-no-heading`, `oth-12`, `oth-7-air-data`.
 
-Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
+Not staged naturally: a prediction with more than one interval (the simulated sky gave no gap in RAIM over a day at any place tried), and a loss of the
+position by the attitude of the aircraft. The screens of both sites fly the test harness's orbits of 2022, not the shipped ones of 2026; no sentence depends on it.
 
-- The NAV chapter links `/kln89/operation/gps-receiver/#losing-the-position-in-flight` (planned). Without a position the map of NAV 4 is blank, the aircraft included, NAV 2 shows no nearby VOR and only dashes, and the flight timer of NAV 3 stops.
+## Changes for both, made in the KLN 90B manual
 
-## Notes from approaches
+Same behavior in both pins, so no marks. GPS reception and RAIM: more than 20 minutes in the summary, the first flight with the unit, the 150 seconds only without new
+almanac data, `FAST` within about 30 seconds. Inside the GPS simulation: the orbits are of 29 November 2026, the first fix with three satellites and the
+altitude input, `FAST` chosen without a position.
 
-Paths are below `vendor/kln89/` (2026-12-28).
+## Notes from other packages
 
-- Anchors linked: `/kln89/operation/gps-receiver/` with `#raim`, `#predicting-raim`, `#messages-of-the-receiver`. The approach's own two messages and what RAIM decides in an approach are on Non-precision approaches, `#raim-in-an-approach`.
-- OTH 3 predicts with the limit of approach active mode (`kln89/src/pages/Oth3Page.tsx`, near line 316). `State` on OTH 1 judges the satellite geometry by the limit of the mode: 2 NM en route, 1 NM armed, 0.3 NM active (`Oth1Page.tsx`,
-  near line 104); it names no approach mode.
-- The unit is built without receiver failures (`KLN89BCore.ts`, `NO_RECEIVER_FAILURES`), so RAIM never finds an error today; the clauses of the KLN 90B on a found error are left out.
-- The page has the glossary entry `RAIM`.
+All used (2026-12-29).
 
-## Notes from vnav-alerts
+## Changes to earlier pages
 
-2026-12-29.
+None had to be cut back; all planned anchors into the three pages exist now.
 
-- VNAV, Airspace and altitude alerting and the ALT chapter link `/kln89/operation/gps-receiver/#the-altitude-input` and VNAV `#losing-the-position-in-flight` (both planned). The altitude input is the indicated altitude with the baro setting of ALT 1 applied (`vendor/kln89/klncore/src/gps/Gps.ts:1068`).
+## Bug candidates
+
+For the maintainer's approval, found at 1acd5b1d, the newest commit (2026-12-29); no duplicate among the issues. Paths are below `vendor/kln89/klncore/src/`.
+
+- `RAIM Not Available` `Cross Check Position` goes when the position is lost, and the unit then shows no message at all (`data/ReceiverIntegrityMessages.ts`, `raimLost`; staged). KLN 89 only: the KLN 90B has a message for the lost position. GPS reception and RAIM,
+  `#losing-the-position-in-flight`, describes it ("no message tells you").
+- OTH 1 reads `INIT` instead of `ACQ` at once when the position is lost by deselecting satellites (`gps/ReceiverStatus.ts`, end of `receiverState`; staged). No page describes it; `#losing-the-position-in-flight` says `ACQ`.
+- Not proposed: `Fast` chosen during a normal search is up to 20 seconds slower than at a power-on; `Headwind` and `Tailwind` are the groundspeed less the true airspeed, a decision of the code.

@@ -38,6 +38,10 @@ export const glossary: Record<string, GlossaryEntry> = {
 		expansion: 'Receiver autonomous integrity monitoring',
 		text: 'The receiver checks its own position for errors by comparing more measurements than a position needs.',
 	},
+	EPE: {
+		expansion: 'Estimated position error',
+		text: 'An estimate of how far the position of the receiver may be from the truth, worked out from the geometry of the satellites in use. OTH 1 shows it.',
+	},
 	SID: {
 		expansion: 'Standard instrument departure',
 		text: 'A published departure procedure from the runways of an airport to the en route structure. The unit lists the SIDs of an airport on APT 7 and loads one into FPL 0.',

@@ -1,0 +1,35 @@
+<Field id="sv" title="Satellite number">
+	The number of a satellite that the unit expects to find, under the heading `SV`. During the acquisition after power-on, the unit lists the satellites that it predicts in view from the position and the time it remembers. A `*` behind the number means that the receiver does not track the satellite yet; the `*` goes when it does.
+</Field>
+
+<Field id="health" title="Satellite health">
+	`Hlt`: `--` while the receiver has not tracked the satellite since power-on.
+</Field>
+
+<Field id="signal" title="Signal strength">
+	`Sg`: `-` while the receiver has not tracked the satellite since power-on. A digit shows once it has.
+</Field>
+
+<Field id="elevation" title="Elevation of the satellite">
+	`El`, the elevation that the unit predicts for the satellite, in whole degrees.
+</Field>
+
+<Field id="azimuth" title="Azimuth of the satellite">
+	`Az`, the true bearing that the unit predicts for the satellite, in whole degrees.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `OTH 2`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place. A `+` in place of the space (`OTH+2`) means that there is more than one OTH 2 page; the inner knob turns through them while the cursor is off.
+</Field>

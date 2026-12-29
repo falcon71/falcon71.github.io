@@ -508,6 +508,16 @@
             ]
         },
         {
+            "file": "kln89/screens/gps/raim-not-available/fields.mdx",
+            "state": "f9d911283c7880efa2decca6ca6b7a8204be62c1",
+            "sources": [
+                {
+                    "file": "kln90b/screens/gps/raim-not-available/fields.mdx",
+                    "state": "810a931aa340e03d9e809a12ba3b2d68aabd04d3"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/navigation/cdi-scale/fields.mdx",
             "state": "7ad1d653b8179ca506021df554c38d1cd36db231",
             "sources": [
@@ -1606,6 +1616,172 @@
             ]
         },
         {
+            "file": "kln89/screens/pages/oth/oth-1-acq/fields.mdx",
+            "state": "558170a64fe085f37a6e43278628b16940b04417",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-1-acq/fields.mdx",
+                    "state": "70ab8274e25816257ce42646c023bf6b8b1e85c7",
+                    "part": "the GPS state"
+                },
+                {
+                    "file": "kln90b/screens/pages/sta/sta-2-no-position/fields.mdx",
+                    "state": "4999d05d5795c222fa16ccf7feb4c8342315ecc6"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-1-nav/fields.mdx",
+            "state": "f0c3e8953133746f83aa6eee487ac2cbb80caae4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-1-nav/fields.mdx",
+                    "state": "845c6786adb072731be25003514402c9a308717e",
+                    "part": "the GPS state"
+                },
+                {
+                    "file": "kln90b/screens/pages/sta/sta-2-epe/fields.mdx",
+                    "state": "1dec5d80b02470843c74fa22182b2b67d5a436d3"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-10-single/fields.mdx",
+            "state": "21d35ee088ca33c6f5550238ef75d0fb13ab72c4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-8-single/fields.mdx",
+                    "state": "81de6cf469bc5da677d6e2bc41cff911ae1af2d7"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-10-twin/fields.mdx",
+            "state": "4206847103c0ea504811588f9482cabccd6c88a4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-8-twin/fields.mdx",
+                    "state": "58c6e14a211416b0d4dd92b56511d902b3c91dae"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-11-no-heading/fields.mdx",
+            "state": "e5237cc0515ac154f823d50ac4afe1f16e97538e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-9-no-heading/fields.mdx",
+                    "state": "042399bd05e11938a811bb25d976c2313d3edfae"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-11/fields.mdx",
+            "state": "e1e14460aa8ae92c824713e9e1cc49c6c938a8b4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-9/fields.mdx",
+                    "state": "1d43d27c38338318c9ab5f24e78c061f2eaa00a8"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-12/fields.mdx",
+            "state": "4130e9eb8c437df827ca7fe2e9219546ba2f349f",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-10/fields.mdx",
+                    "state": "37b2dd57448ea3b53998daea2593254a3e02939a"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-2-acq/fields.mdx",
+            "state": "4acaf39b5f1a7139db4bbaa352c3f9301b20e0bf",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-1-acq/fields.mdx",
+                    "state": "70ab8274e25816257ce42646c023bf6b8b1e85c7",
+                    "part": "the satellites"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-2-deselected/fields.mdx",
+            "state": "6fe3c2056e41942ccbb067cc61a7843f422d0c82",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-1-nav/fields.mdx",
+                    "state": "845c6786adb072731be25003514402c9a308717e",
+                    "part": "the satellites"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-2-nav/fields.mdx",
+            "state": "4a71d227936db92ea017d17922ad047527c2964e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-1-nav/fields.mdx",
+                    "state": "845c6786adb072731be25003514402c9a308717e",
+                    "part": "the satellites"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-3-computing/fields.mdx",
+            "state": "9c419102df7392b6e93e86b0c4aa190c5c1846ef",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-5-computing/fields.mdx",
+                    "state": "c4cae42cac74ecf984de5a0b0b41f0e88b8b205a"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-3-entry/fields.mdx",
+            "state": "aa552a418511ea72a7214b006566aa615dcfb382",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-5-entry/fields.mdx",
+                    "state": "cd83f62f820703fe328f533160d6959a18cc12e1"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-3-intervals/fields.mdx",
+            "state": "120736b6c8fc892f21613fd3626a74cf8076ce63",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-5-result/fields.mdx",
+                    "state": "d8ed50dde9f0552121e0e06cc72f5b7499850081",
+                    "part": "the destination, the ETA and the zone"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-3-no-info/fields.mdx",
+            "state": "9d4c44b38fdeb4c73c89bd68e28a7338fdc4f78b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-5-result/fields.mdx",
+                    "state": "d8ed50dde9f0552121e0e06cc72f5b7499850081",
+                    "part": "the destination, the ETA and the zone"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-3-result/fields.mdx",
+            "state": "317f124f1d7b8fc4a85f2a507e5f801d065b77fc",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-5-result/fields.mdx",
+                    "state": "d8ed50dde9f0552121e0e06cc72f5b7499850081",
+                    "part": "the destination, the ETA and the zone"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/pages/oth/oth-4-delete-question/fields.mdx",
             "state": "06f09275e7a60f1af2721115fe194602f945f3f9",
             "sources": [
@@ -1632,6 +1808,119 @@
                 {
                     "file": "kln90b/screens/pages/oth/oth-3-user-waypoints/fields.mdx",
                     "state": "dcdbe1e5b2df09bd01a6905c6eb91937c390eee6"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-5-delete-question/fields.mdx",
+            "state": "2c12e68b9f72df4ff61af3d79dd0ced7a154842e",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-4-delete-question/fields.mdx",
+                    "state": "ea06741ff2b34a5f9cc8b1adc6a514ca7e8fd745"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-5-remarks/fields.mdx",
+            "state": "752ca907df32bb4e85267ae42722167c8fafb795",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-4-remarks/fields.mdx",
+                    "state": "af3a6106a5bccdf11d3184ad5dfe4a548386e3ed"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-6/fields.mdx",
+            "state": "b600dfdfd15c5dd2578c4924a6451da775a31a35",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/sta/sta-3/fields.mdx",
+                    "state": "d78472403c9a5656adefeed00f6d4478e439f4d8",
+                    "part": "the software revisions"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-7-air-data/fields.mdx",
+            "state": "e1e14460aa8ae92c824713e9e1cc49c6c938a8b4",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-5-air-data/fields.mdx",
+                    "state": "8ac300b830a48d10d18c09abff6a92e3347b1ab3"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-7-fob-entry/fields.mdx",
+            "state": "b74a9cb3c52aef77dc39d5a3ae2f698d8aaebb28",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-5-fob-entry/fields.mdx",
+                    "state": "c2da5ca2ee23a0b6857c157eed0aa9e8cb461a8e"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-7-reserve-entry/fields.mdx",
+            "state": "af8e12f397591a3a9c10f4548738afadc4f5fb7c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-5-reserve-entry/fields.mdx",
+                    "state": "91a158abf5fe9c9d6b7c125b72ae5d55bbf668ad"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-7-reserve/fields.mdx",
+            "state": "645b15a465056823ee82dbf0fc57014ae89ba9c3",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-5/fields.mdx",
+                    "state": "ae66db37ca5847474fe2a110b432b146b555e5b4",
+                    "part": "the fuel reserve and the extra fuel"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-7/fields.mdx",
+            "state": "0c34228f2df065e849ff6e5a931a36450fe7a964",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-5/fields.mdx",
+                    "state": "ae66db37ca5847474fe2a110b432b146b555e5b4",
+                    "part": "the fuel on board, required and landing"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-8/fields.mdx",
+            "state": "f56028381b9559bc8cecf76c3fc0af35e6b5961b",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-6/fields.mdx",
+                    "state": "2b1093156ff021d933a4b1b9f61898e95b71959d"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-9-single/fields.mdx",
+            "state": "fca84e277a4a51ca24c9f00004c93f000bbc9b0c",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-7-single/fields.mdx",
+                    "state": "411846f144bee31065286d7625756bdb56fcdfd6"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/pages/oth/oth-9-twin/fields.mdx",
+            "state": "9e902c748eb0bfeb2a4f00c962e36a182bbdeea9",
+            "sources": [
+                {
+                    "file": "kln90b/screens/pages/oth/oth-7-twin/fields.mdx",
+                    "state": "c1aac1525ab3773876c3c68894dfa1b1d1744c78"
                 }
             ]
         },
@@ -2112,12 +2401,92 @@
             ]
         },
         {
+            "file": "kln89/src/components/drawings/GpsAntennaBank.astro",
+            "state": "8a16db246b54a7ba9fac9e9c2f74c76919114c07",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/GpsAntennaBank.astro",
+                    "state": "8a16db246b54a7ba9fac9e9c2f74c76919114c07"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/GpsDoppler.astro",
+            "state": "ad605daa79ace38f4bf549e8b05bd25aaf1d6b86",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/GpsDoppler.astro",
+                    "state": "ad605daa79ace38f4bf549e8b05bd25aaf1d6b86"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/components/drawings/GpsFigure.astro",
             "state": "1cf4fd25e18fdcfbffb3bc2d2836b6adc7a390bd",
             "sources": [
                 {
                     "file": "kln90b/src/components/drawings/GpsFigure.astro",
                     "state": "1cf4fd25e18fdcfbffb3bc2d2836b6adc7a390bd"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/GpsFilterStep.astro",
+            "state": "648936cd47233649dc54d98ac9071e4557748539",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/GpsFilterStep.astro",
+                    "state": "648936cd47233649dc54d98ac9071e4557748539"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/GpsProtectionLevel.astro",
+            "state": "a38655403c9dbbc0d65428eddde942c3c7039418",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/GpsProtectionLevel.astro",
+                    "state": "a38655403c9dbbc0d65428eddde942c3c7039418"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/GpsRaimSpare.astro",
+            "state": "3e3c4165fb06043e9448c1b6e4e65b4483080e0e",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/GpsRaimSpare.astro",
+                    "state": "3e3c4165fb06043e9448c1b6e4e65b4483080e0e"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/GpsSearchFlow.astro",
+            "state": "ecc9751521579ac74e5af1bf75df850c73b372bc",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/GpsSearchFlow.astro",
+                    "state": "c6ff177a2759564954111a87954b6655aeab7cc3"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/GpsSignalCurve.astro",
+            "state": "222a3377fb8b1b8fabb59dfa1936bf07c45f384e",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/GpsSignalCurve.astro",
+                    "state": "222a3377fb8b1b8fabb59dfa1936bf07c45f384e"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/components/drawings/GpsSkyGeometry.astro",
+            "state": "161cec234604aec88e2c0e4ddb75fa7d1e5893b3",
+            "sources": [
+                {
+                    "file": "kln90b/src/components/drawings/GpsSkyGeometry.astro",
+                    "state": "161cec234604aec88e2c0e4ddb75fa7d1e5893b3"
                 }
             ]
         },
@@ -2383,6 +2752,27 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/operation/gps-receiver.mdx",
+            "state": "44a087905f06044070939764f0182b6543828c3e",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/gps-receiver.mdx",
+                    "state": "7cd0c6681573e8f215458228b8384b4b180b486b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/operation/gps-simulation.mdx",
+            "state": "8a74821eaf1c06d75fd1ac9221a2361a709228e1",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/gps-simulation.mdx",
+                    "state": "2de3601af553852865112ad129fcc17ab19b6484",
+                    "part": "all but the simulated failures in the model"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/operation/index.mdx",
             "state": "8606bf65b929af9803c879b5c35a23f03c2aaf0d",
             "sources": [
@@ -2560,6 +2950,22 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/pages/oth.mdx",
+            "state": "d1e2a9c6dd365c9f881569f27deba0104d3feb6e",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/pages/oth.mdx",
+                    "state": "8edd43343b3efd8a47c60a796916d2fbab97d23d",
+                    "part": "all but the flight service stations and the Center"
+                },
+                {
+                    "file": "kln90b/src/content/docs/pages/sta.mdx",
+                    "state": "c15dfc172933e1377e105f006e26903bc6a85e88",
+                    "part": "STA 1, STA 2, STA 3, STA 5"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/pages/usr.mdx",
             "state": "db25921f6c9703ae507e792fc3974abfbe0cc05d",
             "sources": [
@@ -2646,7 +3052,7 @@
         },
         {
             "file": "kln89/src/data/glossary.ts",
-            "state": "3fd57daaa580506cdfded9737ba194101a0d18e7",
+            "state": "da3b8ed4e5ee123296a15fbaa252680eeeec6b0d",
             "sources": [
                 {
                     "file": "kln90b/src/data/glossary.ts",

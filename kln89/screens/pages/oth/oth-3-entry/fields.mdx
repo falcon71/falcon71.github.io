@@ -1,0 +1,35 @@
+<Field id="dest" title="Destination">
+	`RAIM @Dest:` and the identifier of the waypoint that the prediction is for.
+</Field>
+
+<Field id="eta" title="Estimated time of arrival">
+	`ETA:` with the entry open. The first step of the inner knob shows `00:__`; the hours, 0 to 23, are chosen as one, then each digit of the minutes. <kbd>CLR</kbd> takes the entry back before <kbd>ENT</kbd>.
+</Field>
+
+<Field id="zone" title="Time zone">
+	The system time zone, in which the ETA is entered.
+</Field>
+
+<Field id="result" title="No calculation">
+	`RAIM Info` `Not Available` shows until the page has both a destination and an ETA.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="prompt" title="Enter prompt">
+	The <Term t="ENT">enter prompt</Term> flashes while <kbd>ENT</kbd> accepts what the cursor is on.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="crsr" title="CRSR annunciation">
+	<Term t="CRSR">`*CRSR*`</Term> takes the place of the page identification while the cursor is on.
+</Field>

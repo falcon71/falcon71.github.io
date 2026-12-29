@@ -250,6 +250,8 @@ term.
 | the pages of the power-on sequence: the Power-On page, the Self Test page, the Initialization page, the VFR-only warning page, the Database page, the Fuel on Board page | the Turn-On page, the VFR page, the Data Base page |
 | airport remarks (APT 6), waypoint remark (USR 3, of a user waypoint) | |
 | user waypoint (a waypoint type of its own on this unit, shown on the USR pages) | supplemental waypoint |
+| software status (OTH 6) | software revision status |
+| the first and the second OTH 7 page (several pages with one page name) | sub-page, screen |
 | waypoint remarks (OTH 5, which lists those of airports and of user waypoints) | airport remarks (for the list of OTH 5) |
 | the altitude alert annunciator (one of the remote mounted annunciators) | |
 | the ALT pages; ALT 1, ALT 2 | the ALT page |

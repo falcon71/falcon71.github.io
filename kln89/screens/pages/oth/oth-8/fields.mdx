@@ -1,0 +1,31 @@
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="reserve" title="Fuel reserve">
+	`Fuel Reserv` is the fuel reserve, four digits in fuel units that you enter. The figure counts at once, without <kbd>ENT</kbd>. OTH 7 shows and changes the same figure, and the unit keeps it while it is off ([Setting the fuel reserve](/kln89/pages/oth/#setting-the-fuel-reserve)).
+</Field>
+
+<Field id="endurance" title="Endurance">
+	`Endurance` is how long the fuel on board lasts at the present fuel flow once the fuel reserve is taken off, in hours and minutes, such as `0:24`. A fuel reserve larger than the fuel on board shows `0:00`. The field shows `--:--` while the fuel flow is 0 or missing and from 100 hours up.
+</Field>
+
+<Field id="range" title="Range">
+	`Range` is the distance you fly in the endurance at the present groundspeed, a whole number in `nm`, or in `km` where SET 8 has distances in km. Dashes whenever the endurance is dashed, without a position and at a groundspeed of 2 kt or less.
+</Field>
+
+<Field id="efficiency" title="Fuel efficiency">
+	The fuel efficiency: the distance that you fly on one fuel unit at the present groundspeed and fuel flow, in NM, or in km where SET 8 has distances in km; the label names the distance and the fuel unit. The figure has one decimal below 100. Dashes while the fuel flow is 0 or missing, without a position and at a groundspeed of 2 kt or less. A fuel reserve larger than the fuel on board does not dash it.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `OTH 8`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>

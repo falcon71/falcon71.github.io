@@ -139,7 +139,10 @@ that this table grows into the full one; **(planned)** marks an anchor as there.
 | Waypoint remarks: the lines, the limit, the full list | APT chapter, `#apt-6-airport-remarks` | USR chapter, `#usr-3-waypoint-remarks`: one sentence and the link; OTH chapter: the list as a page |
 | The units of measure | SET chapter | every other page shows its values in the default units and says nothing; a field explanation may name the setting once |
 | The first character of an identifier entry | Waypoints and the database, `#in-a-field-of-another-page` | SET chapter: the page |
-| The receiver's pages | OTH chapter | GPS reception and RAIM: the procedures and the links |
+| The GPS states, acquisition and its times, NAV ready as a state, losing the position, real and fast acquisition, the altitude input, the estimated position error, RAIM, its prediction as a task, the receiver's messages | GPS reception and RAIM: `#acquiring-satellites`, `#the-gps-states` (`#losing-the-position-in-flight`), `#real-and-fast-acquisition`, `#the-altitude-input`, `#the-estimated-position-error`, `#raim`, `#predicting-raim`, `#messages-of-the-receiver`, `#checking-the-receiver-in-flight` | OTH chapter: the pages and fields; SET chapter: SET 12 as a page and the link; Non-precision approaches: RAIM in an approach; Message page messages: the entries |
+| The receiver's pages: OTH 1, OTH 2 with deselecting a satellite, OTH 3 (the default destination and ETA, the intervals, the forgotten entries), the software status | OTH chapter: `#oth-1-gps-state-and-estimated-position-error` (`#while-the-unit-has-no-position`), `#oth-2-satellites` (`#deselecting-a-satellite`), `#oth-3-raim-prediction` (`#calculating`, `#without-a-destination-or-an-eta`, `#more-than-one-interval`, `#what-the-result-means-for-an-approach`), `#oth-6-software-status` | GPS reception and RAIM: the procedures and the links |
+| The model of the receiver in the simulation | Inside the GPS simulation (optional reading) | GPS reception and RAIM: one link; every other page: nothing |
+| Fuel and air data: which OTH pages a unit has and their numbers, entering the fuel on board, the fuel reserve, the destination waypoint of the fuel figures, the wind and the heading input | OTH chapter: `#the-oth-pages-which-pages-your-unit-has`, `#oth-7-fuel-on-board-and-fuel-required` (`#entering-the-fuel-on-board`, `#setting-the-fuel-reserve`), `#oth-8-endurance-and-range`, `#oth-9-fuel-flow`, `#oth-10-fuel-used`, `#oth-11-true-airspeed-and-wind`, `#oth-12-temperatures-and-altitudes`, `#the-air-data-pages-without-a-fuel-management-system` | Power-on: the Fuel on Board page; CAL chapter and Trip planning: their own fuel entries |
 | Trip planning between waypoints and along a flight plan | Trip planning and calculators, or the CAL chapter alone if the package set-cal folds the page into it (style guide, section 10, "Task pages"); no earlier page links to it by anchor | CAL chapter: the pages |
 | The bus voltage monitor and its message | SET chapter | Message page messages: the entry |
 | What the unit is approved for and what depends on it | the page that owns each feature, in its Availability box | no list of installation options anywhere |
@@ -181,7 +184,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 10 | sid-star | SID and STAR procedures; DME arcs | done (2026-12-28) |
 | 11 | approaches | Non-precision approaches | done (2026-12-28) |
 | 12 | vnav-alerts | VNAV; Airspace and altitude alerting; ALT chapter | done (2026-12-29) |
-| 13 | receiver-oth | GPS reception and RAIM; Inside the GPS simulation; OTH chapter | not started |
+| 13 | receiver-oth | GPS reception and RAIM; Inside the GPS simulation; OTH chapter | in review (2026-12-29) |
 | 14 | set-cal | SET chapter; Trip planning and calculators; CAL chapter | not started |
 | 15 | messages | Messages; Message page messages; Scratchpad messages; the Glossary page | not started |
 | 16 | help-quickstart | Quickstart; External hardware; FAQ and troubleshooting; Known limitations; Contact | not started |

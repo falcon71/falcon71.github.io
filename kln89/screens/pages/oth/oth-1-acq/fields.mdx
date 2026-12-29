@@ -1,0 +1,27 @@
+<Field id="state" title="GPS state">
+	`State` and `ACQ`, acquisition: the unit has no position and is acquiring satellites. When it searches blind, the state reads `INIT`, initialization. [The GPS states](/kln89/operation/gps-receiver/#the-gps-states) lists every state.
+</Field>
+
+<Field id="altitude" title="GPS altitude">
+	`GPS Alt` shows dashes while the unit has no position.
+</Field>
+
+<Field id="error" title="Estimated position error">
+	`Estimated Posn` `Error` heads the <Term t="EPE" />, which shows dashes while the unit has no position.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page: `OTH 1`. While the cursor is on, <Term t="CRSR">`*CRSR*`</Term> takes its place.
+</Field>
