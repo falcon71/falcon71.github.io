@@ -73,11 +73,11 @@ All used (2026-12-29).
 
 None had to be cut back; all planned anchors into the three pages exist now.
 
-## Bug candidates
+## Issues filed
 
-For the maintainer's approval, found at 1acd5b1d, the newest commit (2026-12-29); no duplicate among the issues. Paths are below `vendor/kln89/klncore/src/`.
+kln90b#681 and kln90b#682 (2026-12-29), found at 1acd5b1d. Paths are below `vendor/kln89/klncore/src/`.
 
-- `RAIM Not Available` `Cross Check Position` goes when the position is lost, and the unit then shows no message at all (`data/ReceiverIntegrityMessages.ts`, `raimLost`; staged). KLN 89 only: the KLN 90B has a message for the lost position. GPS reception and RAIM,
+- kln90b#681: `RAIM Not Available` `Cross Check Position` goes when the position is lost, and the unit then shows no message at all (`data/ReceiverIntegrityMessages.ts`, `raimLost`; staged). KLN 89 only: the KLN 90B has a message for the lost position. GPS reception and RAIM,
   `#losing-the-position-in-flight`, describes it ("no message tells you").
-- OTH 1 reads `INIT` instead of `ACQ` at once when the position is lost by deselecting satellites (`gps/ReceiverStatus.ts`, end of `receiverState`; staged). No page describes it; `#losing-the-position-in-flight` says `ACQ`.
-- Not proposed: `Fast` chosen during a normal search is up to 20 seconds slower than at a power-on; `Headwind` and `Tailwind` are the groundspeed less the true airspeed, a decision of the code.
+- kln90b#682: OTH 1 reads `INIT` instead of `ACQ` at once when the position is lost by deselecting satellites (`gps/ReceiverStatus.ts`, end of `receiverState`; staged). No page describes it; `#losing-the-position-in-flight` says `ACQ`.
+- Not filed: `Fast` chosen during a normal search is up to 20 seconds slower than at a power-on; `Headwind` and `Tailwind` are the groundspeed less the true airspeed, a decision of the code.

@@ -184,7 +184,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 10 | sid-star | SID and STAR procedures; DME arcs | done (2026-12-28) |
 | 11 | approaches | Non-precision approaches | done (2026-12-28) |
 | 12 | vnav-alerts | VNAV; Airspace and altitude alerting; ALT chapter | done (2026-12-29) |
-| 13 | receiver-oth | GPS reception and RAIM; Inside the GPS simulation; OTH chapter | in review (2026-12-29) |
+| 13 | receiver-oth | GPS reception and RAIM; Inside the GPS simulation; OTH chapter | done (2026-12-29) |
 | 14 | set-cal | SET chapter; Trip planning and calculators; CAL chapter | not started |
 | 15 | messages | Messages; Message page messages; Scratchpad messages; the Glossary page | not started |
 | 16 | help-quickstart | Quickstart; External hardware; FAQ and troubleshooting; Known limitations; Contact | not started |

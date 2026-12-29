@@ -60,6 +60,9 @@ A position needs four measurements: four satellites, or three satellites and the
 
 ### Losing the position in flight
 
+{/* kln90b#681: describes the current behavior (no message); the fix makes the unit keep RAIM Not Available, Cross Check Position without a position */}
+{/* kln90b#682: OTH 1 shows INIT instead of ACQ when the position is lost by deselecting satellites, which the paragraph does not say; after the fix ACQ holds for that case too */}
+
 When the measurements drop below four, the unit loses its position at once. OTH 1 shows `ACQ` and dashes for the altitude and the error, and the unit flags its navigation; no message tells you, except [`Press GPS APR for NAV`](/kln89/operation/approaches/#press-gps-apr-for-nav) in the approach active mode. As the satellites come back, the receiver finds each again within about 40 seconds, or 6 to 12 seconds while the aircraft is still within 2 NM of where the position was lost, and the unit goes through `TRAN` to a navigation state.
 
 After 5 minutes without a position OTH 1 shows `INIT`. The receiver keeps its almanac data, its position and its clock and goes on searching the satellites it expects in view; the position returns about a minute after four satellites are back.
