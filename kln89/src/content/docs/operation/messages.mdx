@@ -1,0 +1,90 @@
+---
+title: Messages
+description: What the flashing message prompt of the KLN 89 means, how to read the messages on the MSG page, which messages stay while their cause lasts, what happens to them over a power-off, and how scratchpad messages and the remote mounted annunciators work.
+sidebar:
+  order: 13
+---
+
+import KlnScreen from '../../../components/KlnScreen.astro';
+import DirectToKey from '../../../components/DirectToKey.astro';
+import Callout from '@shared/components/Callout.astro';
+import Term from '../../../components/Term.astro';
+
+When the KLN 89 has something to tell you, the <Term t="MSG">message prompt</Term> flashes in the status column. Press <kbd>MSG</kbd> to read the messages on the MSG page. Some messages go once you have read them; others stay for as long as their cause lasts.
+
+## The message prompt
+
+The message prompt is a sign of two cells at the left of the third line of the status column ([The status column](/kln89/unit/controls-and-display/#the-status-column)). It flashes in inverse video while the unit holds a message that you have not read, it stays steady in inverse video once you have read them all, and it is blank when the unit holds no message.
+
+<KlnScreen screen="messages/msg-prompt" rows="3" />
+
+## Reading the messages
+
+The MSG page lists the messages of the unit, the newest first. It covers the whole screen, without the status column and so without the message prompt; only the annunciator bar stays. A `*` stands in front of each message, and a message of several lines shows its further lines indented by one cell.
+
+To read the messages:
+
+1. Press <kbd>MSG</kbd>. The MSG page appears.
+2. Press <kbd>MSG</kbd> again for each further page. Pressing it after the last page closes the MSG page, and the screen shows the page you left.
+
+<KlnScreen screen="messages/msg-page" />
+
+{/* kln90b#668: describes the current behavior; the fix makes the cursor stay on its field beneath the MSG page */}
+
+<kbd>MSG</kbd> closes an entry that you have open without storing it and turns the cursor off; only on an ALT or FPL page does the cursor stay on. The Direct To page and the pages that only the <kbd>NRST</kbd> button opens close as well: you come back to the page beneath them.
+
+The page holds four lines, and a message is never split: one that does not fit under the messages above it goes to the next page. The page lists the messages the unit held when you opened it. A message that arrives while the page is open is not on it, and the message prompt flashes once you close the page: open it again.
+
+A message counts as read when it has been on a page you had in view: the messages of the first page when it opens, those of every other page when you reach it. If you close the page before the last one, the messages on the pages you did not reach stay unread, and the message prompt keeps flashing. A message you have read stays on the list while its cause lasts ([Messages that stay while their cause lasts](#messages-that-stay-while-their-cause-lasts)). With no message, the MSG page shows `No Message` and nothing else.
+
+Besides <kbd>MSG</kbd>, these close the MSG page:
+
+- **A step of either knob** (the inner knob pushed in or pulled out), and the <kbd>CRSR</kbd> button. The same step then acts on the page beneath: a step of the outer knob moves that page on, and <kbd>CRSR</kbd> turns the cursor on (off, where it stayed on), on the page beneath.
+- **<DirectToKey />**, <kbd>NRST</kbd>, <kbd>ALT</kbd> and <kbd>OBS</kbd>. The page closes, and the Direct To page, the menu of the nearest lists or an ALT page shows at once; <kbd>OBS</kbd> changes the course mode.
+
+<kbd>CLR</kbd> and <kbd>ENT</kbd> do nothing on the MSG page.
+
+## Messages that stay while their cause lasts
+
+A message is one of two kinds. A one-time message reports an event, such as `Timer Expired`. It goes within a second after you have read it, and the message prompt goes with it if no other message is left. An unread one waits until you have read it.
+
+A lasting message reports a condition, such as `RAIM Not Available` `Cross Check Position`, and stays for as long as the condition holds. Reading it changes the prompt from flashing to steady, but the message stays on the list and the message prompt stays. It goes when the cause ends, and the message prompt goes with it if nothing else is left.
+
+When the cause returns, the message returns too, and it is unread again: the message prompt flashes anew. A few lasting messages go when you have read them although their cause lasts, or when you do what they ask; the entry of each message in [Message page messages](/kln89/lists/messages/) says which.
+
+## Messages after a power-on
+
+The unit forgets all its messages when it is turned off, unread ones included. At the next power-on it raises them again only where the cause is still there.
+
+- **A lasting message** whose cause still holds comes back once the unit finds the cause again. It is usually unread, even if you had read it, so that the message prompt flashes again.
+- **A one-time message** is gone. The unit raises it again only if its event happens again.
+
+## Scratchpad messages
+
+A scratchpad message, a short message of the unit such as `Invald` `Ent`, replaces the lower two lines of the status column for about 5 seconds, in inverse video: the prompts, the mode annunciation and the last line of the status column are hidden meanwhile. It answers something you just did. A newer scratchpad message replaces an older one at once and gets a time of its own.
+
+<KlnScreen screen="display/scratchpad-invalid-entry" />
+
+A scratchpad message is not a message of the MSG page: the page does not list it, and neither the message prompt nor the message annunciator flashes for it.
+
+[Scratchpad messages](/kln89/lists/scratchpad-messages/) lists the texts and what each means.
+
+## The remote mounted annunciators
+
+<Callout kind="availability">
+The remote mounted annunciators are outside the unit, in the aircraft. Which of them your aircraft has depends on how the unit is installed in it.
+</Callout>
+
+The remote mounted annunciators repeat what the unit shows. The **message annunciator** flashes while a message is unread, stays lit once you have read them all, and is dark when the unit holds no message. It is lit during the self test, whatever the messages ([The Self Test page](/kln89/unit/power-on/#the-self-test-page)).
+
+The other four each have an owner:
+
+- The **waypoint alert annunciator** shows waypoint alerting ([The waypoint alert annunciator](/kln89/operation/sequencing/#the-waypoint-alert-annunciator)).
+- The **altitude alert annunciator** is lit while the tones of altitude alerting sound ([Altitude alerting](/kln89/operation/alerts/#altitude-alerting)).
+- The **ARM annunciator** at the GPS APR switch lights in approach arm mode ([Arming the approach](/kln89/operation/approaches/#arming-the-approach)).
+- The **ACTV annunciator** at the GPS APR switch lights in approach active mode ([Activating the approach](/kln89/operation/approaches/#activating-the-approach)).
+
+## Where to go next
+
+- [Message page messages](/kln89/lists/messages/) lists every message of the MSG page with its meaning and what to do.
+- [Scratchpad messages](/kln89/lists/scratchpad-messages/) lists the short messages of the status column.

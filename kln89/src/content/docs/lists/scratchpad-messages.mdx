@@ -1,0 +1,82 @@
+---
+title: Scratchpad messages
+description: Every short message that the KLN 89 shows over the lower two lines of the status column, with what it means and what to do.
+sidebar:
+  order: 2
+---
+
+import Term from '../../../components/Term.astro';
+
+Look up a message here as the status column shows it. Each entry gives the cause and what to do, and links to the section that explains the message at length. A value is marked in lowercase: `nnn` stands for a number.
+
+[Messages](/kln89/operation/messages/#scratchpad-messages) explains how the status column shows these messages. The longer messages that you read on the message page are in [Message page messages](/kln89/lists/messages/).
+
+## `Active` `Wpt`
+
+You pressed <kbd>CLR</kbd> on OTH 4 on a user waypoint that is the active waypoint, also the waypoint of a direct-to. The unit does not ask to delete it. Make another waypoint active first. See [Deleting a user waypoint](/kln89/operation/user-waypoints/#deleting-a-user-waypoint).
+
+## `D Base` `Expire`
+
+You turned the cursor on, on APT 7 or APT 8, or on ACT 7 or ACT 8, while the database is expired. It reminds you that the procedures come from an expired cycle, and you can still select and load them. See [`D Base` `Expire`](/kln89/operation/waypoints/#d-base-expire).
+
+## The Direct To symbol and `CRS` `nnn°`
+
+After a direct-to in OBS mode the unit shows the Direct To symbol and `CRS` with the course `nnn` of the direct path, as a magnetic course. Turn the external indicator to it. The message appears only where the unit reads the selected course from the external indicator, and `ACTIVATE` shows none. See [`CRS nnn°` in the status column](/kln89/operation/direct-to/#crs-nnn-in-the-status-column).
+
+## `Dup` `Ident`
+
+The identifier on a waypoint page matches two or more waypoints of the page's waypoint type. The page shows the nearest of them; scan to reach the others. See [`Dup` `Ident`](/kln89/operation/waypoints/#dup-ident).
+
+## `Fpl Is` `Full`
+
+The unit could not make room for a waypoint in FPL 0. In a full FPL 0 whose first waypoint is part of the active leg it asks no question to make room and shows `Fpl Is` `Full` as soon as you start the entry, and it does the same when loading a <Term t="SID" />, a <Term t="STAR" /> or an approach would need a deletion that it must not make. Delete waypoints yourself and try again. See [`Fpl Is` `Full`](/kln89/operation/flight-plans/#fpl-is-full), [The question to make room](/kln89/operation/flight-plans/#the-question-to-make-room) and [The question to make room for a procedure](/kln89/operation/departures-arrivals/#the-question-to-make-room-for-a-procedure).
+
+## `Invald` `Add`
+
+You tried to insert or add a waypoint on a waypoint of an approach in FPL 0, or on the waypoint at the end of a DME arc of a SID or a STAR, with the inner knob or a typed character. The waypoints of an approach cannot be changed, nothing comes between a DME arc waypoint and the end of its arc, and nothing is inserted. See [`Invald` `Add` and `Invald` `Del`](/kln89/operation/approaches/#invald-add-and-invald-del) and [The DME arc waypoint](/kln89/operation/dme-arcs/#the-dme-arc-waypoint).
+
+## `Invald` `Del`
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+You pressed <kbd>CLR</kbd> on a waypoint of an approach in FPL 0, or on a waypoint of a DME arc of a SID or a STAR, and nothing is deleted. The DME arc waypoint of an arc that begins an approach or a STAR asks `MOVE?` instead. See [`Invald` `Add` and `Invald` `Del`](/kln89/operation/approaches/#invald-add-and-invald-del) and [The DME arc waypoint](/kln89/operation/dme-arcs/#the-dme-arc-waypoint).
+
+## `Invald` `Ent`
+
+You pressed <kbd>ENT</kbd> on a date that does not exist, on SET 2 or CAL 8, or on an identifier that no waypoint has, in the destination field of OTH 3. The unit applies nothing and the old value returns: enter it again. See [Entries that take effect with ENT](/kln89/unit/controls-and-display/#entries-that-take-effect-with-ent) and [In a field of another page](/kln89/operation/waypoints/#in-a-field-of-another-page).
+
+## `No Act` `Wpt`
+
+You changed to OBS mode with no active waypoint. The unit changes to OBS mode all the same. Make a direct-to or activate a flight plan first. See [`No Act` `Wpt` in the status column](/kln89/operation/modes-of-operation/#no-act-wpt-in-the-status-column).
+
+## `No Apr` `In Fpl`
+
+You pressed the GPS APR switch in an en route mode with no approach in FPL 0. Load the approach first. See [`No Apr` `In Fpl` in the status column](/kln89/operation/approaches/#no-apr-in-fpl-in-the-status-column).
+
+## `No` `Intcpt`
+
+{/* ahead of the KLN 90B, issue 603: the KLN 90B manual still describes the behavior before the fix */}
+
+You selected `MOVE?` on the DME arc waypoint of an approach or a STAR, and the unit found no point to move it to: your actual track does not meet the arc between its first and last radial. The unit also shows the message in place of `MOVE?` when you press <kbd>CLR</kbd> at a groundspeed of 30 kt or less, or without an actual track. The waypoint stays where it was. Turn to a heading that crosses the arc and select `MOVE?` again. See [`No` `Intcpt`](/kln89/operation/dme-arcs/#no-intcpt).
+
+## `No` `Nrst`
+
+{/* kln90b#654: describes the current behavior; the fix makes CTR? answer No Nrst outside every Center, with the menu staying */}
+
+You pressed <kbd>ENT</kbd> on a choice of the <kbd>NRST</kbd> menu whose list is empty: a nearest list of waypoints, `SUA?` with no airspace, or `FSS?` with no flight service station. The menu stays. For airports, check the nearest airport criteria on SET 6. See [No airport in the nearest list](/kln89/operation/nearest/#no-airport-in-the-nearest-list).
+
+## `NoSuch` `Wpt`
+
+You pressed <kbd>ENT</kbd> on an identifier that no waypoint has, in `Ref` of USR 2. The entry closes and the old value returns: enter the identifier again. See [Creating a waypoint from a reference waypoint](/kln89/operation/user-waypoints/#creating-a-waypoint-from-a-reference-waypoint).
+
+## `Remrks` `Full`
+
+You entered a remark on APT 6 or USR 3 for a waypoint that has none, and the unit could not store it, because the waypoint remarks are full. Delete the remarks of a waypoint on OTH 5 to make room; the remarks of a waypoint that already has some can always be changed. The message page message [`All Wpt Remarks Used`](/kln89/lists/messages/#all-wpt-remarks-used) comes with it. See [APT 6: airport remarks](/kln89/pages/apt/#apt-6-airport-remarks).
+
+## `Used` `In Fpl`
+
+You pressed <kbd>CLR</kbd> on OTH 4 on a user waypoint that a flight plan holds, any of FPL 0 to FPL 25. The unit does not ask to delete it. Take the waypoint out of the flight plan that the last cell of the row names, and out of the others that hold it, and delete it then. See [Deleting a user waypoint](/kln89/operation/user-waypoints/#deleting-a-user-waypoint).
+
+## `USR DB` `Full`
+
+The user database is full, and the unit cannot store another waypoint. Nothing is created. It appears when you create a user waypoint or save the present position, and when a route from the <Term t="EFB" /> has a waypoint to create. Delete a user waypoint on OTH 4 to make room. See [`USR DB` `Full`](/kln89/operation/user-waypoints/#usr-db-full).

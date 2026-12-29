@@ -60,3 +60,11 @@ Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
 
 - FAQ, `#how-do-i-update-the-database`: SET 3 links this planned anchor. SET 3 loads nothing and ends in `Data Loader` `Not Ready`.
 - FAQ, a candidate: the time east of UTC, or half an hour off it, is the zone `LCL` with its offset (`/kln89/pages/set/#the-time-zone`).
+
+## Notes from messages
+
+(2026-12-29)
+
+- `lists/messages` (`Data base Outdated`) links the planned `/kln89/help/faq/#how-do-i-update-the-database`, as Waypoints and the database, the SET chapter and Power-on do.
+- Known limitations, if a pilot might miss it: the two airspace messages name no controlling facility.
+- After a `Fail` of the self test the pilot loads the flight again; turning the unit off and on hides the fault (`lists/messages/#data-base-errorpubl`).

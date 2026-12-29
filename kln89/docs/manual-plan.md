@@ -151,7 +151,8 @@ that this table grows into the full one; **(planned)** marks an anchor as there.
 | The alarm, its message, the elapsed time | CAL chapter: `#cal-3-alarm-and-elapsed-time` (`#setting-the-alarm`, `#timer-expired`) | Message page messages: the entry |
 | The bus voltage monitor and its message | SET chapter: `#set-10-bus-voltage-monitor`, `#low-bus-voltage` | Message page messages: the entry |
 | What the unit is approved for and what depends on it | the page that owns each feature, in its Availability box | no list of installation options anywhere |
-| Scratchpad messages: how they appear and how long | Messages, `#scratchpad-messages` (planned) | the list gives each text |
+| The message prompt, the MSG page and how it closes, one-time and lasting messages, messages after a power-on; scratchpad messages: how they appear and how long; the message annunciator | Messages: `#the-message-prompt`, `#reading-the-messages`, `#messages-that-stay-while-their-cause-lasts`, `#messages-after-a-power-on`, `#scratchpad-messages`, `#the-remote-mounted-annunciators` | Controls and display: where they stand on the screen, one sentence and the link; others: "a scratchpad message", without the seconds |
+| The text of each message with its meaning and what to do | Message page messages, Scratchpad messages: one heading per message | the page that owns the cause explains it at length; the entry links there |
 
 ## Example pages
 
@@ -191,7 +192,7 @@ integrating the unit). After it the order is the KLN 90B's, "owners before the p
 | 12 | vnav-alerts | VNAV; Airspace and altitude alerting; ALT chapter | done (2026-12-29) |
 | 13 | receiver-oth | GPS reception and RAIM; Inside the GPS simulation; OTH chapter | done (2026-12-29) |
 | 14 | set-cal | SET chapter; CAL chapter with trip planning | done (2026-12-29) |
-| 15 | messages | Messages; Message page messages; Scratchpad messages; the Glossary page | not started |
+| 15 | messages | Messages; Message page messages; Scratchpad messages; the Glossary page | in review (2026-12-29) |
 | 16 | help-quickstart | Quickstart; External hardware; FAQ and troubleshooting; Known limitations; Contact | not started |
 | 17 | tutorial-1 | Tutorial flight 1 | not started |
 | 18 | tutorial-2 | Tutorial flight 2 | not started |

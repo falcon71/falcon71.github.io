@@ -1,0 +1,235 @@
+---
+title: Message page messages
+description: Every message the KLN 89 can show on the message page, as the unit shows it, with what it means, whether it stays and what to do.
+sidebar:
+  order: 1
+---
+
+import Term from '../../../components/Term.astro';
+
+Look up the first line of a message here, as the message page shows it, without the `*` that the page puts in front of it. Each entry gives the cause, whether the message stays while the cause lasts, and what to do; where the manual explains the message at length, the entry links to the section. A value is marked in lowercase: `nnn` stands for a number and `xxxxx` for an identifier.
+
+[Messages](/kln89/operation/messages/#reading-the-messages) explains how you read the message page, and [which messages stay while their cause lasts](/kln89/operation/messages/#messages-that-stay-while-their-cause-lasts). The short messages over the lower two lines of the status column are in [Scratchpad messages](/kln89/lists/scratchpad-messages/).
+
+## `Adj Nav Crs to nnn°`
+
+The unit asks you to turn the external indicator to the desired track `nnn`, as a magnetic course. It appears in leg mode only, and only where the unit reads the indicator. Turn the indicator to the course shown. The message goes once you have read it; it also goes when the indicator is on the course, and comes back unread if you leave the indicator off. [`Adj Nav Crs to nnn°`](/kln89/operation/modes-of-operation/#adj-nav-crs-to-nnn) gives the rules.
+
+## `Airspace Alert`
+
+```
+Airspace Alert
+ SEATTLE CLASS B  CL B
+ Below 10000ft
+```
+
+Your track ahead meets an area of special use airspace, or passes close to one, and you are within the area's altitude limits, with the vertical buffer, but not yet inside it laterally. The lines below the first are an example. The second names the area with its type at the right end, the third gives its limits above mean sea level. The message stays while the unit still warns of the area, also after you have read it; it is replaced by `Inside SUA` when you enter the area. Check your actual track and your altitude against the area. [`Airspace Alert`](/kln89/operation/alerts/#airspace-alert) explains the types and the limits and how you turn the alert on.
+
+## `All Wpt Remarks Used`
+
+```
+All Wpt Remarks Used
+ Delete on OTH 5 Page
+```
+
+You entered a remark for a waypoint that has none, and the unit could not store it, because the waypoint remarks are full. The scratchpad message [`Remrks` `Full`](/kln89/lists/scratchpad-messages/#remrks-full) appears with it. Delete the remarks of a waypoint on OTH 5 to make room. The message goes once you have read it. See [APT 6: airport remarks](/kln89/pages/apt/#apt-6-airport-remarks).
+
+## `Altitude Fail`
+
+The unit has no altitude input: it is installed without one (a unit installed for VFR only does not show the message). The altitude does not help the receiver, so <Term t="RAIM" /> is lost more often. The message stays while the altitude is missing. There is nothing to do. [The altitude input](/kln89/operation/gps-receiver/#the-altitude-input) explains what the unit does without it.
+
+## `Arm GPS Approach`
+
+The unit is not in approach arm mode, although the <Term t="FAF" /> is the active waypoint and 3 NM away or less: the unit arms an approach by itself, usually because you disarmed it with the GPS APR switch. Press the GPS APR switch to arm the approach. The message stays while the situation lasts and goes with the arming. [`Arm GPS Approach`](/kln89/operation/approaches/#arm-gps-approach) explains it.
+
+## `Bad Satellite Geometry` `And RAIM Not Available`
+
+```
+Bad Satellite Geometry
+ And RAIM Not Available
+```
+
+The unit is in approach active mode, and RAIM has not been available for more than 10 seconds, for lack of satellites or because of their geometry. It replaces `RAIM Not Available` `Cross Check Position` and the other `Bad Satellite Geometry` message while the unit is in approach active mode. It stays while RAIM is missing. After about 2 minutes without RAIM the unit flags its navigation: see [RAIM in an approach](/kln89/operation/approaches/#raim-in-an-approach) for what to do, and [Messages of the receiver](/kln89/operation/gps-receiver/#messages-of-the-receiver).
+
+## `Bad Satellite Geometry` `See EPE on OTH 1 page`
+
+```
+Bad Satellite Geometry
+ See EPE on OTH 1 page
+```
+
+The geometry of the satellites in use does not meet the limit of the mode for more than 10 seconds, in leg mode, OBS mode or approach arm mode. It comes together with `RAIM Not Available` `Cross Check Position`. OTH 1 shows how large the <Term t="EPE" /> is; cross-check the position with other navigation. The message stays while the geometry is bad. See [Messages of the receiver](/kln89/operation/gps-receiver/#messages-of-the-receiver).
+
+## `Data base Error:Publ`
+
+```
+Data base Error:Publ
+ Data Not Usable
+ Service Required
+```
+
+The unit could not load the navigation data of the simulator when it started, and the Self Test page shows `Fail`. It goes once you have read it. Load the flight again. Turning the unit off and on makes the self test pass, but the flight plans stay empty until you do. See [The database](/kln89/operation/waypoints/#the-database).
+
+## `Data base Outdated`
+
+```
+Data base Outdated
+ All Data Must Be
+ Confirmed Before Use
+```
+
+The database has just turned from current to expired while the unit is on: you entered a date or a time past the end of the cycle, the satellites corrected the date past it, or the cycle ended during the flight. It comes once for each such change, and it goes once you have read it. A power-on with a date that is already past the end posts no message; the Database page says so. The unit keeps working with its data; to remove the cause, install a current cycle ([How do I update the database?](/kln89/help/faq/#how-do-i-update-the-database)). [`Data base Outdated`](/kln89/operation/waypoints/#data-base-outdated) explains it.
+
+## `GPS Course is nnn°`
+
+The unit tells you the new desired track `nnn`, as a magnetic course, after a direct-to or when it changes to the next leg. It appears in leg mode only, and only where the unit does not read the external indicator, or while the KLN 89 is not the displayed navigation source. Turn the indicator to the course shown. The message goes once you have read it. [`GPS Course is nnn°`](/kln89/operation/modes-of-operation/#gps-course-is-nnn) gives the rules.
+
+## `If Required Select OBS`
+
+The active waypoint is the fix of a holding pattern or a procedure turn of a <Term t="SID" />, a <Term t="STAR" /> or an approach, it is 4 NM away or less, and the unit is not in OBS mode. The unit does not fly the pattern itself: change to OBS mode and fly it on a selected course through the fix, or ignore the message if the clearance has no hold. It stays while the situation lasts, and it goes in OBS mode. [`If Required Select OBS`](/kln89/operation/departures-arrivals/#if-required-select-obs) explains it.
+
+## `Inside SUA`
+
+```
+Inside SUA
+ SEATTLE CLASS B  CL B
+ Below 10000ft
+```
+
+You are inside an area of special use airspace, laterally and, within the vertical buffer, vertically. The lines below the first are those of `Airspace Alert`, here an example. The message stays while you are inside, also after you have read it, and it goes when you leave the area; leaving sideways makes `Airspace Alert` for the same area follow. [`Inside SUA`](/kln89/operation/alerts/#inside-sua) explains it.
+
+## `Low Bus Voltage`
+
+```
+Low Bus Voltage
+ Check Charging System
+```
+
+With the voltage alert of SET 10 on, the voltage of the bus has been below the alert voltage for longer than the delay. Check the charging system of the aircraft; SET 10 shows the present voltage. The message stays while the voltage is below the alert voltage, also after you have read it, and it goes when you turn the alert off. [`Low Bus Voltage`](/kln89/pages/set/#low-bus-voltage) explains it.
+
+## `Mag Var for Published` `Approach Being Used`
+
+```
+Mag Var for Published
+ Approach Being Used
+```
+
+SET 2 holds a user-defined magnetic variation, but a waypoint of an approach is active, and the unit uses the variation at the airport of the approach. There is nothing to do. The message stays while the situation lasts. [`Mag Var for Published`](/kln89/operation/modes-of-operation/#mag-var-for-published) explains it.
+
+## `Mag Var for Published` `VOR Being Used`
+
+```
+Mag Var for Published
+ VOR Being Used
+```
+
+SET 2 holds a user-defined magnetic variation, but the unit is in OBS mode with a VOR as the active waypoint and uses the published variation of that VOR. There is nothing to do. The message stays while the situation lasts. [`Mag Var for Published`](/kln89/operation/modes-of-operation/#mag-var-for-published) explains it.
+
+## `Magnetic Var Invalid`
+
+```
+Magnetic Var Invalid
+ Nav Data Referenced
+ To True North
+```
+
+The unit has no magnetic variation at your position (in OBS mode at the active waypoint) and you entered none on SET 2, so every course and bearing it shows is true. Fly true courses, or enter the variation on SET 2. The message stays while the variation is missing. [`Magnetic Var Invalid`](/kln89/operation/modes-of-operation/#magnetic-var-invalid) explains it.
+
+## `Nav Data Referenced`
+
+```
+Nav Data Referenced
+ To True North
+```
+
+You entered a magnetic variation of 0° on SET 2, so every course and bearing the unit shows is true. Check the value, or select `Auto`. The message stays while the unit uses your value. See [`Magnetic Var Invalid`](/kln89/operation/modes-of-operation/#magnetic-var-invalid).
+
+## `Nav Data Referenced To`
+
+```
+Nav Data Referenced To
+ User-Defined Mag Var
+```
+
+The courses and bearings use the user-defined magnetic variation of SET 2. Check the value, or select `Auto`. The message stays while the unit uses your value. [`User-Defined Mag Var`](/kln89/operation/modes-of-operation/#user-defined-mag-var) explains it.
+
+## `OBS Waypoint > 200nm`
+
+You are in OBS mode and the active waypoint is more than 200 NM away. Far from the waypoint each degree of the selected course moves the course line by several miles, so the D-bar reacts strongly to every degree you turn. The message stays while you are farther away, and goes when you come within 200 NM or change to leg mode. With kilometers selected on SET 8 it reads `OBS Waypoint > 370km`. [`OBS Waypoint > 200nm`](/kln89/operation/modes-of-operation/#obs-waypoint--200nm) explains it.
+
+## `Other WPTs Deleted`
+
+More than ten waypoints of one load were deleted: the unit posts a `WPT xxxxx Deleted` message for the first ten and this message for the rest. It goes once you have read it. See [`WPT xxxxx Deleted`](#wpt-xxxxx-deleted).
+
+## `Press ALT To Set Baro`
+
+The approach has armed, and you have not shown an ALT page since. Press <kbd>ALT</kbd>, check the [baro setting](/kln89/operation/alerts/#the-baro-setting), and press <kbd>ALT</kbd> twice more to go back to the page you were on; the message goes once an ALT page has been shown. It does not appear where an air data system supplies the baro setting. [`Press ALT To Set Baro`](/kln89/operation/approaches/#press-alt-to-set-baro) explains it.
+
+## `Press GPS APR for NAV`
+
+The unit has flagged its navigation in approach active mode: it lost its position, or RAIM was missing for about 2 minutes. Fly the missed approach and press the GPS APR switch; the unit returns to approach arm mode and the flag goes. The message stays with the flag. [`Press GPS APR for NAV`](/kln89/operation/approaches/#press-gps-apr-for-nav) explains it.
+
+## `RAIM Not Available` `APR Mode Inhibited`
+
+```
+RAIM Not Available
+ APR Mode Inhibited
+ Predict RAIM on OTH 3
+```
+
+The unit has refused to make the approach active, because RAIM is not available now or is predicted not available at the FAF or the <Term t="MAP" />. The unit stays in approach arm mode: do not fly the final approach on it, and predict RAIM on OTH 3 to find out when it returns. The message goes when the approach becomes active, when the unit leaves approach arm mode or changes to OBS mode, or when the unit stops checking (the FAF is no longer the active waypoint, you are more than 2 NM from it, or the unit has no position). [`RAIM Not Available` `APR Mode Inhibited`](/kln89/operation/approaches/#raim-not-available-apr-mode-inhibited) explains it.
+
+## `RAIM Not Available` `Cross Check Position`
+
+{/* kln90b#681: describes the current behavior (no message without a position); the fix makes the unit keep the message without a position */}
+
+```
+RAIM Not Available
+ Cross Check Position
+```
+
+The unit has a position and navigates in leg mode, OBS mode or approach arm mode, and RAIM has not been available for more than 10 seconds. The unit keeps navigating: cross-check the position with other navigation. The message stays while RAIM is missing. In approach active mode `Bad Satellite Geometry` `And RAIM Not Available` takes its place. See [Messages of the receiver](/kln89/operation/gps-receiver/#messages-of-the-receiver).
+
+## `Recycle Power to Use`
+
+```
+Recycle Power to Use
+ Valid Data Base Data
+```
+
+A date or a time that you entered on SET 2 has moved the date of the unit to the other side of the day on which the database cycle takes effect, compared with the date you approved on the Initialization page. It goes once you have read it. Turn the unit off and on again; the unit loads no other cycle of data. [`Recycle Power to Use`](/kln89/operation/waypoints/#recycle-power-to-use) explains it.
+
+## `Redundant WPTs In FPL`
+
+```
+Redundant WPTs In FPL
+ Edit Enroute WPTs
+ As Necessary
+```
+
+A SID, a STAR or an approach that you loaded holds a waypoint that FPL 0 already has as an en route waypoint. Look through FPL 0 and delete the copies you do not need. It comes once for the load, and it goes once you have read it. [`Redundant WPTs In FPL`](/kln89/operation/departures-arrivals/#redundant-wpts-in-fpl) explains it.
+
+## `Timer Expired`
+
+The time of the alarm that you set on CAL 3 has come. The unit gives no tone. The message goes once you have read it. [`Timer Expired`](/kln89/pages/cal/#timer-expired) explains it.
+
+## `User Data Base Lost`
+
+The unit could not read the user waypoints or the flight plans that it keeps while it is off. It appears at the power-on; check your user waypoints and your flight plans. The flight plans are lost, and the user waypoints can be lost with them. It goes once you have read it.
+
+## `Vnv Alert`
+
+VNAV is armed and the vertical path begins in about 90 seconds. Press <kbd>ALT</kbd> twice to watch the countdown on ALT 2. The unit gives the message once, and only if ALT 2 is not shown at that moment. It goes once you have read it. [`Vnv Alert`](/kln89/operation/vnav/#vnv-alert) explains it.
+
+## `WPT xxxxx Deleted`
+
+The unit dropped the waypoint `xxxxx` from a flight plan, or as the active waypoint, because it could not keep it. It comes when you load the aircraft, for each waypoint of the flight plans and for the active waypoint that the installed cycle lacks, and when you load a route from the <Term t="EFB" />, for each waypoint the unit cannot place and each one beyond the limit of FPL 0. At most ten of these come for one load, followed by `Other WPTs Deleted`. Check the flight plan for the gap. It goes once you have read it. See [The database](/kln89/operation/waypoints/#the-database) and [Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb).
+
+## `xxxxx Deleted`
+
+```
+xxxxx Deleted
+ From FPL 0
+```
+
+A STAR or an approach that you loaded begins with the en route waypoint right in front of it, so the unit deleted the en route copy `xxxxx`. There is nothing to do: the waypoint is still in FPL 0, as the first of the procedure. It goes once you have read it. [`xxxxx Deleted`](/kln89/operation/departures-arrivals/#xxxxx-deleted) explains it.

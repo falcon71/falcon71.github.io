@@ -518,6 +518,26 @@
             ]
         },
         {
+            "file": "kln89/screens/messages/msg-page/fields.mdx",
+            "state": "e92d15f5f3dc87f947a0e41fe1753c20edfbf99d",
+            "sources": [
+                {
+                    "file": "kln90b/screens/messages/msg-page/fields.mdx",
+                    "state": "ea79f63c1ee97947451957a8078fbfff1abe1448"
+                }
+            ]
+        },
+        {
+            "file": "kln89/screens/messages/msg-prompt/fields.mdx",
+            "state": "d889992a952df8d6955762736a9c7d1380ee244d",
+            "sources": [
+                {
+                    "file": "kln90b/screens/messages/msg-prompt/fields.mdx",
+                    "state": "a6accefcc024adfbd057a50db0a2ffb0f2a85c16"
+                }
+            ]
+        },
+        {
             "file": "kln89/screens/navigation/cdi-scale/fields.mdx",
             "state": "7ad1d653b8179ca506021df554c38d1cd36db231",
             "sources": [
@@ -2441,7 +2461,7 @@
         },
         {
             "file": "kln89/screens/power-on/self-test/fields.mdx",
-            "state": "35ee88ed0117f3eb388b935c8eedbd03791a3478",
+            "state": "0c56644f7db1119aa388f6b72393983ffaeff09f",
             "sources": [
                 {
                     "file": "kln90b/screens/power-on/self-test/fields.mdx",
@@ -2980,6 +3000,26 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/lists/messages.mdx",
+            "state": "8a0e3573dc4ec77ffc128d27e85a7302b96e5a79",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/lists/messages.mdx",
+                    "state": "67d88881f01c909b895a8704d539762bef7d5a83"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/lists/scratchpad-messages.mdx",
+            "state": "04bf4986170e06afe6a0f199ae25f99903826018",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/lists/status-line-messages.mdx",
+                    "state": "3389a16ad83917f3c243f677270881250b00a446"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/operation/alerts.mdx",
             "state": "e11c34bd695973d68d87c40e6995e9ae219b2759",
             "sources": [
@@ -3031,11 +3071,11 @@
         },
         {
             "file": "kln89/src/content/docs/operation/flight-plans.mdx",
-            "state": "120ee73cd21f00f506854e0f0c74a1f59cf3b766",
+            "state": "9a5e882d9eb0237342314604287f85b69a2842c9",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/operation/flight-plans.mdx",
-                    "state": "3aa09321d73345d47eedc5418ec9eeb519e3afc4",
+                    "state": "0e9af56c89f0334d1def3641708a2630fbd9f46e",
                     "part": "without the waypoint of the right page, reference waypoints and Center waypoints"
                 }
             ]
@@ -3068,6 +3108,16 @@
                 {
                     "file": "kln90b/src/content/docs/operation/index.mdx",
                     "state": "99c04fb494ef045ae463b3ad9701679f4ffa063b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/operation/messages.mdx",
+            "state": "8a1c2538c88ea4eac487911c9520572df804c897",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/operation/messages.mdx",
+                    "state": "285acd89989b87e5aaf0d2cd1d47975c9fbf8fda"
                 }
             ]
         },
@@ -3128,11 +3178,11 @@
         },
         {
             "file": "kln89/src/content/docs/operation/waypoints.mdx",
-            "state": "a5dd8044b67061739f92b93dcf475135b71f6e38",
+            "state": "e60880f08a6a4c2e27c04127a9436b4b54782a0a",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/operation/waypoints.mdx",
-                    "state": "394b24ab7a3b1c23cec828c74690415590119e83"
+                    "state": "cc2b29c0972236f3ac1396956eac1d865f51056c"
                 }
             ]
         },

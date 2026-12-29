@@ -58,7 +58,7 @@ When the cause returns, the message returns too, and it is unread again: `MSG` f
 
 The unit forgets all its messages when it is turned off, unread ones included. At the next power-on it raises them again only where the cause is still there.
 
-- **A lasting message** whose cause still holds comes back as soon as the unit runs. It comes back as you left it: one you had read is read, with a steady `MSG`.
+- **A lasting message** whose cause still holds comes back once the unit finds the cause again. It is usually unread, even if you had read it, so that `MSG` flashes again.
 - **A failure message** of the simulated failures, the battery warning `BATTERY LOW: SERVICE` and `RCVR HARDWARE ERROR:` come back unread once the power-on pages are done, so that `MSG` flashes again. [When the unit notices a failure](/kln90b/operation/failures/#when-the-unit-notices-a-failure) lists when each is raised.
 - **A one-time message** is gone. The unit raises it again only if its event happens again.
 

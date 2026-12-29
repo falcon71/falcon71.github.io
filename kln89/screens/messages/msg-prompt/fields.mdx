@@ -1,0 +1,23 @@
+<Field id="area" title="Page">
+	The page shown, NAV 1 in this state, with the leg from `KPDX` to `KSEA`. The message prompt does not depend on the page.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="gs" title="Groundspeed">
+	Your groundspeed in kt, from the GPS, in whole knots. It shows dashes without a position. It stands here on a page that shows the active waypoint itself; on every other page the identifier of the active waypoint takes its place.
+</Field>
+
+<Field id="prompt" title="Message prompt">
+	The <Term t="MSG">message prompt</Term> flashes: the unit holds a message you have not read. It goes steady once you have read every message, and it is blank when no message is left. Press <kbd>MSG</kbd> to read them. While the message prompt shows, it takes the place of the <Term t="ENT">enter prompt</Term>. See [the message prompt](/kln89/operation/messages/#the-message-prompt).
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation; `Leg` is leg mode. It stands beside the message prompt.
+</Field>
+
+<Field id="page" title="Page identification">
+	The name of the page.
+</Field>

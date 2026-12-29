@@ -24,7 +24,7 @@ The fifth waypoint type, the user waypoint, has no part in the database: the USR
 
 The unit reads one database cycle when you load the aircraft. The Database page shows the last day of that cycle at every power-on that runs the whole sequence ([the Database page](/kln89/unit/power-on/#the-database-page)). The cycle is expired when the date of the unit is past that day. The unit compares the date on its own clock, which you set on SET 2 or the Initialization page and the satellites correct, and tests only the end for `Expired`: a date before the cycle began counts as current. An expired database changes nothing about what the unit can do: every waypoint and procedure stays available. The unit says so with `Expired` on the Database page, with `Data base Outdated` when the cycle runs out while the unit is on, and with `D Base` `Expire` on APT 7 and APT 8.
 
-A flight plan and the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint) are stored by identifier. When you install a newer cycle that no longer has a waypoint of them, the unit drops that waypoint at the next power-on and tells you with a message such as `WPT xxxxx Deleted` ([the list entry](/kln89/lists/messages/#wpt-xxxxx-deleted)). A unit that cannot load the navigation data at all fails its self test, shows `Fail` on [the Self Test page](/kln89/unit/power-on/#the-self-test-page) and posts `Data base Error:Publ` ([the list entry](/kln89/lists/messages/#data-base-errorpubl)).
+A flight plan and the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint) are stored by identifier. When you install a newer cycle that no longer has a waypoint of them, the unit drops that waypoint the next time you load the aircraft and tells you with a message such as `WPT xxxxx Deleted` ([the list entry](/kln89/lists/messages/#wpt-xxxxx-deleted)). A unit that cannot load the navigation data at all fails its self test, shows `Fail` on [the Self Test page](/kln89/unit/power-on/#the-self-test-page) and posts `Data base Error:Publ` ([the list entry](/kln89/lists/messages/#data-base-errorpubl)).
 
 ### `Data base Outdated`
 
@@ -45,7 +45,7 @@ Recycle Power to Use
  Valid Data Base Data
 ```
 
-A date or a time that you entered on SET 2 has moved the date of the unit to the other side of the day on which the database cycle takes effect, compared with the date you approved on the Initialization page. It appears once. Turn the unit off and on again. Either way the unit goes on with the same cycle of data: a power-on loads no other one. [Message page messages](/kln89/lists/messages/#recycle-power-to-use) lists the message.
+A date or a time that you entered on SET 2 has moved the date of the unit to the other side of the day on which the database cycle takes effect, compared with the date you approved on the Initialization page. It appears once for each such change. Turn the unit off and on again. Either way the unit goes on with the same cycle of data: a power-on loads no other one. [Message page messages](/kln89/lists/messages/#recycle-power-to-use) lists the message.
 
 ### `D Base` `Expire`
 
