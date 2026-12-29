@@ -2,7 +2,7 @@
 title FPL 0 with the DME arc of GROMO4
 bar 106
 text
-| ４.９nm|┌GROMO4-SID     |
+| ４.９nm|│GROMO4-SID     |
 |GROMO |└ 2 GROMO      5|
 |   Leg|  3 OHKAR     23|
 |FPL 0 |  4.PAPPS     39|

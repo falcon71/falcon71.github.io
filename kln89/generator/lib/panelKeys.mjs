@@ -80,6 +80,9 @@ export function extractPanelKeys(project, sample, config) {
                 return {path, kind: "boolean", values: ["true", "false"], default: typed(args[1], "boolean", `the default of ${path}`)};
             case "getString":
                 return {path, kind: "string", values: [], default: typed(args[1], "string", `the default of ${path}`)};
+            case "getNonEmptyString":
+                // An empty element is a mistake, which gives the default
+                return {path, kind: "string", values: [], default: typed(args[2], "string", `the default of ${path}`)};
             case "getChoice": {
                 let list = ts.isIdentifier(args[1]) ? project.declaration(file, args[1].text) : null;
                 if (list !== null && ts.isAsExpression(list)) list = list.expression;

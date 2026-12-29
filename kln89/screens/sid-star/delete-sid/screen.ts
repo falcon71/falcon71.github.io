@@ -11,10 +11,9 @@ defineScreen(import.meta.url, {
 		await u.ticks(4);
 	},
 	fields: [
-		{id: 'column', find: {re: />Dis/, area: 'P'}},
-		{id: 'plan', find: [{re: /\u250C ?1:KSEA/, area: 'P'}, {re: /\u2514 ?2\.CAVOB/, area: 'P'}, {re: /8:KBFI/, area: 'P'}]},
-		{id: 'delete', find: {re: /DELETE SID\?/, area: 'P'}},
-		{id: 'values', find: [{re: /\S+$/, area: 'P', row: 2}, {re: /\S+$/, area: 'P', row: 3}]},
+		{id: 'plan', find: [{re: /\u2514 ?2\.CAVOB/, area: 'P'}, {re: /3\.RENBE/, area: 'P'}, {re: /8:KBFI/, area: 'P'}]},
+		{id: 'delete', find: {re: /\u2502 ?DELETE SID\?/, area: 'P'}},
+		{id: 'values', find: [{re: /\S+$/, area: 'P', row: 1}, {re: /\S+$/, area: 'P', row: 2}, {re: /\S+$/, area: 'P', row: 3}]},
 		DIS,
 		ACTIVE,
 		PROMPT,

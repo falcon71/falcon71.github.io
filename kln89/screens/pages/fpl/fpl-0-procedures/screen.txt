@@ -2,7 +2,7 @@
 title FPL 0 with a SID, a STAR and an approach
 bar 106
 text
-| ３.２nm|┌BANGR9-SID     |
+| ３.２nm|│BANGR9-SID     |
 |CAVOB |└ 2.CAVOB      3|
 |   Leg|  3.RENBE      8|
 |FPL 0 | 21:KBFI     401|

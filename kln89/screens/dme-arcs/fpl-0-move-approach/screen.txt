@@ -2,20 +2,20 @@
 title MOVE? on the DME arc waypoint in FPL 0
 bar 106
 text
-|１３.８nm|┌ 1:KDLS    >Dis|
-|D187Mi| VOR/D 27   KYKM|
-| Leg|└ 2 MOVE?     14|
+|１３.８nm|│VOR/D 27   KYKM|
+|D187Mi|└ 2 MOVE?     14|
+| Leg|  3 FAYCE     33|
 |*CRSR*|  8:KYKM      57|
 mask
 |.......................|
+|...........cccccc......|
+|bb.....................|
 |.......................|
-|bb.........cccccc......|
-|.......................|
-field from text 0 9 15
-field header text 1 8 23
-field move text 2 9 17
+field header text 0 8 23
+field move text 1 9 17
+field next text 2 9 16
 field last text 3 9 15
-field column text 0 19 23
+field values text 1 21 23
 field values text 2 21 23
 field values text 3 21 23
 field dis text 0 0 6

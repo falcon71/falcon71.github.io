@@ -70,16 +70,11 @@ export async function loadRnav17(u: HeadlessUnit): Promise<Aircraft> {
 	return aircraft;
 }
 
-/** RNAV 17 loaded, FPL 0 with the cursor on the approach header */
+/** RNAV 17 loaded, FPL 0 with the cursor on the approach header, which stands in the top row, so that CRSR puts the cursor on it */
 export async function cursorOnHeader(u: HeadlessUnit): Promise<void> {
 	await loadRnav17(u);
 	await showPage(u, 'FPL', 0);
 	u.panel.crsr();
-	await u.ticks(4);
-	// Up to the first waypoint, then down over the title of the column to the header
-	u.panel.outer(-20);
-	await u.ticks(4);
-	u.panel.outer(2);
 	await u.ticks(4);
 }
 

@@ -2,7 +2,7 @@
 title FPL 0 with the approach to KOLM
 bar 106
 text
-|１８.８nm|┌RNAV  17   KOLM|
+|１８.８nm|│RNAV  17   KOLM|
 |CARROi|└ 2 CARROi    19|
 |   Leg|  3 BOSTO     26|
 |FPL 0 |  8:KOLM      68|

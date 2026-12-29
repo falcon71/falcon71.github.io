@@ -9,13 +9,13 @@ text
 mask
 |.......................|
 |.......................|
-|...........ccccc.......|
 |.......................|
+|...........ccccc.......|
 field column text 0 19 23
 field sid text 0 9 16
 field copy text 1 9 16
 field enroute text 2 9 16
-field last text 3 9 15
+field last text 3 9 16
 field values text 1 21 23
 field values text 2 21 23
 field values text 3 20 23

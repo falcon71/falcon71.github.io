@@ -7,7 +7,7 @@ defineScreen(import.meta.url, {
 	boot: GROUND_BOOT,
 	steps: loadGromo4,
 	fields: [
-		{id: 'header', find: {re: /\u250C ?GROMO4-SID/, area: 'P'}},
+		{id: 'header', find: {re: /\u2502 ?GROMO4-SID/, area: 'P'}},
 		{id: 'arc-waypoint', find: {re: /\u2514 ?2 GROMO/, area: 'P'}},
 		{id: 'end-fix', find: {re: /3 OHKAR/, area: 'P'}},
 		{id: 'papps', find: {re: /4\.PAPPS/, area: 'P'}},

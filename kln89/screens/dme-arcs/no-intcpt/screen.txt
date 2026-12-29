@@ -2,20 +2,20 @@
 title No Intcpt after MOVE?
 bar 106
 text
-|１４.５nm|┌ 1:KDLS    >Dis|
-|D187Mi| VOR/D 27   KYKM|
-|  No  |└ 2 D187Mi    14|
+|１４.４nm|│VOR/D 27   KYKM|
+|D187Mi|└ 2 D187Mi    14|
+|  No  |  3 FAYCE     33|
 |Intcpt|  8:KYKM      58|
 mask
 |.......................|
-|.......................|
-|IIIIII.....ccccc.......|
+|...........ccccc.......|
 |IIIIII.................|
-field from text 0 9 15
-field header text 1 8 23
-field arc-waypoint text 2 9 17
+|IIIIII.................|
+field header text 0 8 23
+field arc-waypoint text 1 9 17
+field next text 2 9 16
 field last text 3 9 15
-field column text 0 19 23
+field values text 1 21 23
 field values text 2 21 23
 field values text 3 21 23
 field dis text 0 0 6

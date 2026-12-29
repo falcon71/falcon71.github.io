@@ -19,13 +19,11 @@ export async function loadBangr9(u: HeadlessUnit): Promise<void> {
 	await answerMessages(u);
 }
 
-/** BANGR9 loaded, FPL 0 with the cursor on its header, one step after the title of the column */
+/** BANGR9 loaded, FPL 0 with the cursor on its header, which stands in the top row, so that CRSR puts the cursor on it */
 export async function cursorOnSidHeader(u: HeadlessUnit): Promise<void> {
 	await loadBangr9(u);
 	await showPage(u, 'FPL', 0);
 	u.panel.crsr();
-	await u.ticks(4);
-	u.panel.outer(1);
 	await u.ticks(4);
 }
 

@@ -4,7 +4,7 @@ bar 106
 text
 |--.-nm|Copy FPL 0?     |
 |------|  1:KPDX    >Dis|
-| Leg|                |
+| Leg|  2:_____       |
 |*CRSR*|                |
 mask
 |.......................|

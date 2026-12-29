@@ -11,21 +11,18 @@ defineScreen(import.meta.url, {
 		await u.ticks(4);
 		u.panel.crsr();
 		await u.ticks(4);
-		// From the title of the column up to the first row, then down to the DME arc waypoint
-		u.panel.outer(-20);
-		await u.ticks(4);
-		u.panel.outer(3);
+		// From the header in the top row, where the cursor comes on, down to the DME arc waypoint
+		u.panel.outer(1);
 		await u.ticks(4);
 		u.panel.clr();
 		await u.ticks(8);
 	},
 	fields: [
-		{id: 'from', find: {re: /1:KDLS/, area: 'P'}},
 		{id: 'header', find: {re: /VOR\/D +27 +KYKM/, area: 'P'}},
 		{id: 'move', find: {re: /2 MOVE\?/, area: 'P'}},
+		{id: 'next', find: {re: /3 FAYCE/, area: 'P'}},
 		{id: 'last', find: {re: /8:KYKM/, area: 'P'}},
-		{id: 'column', find: {re: />Dis/, area: 'P'}},
-		{id: 'values', find: [{re: /\d+$/, area: 'P', row: 2}, {re: /\d+$/, area: 'P', row: 3}]},
+		{id: 'values', find: [{re: /\d+$/, area: 'P', row: 1}, {re: /\d+$/, area: 'P', row: 2}, {re: /\d+$/, area: 'P', row: 3}]},
 		DIS,
 		ACTIVE,
 		PROMPT,

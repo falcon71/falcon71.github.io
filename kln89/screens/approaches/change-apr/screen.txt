@@ -2,20 +2,20 @@
 title FPL 0: CHANGE APPR? on the approach header
 bar 106
 text
-|１８.７nm|┌ 1:KSEA    >Dis|
-|CARROi| CHANGE APPR?   |
-| Leg|└ 2 CARROi    19|
+|１８.８nm|│CHANGE APPR?   |
+|CARROi|└ 2 CARROi    19|
+| Leg|  3 BOSTO     26|
 |*CRSR*|  8:KOLM      68|
 mask
-|.......................|
 |........ccccccccccccccc|
+|.......................|
 |bb.....................|
 |.......................|
-field from text 0 9 15
-field change text 1 8 23
-field iaf text 2 7 17
+field change text 0 7 23
+field iaf text 1 7 17
+field next text 2 9 16
 field last text 3 9 15
-field column text 0 19 23
+field values text 1 21 23
 field values text 2 21 23
 field values text 3 21 23
 field dis text 0 0 6

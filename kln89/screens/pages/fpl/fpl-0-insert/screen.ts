@@ -14,7 +14,7 @@ defineScreen(import.meta.url, {
 		await u.ticks();
 	},
 	fields: [
-		{id: 'first', find: {re: /\u250C ?1:KPDX/, area: 'P'}},
+		{id: 'first', find: {re: /1:KPDX/, area: 'P'}},
 		{id: 'entry', find: {re: /2:\S+/, area: 'P'}},
 		{id: 'rest', find: [{re: /3:KOLM/, area: 'P'}, {re: /4:KSEA/, area: 'P'}]},
 		{id: 'column', find: {re: />Dis/, area: 'P'}},

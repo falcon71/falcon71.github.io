@@ -7,7 +7,7 @@ defineScreen(import.meta.url, {
 	boot: PROCEDURES_BOOT,
 	steps: loadProcedures,
 	fields: [
-		{id: 'header', find: {re: /\u250C ?BANGR9-SID/, area: 'P'}},
+		{id: 'header', find: {re: /\u2502 ?BANGR9-SID/, area: 'P'}},
 		{id: 'to', find: {re: /\u2514 ?2\.CAVOB/, area: 'P'}},
 		{id: 'next', find: {re: /3\.RENBE/, area: 'P'}},
 		{id: 'last', find: {re: /21:KBFI/, area: 'P'}},

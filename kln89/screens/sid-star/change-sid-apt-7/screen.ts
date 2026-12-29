@@ -13,8 +13,6 @@ defineScreen(import.meta.url, {
 		await showPage(u, 'FPL', 0);
 		u.panel.crsr();
 		await u.ticks(4);
-		u.panel.outer(1);
-		await u.ticks(4);
 		u.panel.ent();
 		await u.ticks(8);
 	},

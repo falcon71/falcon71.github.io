@@ -15,9 +15,8 @@ defineScreen(import.meta.url, {
 		await u.ticks(4);
 		u.panel.crsr();
 		await u.ticks(4);
-		u.panel.outer(-20);
-		await u.ticks(4);
-		u.panel.outer(3);
+		// From the header in the top row, where the cursor comes on, down to the DME arc waypoint
+		u.panel.outer(1);
 		await u.ticks(4);
 		u.panel.clr();
 		await u.ticks(4);
@@ -25,12 +24,11 @@ defineScreen(import.meta.url, {
 		await u.ticks();
 	},
 	fields: [
-		{id: 'from', find: {re: /1:KDLS/, area: 'P'}},
 		{id: 'header', find: {re: /VOR\/D +27 +KYKM/, area: 'P'}},
 		{id: 'arc-waypoint', find: {re: /2 D187Mi/, area: 'P'}},
+		{id: 'next', find: {re: /3 FAYCE/, area: 'P'}},
 		{id: 'last', find: {re: /8:KYKM/, area: 'P'}},
-		{id: 'column', find: {re: />Dis/, area: 'P'}},
-		{id: 'values', find: [{re: /\d+$/, area: 'P', row: 2}, {re: /\d+$/, area: 'P', row: 3}]},
+		{id: 'values', find: [{re: /\d+$/, area: 'P', row: 1}, {re: /\d+$/, area: 'P', row: 2}, {re: /\d+$/, area: 'P', row: 3}]},
 		DIS,
 		ACTIVE,
 		{id: 'message', find: [{re: /No/, area: 'S', row: 2}, {re: /Intcpt/, area: 'S', row: 3}]},

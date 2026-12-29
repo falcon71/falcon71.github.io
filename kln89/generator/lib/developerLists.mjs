@@ -24,8 +24,8 @@ export const UNIT = {
         readerFile: "klncore/src/settings/PanelXmlReader.ts",
         document: "xmlConfig",
         held: {
-            KLN89BPlaneSettingsParser: {getName: "379f7de7d4fa", getHeadingSimVar: "f5165dc55fcd", getNumber: "93e202cfc576", getFullFuel: "6b97e2115562"},
-            PanelXmlReader: {getString: "f22ef09fbe14", getBoolean: "082808af9deb", getChoice: "c243cfe2d1db", reject: "6b22654ce9c8", getText: "091b7a110e83"},
+            KLN89BPlaneSettingsParser: {getName: "379f7de7d4fa", getHeadingSimVar: "f5165dc55fcd", getNumber: "93e202cfc576", getFullFuel: "cd2f2cdd529a"},
+            PanelXmlReader: {getString: "f22ef09fbe14", getNonEmptyString: "af81b20ed670", getBoolean: "082808af9deb", getChoice: "c243cfe2d1db", reject: "de50ae178697", getText: "091b7a110e83"},
         },
         sampleFile: "kln89/cfg/panel.xml",
     },

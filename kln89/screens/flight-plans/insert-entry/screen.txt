@@ -2,9 +2,9 @@
 title A new row in front of a waypoint, with an identifier entered
 bar 106
 text
-|３２.３nm|┌ 1:KPDX    >Dis|
+|３２.３nm|  1:KPDX    >Dis|
 |KOLM  |  2:KBFI    ----|
-| Leg|└ 3:KOLM    ----|
+| Leg|  3:KOLM    ----|
 |*CRSR*|  4:KSEA    ----|
 mask
 |.......................|

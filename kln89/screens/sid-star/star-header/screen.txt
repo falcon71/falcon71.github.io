@@ -2,7 +2,7 @@
 title FPL 0 with a STAR
 bar 106
 text
-|９３.０nm|┌CHINS5-STAR    |
+|９３.０nm|│CHINS5-STAR    |
 |YKM   |└ 2.YKM       93|
 |   Leg|  3.CHINS    118|
 |FPL 0 |  7:KBFI     189|

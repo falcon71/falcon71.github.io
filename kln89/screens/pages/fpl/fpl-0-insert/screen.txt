@@ -2,16 +2,16 @@
 title FPL 0 with a new waypoint being entered
 bar 106
 text
-|６３.４nm|┌ 1:KPDX    >Dis|
+|６３.４nm|  1:KPDX    >Dis|
 |KOLM  |  2:AALIX   ----|
-| Leg|└ 3:KOLM    ----|
+| Leg|  3:KOLM    ----|
 |*CRSR*|  4:KSEA    ----|
 mask
 |.......................|
 |...........icccc.......|
 |bb.....................|
 |.......................|
-field first text 0 7 15
+field first text 0 9 15
 field entry text 1 9 16
 field rest text 2 9 15
 field rest text 3 9 15

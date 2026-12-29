@@ -7,10 +7,9 @@ defineScreen(import.meta.url, {
 	boot: PROCEDURES_BOOT,
 	steps: cursorOnSidHeader,
 	fields: [
-		{id: 'column', find: {re: />Dis/, area: 'P'}},
-		{id: 'plan', find: [{re: /\u250C ?1:KSEA/, area: 'P'}, {re: /\u2514 ?2\.CAVOB/, area: 'P'}, {re: /8:KBFI/, area: 'P'}]},
-		{id: 'change', find: {re: /CHANGE SID\?/, area: 'P'}},
-		{id: 'values', find: [{re: /\S+$/, area: 'P', row: 2}, {re: /\S+$/, area: 'P', row: 3}]},
+		{id: 'plan', find: [{re: /\u2514 ?2\.CAVOB/, area: 'P'}, {re: /3\.RENBE/, area: 'P'}, {re: /8:KBFI/, area: 'P'}]},
+		{id: 'change', find: {re: /\u2502 ?CHANGE SID\?/, area: 'P'}},
+		{id: 'values', find: [{re: /\S+$/, area: 'P', row: 1}, {re: /\S+$/, area: 'P', row: 2}, {re: /\S+$/, area: 'P', row: 3}]},
 		DIS,
 		ACTIVE,
 		PROMPT,

@@ -9,7 +9,7 @@ defineScreen(import.meta.url, {
 		await loadRnav17(u);
 	},
 	fields: [
-		{id: 'header', find: {re: /\u250C ?RNAV +17 +KOLM/, area: 'P'}},
+		{id: 'header', find: {re: /\u2502 ?RNAV +17 +KOLM/, area: 'P'}},
 		{id: 'iaf', find: {re: /\u2514 ?2 CARROi/, area: 'P'}},
 		{id: 'if', find: {re: /3 BOSTO/, area: 'P'}},
 		{id: 'last', find: {re: /8:KOLM/, area: 'P'}},

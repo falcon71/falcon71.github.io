@@ -13,7 +13,7 @@ defineScreen(import.meta.url, {
 		await showPage(u, 'FPL', 0);
 	},
 	fields: [
-		{id: 'header', find: {re: /\u250C ?CHINS5-STAR/, area: 'P'}},
+		{id: 'header', find: {re: /\u2502 ?CHINS5-STAR/, area: 'P'}},
 		{id: 'to', find: {re: /\u2514 ?2\.YKM/, area: 'P'}},
 		{id: 'star', find: {re: /3\.CHINS/, area: 'P'}},
 		{id: 'last', find: {re: /7:KBFI/, area: 'P'}},

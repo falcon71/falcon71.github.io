@@ -129,6 +129,12 @@ describe('extractPanelKeys', () => {
 		]);
 	});
 
+	it('takes the default of a key that must not be empty from the argument after what the text is', () => {
+		expect(one('reader.getNonEmptyString("A", "a SimVar", DEFAULT_BUS)')).toEqual([
+			{path: 'A', kind: 'string', values: [], default: 'MAIN BUS', inSample: false},
+		]);
+	});
+
 	it('follows the order of the sample, a key it lacks after the last one with its parent or at the end', () => {
 		const text = source(['Other.X', 'In.Air.Baro', 'In.C', 'Late', 'In.Air.On', 'In.B', 'In.A', 'Top', 'In.D']
 			.map((path, i) => `k${i}: reader.getBoolean("${path}", true),`).join('\n'));
@@ -148,6 +154,7 @@ describe('extractPanelKeys', () => {
 		['reader.getBoolean("A", 1)', /the default of A is no boolean/],
 		['reader.getBoolean("A", someDefault)', /the value someDefault is in a form/],
 		['reader.getString("A", 3)', /the default of A is no string/],
+		['reader.getNonEmptyString("A", "a SimVar", 3)', /the default of A is no string/],
 		['reader.getChoice("A", UNKNOWN, 1)', /the choices UNKNOWN are no constant with an array/],
 		['reader.getChoice("A", OBS_DEVICES, 7)', /the default 7 of A is not one of its values 0, 1, 2/],
 		['this.getNumber("A", 0, limit, 1)', /the value limit is in a form/],

@@ -2,7 +2,7 @@
 title FPL 0 after the DME arc waypoint was moved
 bar 106
 text
-|１３.４nm|┌VOR/D 27   KYKM|
+|１３.４nm|│VOR/D 27   KYKM|
 |D175Mi|└ 2 D175Mi    13|
 |   Leg|  3 FAYCE     30|
 |FPL 0 |  8:KYKM      55|
