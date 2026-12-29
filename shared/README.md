@@ -22,7 +22,8 @@ own Astro project, lockfile, generator and submodule, and imports what lies here
 - `generator/` holds the parts of a generator that know neither the unit nor its display: the submodule checks
   (`vendorCheck.mjs`, given the submodule's path), the commit manifest (`screensManifest.mjs`, given its file and the
   name of the submodule in its texts), the runner that a site's `generator/run.mjs` calls (`run.mjs`), the screen id
-  (`screenId.ts`), the bookkeeping of the elements of a map (`mapFrame.ts`) and the SVG of a map (`mapSvg.ts`). `developer/` holds the parts of the developer lists that do not read
+  (`screenId.ts`), the bookkeeping of the elements of a map (`mapFrame.ts`), the SVG of a map (`mapSvg.ts`)
+  and the two files of a unit's H events for hardware panels (`hardwareFiles.mjs`). `developer/` holds the parts of the developer lists that do not read
   the unit's code: the generated files (`listFiles.mjs`, given their folder), the check of the annotations
   (`annotations.mjs`), the elements of a panel.xml (`xmlPaths.mjs`), and the checks of the developer pages
   (`panelKeySections.mjs`, `developerSections.mjs`, `nameCheck.mjs`, the last two given the prefix of the unit's names).

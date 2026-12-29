@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CustomClientEvents xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CustomClientEvent Name="KLN89_POWER" EventID="H:KLN90B_Power_Toggle" />
+  <CustomClientEvent Name="KLN89_POWER_ON" EventID="H:KLN90B_Power_On" />
+  <CustomClientEvent Name="KLN89_POWER_OFF" EventID="H:KLN90B_Power_Off" />
+  <CustomClientEvent Name="KLN89_MSG" EventID="H:KLN90B_MSG_Push" />
+  <CustomClientEvent Name="KLN89_OBS" EventID="H:KLN90B_LeftLargeKnob_Left" />
+  <CustomClientEvent Name="KLN89_ALT" EventID="H:KLN90B_ALT_Push" />
+  <CustomClientEvent Name="KLN89_NRST" EventID="H:KLN90B_LeftLargeKnob_Right" />
+  <CustomClientEvent Name="KLN89_DCT" EventID="H:KLN90B_DCT_Push" />
+  <CustomClientEvent Name="KLN89_CLR" EventID="H:KLN90B_CLR_Push" />
+  <CustomClientEvent Name="KLN89_ENT" EventID="H:KLN90B_ENT_Push" />
+  <CustomClientEvent Name="KLN89_CURSOR" EventID="H:KLN90B_RightCursor_Toggle" />
+  <CustomClientEvent Name="KLN89_OUTER_LEFT" EventID="H:KLN90B_RightLargeKnob_Left" />
+  <CustomClientEvent Name="KLN89_OUTER_RIGHT" EventID="H:KLN90B_RightLargeKnob_Right" />
+  <CustomClientEvent Name="KLN89_INNER_LEFT" EventID="H:KLN90B_RightSmallKnob_Left" />
+  <CustomClientEvent Name="KLN89_INNER_RIGHT" EventID="H:KLN90B_RightSmallKnob_Right" />
+  <CustomClientEvent Name="KLN89_SCAN" EventID="H:KLN90B_RightScan_Toggle" />
+  <CustomClientEvent Name="KLN89_APPR_ARM" EventID="H:KLN90B_ApprArm_Push" />
+  <CustomClientEvent Name="KLN89_KEYBOARD" EventID="H:KLN90B_RightKeyboard_Toggle" />
+</CustomClientEvents>

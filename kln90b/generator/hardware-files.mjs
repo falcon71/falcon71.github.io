@@ -5,6 +5,7 @@
 import {mkdirSync, readFileSync, writeFileSync} from "node:fs";
 import {dirname, join} from "node:path";
 import {fileURLToPath} from "node:url";
+import {hardwareFiles} from "../../shared/generator/hardwareFiles.mjs";
 import {extractHEvents, publicHEvents} from "./lib/hevents.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -13,16 +14,9 @@ const outDir = join(root, "public", "downloads");
 
 const events = publicHEvents(extractHEvents(readFileSync(source, "utf8"), source)).map(e => e.name);
 
-const xml = [
-    '<?xml version="1.0" encoding="utf-8"?>',
-    '<CustomClientEvents xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">',
-    ...events.map(e => `  <CustomClientEvent Name="${e}" EventID="H:${e}" />`),
-    "</CustomClientEvents>",
-    "",
-].join("\n");
-const txt = events.map(e => `${e}#(>H:${e})`).join("\n") + "\n";
+const {spadNext, fsuipc} = hardwareFiles(events.map(name => ({label: name, name})));
 
 mkdirSync(outDir, {recursive: true});
-writeFileSync(join(outDir, "KLN90B-SPADneXt-Events.xml"), xml);
-writeFileSync(join(outDir, "myevents.txt"), txt);
+writeFileSync(join(outDir, "KLN90B-SPADneXt-Events.xml"), spadNext);
+writeFileSync(join(outDir, "myevents.txt"), fsuipc);
 console.log(`Wrote ${events.length} events to ${outDir}`);

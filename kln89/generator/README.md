@@ -36,6 +36,7 @@ Run them from `kln89/`:
 - `npm run screens:test` runs the generator's own tests (projects `unit` and `capture`) and the tests of `shared/`
   (project `shared`). Neither the manifest nor its check concerns them.
 - `npm run fonts` writes the display's fonts (see "Fonts" below).
+- `npm run hardware-files` writes the downloads of the External hardware page (see "Hardware files" below).
 - `npm run developer-lists` writes the lists of the aircraft developer section, and `npm run check-developer-names` holds
   its pages to them (see "Developer lists" below).
 - `npm run drift` lists the files that no longer agree with the KLN 90B files they were made from (see "The drift check"

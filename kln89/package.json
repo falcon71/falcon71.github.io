@@ -12,6 +12,7 @@
     "screens": "node generator/run.mjs --project screens",
     "screens:test": "node generator/run.mjs --project unit --project capture --project shared",
     "fonts": "node generator/fonts.mjs",
+    "hardware-files": "node generator/hardware-files.mjs",
     "developer-lists": "node generator/developer-lists.mjs",
     "check-developer-names": "node generator/check-developer-names.mjs",
     "drift": "node generator/drift.mjs docs/derivation.json"

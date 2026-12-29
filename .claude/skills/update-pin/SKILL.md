@@ -35,7 +35,7 @@ rows, and a step that names one unit is that unit's alone.
 | Manifest | `kln90b/screens/kln90b-commit.txt` | `kln89/screens/kln89-commit.txt` |
 | Type check, in `<site>` | `node ../vendor/kln90b/node_modules/typescript/bin/tsc -p generator --noEmit` | `node ../vendor/kln89/node_modules/typescript/bin/tsc -p generator --noEmit` |
 | Harness | `vendor/kln90b/test/harness/` | `vendor/kln89/kln89/test/harness/`, over `vendor/kln89/klncore/testing/` |
-| Own steps | hardware files, STA 3, developer lists, the footer's version | `npm run fonts`, developer lists |
+| Own steps | hardware files, STA 3, developer lists, the footer's version | `npm run fonts`, hardware files, developer lists |
 | Text work | section 3, with writers and reviewers | section 3, for the pages that are written |
 | Rules | `docs/style-guide.md`, `docs/developer-style-guide.md` | the same, with `docs/kln89-house-rules.md` |
 
@@ -132,11 +132,13 @@ so that is where the mutation goes; the submodule is never mutated.
 `npm run screens` in the other site, which must leave `git status` clean. If it does not, the fix changed the other
 site: ask the maintainer before you go on.
 
-### KLN 90B only: hardware files, STA 3
+### Both units: hardware files
 
-Run `npm run hardware-files` in `kln90b/`: it rewrites the SPAD.neXt and FSUIPC files that External hardware
-offers for download (`kln90b/public/downloads/`) from the new `HEvents.ts`. A changed file means the H events
+Run `npm run hardware-files` in `<site>`: it rewrites the SPAD.neXt and FSUIPC files that External hardware
+offers for download (`<site>/public/downloads/`) from the new `HEvents.ts`. A changed file means the H events
 changed; External hardware is then part of the text work below.
+
+### KLN 90B only: STA 3
 
 **The STA 3 page always shows the version of the KLN 90B the manual is written against**, the `version` of
 `vendor/kln90b/package.json` at the new pin. The screen `pages/sta/sta-3` reads it from there through a mock in its
@@ -172,7 +174,7 @@ the aircraft developer section and checks `src/data/developers/annotations.json`
 ### Commit
 
 Commit the screens, the generator changes and the unit's own files (the developer lists; KLN 90B: the download files;
-KLN 89: the fonts) before the text work starts, so that writers see the
+KLN 89: the fonts and the download files) before the text work starts, so that writers see the
 committed screens.
 
 ## 3. Update the manual
