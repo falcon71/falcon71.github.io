@@ -8,11 +8,23 @@ sidebar:
 import KlnScreen from '../../../components/KlnScreen.astro';
 import Callout from '@shared/components/Callout.astro';
 
-The Calculator pages of the KLN 90B, the CAL pages, work out the answer as you enter the values. They give the pressure altitude and the density altitude (CAL 1), the true airspeed (CAL 2), the wind (CAL 3), a descent or ascent angle or a rate of descent or ascent (CAL 4), conversions of temperature and speed (CAL 5), the time in another time zone (CAL 6), and the times of sunrise and sunset (CAL 7). [Trip planning and calculators](/kln90b/operation/trip-planning/#the-calculators) says which page answers which question.
+The Calculator pages of the KLN 90B, the CAL pages, work out the answer as you enter the values. They give the pressure altitude and the density altitude (CAL 1), the true airspeed (CAL 2), the wind (CAL 3), a descent or ascent angle or a rate of descent or ascent (CAL 4), conversions of temperature and speed (CAL 5), the time in another time zone (CAL 6), and the times of sunrise and sunset (CAL 7).
 
 ## The CAL pages: calculators
 
-The CAL pages are left pages. Except for the waypoint and the date of CAL 7, the value you enter counts at once, without <kbd>ENT</kbd>, and the answer changes with every step ([Fields the knob changes directly](/kln90b/unit/controls-and-display/#fields-the-knob-changes-directly)). CAL 7 takes its waypoint and its date with <kbd>ENT</kbd> ([Entries that take effect with ENT](/kln90b/unit/controls-and-display/#entries-that-take-effect-with-ent)).
+The CAL pages are left pages. The table says which page answers your question.
+
+| Question | Page |
+| --- | --- |
+| What are the pressure altitude and the density altitude at this indicated altitude, altimeter setting and static air temperature? | CAL 1 |
+| What true airspeed does this calibrated airspeed give at this altitude, altimeter setting and total air temperature? | CAL 2 |
+| What wind blows now, with the true airspeed and the heading I fly and the groundspeed and the track the unit measures? | CAL 3 |
+| What descent or ascent angle does this rate of descent or ascent give at this groundspeed, and what rate does this angle need? | CAL 4 |
+| What is this temperature in °C or °F, and this speed in kt or mph? | CAL 5 |
+| What time is it in another time zone? | CAL 6 |
+| When does the sun rise and set at a waypoint on a date? | CAL 7 |
+
+Except for the waypoint and the date of CAL 7, the value you enter counts at once, without <kbd>ENT</kbd>, and the answer changes with every step ([Fields the knob changes directly](/kln90b/unit/controls-and-display/#fields-the-knob-changes-directly)). CAL 7 takes its waypoint and its date with <kbd>ENT</kbd> ([Entries that take effect with ENT](/kln90b/unit/controls-and-display/#entries-that-take-effect-with-ent)).
 
 The pages take almost nothing from the aircraft. You enter the altitude, the altimeter setting, the temperatures and the speeds yourself, even in an installation with an air data system. Only CAL 3 reads the aircraft: the groundspeed and the track from the GPS, and the heading where the unit has a heading input. CAL 6 and CAL 7 use the clock of the unit, and CAL 7 starts from the active flight plan.
 
@@ -124,7 +136,7 @@ Where the sun does not rise or does not set on the date, in the far north in sum
 
 ## Where the CAL pages are used
 
-- [Trip planning and calculators](/kln90b/operation/trip-planning/#the-calculators): which calculator answers which question, and finding the wind in flight with CAL 2 and CAL 3.
+- [Finding the wind in flight](/kln90b/operation/trip-planning/#finding-the-wind-in-flight): the wind with CAL 2 and CAL 3.
 - [The angle](/kln90b/operation/vnav/#the-angle): the angle that CAL 4 works out.
 - [The baro setting](/kln90b/operation/alerts/#the-baro-setting): the baro setting of the unit, which CAL 1 and CAL 2 do not use.
 - [The time zone](/kln90b/operation/trip-planning/#the-time-zone): the time zone that CAL 6 and CAL 7 start from.

@@ -3178,17 +3178,17 @@
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/pages/cal.mdx",
-                    "state": "559084e280cb4e2035cc040221087260417fe90e",
+                    "state": "781347f0bca842129ff5fffc81d0441d522076eb",
                     "part": "all but CAL 4 to CAL 6"
                 },
                 {
                     "file": "kln90b/src/content/docs/pages/tri.mdx",
-                    "state": "cd57e169a8af3cffa7a5c07c18aed45718a0fb5d",
+                    "state": "1acad6c0bfcab2e984fc1aec30e356953e47ba28",
                     "part": "planning a trip, TRI 1, TRI 3 and TRI 5"
                 },
                 {
                     "file": "kln90b/src/content/docs/operation/trip-planning.mdx",
-                    "state": "82252e6ebbd883e8e8420bb59390532e957499e8",
+                    "state": "58e761d5e87b7cf2c2687535a71c04a2cb7cd8d9",
                     "part": "Planning a trip without the true airspeed, the wind and the airspaces; The calculators; Finding the wind in flight"
                 }
             ]
@@ -3244,7 +3244,7 @@
                 },
                 {
                     "file": "kln90b/src/content/docs/operation/trip-planning.mdx",
-                    "state": "82252e6ebbd883e8e8420bb59390532e957499e8",
+                    "state": "58e761d5e87b7cf2c2687535a71c04a2cb7cd8d9",
                     "part": "The flight timer"
                 }
             ]
@@ -3285,7 +3285,7 @@
                 },
                 {
                     "file": "kln90b/src/content/docs/operation/trip-planning.mdx",
-                    "state": "82252e6ebbd883e8e8420bb59390532e957499e8",
+                    "state": "58e761d5e87b7cf2c2687535a71c04a2cb7cd8d9",
                     "part": "The time zone"
                 }
             ]

@@ -20,7 +20,7 @@ chapters; this page links there. It names "the system time zone" (word list) and
 | Times in flight | `#times-in-flight` | – | – |
 | The time zone | `#the-time-zone` | `trip-planning/time-zone` (SET 2, cursor on the zone) | the procedure on SET 2, the page a pilot sets it on (maintainer, 2026-11-21); owns the zone list (19 zones, fixed offsets, no daylight saving change) and the sharing |
 | The flight timer | `#the-flight-timer` | `pages/dt/dt-4`, `pages/set/set-4-cursor` | owns the 30 kt (kln90b#522 on the paragraph); `POWER IS ON` chosen later keeps the count and `DEP` |
-| The calculators | `#the-calculators` | – | a question-to-page table; VNAV `#the-angle` |
+| The calculators | `#the-calculators` | – | the question-to-page table is in the CAL chapter (moved 2026-12-29); VNAV `#the-angle` |
 | Finding the wind in flight | `#finding-the-wind-in-flight` | `pages/cal/cal-2`, `pages/cal/cal-3` | CAL 2's true airspeed passes to CAL 3 |
 | Where to go next | `#where-to-go-next` | – | – |
 
@@ -46,7 +46,7 @@ and Class C airspace, so no screen shows another type.
 
 | Section | Anchor | Screens |
 | --- | --- | --- |
-| The CAL pages: calculators | `#the-cal-pages-calculators` | – |
+| The CAL pages: calculators (opens with the question-to-page table) | `#the-cal-pages-calculators` | – |
 | CAL 1: pressure and density altitude | `#cal-1-pressure-and-density-altitude` | `cal-1`, `cal-1-mb`, `cal-1-cursor` |
 | CAL 2: true airspeed | `#cal-2-true-airspeed` | `cal-2` |
 | CAL 3: wind | `#cal-3-wind` | `cal-3`, `cal-3-heading`; Availability box for the heading input |
@@ -67,7 +67,7 @@ dashes look like `cal-7-blank`.
 ## Topics this package owns
 
 Trip planning as a task; the system time zone (the list and the sharing) and the flight timer; which calculator
-answers which question (Trip planning and calculators). The rules of the TRI pages and the airspace list of TRI 2, 4
+answers which question (CAL chapter). The rules of the TRI pages and the airspace list of TRI 2, 4
 and 6 (TRI chapter). The CAL pages, including that CAL 6 and CAL 7 keep their own zone after starting from the system
 time zone (CAL chapter).
 

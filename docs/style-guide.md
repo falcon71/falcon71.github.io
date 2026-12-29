@@ -336,6 +336,11 @@ Each page gets its section:
 5. A sentence linking to the Operation sections that use the page. A page type that has no Operation page ("Task
    pages" above) holds its procedures, its gotchas and its messages in its own sections instead.
 
+**A chapter whose pages each answer a question of their own opens with a table of the questions** (Question, Page), in the
+pilot's words and in the order of the pages: the CAL pages, and the TRI pages of the KLN 90B. The pilot comes with a question
+and does not know which page has the answer. The table stands at the start of the chapter's first section, and no other page
+repeats it (maintainer, 2026-12-29). A chapter whose pages the pilot tells apart by what they show or set needs none.
+
 A chapter explains what is specific to its page type and nothing that is the same on other pages. The waypoint
 pages (APT, VOR, NDB, INT, SUP) share the way an identifier is entered, the scan through the database, the nearest
 list, the offer to create a user waypoint, the ACT page and the approving of the waypoint page; Waypoints and the database

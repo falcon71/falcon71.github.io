@@ -12,15 +12,21 @@ The TRI pages of the KLN 90B are its trip planning pages, on the left side. TRI 
 
 ## The TRI pages: planning a trip
 
+The table says which page answers your question.
+
+| Question | Page |
+| --- | --- |
+| Which true airspeed and which wind does my planning use? | TRI 0 |
+| How far is it from here to a waypoint, how long does it take and how much fuel does it need? | TRI 1 |
+| What is the safe altitude from here to a waypoint, and which areas of special use airspace lie on the way? | TRI 2 |
+| How far is it from one waypoint to another, how long does it take and how much fuel does it need? | TRI 3 |
+| What is the safe altitude between two waypoints, and which areas of special use airspace lie on the way? | TRI 4 |
+| How far is it along a whole flight plan, how long does it take and how much fuel does it need? | TRI 5 |
+| What is the safe altitude along a flight plan, and which areas of special use airspace lie on the way? | TRI 6 |
+
 The TRI pages plan with what you enter. The true airspeed and the wind come from TRI 0, the fuel flow and the reserve fuel from the TRI pages themselves, and nothing comes from the sensors of the aircraft. Nothing you enter on them changes the navigation, so you can plan an alternate in flight. The fuel entries are the TRI pages' own and separate from the fuel management pages OTH 5 to OTH 8. [Trip planning and calculators](/kln90b/operation/trip-planning/) explains planning as a task.
 
-The pages after TRI 0 come in pairs, and the first page of a pair gives the figures, the second the safe altitude and the areas of special use airspace:
-
-- TRI 1 and TRI 2 plan from your present position to one waypoint.
-- TRI 3 and TRI 4 plan between two waypoints, which are not those of TRI 1 and TRI 2.
-- TRI 5 and TRI 6 plan along a flight plan, from its first to its last waypoint.
-
-The two pages of a pair show the same entry, so that a waypoint or a flight plan number that you change on one is changed on the other. The left inner knob goes from the first page of a pair to the second ([Pages with a plus sign](/kln90b/unit/controls-and-display/#pages-with-a-plus-sign) says how it steps through a list of several pages).
+The pages after TRI 0 come in pairs. The waypoints of TRI 3 and TRI 4 are not those of TRI 1 and TRI 2, and TRI 5 and TRI 6 plan along a flight plan, from its first to its last waypoint. The two pages of a pair show the same entry, so that a waypoint or a flight plan number that you change on one is changed on the other. The left inner knob goes from the first page of a pair to the second ([Pages with a plus sign](/kln90b/unit/controls-and-display/#pages-with-a-plus-sign) says how it steps through a list of several pages).
 
 The unit keeps every entry of the TRI pages while it is off. A digit takes effect at once, and a waypoint is approved with <kbd>ENT</kbd> ([Entering data with the cursor](/kln90b/unit/controls-and-display/#entering-data-with-the-cursor)). An identifier that no waypoint has raises [`NO SUCH WPT`](/kln90b/lists/status-line-messages/#no-such-wpt), and the TRI pages do not offer to create a waypoint. <kbd>CLR</kbd> and then <kbd>ENT</kbd> blank a waypoint, and the figures go to dashes. At the next power-on the unit looks the waypoints up in the database again, and a waypoint that the database no longer holds is blank.
 

@@ -64,7 +64,7 @@ of measure, the bus voltage monitor and the minimum brightness are explained her
 
 ## Bugs
 
-None filed. Looked at with the review and judged faithful or without enough evidence: CAL 4 and CAL 6 hand their results on when
+None filed (maintainer, 2026-12-29: the trainer showed the behavior as correct). Looked at with the review: CAL 4 and CAL 6 hand their results on when
 they are only turned past; an alarm that cannot be removed; the waypoint of CAL 8 that <kbd>CLR</kbd> does not empty;
 `Headwind` and `Tailwind` of CAL 7 as the groundspeed less the true airspeed.
 
