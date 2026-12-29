@@ -25,3 +25,12 @@ power-on sequence, other controls, other pages for the same information.
 
 - RNAV 17 and RNAV 35 at KTIW via CARRO and RNAV 34 at KFHR via ISLND start at the fix that is also their holding point. With such an approach in FPL 0 a typed direct-to to CARRO or ISLND flies to the holding point (Direct-to, "`Used as`"). Use the
   cursor on FPL 0 where a step flies there (2026-12-28).
+
+## Notes from help-quickstart
+
+(2026-12-29)
+
+- The KLN 90B's page says in its power-on that the unit warms up; the KLN 89's gives no reason for the dark screen (house rules, section 6). In a normal
+  installation three presses of ENT lead from the Self Test page to the first page.
+- The logo of the start-up shows a manufacturer's name; the text says "a logo" (style guide, section 3).
+- The Quickstart links `/kln89/getting-started/tutorial-1/` already.

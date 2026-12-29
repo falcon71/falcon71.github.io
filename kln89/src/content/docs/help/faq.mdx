@@ -1,0 +1,76 @@
+---
+title: FAQ and troubleshooting
+description: Answers to the questions pilots ask most often about the KLN 89, from a unit that does not turn on to a flight plan that loses its procedures, each with a link to the full explanation.
+---
+
+import Term from '../../../components/Term.astro';
+
+The answers below say what to do when the KLN 89 does not behave as you expect, and link to the page that explains each in full.
+
+## Turning the unit on
+
+### Why does the unit not turn on?
+
+The avionics of the aircraft need power: the aircraft must be powered, the avionics bus on and no circuit breaker pulled. Then turn the power knob at the left of the unit to on.
+
+After you turn the unit on, the screen stays dark for a few seconds before the logo appears, so wait before you try again, and do not turn the knob back, which turns the unit off. The screen sets its brightness by itself; where it is too dim in the dark, raise the minimum on SET 11. [Turning the unit on](/kln89/getting-started/quickstart/#turning-the-unit-on) of the Quickstart walks you through it, [Controls and display](/kln89/unit/controls-and-display/#the-front-panel) the brightness, and [Turning the unit on](/kln89/unit/power-on/#turning-the-unit-on) of Power-on and initialization the first seconds.
+
+### Why does the Self Test page show Fail?
+
+The self test has found a fault: the unit could not load the navigation data of the simulator when it started. Load the flight again. Turning the unit off and on is not enough: the self test then passes, but the flight plans stay empty. After the pages of the power-on sequence, the message page shows `Data base Error:Publ`. [`Data base Error:Publ`](/kln89/lists/messages/#data-base-errorpubl) and [The database](/kln89/operation/waypoints/#the-database) have the details.
+
+### Why does it take so long to get a GPS position?
+
+The acquisition is set to `Real` on SET 12, and the unit starts from a memory that no longer matches the truth: its last position is far away, or its clock is wrong, or its satellite data are old or were never filled. The time depends on what the unit remembers. If the stored position is wrong, correct it on SET 1 while the unit searches. To skip the wait, set the acquisition to `Fast` on SET 12; while the unit searches, that starts the search over from the true position. [Acquiring satellites](/kln89/operation/gps-receiver/#acquiring-satellites) has the table of times, and [Real and fast acquisition](/kln89/operation/gps-receiver/#real-and-fast-acquisition) the steps to switch.
+
+## The database
+
+### How do I update the database?
+
+The unit uses the navigation data of the simulator, so its database is as current as the simulator's, and there is nothing to load in the unit. The updates of the simulator itself arrive by themselves, or you install current navigation data from a provider such as Navigraph.
+
+Until a current cycle is installed, set the date of the simulator to an earlier day. The unit compares the date on its clock, which follows the simulator's date, with the end of its cycle, and a date before that end counts as current, so an earlier date keeps the expiry warnings away. An expired database works all the same ([The database](/kln89/operation/waypoints/#the-database)); the [Database page](/kln89/unit/power-on/#the-database-page) then says `Expired`, and [`Data base Outdated`](/kln89/operation/waypoints/#data-base-outdated) is the message when the cycle runs out while the unit is on.
+
+## Flight plans and procedures
+
+### How do I load a flight plan from the simulator?
+
+Plan the route in the <Term t="EFB" /> of the simulator and send it with the send to avionics function, while the unit is on: a route with procedures that arrives while the unit is off loses them at the next power-on. The unit drops what it cannot take and tells you with a message. [Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb) lists what it takes and what it drops.
+
+### How do I enter an airway?
+
+The unit has no airway entry: you enter every fix of the airway by hand, one after the other, like any waypoint. Enter the fix where you join the airway, each fix along it and the exit fix. A route that you send from the EFB differs: the unit fills in the fixes of the airway between the fix before it and the exit fix ([Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb)). [Adding a waypoint](/kln89/operation/flight-plans/#adding-a-waypoint) explains how you enter a waypoint.
+
+### Why did my flight plan disappear?
+
+You most likely emptied it with <kbd>CLR</kbd>. On an FPL page, <kbd>CLR</kbd> with the cursor off asks `Delete FPL?`, and <kbd>ENT</kbd> then deletes every waypoint of the plan, also when you meant the <kbd>CLR</kbd> for a field and the cursor was off. Check the top line of the page before you press <kbd>ENT</kbd>. [`Delete FPL?`](/kln89/operation/flight-plans/#delete-fpl) explains how to withdraw the question. A route sent from the EFB replaces FPL 0 at once, without a question ([Loading a route from the EFB](/kln89/operation/flight-plans/#loading-a-route-from-the-efb)).
+
+### Why are my SID, STAR and approach gone after the flight?
+
+The unit keeps the procedures in FPL 0 only over a short time off. After a longer time off, and after a restart of the simulator, it drops them and keeps the other waypoints of the plan. Load the procedures again after the power-on. [What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off) lists what stays and what goes.
+
+### Why must I select a transition, and why are waypoints in my flight plan twice afterward?
+
+A <Term t="SID" />, a <Term t="STAR" /> or an approach that has transitions cannot be loaded without one. That is the unit's correct behavior. When the transition starts at the en route waypoint right in front of the procedure, the unit deletes the en route copy itself. When it starts at another waypoint that FPL 0 already holds, the plan holds that waypoint twice, and you delete the copy you do not need, usually the en route one, so that the procedure stays complete. [A transition must be selected](/kln89/operation/departures-arrivals/#a-transition-must-be-selected) shows an example.
+
+### Why can I not start an approach at an intermediate fix?
+
+The unit starts an approach only at one of its initial approach fixes. You select one of the transitions the list offers, and no entry starts at the intermediate fix or at the final approach fix. When ATC gives you vectors to final, load the approach with any <Term t="IAF" /> and make the final approach fix the active waypoint ([Vectors to final](/kln89/operation/approaches/#vectors-to-final)). [An approach starts only at an IAF](/kln89/operation/approaches/#an-approach-starts-only-at-an-iaf) explains the rule.
+
+### Why can I not select an ILS approach?
+
+ILS approaches are deliberately not in the database of the unit, and their absence is no fault. Fly an ILS on the NAV receiver of the aircraft. [Which approaches the unit offers](/kln89/operation/approaches/#which-approaches-the-unit-offers) says what else the list leaves out.
+
+### Why does the unit not fly the holding pattern or the procedure turn?
+
+The unit drops the holding pattern or the procedure turn of a procedure and keeps its fix as a fly-over waypoint, so that you fly the reversal yourself. Near the fix it raises `If Required Select OBS`: change to OBS mode, fly the pattern on a selected course through the fix, and change back to leg mode when you are inbound again. If the clearance has no hold, ignore the message: the unit flies over the fix and sequences on. [`If Required Select OBS`](/kln89/operation/departures-arrivals/#if-required-select-obs) has the details.
+
+## Navigation
+
+### Why does the unit not sequence to the next waypoint?
+
+Most often the unit is in OBS mode, where it never sequences. The mode annunciation in the status column shows it as a course in place of `Leg`, such as `351`. A few other cases keep the waypoint active too, such as the last waypoint of FPL 0 or a navigation that is flagged. [When the unit does not sequence](/kln89/operation/sequencing/#when-the-unit-does-not-sequence) lists every case, and [Selecting leg or OBS mode](/kln89/operation/modes-of-operation/#selecting-leg-or-obs-mode) tells you how to return to leg mode.
+
+### Why is my map blank?
+
+With actual track up, NAV 4 stays blank while the aircraft stands or barely moves, because the unit has no track then. This is no failure: the map comes back when the aircraft moves, or when you choose another map orientation. [The map is blank in actual track up](/kln89/pages/nav/#the-map-is-blank-in-actual-track-up) explains it. With desired track up the map is blank while there is no active waypoint ([The map orientation](/kln89/pages/nav/#the-map-orientation)).

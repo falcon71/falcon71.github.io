@@ -29,7 +29,7 @@ The acquisition is set to `REAL` on SET 10, and the unit starts from a memory th
 
 The unit uses the navigation data of the simulator, so its database is as current as the simulator's, and there is nothing to load in the unit. The updates of the simulator itself arrive by themselves, or you install current navigation data from a provider such as Navigraph.
 
-Until a current cycle is installed, set the date of the simulator to an earlier day. The unit compares the date on its clock, which follows the simulator's date, with the end of its cycle, and a date before that end counts as current, so an earlier date keeps the expiry warnings away. An expired database works all the same ([The database](/kln90b/operation/waypoints/#the-database)); [`DATA BASE OUT OF DATE`](/kln90b/operation/waypoints/#data-base-out-of-date) is the message that tells you.
+Until a current cycle is installed, set the date of the simulator to an earlier day. The unit compares the date on its clock, which follows the simulator's date, with the end of its cycle, and a date before that end counts as current, so an earlier date keeps the expiry warnings away. An expired database works all the same ([The database](/kln90b/operation/waypoints/#the-database)); the [Database page](/kln90b/unit/power-on/#the-database-page) then says `DATA BASE EXPIRED`, and [`DATA BASE OUT OF DATE`](/kln90b/operation/waypoints/#data-base-out-of-date) is the message when the cycle runs out while the unit is on.
 
 ## Flight plans and procedures
 

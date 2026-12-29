@@ -1,12 +1,99 @@
 ---
 title: Quickstart
-description: Try how the knobs of the KLN 89 select a page.
+description: The least you need to operate the KLN 89, from turning it on to selecting pages, entering data and using keyboard mode.
 ---
 
 import KnobDemo from '../../../components/KnobDemo.astro';
+import Callout from '@shared/components/Callout.astro';
+import KlnScreen from '../../../components/KlnScreen.astro';
+import DirectToKey from '../../../components/DirectToKey.astro';
+import Term from '../../../components/Term.astro';
 
-{/* A bare page for the knob demo: the package help-quickstart writes the text (kln89/docs/plan/help-quickstart.md) */}
+The KLN 89 shows one page at a time, with the status column to its left. You choose a page with the knobs, not from a menu, turn the cursor on to change a field, and accept entries such as a waypoint or a time with <kbd>ENT</kbd>.
 
-Turn the knobs: the outer knob selects the page type, the inner knob the page within it. The marker at the bottom of the screen stands above the name of the selected page type; the name lights up in this demo only.
+## Turning the unit on
+
+You turn the KLN 89 on with the power knob, on the left of the front panel. The avionics of the aircraft must have power, with the avionics bus on and no circuit breaker pulled.
+
+<Callout kind="info">
+The screen stays dark for a few seconds after you turn the unit on, and then shows a logo ([Turning the unit on](/kln89/unit/power-on/#turning-the-unit-on)). The knobs and buttons do nothing until the Self Test page appears.
+</Callout>
+
+After the logo, the Power-On page shows a flashing `Self-Test in Progress`, and the Self Test page follows.
+
+To get from the Power-On page to the first page:
+
+1. Wait for the Self Test page. The cursor is on `Ok?`.
+
+<KlnScreen screen="power-on/self-test" />
+
+2. Press <kbd>ENT</kbd>. The unit shows the Initialization page, again with the cursor on `Ok?`.
+3. Press <kbd>ENT</kbd>. The unit shows the Database page, with the cursor on `Acknowledge?`.
+4. Press <kbd>ENT</kbd>. The unit shows [the first page](/kln89/unit/power-on/#the-first-page).
+
+Depending on the installation, another page can appear before or after the Database page. Until the unit is NAV ready (it has a position good enough to navigate), the navigation pages show dashes instead of values. [Power-on and initialization](/kln89/unit/power-on/) explains the self test, the Initialization page, the Database page and the search for the position and the NAV ready state, including those pages and what to do when the search takes too long.
+
+## The screen
+
+The screen is the status column on the left and the page on the right, each of four lines. One pair of knobs and one <kbd>CRSR</kbd> button operate the page. The message page and the pages of the power-on sequence use the whole screen.
+
+<KlnScreen screen="pages/nav/home-nav-1" />
+
+The status column holds, from top to bottom, the distance to the active waypoint, its identifier or your groundspeed, the mode annunciation and the page identification. A flashing <Term t="MSG">message prompt</Term> in front of the mode annunciation means that the unit holds a message you have not read; press <kbd>MSG</kbd> to read it. [The screen](/kln89/unit/controls-and-display/#the-screen) describes the page and the status column.
+
+## Selecting a page
+
+The pages come in page types, and each page type has its own pages: NAV 1 to NAV 4 are the NAV pages, a page type. With the cursor off, the outer knob selects the page type and the inner knob the page within the page type. A page type comes back with the page you last used in it. A page number that has more than one page shows a `+` in its name (`APT+4`), and the inner knob steps through those pages before it goes on to the next page number.
+
+Try it: turn the knobs below and watch the page name. The demo shows page names only, not the pages behind a `+`, and the unit skips the dashed pages where the installation has none. The demo also shows a page name and the annunciator bar for NAV 4, where the unit shows neither.
+
+The front panel prints the page types under the screen in the order of the outer knob, so a glance at the unit tells you which page type comes next, and the annunciator bar stands above the one you are on. The demo lights the selected one in amber only to show this; on the unit the labels never light up.
 
 <KnobDemo />
+
+[Selecting a page](/kln89/unit/controls-and-display/#selecting-a-page) lists all pages and explains the knobs in full.
+
+## Changing a field with the knobs
+
+Press the <kbd>CRSR</kbd> button, and the cursor appears on a field of the page: the field is underlined and its characters flash. Press the same button again to turn it off. With the cursor on, the knobs no longer select pages: the inner knob changes the field, and the outer knob moves the cursor to the next or previous field.
+
+On many fields the inner knob steps through a list of values, and each step takes effect at once. You need no <kbd>ENT</kbd>, and <kbd>CLR</kbd> has nothing to take back. On SET 6, one step of the inner knob has changed the minimum runway length:
+
+<KlnScreen screen="pages/set/set-6-cursor" />
+
+A field with a `>` in front of it shows one of several values, and there <kbd>CLR</kbd> steps to the next one ([Fields that CLR changes](/kln89/unit/controls-and-display/#fields-that-clr-changes)).
+
+The identifier on the waypoint pages (APT, VOR, NDB, INT and USR) works this way too: the page shows the waypoint as soon as you change a character, and the unit fills in the characters to the right of the cursor with the first waypoint that matches. To show Seattle-Tacoma on the APT pages:
+
+1. Turn the outer knob to the APT pages and the inner knob to APT 1.
+2. Press the <kbd>CRSR</kbd> button. The cursor stands on the first character of the identifier.
+3. Turn the inner knob until the first character is K.
+4. Turn the outer knob one step clockwise. The cursor moves to the next character.
+5. Turn the inner knob to S. If you pass a character, turn the inner knob back.
+6. Repeat steps 4 and 5 until the page shows KSEA. Because the unit fills in the rest at each character, the page can show KSEA before the last one, and then nothing remains to turn. That saves a lot of knob turning.
+7. Press the <kbd>CRSR</kbd> button to turn the cursor off.
+
+## Entering a value with ENT
+
+Other entries, such as a waypoint on the Direct To page, a time or a date, take effect only when you press <kbd>ENT</kbd>. The first step of the inner knob opens the entry, which is underlined, with the cell under the cursor flashing in inverse video. <kbd>ENT</kbd> accepts the entry (for an identifier it first shows the waypoint page for approval, see below), and <kbd>CLR</kbd> takes it back; on the Direct To page it blanks the identifier ([Entries that take effect with ENT](/kln89/unit/controls-and-display/#entries-that-take-effect-with-ent)).
+
+To fly direct to Boeing Field:
+
+1. Press <DirectToKey />. The Direct To page appears in place of the page shown, with the cursor on the identifier.
+2. Enter KBFI with the knobs: the inner knob selects a character, the outer knob moves to the next one.
+
+<KlnScreen screen="direct-to/ident-entry" />
+
+3. Press <kbd>ENT</kbd>. The unit shows the waypoint page of KBFI in place of the Direct To page so that you can check it, and the <Term t="ENT">enter prompt</Term> flashes in the status column. If it is not the right place, press <kbd>CLR</kbd> and enter the identifier again.
+4. Press <kbd>ENT</kbd> again. The direct-to is now active.
+
+[Entering data with the cursor](/kln89/unit/controls-and-display/#entering-data-with-the-cursor) covers the cursor, the knobs, <kbd>ENT</kbd> and <kbd>CLR</kbd> for every kind of field, and [Waypoints and the database](/kln89/operation/waypoints/) explains approving the waypoint page.
+
+## The controls in the simulator
+
+Keyboard mode lets you use the keys of your PC instead of the knobs. With the cursor on, left click on <Term t="CRSR">`*CRSR*`</Term> at the bottom of the status column, and `*KYBD*` flashes in its place. While it flashes, the simulator ignores all other input, joysticks included. [Keyboard mode](/kln89/unit/keyboard-mode/) explains how to leave it and which keys it uses.
+
+## Where to go next
+
+- [Tutorial flight 1](/kln89/getting-started/tutorial-1/) takes you through power-on and a flight with direct-to navigation.
+- [Controls and display](/kln89/unit/controls-and-display/) describes every control of the unit in full.

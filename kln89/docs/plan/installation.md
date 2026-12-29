@@ -11,3 +11,5 @@ section 6). Made from `kln90b/src/content/docs/getting-started/installation.md` 
   (`README.md`, "Publishing"). The version histories of the developer pages start with that release as their
   baseline, and the page "Differences from the KLN 89" of the KLN 90B's developer section follows at some point
   after it (house rules, section 7).
+- Known limitations of the KLN 89 has no entry on Xbox yet, because it speaks of installing the package. The KLN 90B's entry "No installation on Xbox" is
+  adapted together with this page (package help-quickstart, 2026-12-29).

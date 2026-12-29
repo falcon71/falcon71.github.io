@@ -1,0 +1,67 @@
+---
+title: External hardware
+description: Which H events control the unit, and how to bind them to the buttons and knobs of hardware panels in SPAD.neXt and FSUIPC.
+---
+
+import DirectToKey from '../../../components/DirectToKey.astro';
+
+Hardware panels, button boxes and controllers drive the KLN 89 through H events, one for each control: each button, each direction of each knob, power, the scan, keyboard mode and the GPS APR switch.
+
+## The events
+
+The list of events is the file [HEvents.ts](https://github.com/falcon71/kln90b/blob/b123f9fa53037049be1b0fa7ed77892f3e3cc9f5/kln89/src/HEvents.ts) of the kln90b repository. The names start with `KLN90B_`, and a tool that sends an H event puts `H:` before the name, as in `H:KLN90B_RightCursor_Toggle`. A name does not always say which control the event works, so the files below list each event under a second name that does, such as `KLN89_OBS` for `H:KLN90B_LeftLargeKnob_Left`. The events marked internal in that file, `KLN89_Internal_...`, are not for hardware and are left out of the files below. In an aircraft that offers the unit by hot-swapping, the unit ignores every event, power included, while another GPS unit is selected.
+
+The table gives the event of each control and its name in the files below.
+
+| Control | Event | Name in the files |
+| --- | --- | --- |
+| Power knob, on and off in turn | `KLN90B_Power_Toggle` | `KLN89_POWER` |
+| Power knob, on | `KLN90B_Power_On` | `KLN89_POWER_ON` |
+| Power knob, off | `KLN90B_Power_Off` | `KLN89_POWER_OFF` |
+| <kbd>MSG</kbd> | `KLN90B_MSG_Push` | `KLN89_MSG` |
+| <kbd>OBS</kbd> | `KLN90B_LeftLargeKnob_Left` | `KLN89_OBS` |
+| <kbd>ALT</kbd> | `KLN90B_ALT_Push` | `KLN89_ALT` |
+| <kbd>NRST</kbd> | `KLN90B_LeftLargeKnob_Right` | `KLN89_NRST` |
+| <DirectToKey /> | `KLN90B_DCT_Push` | `KLN89_DCT` |
+| <kbd>CLR</kbd> | `KLN90B_CLR_Push` | `KLN89_CLR` |
+| <kbd>ENT</kbd> | `KLN90B_ENT_Push` | `KLN89_ENT` |
+| <kbd>CRSR</kbd> | `KLN90B_RightCursor_Toggle` | `KLN89_CURSOR` |
+| Outer knob, counterclockwise | `KLN90B_RightLargeKnob_Left` | `KLN89_OUTER_LEFT` |
+| Outer knob, clockwise | `KLN90B_RightLargeKnob_Right` | `KLN89_OUTER_RIGHT` |
+| Inner knob, counterclockwise | `KLN90B_RightSmallKnob_Left` | `KLN89_INNER_LEFT` |
+| Inner knob, clockwise | `KLN90B_RightSmallKnob_Right` | `KLN89_INNER_RIGHT` |
+| Inner knob, pulled out and pushed in | `KLN90B_RightScan_Toggle` | `KLN89_SCAN` |
+| Keyboard mode | `KLN90B_RightKeyboard_Toggle` | `KLN89_KEYBOARD` |
+| GPS APR switch | `KLN90B_ApprArm_Push` | `KLN89_APPR_ARM` |
+
+- **Power:** `KLN90B_Power_Toggle` turns the unit on and off like the power knob. `KLN90B_Power_On` and `KLN90B_Power_Off` set one state and suit hardware with a switch.
+- **Scan:** `KLN90B_RightScan_Toggle` pulls the inner knob out and pushes it back in, each press changing its position; [Scanning](/kln89/unit/controls-and-display/#scanning) says what the pulled knob does.
+- **Keyboard mode:** `KLN90B_RightKeyboard_Toggle` switches [keyboard mode](/kln89/unit/keyboard-mode/#switching-keyboard-mode-on-and-off-with-hardware) on and off.
+- **Approach arming:** `KLN90B_ApprArm_Push` does what pressing the GPS APR switch does: it arms and disarms the approach. [Arming the approach](/kln89/operation/approaches/#arming-the-approach) says what a press does, and [Non-precision approaches](/kln89/operation/approaches/) says when the unit offers approaches. Without an approach to arm, a press in an en route mode shows [`No Apr` `In Fpl`](/kln89/operation/approaches/#no-apr-in-fpl-in-the-status-column) in the status column.
+
+## SPAD.neXt
+
+To import all events at once:
+
+1. Download <a href="/kln89/downloads/KLN89-SPADneXt-Events.xml" download="KLN89-SPADneXt-Events.xml">KLN89-SPADneXt-Events.xml</a>.
+2. Open the extra tab (the plus icon) and select CLIENT EVENTS.
+3. Click the Import button and select the downloaded file.
+
+To add one event by hand, click Add client event, then Standard Client Event. The event ID is the name of the event, which starts with `KLN90B_`, with the prefix `H:`, and the name is up to you.
+
+To bind an event to a button of your hardware unit:
+
+1. Select the button.
+2. Click Add Event, then Button pressed.
+3. Click Add Action, then Send simulation event.
+4. Search for KLN and select the event.
+
+## FSUIPC
+
+FSUIPC reads custom events from a file named `myevents.txt`. If you already have a `myevents.txt`, add the lines of the downloaded file to it instead of replacing it.
+
+To make the events available:
+
+1. Download <a href="/kln89/downloads/myevents.txt" download="myevents.txt">myevents.txt</a> and put it in the folder of `FSUIPC7.exe`.
+2. Restart FSUIPC.
+3. Assign the events to the buttons of your hardware.

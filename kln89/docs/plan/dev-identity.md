@@ -38,3 +38,8 @@ KLN 89 (house rules, section 7).
 - The change of the names is kln90b issue 595. With it both units are supported together (maintainer, 2026-12-26). This package then adds
   what an aircraft for both needs, which the pages leave out until then: Package detection, the keys `LVarPrefix` and `FlightPlannerId`
   for reading both units by one set of names, and on Differences what such an aircraft keeps for the KLN 90B.
+
+## Notes from help-quickstart
+
+- External hardware of the pilot's manual gives the borrowed names in the table of its events and in its examples; the download files are written by
+  `npm run hardware-files`, which lists each event under a readable name made from its constant (`KLN89_OBS`) (2026-12-29).

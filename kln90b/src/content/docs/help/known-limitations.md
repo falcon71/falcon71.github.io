@@ -7,7 +7,7 @@ These are the things you might expect of the unit that it does not do.
 
 ## No search of an airport by name or city
 
-You find an airport only by its identifier. The unit cannot search by the name of the airport or of its city. [Entering an identifier](/kln90b/operation/waypoints/#entering-an-identifier) explains the entry.
+You find an airport only by its identifier. The unit cannot search by the name of the airport or of its city. Nor can it search a VOR or an NDB by the name of the station. [Entering an identifier](/kln90b/operation/waypoints/#entering-an-identifier) explains the entry.
 
 ## No fuel, oxygen, customs or fee data on APT 6
 

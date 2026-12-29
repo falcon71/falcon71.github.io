@@ -12,59 +12,45 @@ summarize the others. Writers: Sonnet. Reviewer: Opus. `kln90b/docs/plan/getting
 | Known limitations (`help/known-limitations`) | `help/known-limitations.md` | By the KLN 90B's rules (house rules, section 6; style guide, section 10): what the simulation does not do that a pilot might expect, each entry kept, reworked or dropped by whether it holds for the KLN 89, and what the KLN 89 has not built added. The source is the code and the maintainer, not the wiki page, which is the KLN 90B's |
 | Contact (`help/contact`) | `help/contact.md` | A plain copy |
 
-## Likely split
+## Decisions after the research (2026-12-29)
 
-The Quickstart with its knob demo as a package of its own.
+No new screens: the pages show screens that exist. No drawings.
 
-## Notes from controls
+**Quickstart.** The sections and headings of the KLN 90B's, with "The screen" in place of "The two sides of the screen". Screens:
+`power-on/self-test`, a NAV 1 screen of `pages/nav/` with explained fields, `pages/set/set-6-cursor` (the minimum runway length, the KLN 90B's
+example), `direct-to/ident-entry`. The walk to the first page is the one of a normal installation. Added in the manner of the page: fields that
+<kbd>CLR</kbd> changes, in a sentence or two with the link to `/kln89/unit/controls-and-display/#fields-that-clr-changes`. The knob demo shows a name
+and a marker for NAV 4, where the unit shows neither; the text beside the demo says so in a clause. Tutorial flight 1 is linked as planned
+(`getting-started/tutorial-1`, the next package).
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research of the package controls (2026-12-27).
+**External hardware.** Only SPAD.neXt and FSUIPC, no other tool, video or project (maintainer, 2026-12-29). The download files are
+`/kln89/downloads/KLN89-SPADneXt-Events.xml` and `/kln89/downloads/myevents.txt` (`npm run hardware-files`). They list each event under a name that
+says what the control is (`KLN89_OBS` sends `H:KLN90B_LeftLargeKnob_Left`), because the unit answers to borrowed names; the page says so in pilot terms and
+gives both names. No brightness: the unit has no event and no variable for it.
 
-- Any knob step on the message page also turns the page beneath.
-- External hardware: there is one keyboard toggle (`HEvents.ts:38`); it does nothing over the message page and on the start-up pages. On NAV 4 it starts keyboard mode although nothing on the screen shows it.
+**FAQ.** The KLN 90B's questions in its order, each with the answer that is true here. The case that `Leg` shows although the
+unit is in OBS mode was tried in the sequencing answer and removed: no waypoint is active then, so it does not answer the question. No question about the nearest airport or the local time: the NRST button and SET 2 answer those by themselves.
 
-## Notes from power-on
+**Known limitations.** Kept: the search by name, widened to VORs and NDBs. Reworked: the airport data the simulator lacks (here the fuel line and the radar
+mark of APT 3). Added: no controlling facility on SUA 2 and in the airspace messages. Dropped: the safe altitudes from terrain alone and the
+outline of the map (neither holds), the refresh of the screen (nothing says how the real KLN 89 redraws), Xbox (the package installation).
 
-- The acquisition setting on SET 12 is `Fast` by default, so the first flight needs no setting for it.
+**Contact.** A plain copy. The overview of the aircraft developer section gets the KLN 90B's sentence that links it.
 
-## Notes from waypoint-pages
+## Sections as written (2026-12-29)
 
-Paths are below `vendor/kln89/kln89/src/`; found by the research and the review of the package waypoint-pages (2026-12-28).
+- **Quickstart** (`getting-started/quickstart.mdx`): `#turning-the-unit-on`, `#the-screen`, `#selecting-a-page`, `#changing-a-field-with-the-knobs`,
+  `#entering-a-value-with-ent`, `#the-controls-in-the-simulator` (keyboard mode only: no mouse case exists here), `#where-to-go-next`. The NAV 1 screen is
+  `pages/nav/home-nav-1`. The Good to know box has no warm-up (house rules, section 6).
+- **External hardware** (`help/external-hardware.mdx`): `#the-events` with a table of every event (control, event, name in the files), `#spadnext`, `#fsuipc`.
+  When the unit gets names of its own, dev-identity goes over the table, the example names and the download files.
+- **FAQ** (`help/faq.mdx`): the KLN 90B's questions and anchors, except `#why-does-the-self-test-page-show-fail`.
+- **Known limitations** (`help/known-limitations.md`): `#no-search-of-an-airport-by-name-or-city`, `#no-fuel-or-radar-data-on-apt-3`,
+  `#no-controlling-facility-for-airspaces`.
+- **Contact** (`help/contact.md`).
 
-- Known limitations: VOR 1 and NDB 1 have no search by the name of the station, as airports have none (the KLN 90B's entry on the search by name; `pages/VorPage.tsx`, `pages/NdbPage.tsx`).
-- FAQ: a transition must be selected, an approach starts only at an IAF (style guide, section 17).
+## Changes to earlier pages
 
-## Notes from nearest-direct-to
-
-Paths are below `vendor/kln89/kln89/src/` (2026-12-28).
-
-- Candidate for Known limitations: SUA 2 has only the name, the type and the rank of the airspace, because the simulator's data names no controlling facility for it.
-- FAQ: a KLN 90B pilot's MSG, ENT for the nearest airport is NRST, ENT here; no comparison in the text, the question is how to find the nearest airport.
-
-## Notes from navigation
-
-Paths are below `vendor/kln89/kln89/src/` unless they name klncore (2026-12-28).
-
-- FAQ, "Why does the unit not sequence": `Leg` or a course in the status column; say nothing of the TO/FROM indicator changing to FROM at a waypoint with a leg after it, which it never does.
-- FAQ candidate: `Leg` shows although the unit is in OBS mode, when OBS was pressed without an active waypoint (Modes of operation, `#no-act-wpt-in-the-status-column`).
-
-## Notes from vnav-alerts
-
-2026-12-29.
-
-- Known limitations, a candidate: the messages of the airspace alert name no controlling facility and no frequency, because the simulator has no such data (`vendor/kln89/kln89/src/data/navdata/AirspaceAlertTexts.ts`). The KLN 90B's page is the measure for whether it is listed.
-
-## Notes from set-cal
-
-2026-12-29.
-
-- FAQ, `#how-do-i-update-the-database`: SET 3 links this planned anchor. SET 3 loads nothing and ends in `Data Loader` `Not Ready`.
-- FAQ, a candidate: the time east of UTC, or half an hour off it, is the zone `LCL` with its offset (`/kln89/pages/set/#the-time-zone`).
-
-## Notes from messages
-
-(2026-12-29)
-
-- `lists/messages` (`Data base Outdated`) links the planned `/kln89/help/faq/#how-do-i-update-the-database`, as Waypoints and the database, the SET chapter and Power-on do.
-- Known limitations, if a pilot might miss it: the two airspace messages name no controlling facility.
-- After a `Fail` of the self test the pilot loads the flight again; turning the unit off and on hides the fault (`lists/messages/#data-base-errorpubl`).
+- `developers/index.mdx`: the sentence that links Contact.
+- Changes for both, in the KLN 90B manual: the FAQ says which text shows an expired database at a power-on and which one in flight; Known limitations names
+  VORs and NDBs beside the airports in the search by name.

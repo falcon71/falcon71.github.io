@@ -302,6 +302,9 @@ Sections 2, 3 and 17 of the style guide hold. What follows from the state of the
 - **No failures.** The KLN 89 has no simulated failures yet, so the manual has no page "Simulated failures" and no
   chapter for failure pages, and no sentence about failures is carried over (style guide, section 3: a feature the
   simulation lacks is not mentioned). When the unit gets them, the pages are derived then.
+- **No warm-up.** The screen stays dark for a few seconds after the power-on, but nothing says that the unit warms up then. The
+  style guide's examples of the warm-up (sections 8, 11 and 17) hold for the KLN 90B; a KLN 89 page says that the screen is
+  dark and gives no reason.
 - **What exists only in the simulation** carries the Simulator only box, as in the KLN 90B manual: keyboard mode,
   the unit's page of fictitious settings, the route from the EFB.
 - **What depends on the installation** carries the Availability box: what the unit is approved for, a fuel computer,

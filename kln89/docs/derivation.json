@@ -2901,7 +2901,7 @@
         },
         {
             "file": "kln89/src/content/docs/developers/index.mdx",
-            "state": "2b8a886e23c2358d6546044e55d5a7010c936551",
+            "state": "c1854278cfa7d52d716db25960d3383b70669e3c",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/developers/index.mdx",
@@ -2960,12 +2960,62 @@
             ]
         },
         {
+            "file": "kln89/src/content/docs/getting-started/quickstart.mdx",
+            "state": "31ebadffdd1acad383384e89a0066e521062d405",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/getting-started/quickstart.mdx",
+                    "state": "85c1d058f0a651cd7335373fa66be9bdbab14c70"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/help/contact.md",
+            "state": "35acf971444ac841c0fca12ed536205a70d80e03",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/help/contact.md",
+                    "state": "07b80cfdbbf71de38ef899cbda08c04595f12684"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/help/external-hardware.mdx",
+            "state": "1141ff90346a868823336ecfd9503740ccbe3725",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/help/external-hardware.mdx",
+                    "state": "acb5a75b724fc38a5c33ae564ec349df70018bc2"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/help/faq.mdx",
+            "state": "0c11d66be8a68b366f301296e8392a0008670024",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/help/faq.mdx",
+                    "state": "18ee93459f0dc7450403fe2e8d1262240c001d55"
+                }
+            ]
+        },
+        {
             "file": "kln89/src/content/docs/help/index.mdx",
             "state": "caf824382b1fc884273bfa959bb3c321099b6d89",
             "sources": [
                 {
                     "file": "kln90b/src/content/docs/help/index.mdx",
                     "state": "e76b080c5d7a89ffe24f0f6f87524eef959f982b"
+                }
+            ]
+        },
+        {
+            "file": "kln89/src/content/docs/help/known-limitations.md",
+            "state": "ba9ab561d635e7fbd3d102f87ce76d365e8ca8df",
+            "sources": [
+                {
+                    "file": "kln90b/src/content/docs/help/known-limitations.md",
+                    "state": "3f2c886854516bbd58a390c4b623119dcd39d18e"
                 }
             ]
         },

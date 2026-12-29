@@ -65,7 +65,12 @@ export default defineConfig({
 				{
 					// Its pages are added here one by one, in the order of the plan's outline
 					label: 'Help',
-					items: [],
+					items: [
+						{ label: 'External hardware', slug: 'help/external-hardware' },
+						{ label: 'FAQ and troubleshooting', slug: 'help/faq' },
+						{ label: 'Known limitations', slug: 'help/known-limitations' },
+						{ label: 'Contact', slug: 'help/contact' },
+					],
 				},
 				{
 					// The pages of this group are added here one by one, in the order of the overview page
