@@ -3,7 +3,7 @@ title NAV 1 on the approach to KOLM, active
 bar 91
 text
 | １.６nm| BOSTO  ▶ OPOYUf|
-| 100kt|>CDI Scale:.30nm|
+| 100kt|>CDI Scale:.86nm|
 |   Leg|DTK 176° TK 176°|
 |NAV 1 |>176°To      :57|
 mask

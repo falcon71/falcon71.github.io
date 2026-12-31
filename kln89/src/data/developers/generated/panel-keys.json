@@ -5,6 +5,8 @@
   {"path":"Input.AltimeterInterfaced","kind":"boolean","values":["true","false"],"default":"true","inSample":true},
   {"path":"Input.ObsSource","kind":"choice","values":["0","1","2"],"default":"1","inSample":true},
   {"path":"Input.ElectricitySimVar","kind":"string","values":[],"default":"","inSample":true},
+  {"path":"Input.EmergencyBattery.ElectricitySimVar","kind":"string","values":[],"default":"","inSample":true},
+  {"path":"Input.EmergencyBattery.UseBelowVoltage","kind":"number","values":[],"default":"10.2","min":0,"max":33,"inSample":false},
   {"path":"Input.HeadingInput","kind":"boolean-or-simvar","values":["true","false","a SimVar name"],"default":"false","trueSimVar":"PLANE HEADING DEGREES GYRO","inSample":true},
   {"path":"Input.BusVoltageSimVar","kind":"string","values":[],"default":"ELECTRICAL MAIN BUS VOLTAGE","inSample":true},
   {"path":"Input.BusVoltageAlert","kind":"number","values":[],"default":"10","min":0,"max":33,"inSample":true},
@@ -18,5 +20,9 @@
   {"path":"Input.FuelComputer.FuelUsedTransmitted","kind":"boolean","values":["true","false"],"default":"true","inSample":false},
   {"path":"Input.FuelComputer.FullFuel","kind":"number","values":[],"default":"","min":0,"max":9999,"whole":true,"inSample":false},
   {"path":"Output.AltitudeAlertEnabled","kind":"boolean","values":["true","false"],"default":"false","inSample":true},
-  {"path":"Output.WriteGPSSimVars","kind":"boolean","values":["true","false"],"default":"true","inSample":true}
+  {"path":"Output.WriteGPSSimVars","kind":"boolean","values":["true","false"],"default":"true","inSample":true},
+  {"path":"Output.ExternalAnnunciators.MsgInstalled","kind":"boolean","values":["true","false"],"default":"false","inSample":true},
+  {"path":"Output.ExternalAnnunciators.WptInstalled","kind":"boolean","values":["true","false"],"default":"false","inSample":true},
+  {"path":"Output.ExternalAnnunciators.ArmInstalled","kind":"boolean","values":["true","false"],"default":"false","inSample":true},
+  {"path":"Output.ExternalAnnunciators.ActvInstalled","kind":"boolean","values":["true","false"],"default":"false","inSample":true}
 ]

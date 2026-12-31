@@ -6,12 +6,15 @@
 //   SimVar.GetSimVarValue(name, type)                  a read with no port
 //   <port>.write(name, type, value)                    a write through a port
 //   <port>.read(name, type)                            a read through a port
+//   <function>(name, type, ...)                        a read, a write or both with no port, whichever the function does with
+//                                                      its first two parameters (`config.nameFunctions`)
 // <port> is <ports>.<port>, <ports>.gps(<ports>.<port>) (a GPS SimVar, which Output.WriteGPSSimVars gates), or a local
 // constant that holds one of the two. <ports> is an expression that holds the unit's ports: the unit's own code and the
 // core name them differently, and both mean the ports of the one class that declares them (`config.ports`).
 // <name> is a string literal, a template literal over identifiers, a member of the object with the LVars' names, an
 // option an LVar was passed on as (`powerLVar: settings.lvars.POWER`, read as `this.options.powerLVar`), one of the
-// names a panel.xml key gives (`config.dynamicNames`), or a condition that chooses between two of these.
+// names a panel.xml key gives (`config.dynamicNames`), a condition that chooses between two of these, or a local constant
+// that holds one of them.
 // <type> is SimVarValueType.X or a string literal. An identifier in a name is resolved when it is a constant of a module.
 //
 // A port or an LVar's name that travels in another form ends in a call whose port or name is not known, and that call
@@ -37,6 +40,7 @@ const UNKNOWN_GLOBALS = ["Simplane", "GameVar", "RegisterViewListener"];
  * @property {{file: string, known: Record<string, string>}} sdk The code of the SDK, and the classes of it that reach
  * SimVars and may be used, each with the reason why no list lacks a name for it
  * @property {string[]} coherentCalls The calls and events of Coherent that carry no name
+ * @property {Record<string, string>} [nameFunctions] The functions that read or write the name they are given, with the file of each
  * @property {string} receiverFolder The folder of the model of the GPS receiver. It takes the aircraft's state from the
  * simulator, so its reads are listed apart from the interface (`source: "receiver"`)
  */
@@ -223,6 +227,10 @@ export function extractSites(project, files, lvars, config) {
             usedOptions.add(node.name.text);
             return [{name: options.get(node.name.text).name, dynamic: false}];
         }
+        if (ts.isIdentifier(node)) {
+            const local = localDeclaration(node);
+            if (local?.initializer !== undefined && local.parent.flags & ts.NodeFlags.Const) return namesOf(local.initializer);
+        }
         throw new Error(`${at(node)}: the name ${node.getText()} is in a form this extraction does not know`);
     };
 
@@ -237,6 +245,9 @@ export function extractSites(project, files, lvars, config) {
         if (call.arguments.length !== expected) {
             throw new Error(`${at(call)}: ${call.expression.getText()} is called with ${call.arguments.length} arguments, ${expected} expected`);
         }
+        recordNames(call, access, {port, gated});
+    };
+    const recordNames = (call, access, {port, gated}) => {
         const valueType = typeOf(call.arguments[1]);
         const receiver = call.getSourceFile().fileName.startsWith(config.receiverFolder);
         for (const {name, dynamic} of namesOf(call.arguments[0])) {
@@ -261,8 +272,37 @@ export function extractSites(project, files, lvars, config) {
             && ts.isIdentifier(call.arguments[0]) && method.parameters[0]?.name.getText() === call.arguments[0].text;
     };
 
+    // The functions that are given a name
+
+    const accessOf = (call) => ts.isPropertyAccessExpression(call.expression) && call.expression.expression.getText() === "SimVar"
+        ? {GetSimVarValue: "read", SetSimVarValue: "write"}[call.expression.name.text] : undefined;
+    const handedOn = new Set();         // the calls of SimVar that take the name and the type from the parameters
+    const nameFunctions = new Map();    // function -> what it does with the name
+    for (const [name, path] of Object.entries(config.nameFunctions ?? {})) {
+        const own = project.file(path).statements.find(s => ts.isFunctionDeclaration(s) && s.name?.text === name);
+        if (own === undefined) throw new Error(`${path}: no function ${name} found`);
+        const [first, second] = own.parameters.map(p => p.name.getText());
+        const accesses = new Set();
+        const visit = (node) => {
+            if (ts.isCallExpression(node) && accessOf(node) !== undefined
+                && node.arguments[0]?.getText() === first && node.arguments[1]?.getText() === second) {
+                handedOn.add(node);
+                accesses.add(accessOf(node));
+            }
+            node.forEachChild(visit);
+        };
+        visit(own);
+        nameFunctions.set(name, accesses);
+    }
+    const calledFunctions = new Set();
+
     walk(node => {
-        if (!ts.isCallExpression(node) || !ts.isPropertyAccessExpression(node.expression)) return;
+        if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && nameFunctions.has(node.expression.text)) {
+            calledFunctions.add(node.expression.text);
+            for (const access of nameFunctions.get(node.expression.text)) recordNames(node, access, {port: NO_PORT, gated: false});
+            return;
+        }
+        if (!ts.isCallExpression(node) || !ts.isPropertyAccessExpression(node.expression) || handedOn.has(node)) return;
         const method = node.expression.name.text;
         const target = node.expression.expression;
         const called = node.expression.getText();
@@ -279,6 +319,11 @@ export function extractSites(project, files, lvars, config) {
             }
         }
     });
+
+    for (const [name, accesses] of nameFunctions) {
+        if (accesses.size === 0) throw new Error(`${config.nameFunctions[name]}: ${name} neither reads nor writes the name it is given. Remove or correct the entry`);
+        if (!calledFunctions.has(name)) throw new Error(`${name} of ${config.nameFunctions[name]} is never called. Remove or correct the entry`);
+    }
 
     // What may be left over: nothing that could carry a name
 
@@ -300,6 +345,8 @@ export function extractSites(project, files, lvars, config) {
         if (ts.isPropertyAccessExpression(node) && ["read", "write"].includes(node.name.text) && !isCallee(node) && portOf(node.expression) !== null) {
             throw unknown(node.getText());
         }
+        if (ts.isIdentifier(node) && nameFunctions.has(node.text) && !isCallee(node) && !ts.isFunctionDeclaration(node.parent)
+            && !(ts.isImportSpecifier(node.parent) && node.parent.propertyName === undefined)) throw unknown(node.text);
         if (ts.isIdentifier(node)) {
             const access = node.parent;
             const call = ts.isPropertyAccessExpression(access) && isCallee(access) ? access.parent : null;

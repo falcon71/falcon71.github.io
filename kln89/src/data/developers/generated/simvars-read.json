@@ -1,6 +1,7 @@
 [
   {"name":"<Input.BusVoltageSimVar>","valueTypes":["Volts"],"readVia":["power"],"source":"interface","dynamic":true},
   {"name":"<Input.ElectricitySimVar>","valueTypes":["Bool"],"readVia":["power"],"source":"interface","dynamic":true},
+  {"name":"<Input.EmergencyBattery.ElectricitySimVar>","valueTypes":["Bool"],"readVia":["power"],"source":"interface","dynamic":true},
   {"name":"<Input.HeadingInput>","valueTypes":["Degree"],"readVia":["rs232In"],"source":"interface","dynamic":true},
   {"name":"AIRSPEED MACH","valueTypes":["Mach"],"readVia":["rs232In"],"source":"interface"},
   {"name":"AIRSPEED TRUE","valueTypes":["Knots"],"readVia":["rs232In"],"source":"interface"},

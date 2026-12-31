@@ -307,6 +307,10 @@ is not told apart: `PLANE ALT ABOVE GROUND` is listed (`receiver`), although onl
 it. An identifier in a name is looked up among the constants of the module, so a local variable with the name of such a
 constant is listed with the constant's value.
 
+A function that reads or writes the name it is given (`UNIT.sites.nameFunctions`) counts at each of its calls as what it
+does with its first two parameters, the name and the value type: `seedRuntimeOverride` reads and writes every LVar it is
+called with.
+
 The lists hold what the unit's own code names, not what classes of the SDK read for it. An SDK class that reaches
 SimVars, itself or through others it names, stops the script unless `UNIT.sites.sdk.known` lists it with the reason why
 no list lacks a name for it.

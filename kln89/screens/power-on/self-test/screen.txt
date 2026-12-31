@@ -3,7 +3,7 @@ title The Self Test page as it first appears after power-on
 bar none
 text
 |34.5 nm     |
-|Baro:29.92"  Alt  399ft|
+|Baro:29.92"  Alt  400ft|
 |RMI 130°     OBS 360°  |
 |ANNUN ON     Pass  Ok? |
 mask

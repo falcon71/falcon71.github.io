@@ -55,7 +55,7 @@ describe('against an independent look at the source', () => {
 		const named = (call: string) => sorted([...code.matchAll(new RegExp(`(?:${call})\\(\\s*${NAME}`, 'g'))]
 			.map(m => (m[1] ?? m[2] ?? m[3]).replace(/\$\{(\w+)\}/g, '<$1>')));
 		expect(named('GetSimVarValue|\\.read')).toEqual(sorted(lists.simVarsRead.filter((s: any) => !s.dynamic).map((s: any) => s.name)));
-		expect(named('SetSimVarValue|\\.write')).toEqual(sorted(lists.simVarsWritten.map((s: any) => s.name)));
+		expect(named('SetSimVarValue|\\.write').filter(name => !name.startsWith('K:'))).toEqual(sorted(lists.simVarsWritten.map((s: any) => s.name)));
 		expect(sorted(matches(code, /'(K:\w+)'/g))).toEqual(lists.kEvents.map((k: any) => k.name));
 	});
 
@@ -68,7 +68,7 @@ describe('against an independent look at the source', () => {
 		const paths = lists.panelKeys.map((k: any) => k.path);
 		expect(paths[0]).toBe('Approval');
 		expect(paths[paths.indexOf('Input.Airdata.IsInterfaced') + 1]).toBe('Input.Airdata.BaroSource');
-		const elements = matches(read('kln89/cfg/panel.xml').replace(/<!--[\s\S]*?-->/g, ''), /<(\w+)>[^<\s][^<]*<\//g).filter(name => name !== 'Name');
+		const elements = matches(read('kln89/cfg/panel.xml').replace(/<!--[\s\S]*?-->/g, ''), /<(\w+)>[^<]*<\/\1>/g).filter(name => name !== 'Name');
 		expect(lists.panelKeys.filter((k: any) => k.inSample).map((k: any) => k.path.split('.').at(-1))).toEqual(elements);
 	});
 });

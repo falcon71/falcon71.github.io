@@ -12,6 +12,12 @@
       "values": "true = electricity available.",
       "sign": ""
     },
+    "<Input.EmergencyBattery.ElectricitySimVar>": {
+      "meaning": "",
+      "unit": "",
+      "values": "",
+      "sign": ""
+    },
     "<Input.HeadingInput>": {
       "meaning": "Magnetic heading (PLANE HEADING DEGREES GYRO for true). Read only with Input.Airdata.IsInterfaced.",
       "unit": "",

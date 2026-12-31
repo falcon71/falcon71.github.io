@@ -203,6 +203,56 @@ describe('extractSites', () => {
 		]);
 	});
 
+	it('follows a name through a local constant, but not through a variable or a parameter', () => {
+		const config = {dynamicNames: {'this.settings.battery': 'Input.Battery'}};
+		expect(brief(sitesOf(`function f() {
+			const name = this.settings.battery;
+			const on = name !== "" && !!this.interconnect.power.read(name, SimVarValueType.Bool);
+		}`, config))).toEqual([['read', '<Input.Battery>', 'Bool', 'power', false]]);
+		expect(() => sitesOf(`function f() {
+			let name = this.settings.battery;
+			this.interconnect.power.read(name, SimVarValueType.Bool);
+		}`, config)).toThrow(/unit\/A.ts:3: the name name is in a form/);
+		expect(() => sitesOf(`function f() {
+			const name = this.settings.battery;
+			return (name) => this.interconnect.power.read(name, SimVarValueType.Bool);
+		}`, config)).toThrow(/unit\/A.ts:3: the name name is in a form/);
+	});
+
+	describe('a function that reads and writes the name it is given', () => {
+		const SEED = `export function seed(lvar: string, unit: string, start: number): number {
+			const current = Number(SimVar.GetSimVarValue(lvar, unit));
+			if (!current) SimVar.SetSimVarValue(lvar, unit, start);
+			return current;
+		}`;
+		const seeded = (text: string, seed = SEED) => sitesOfFiles({'unit/A.ts': text, 'core/seed.ts': seed}, {nameFunctions: {seed: 'core/seed.ts'}});
+
+		it('is a site of each kind at every call', () => {
+			expect(brief(seeded('seed(settings.lvars.POWER, SimVarValueType.Bool, 1);\nseed(settings.lvars.VOLUME, SimVarValueType.Number, 2);'))).toEqual([
+				['read', 'L:KLN90B_Power', 'Bool', 'direct', false], ['write', 'L:KLN90B_Power', 'Bool', 'direct', false],
+				['read', 'L:KLN90B_Volume', 'Number', 'direct', false], ['write', 'L:KLN90B_Volume', 'Number', 'direct', false],
+			]);
+			expect(brief(seeded('seed(settings.lvars.POWER, SimVarValueType.Bool, 1);', 'export function seed(n, u) { return SimVar.GetSimVarValue(n, u); }')))
+				.toEqual([['read', 'L:KLN90B_Power', 'Bool', 'direct', false]]);
+		});
+
+		it('still reads a name of its own in it', () => {
+			const own = SEED.replace('return current', "SimVar.GetSimVarValue('OWN', SimVarValueType.Bool); return current");
+			expect(brief(seeded('seed(settings.lvars.POWER, SimVarValueType.Bool, 1);', own))).toContainEqual(['read', 'OWN', 'Bool', 'direct', false]);
+		});
+
+		it('stops when it is passed on or renamed, never called, gone, or no longer hands its name and type through', () => {
+			const call = 'seed(settings.lvars.POWER, SimVarValueType.Bool, 1);';
+			expect(() => seeded(`${call}\nconst other = seed;`)).toThrow(/unit\/A.ts:2: seed is used in a form/);
+			expect(() => seeded(`import {seed as other} from "../core/seed";\n${call}`)).toThrow(/unit\/A.ts:1: seed is used in a form/);
+			expect(() => seeded('')).toThrow(/seed of core\/seed.ts is never called/);
+			expect(() => seeded(call, 'export const x = 1;')).toThrow(/core\/seed.ts: no function seed found/);
+			expect(() => seeded(call, 'export function seed(n, u) { return 1; }')).toThrow(/seed neither reads nor writes/);
+			expect(() => seeded(call, 'export function seed(n, u) { return SimVar.GetSimVarValue(n, "number"); }')).toThrow(/core\/seed.ts:1: the name n is in a form/);
+			expect(() => seeded(call, 'export function seed(n, u) { return SimVar.GetSimVarValue(u, n); }')).toThrow(/core\/seed.ts:1: the value type n is/);
+		});
+	});
+
 	it('does not see comments, the pass-through of a port or a write that is none of a port', () => {
 		expect(sitesOf(`
 			//SimVar.SetSimVarValue('GPS A', SimVarValueType.Bool, false);

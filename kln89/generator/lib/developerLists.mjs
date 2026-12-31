@@ -25,7 +25,7 @@ export const UNIT = {
         document: "xmlConfig",
         held: {
             KLN89BPlaneSettingsParser: {getName: "379f7de7d4fa", getHeadingSimVar: "f5165dc55fcd", getNumber: "93e202cfc576", getFullFuel: "cd2f2cdd529a"},
-            PanelXmlReader: {getString: "f22ef09fbe14", getNonEmptyString: "af81b20ed670", getBoolean: "082808af9deb", getChoice: "c243cfe2d1db", reject: "de50ae178697", getText: "091b7a110e83"},
+            PanelXmlReader: {getString: "f22ef09fbe14", getNonEmptyString: "af81b20ed670", getBoolean: "082808af9deb", getChoice: "c243cfe2d1db", reject: "de50ae178697", getText: "47e65bc58b8f"},
         },
         sampleFile: "kln89/cfg/panel.xml",
     },
@@ -39,8 +39,11 @@ export const UNIT = {
         dynamicNames: {
             "this.options.input.headingSimVar": "Input.HeadingInput",
             "this.settings.input.electricitySimVar": "Input.ElectricitySimVar",
+            "this.settings.input.emergencyBattery.electricitySimVar": "Input.EmergencyBattery.ElectricitySimVar",
             "this.settings.input.busVoltageSimVar": "Input.BusVoltageSimVar",
         },
+        // Gives an LVar that overrides a key its start value, unless one is set already
+        nameFunctions: {seedRuntimeOverride: "klncore/src/settings/RuntimeOverride.ts"},
         sdk: {
             file: "node_modules/@microsoft/msfs-sdk/msfssdk.js",
             known: {
