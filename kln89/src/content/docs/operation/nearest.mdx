@@ -134,7 +134,7 @@ To fly direct to the nearest airport:
 
 ## The nearest airspaces, flight service stations and Center
 
-The last three choices of the menu, `SUA?`, `FSS?` and `CTR?`, show pages of their own, which belong to no page type. The status column names them SUA 1, FSS 1 and CTR. With no airspace or no flight service station to show, `SUA?` and `FSS?` answer with `No` `Nrst` and the menu stays.
+The last three choices of the menu, `SUA?`, `FSS?` and `CTR?`, show pages of their own, which belong to no page type. The status column names them SUA 1, FSS 1 and CTR. With no airspace, flight service station or Center to show, they answer with `No` `Nrst` and the menu stays.
 
 To leave these pages, turn the outer knob either way: the page you came from before <kbd>NRST</kbd> shows again, and the knob does not turn it ([Pages that no knob reaches](/kln89/unit/controls-and-display/#pages-that-no-knob-reaches)). <DirectToKey /> opens the Direct To page over them with the active waypoint as [the default waypoint](/kln89/operation/direct-to/#the-default-waypoint), because they show no waypoint of their own.
 
@@ -156,7 +156,7 @@ Within the edge of an airspace, the bearing line gives way to where you are vert
 
 The unit takes a Class B, Class C, TMA or CTA as one cylinder below its highest ceiling, so under an outer shelf it reports you inside.
 
-The page keeps its airspace as the list is renewed: the rank changes with the order, and an airspace that is no longer among the five loses its rank.
+The page keeps its airspace as the list is renewed: the rank changes with the order, and when the airspace is no longer among the five, the page closes.
 
 SUA 1 only shows what is near. The [special use airspace alert](/kln89/operation/alerts/#the-airspace-alert) warns you of an airspace ahead.
 
@@ -174,9 +174,7 @@ CTR shows the frequencies of the area control center (ACC or ARTCC) whose airspa
 
 <KlnScreen screen="pages/ctr/ctr" />
 
-Outside every Center, over the ocean for example, the page is blank.
-
-{/* kln90b#654: describes the current behavior; the fix makes CTR? answer No Nrst outside every Center, with the menu staying */}
+Outside every Center, over the ocean for example, `CTR?` gives `No` `Nrst`.
 
 ## Where to go next
 

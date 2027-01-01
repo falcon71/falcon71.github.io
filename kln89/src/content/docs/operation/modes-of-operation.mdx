@@ -183,13 +183,15 @@ To change the CDI scale factor:
 
 <KlnScreen screen="navigation/cdi-scale" />
 
+{/* ahead of the KLN 90B, issue 671: the KLN 90B manual still describes the behavior before the fix */}
+
 Which scale factors you can select depends on the mode:
 
 - **En route:** ±0.30, ±1.00 and ±5.00 NM.
-- **Approach arm mode:** ±0.30 and ±1.00 NM, and ±5.00 NM only while the scale factor is still ±5.00 NM. Once you leave ±5.00 NM in approach arm mode, you cannot select it again.
+- **Approach arm mode:** ±0.30 and ±1.00 NM, and ±5.00 NM only while you are farther from the airport than the distance at which the unit arms the approach by itself.
 - **Approach active mode:** ±0.30 NM only.
 
-The approach modes narrow and widen the scale factor by themselves ([The CDI scale factor along the approach](/kln89/operation/approaches/#the-cdi-scale-factor-along-the-approach)). En route the scale factor changes only when you change it.
+The approach modes narrow and widen the scale factor by themselves ([The CDI scale factor along the approach](/kln89/operation/approaches/#the-cdi-scale-factor-along-the-approach)). Otherwise the scale factor changes only when you change it.
 
 ## Magnetic variation
 

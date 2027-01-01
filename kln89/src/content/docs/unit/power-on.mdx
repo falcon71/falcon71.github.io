@@ -18,6 +18,18 @@ The screen is dark at first, then shows a logo and the [Power-On page](#the-powe
 
 A loss of electrical power to the unit of up to 1.5 seconds changes nothing: the unit carries on. A longer loss turns the unit off like the knob, and when the power returns with the power knob on, the unit starts the sequence from the beginning.
 
+### `Turning Power Off`
+
+<Callout kind="availability">
+The prompt appears only in an aircraft with an emergency battery that supplies the unit. Not every aircraft has one.
+</Callout>
+
+When such an aircraft loses its electrical power, the unit goes on without a break on the emergency battery and asks you whether to stay on. Press any button of the unit or turn the outer or the inner knob before the seconds run out, and the unit stays on with the page you were on.
+
+<KlnScreen screen="power-on/power-off-prompt" />
+
+Without an answer within 30 seconds the unit turns itself off to save the battery. It starts again by itself with the power-on sequence when the electrical power returns. To run it on the battery before that, turn the power knob off and on.
+
 ### An aircraft loaded with the engine running
 
 <Callout kind="sim-only">
@@ -69,13 +81,13 @@ The Initialization page shows the date, the time and the position from which the
 
 <KlnScreen screen="power-on/initialization-page" />
 
-The cursor is on `Ok?` when the page appears, so that one <kbd>ENT</kbd> leaves a page that needs no correction. To correct something, turn the outer knob counterclockwise to the field. Each entry takes effect at its own <kbd>ENT</kbd>, before you leave the page. Once the unit is NAV ready, the cursor skips the date and the time.
+The cursor is on `Ok?` when the page appears, so that one <kbd>ENT</kbd> leaves a page that needs no correction. To correct something, turn the outer knob counterclockwise to the field. A date or a time takes effect at its own <kbd>ENT</kbd>, a position only with <kbd>ENT</kbd> on `Ok?`. Once the unit is NAV ready, the cursor skips the date and the time.
 
 With the cursor off, <kbd>ENT</kbd> does not leave the page. Press <kbd>CRSR</kbd>, which puts the cursor on the date, or on the time zone once the unit is NAV ready, and turn the outer knob clockwise to `Ok?`.
 
 You can choose the time zone at the end of the top line here: with the cursor on it, the inner knob steps through the zones, and the change needs no <kbd>ENT</kbd>. The system time zone ([The time zone](/kln89/pages/set/#the-time-zone)) changes how the unit shows the date and the time everywhere, and the unit keeps it.
 
-`WPT:` takes the position of a waypoint: enter its identifier ([Entering an identifier](/kln89/operation/waypoints/#entering-an-identifier)) and press <kbd>ENT</kbd> once. The unit shows no waypoint page to approve; it takes the position and moves the cursor to `Ok?`. When several waypoints have the identifier, you choose one on the Duplicate Waypoint page first.
+`WPT:` takes the position of a waypoint: enter its identifier ([Entering an identifier](/kln89/operation/waypoints/#entering-an-identifier)) and press <kbd>ENT</kbd> once. The unit shows no waypoint page to approve; it puts the position on the page and moves the cursor to `Ok?`. When several waypoints have the identifier, you choose one on the Duplicate Waypoint page first.
 
 <KlnScreen screen="power-on/initialization-page-waypoint" />
 
@@ -123,8 +135,9 @@ An aircraft loaded with the engine running skips the page, and the unit takes th
 
 ## The first page
 
-{/* kln90b#641: describes the current behavior; the maintainer checks in the trainer which page follows when the last active waypoint is no airport */}
-After the last of the power-on pages the unit shows APT 5 of the last active waypoint when that was an airport, and otherwise NAV 1. A waypoint that has left the database meanwhile brings a message such as `WPT  KSEA Deleted`, with its identifier.
+{/* ahead of the KLN 90B, issue 641: the KLN 90B manual still describes the behavior before the fix */}
+
+After the last of the power-on pages the unit shows APT 5 when the waypoint that was active when you turned the unit off was an airport with frequencies, and otherwise NAV 1. When it was a waypoint of an approach, the unit shows APT 5 of the airport of the approach, so that after the landing you have the frequencies of the airport you are at. A waypoint that has left the database meanwhile brings a message such as `WPT  KSEA Deleted`, with its identifier.
 
 ## Initializing the position and the time
 
@@ -138,10 +151,10 @@ To correct the position on the Initialization page:
 
 1. With the cursor on `Ok?`, turn the outer knob counterclockwise to `WPT:`.
 2. Enter the identifier of a waypoint close to the aircraft with the knobs.
-3. Press <kbd>ENT</kbd>. The unit takes the position and moves the cursor to `Ok?`.
-4. Press <kbd>ENT</kbd>. The unit goes on to the next power-on page.
+3. Press <kbd>ENT</kbd>. The unit puts the latitude and longitude of the waypoint on the page and moves the cursor to `Ok?`.
+4. Press <kbd>ENT</kbd>. The unit takes the position and goes on to the next power-on page.
 
-The closer the waypoint is to the aircraft, the shorter the search. You can enter the latitude and longitude instead, and <kbd>ENT</kbd> on each gives it to the unit.
+The closer the waypoint is to the aircraft, the shorter the search. You can enter the latitude and longitude instead, each with its own <kbd>ENT</kbd>, and then press <kbd>ENT</kbd> on `Ok?`.
 
 To correct the date and the time on the Initialization page:
 

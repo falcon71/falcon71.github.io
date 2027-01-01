@@ -57,3 +57,8 @@ The page is largely new inside the KLN 90B's sections; read The Power-On page, T
 - Filed: kln90b#639 (the reference airport of the Initialization page does not follow a first fix), with its comment at the field `ref` of the three screens
   `power-on/initialization-page*`; kln90b#641 (question: the first page when the last active waypoint is
   no airport; the maintainer checks the trainer), with its comment at The first page.
+
+## The pin 11e8729f (2027-01-01)
+
+The section `#turning-power-off` (an aircraft with an emergency battery) with the screen `power-off-prompt` is new and has no source in the KLN 90B's
+manual. The comments of kln90b#639 and kln90b#641 are resolved.

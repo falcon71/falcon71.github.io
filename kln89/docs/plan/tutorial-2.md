@@ -48,7 +48,7 @@ Under `kln89/screens/tutorial-2/`, staged from `kln89/screens/shared/tut2.ts`. W
 `fpl-0-star`, `apt-8-approach`, `apt-8-iaf`, `apt-8-load`, `fpl-0-done`, `fpl-0-done-approach`, `direct-to-ykm`, `nav-radial`,
 `obs-titon`, `alt-baro`, `direct-to-fevas`. With an id of their own: `fpl-0-delete`, `fpl-0-dtk`, `nav-1-obs-284`, `nav-1-leg-titon`,
 `alt-1-cascades`, `nav-4-cascades`, `alt-2-vnav-covog`, `nav-1-vnav-countdown`, `nav-1-vnav-arm`, `nav-1-descent`, `nav-4-apr`,
-`nav-1-past-threshold`, `alt-2-vnav-kbfi`.
+`nav-4-past-threshold`, `alt-2-vnav-kbfi`.
 
 ## As written (2026-12-29)
 
@@ -70,5 +70,5 @@ APT 7 on a unit without APT 8.
 The maintainer flew the page and confirmed that no other airspaces lie along the route, and that NAV 1 is right for the descent, because NAV 4
 cannot show VNAV. The groundspeed and the vertical speed of the descent are examples; the page gives the rule of thumb for 3°.
 
-**When kln90b#653 is fixed,** the missed approach is flown from NAV 4, which the maintainer prefers there: `nav-1-past-threshold` gives way to a screen
-of NAV 4 past the threshold, and the turn to NAV 1 goes, as in the KLN 90B's tutorial. The comment on the page says so.
+**Since the pin 11e8729f (2027-01-01)** the missed approach is flown from NAV 4, as the maintainer prefers: `nav-4-past-threshold` replaced
+`nav-1-past-threshold`, and the turn to NAV 1 is gone, as in the KLN 90B's tutorial.

@@ -29,9 +29,7 @@ To read the messages:
 
 <KlnScreen screen="messages/msg-page" />
 
-{/* kln90b#668: describes the current behavior; the fix makes the cursor stay on its field beneath the MSG page */}
-
-<kbd>MSG</kbd> closes an entry that you have open without storing it and turns the cursor off; only on an ALT or FPL page does the cursor stay on. The Direct To page and the pages that only the <kbd>NRST</kbd> button opens close as well: you come back to the page beneath them.
+<kbd>MSG</kbd> closes an entry that you have open without storing it, and the cursor stays on its field. The Direct To page closes as well: you come back to the page beneath it.
 
 The page holds four lines, and a message is never split: one that does not fit under the messages above it goes to the next page. The page lists the messages the unit held when you opened it. A message that arrives while the page is open is not on it, and the message prompt flashes once you close the page: open it again.
 
@@ -39,7 +37,7 @@ A message counts as read when it has been on a page you had in view: the message
 
 Besides <kbd>MSG</kbd>, these close the MSG page:
 
-- **A step of either knob** (the inner knob pushed in or pulled out), and the <kbd>CRSR</kbd> button. The same step then acts on the page beneath: a step of the outer knob moves that page on, and <kbd>CRSR</kbd> turns the cursor on (off, where it stayed on), on the page beneath.
+- **A step of either knob** (the inner knob pushed in or pulled out), and the <kbd>CRSR</kbd> button. The same step then acts on the page beneath: a step of the outer knob moves that page on, or the cursor where it stayed on, and <kbd>CRSR</kbd> turns the cursor on (off, where it stayed on), on the page beneath.
 - **<DirectToKey />**, <kbd>NRST</kbd>, <kbd>ALT</kbd> and <kbd>OBS</kbd>. The page closes, and the Direct To page, the menu of the nearest lists or an ALT page shows at once; <kbd>OBS</kbd> changes the course mode.
 
 <kbd>CLR</kbd> and <kbd>ENT</kbd> do nothing on the MSG page.

@@ -27,7 +27,7 @@ To fly direct to a waypoint that you enter:
 
 <KlnScreen screen="pages/apt/apt-confirm" />
 
-4. Press <kbd>ENT</kbd> again to approve the waypoint page. The direct-to is active: the unit shows NAV 1 with its cursor off.
+4. Press <kbd>ENT</kbd> again to approve the waypoint page. The direct-to is active: the unit shows NAV 1 with its cursor off, or NAV 4 if you started there.
 
 When more than one waypoint has the identifier, the first <kbd>ENT</kbd> shows the Duplicate Waypoint page, and the waypoint page follows your choice. [Entering an identifier](/kln89/operation/waypoints/#entering-an-identifier) explains the entry and [Approving the waypoint page](/kln89/operation/waypoints/#approving-the-waypoint-page) what the second <kbd>ENT</kbd> does. An identifier that no waypoint has brings up the offer to create one; see [Creating a waypoint from the Direct To page or a flight plan](/kln89/operation/user-waypoints/#creating-a-waypoint-from-the-direct-to-page-or-a-flight-plan).
 
@@ -41,7 +41,9 @@ The unit lays a great circle from the position where you approve the direct-to t
 
 <KlnScreen screen="direct-to/nav-1" />
 
-The unit shows NAV 1 after every direct-to, whichever page you were on.
+{/* ahead of the KLN 90B, issue 728: the KLN 90B manual still describes the behavior before the fix */}
+
+The unit shows NAV 1 after a direct-to, whichever page you were on, except NAV 4: when you press <DirectToKey /> on NAV 4, the unit returns to the map.
 
 In leg mode, where the unit reads the external indicator, [`Adj Nav Crs to nnn°`](/kln89/operation/modes-of-operation/#adj-nav-crs-to-nnn) appears when the indicator stays off the new desired track; turn the indicator to the course nnn. Where the unit cannot read the indicator, a direct-to in leg mode that changes the desired track raises [`GPS Course is nnn°`](/kln89/operation/modes-of-operation/#gps-course-is-nnn); turn the indicator to that course.
 
@@ -54,10 +56,8 @@ The Direct To page offers a default waypoint, the first of these that applies, s
 1. **FPL 0 with the cursor on a waypoint:** that waypoint. Only FPL 0 offers a waypoint, not FPL 1 to FPL 25.
 2. **NAV 4 with the inner knob pulled out:** the waypoint shown in the scanning window.
 3. **A waypoint page that shows a waypoint:** that waypoint. These are the APT, VOR, NDB, INT and USR pages, the ACT pages and every waypoint of a nearest list. The SUA, FSS and CTR pages and NAV 1 to NAV 3 are no waypoint pages, and a waypoint page without a waypoint offers none.
-4. **The active waypoint.** Once you have passed the <Term t="MAP" />, the unit offers the first waypoint of the missed approach instead, the airport behind the approach when the missed approach has no waypoint, and a blank identifier when nothing follows. Opened from NAV 4 with the inner knob pushed in, the Direct To page still offers the missed approach point then, so check the identifier when you start the missed approach.
+4. **The active waypoint.** Once you have passed the <Term t="MAP" />, the unit offers the first waypoint of the missed approach instead, the airport behind the approach when the missed approach has no waypoint, and a blank identifier when nothing follows.
 5. **A blank identifier,** when there is no active waypoint. The cursor stands on the empty cells.
-
-{/* kln90b#653: describes the current behavior; the fix makes NAV 4 with the knob pushed in offer the first waypoint of the missed approach like the other pages */}
 
 <KlnScreen screen="direct-to/default-waypoint" />
 
@@ -65,7 +65,7 @@ To fly direct to the default waypoint:
 
 1. Press <DirectToKey />. The Direct To page shows the default waypoint, flashing.
 2. Check the identifier. If it is not the waypoint you want, enter another identifier with the inner knob, or leave the page ([Leaving the Direct To page](#leaving-the-direct-to-page)).
-3. Press <kbd>ENT</kbd>. The direct-to is active: the unit shows NAV 1 with its cursor off.
+3. Press <kbd>ENT</kbd>. The direct-to is active: the unit shows NAV 1 with its cursor off, or NAV 4 if you started there.
 
 A default from a waypoint page brings up [`Used as:`](#used-as-a-waypoint-of-the-approach-that-fpl-0-holds-more-than-once) first when the approach uses the waypoint and the waypoint has more than one use in FPL 0.
 

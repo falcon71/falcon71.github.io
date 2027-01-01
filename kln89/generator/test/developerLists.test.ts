@@ -73,7 +73,8 @@ describe('against an independent look at the source', () => {
 	});
 });
 
-describe('the whole unit', () => {
+// Each test extracts the lists several times, next to the capture tests that load the machine
+describe('the whole unit', {timeout: 60_000}, () => {
 	/** The lists of the pinned source with a line added to one file */
 	const listsWith = (file: string, line: string) => buildLists({
 		...source, bytes: (name: string) => name === file ? Buffer.from(`${read(file)}\n${line}`) : source.bytes(name),

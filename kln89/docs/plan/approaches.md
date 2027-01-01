@@ -72,3 +72,8 @@ Approved by the maintainer on 2026-12-28. The page was reviewed in two rounds; s
 3. kln90b#672: a typed direct-to to the first waypoint of an approach that is also its holding point flies to the holding point without a question (KLN 89; comment in Direct-to, "`Used as`").
 
 **Open issues whose fix changes the page or its screens:** kln90b#653 (the missed approach from NAV 4).
+
+## The pin 11e8729f (2027-01-01)
+
+The comments of kln90b#653 and kln90b#670 are resolved. The CDI scale factor changes gradually in both directions, and NAV 1 shows the factor in use;
+the drawing follows. The paragraphs carry marks, because the KLN 90B's pin lacks the changes.

@@ -4,7 +4,7 @@
  * KOLM over the IAF CARRO, flown from KSEA. The x axis is the way along the route, not to scale, with the places where
  * the scale changes: 30 NM from KOLM (the approach arms, and the scale goes from 5 NM to 1 NM gradually), CARRO,
  * BOSTO, 2 NM before the FAF OPOYU (the approach becomes active, the scale goes down with the distance to OPOYU), OPOYU,
- * the MAP RW17, and the direct-to CORER of the missed approach (back to arm mode, 1 NM at once). The y axis carries the
+ * the MAP RW17, and the direct-to CORER of the missed approach (back to arm mode, gradually up to 1 NM). The y axis carries the
  * three scale factors, spaced evenly rather than to scale. The modes stand above the line.
  * Drawings use currentColor and the theme variables only, so they work in light and dark mode.
  */
@@ -18,8 +18,8 @@ const { caption } = Astro.props;
 const Y5 = 70;
 const Y1 = 160;
 const Y03 = 230;
-const X = {start: 100, arm: 150, armed: 190, carro: 270, bosto: 350, act: 420, faf: 490, map: 560, dct: 600, end: 640};
-const line = `M${X.start},${Y5} H${X.arm} L${X.armed},${Y1} H${X.act} L${X.faf},${Y03} H${X.dct} V${Y1} H${X.end}`;
+const X = {start: 100, arm: 150, armed: 190, carro: 270, bosto: 350, act: 420, faf: 490, map: 560, dct: 590, rearmed: 620, end: 640};
+const line = `M${X.start},${Y5} H${X.arm} L${X.armed},${Y1} H${X.act} L${X.faf},${Y03} H${X.dct} L${X.rearmed},${Y1} H${X.end}`;
 const marks = [
 	{x: X.arm, name: '30 NM', role: 'to KOLM'},
 	{x: X.carro, name: 'CARRO', role: 'IAF'},

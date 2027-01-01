@@ -1,0 +1,28 @@
+<Field id="waypoints" title="Waypoints of the flight plan">
+	The waypoints of FPL 0 that lie on the map, each as a small square with its identifier. A waypoint of an approach is labeled without its suffix.
+</Field>
+
+<Field id="aircraft" title="Aircraft">
+	The aircraft: a diamond in north up and desired track up, an aircraft symbol in actual track up and heading up. In north up it is in the middle of the map, in the other map orientations three quarters of the way down.
+</Field>
+
+<Field id="dis" title="Distance to the active waypoint">
+	The direct distance to the active waypoint, never the distance along the route or the arc. It shows one decimal below 100 NM and whole NM from 100 NM. It shows `--.-` without a position or an active waypoint, and in approach active mode when the unit has lost its integrity.
+</Field>
+
+<Field id="active" title="Active waypoint">
+	The identifier of the [active waypoint](/kln89/operation/modes-of-operation/#the-active-waypoint). A waypoint of an approach shows with its suffix. It shows dashes when there is no active waypoint, and it flashes during [waypoint alerting](/kln89/operation/sequencing/#waypoint-alerting). A page that shows the active waypoint itself, such as NAV 1, has the groundspeed here instead.
+</Field>
+
+<Field id="mode" title="Mode annunciation">
+	The mode annunciation shows the course mode of the unit. `Leg` is [leg mode](/kln89/operation/modes-of-operation/#leg-mode): navigation along a leg, from one waypoint to the next. In [OBS mode](/kln89/operation/modes-of-operation/#obs-mode) the field shows the selected course, such as `351`.
+</Field>
+
+<Field id="bottom" title="Cross-track error">
+	<p>The field of NAV 4 in the last line of the status column, where other pages show their page identification. Here it shows the <Term t="XTK">cross-track error</Term>, with an arrow that points to the side you must fly to for getting back on the course: two decimals below 1, one from 1, in the distance unit of SET 8, and dashes while the unit has no cross-track error.</p>
+	<p>It is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> steps to the desired track, to the groundspeed and to the estimated time en route to the active waypoint ([The status column of NAV 4](/kln89/pages/nav/#the-status-column-of-nav-4)). The unit keeps the choice while it is off.</p>
+</Field>
+
+<Field id="range" title="Range scale">
+	The range scale: the distance from the aircraft to the top of the map. With the cursor on it, the inner knob steps through the range scales and `AUTO`, wraps around, and the map follows at once. With `AUTO` chosen and the cursor off, it shows the range scale in use ([The range scale and AUTO](/kln89/pages/nav/#the-range-scale-and-auto)).
+</Field>

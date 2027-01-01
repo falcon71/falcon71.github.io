@@ -617,15 +617,19 @@ export async function approachActive(u: HeadlessUnit): Promise<void> {
 	await onLeg(u, 'AUBRN', 'DUANE', 1.8, 3000);
 }
 
-/** Past the threshold of runway 32L, the MAP, by 1 NM on the extended final approach course, in approach active mode. */
+/**
+ * NAV 4 past the threshold of runway 32L, the MAP, by 1 NM on the extended final approach course, in approach active mode.
+ * The pilot has set NAV 4 up for the approach and stays on it.
+ */
 export async function pastThreshold(u: HeadlessUnit): Promise<void> {
 	await approachActive(u);
+	await showApproachMap(u);
 	await pastWaypoint(u, 'AUBRN', 'DUANE', 'RW32L', 2000);
 	await onLeg(u, 'DUANE', 'RW32L', 1, 500);
 	await onLeg(u, 'DUANE', 'RW32L', -0.95, 1000);
 }
 
-/** The missed approach: the Direct To page past the MAP, which offers its first waypoint. */
+/** The missed approach: the Direct To page opened from NAV 4 past the MAP, which offers its first waypoint. */
 export async function directToFevas(u: HeadlessUnit): Promise<void> {
 	await pastThreshold(u);
 	u.panel.directTo();

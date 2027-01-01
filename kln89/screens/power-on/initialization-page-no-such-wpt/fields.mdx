@@ -11,12 +11,11 @@
 </Field>
 
 <Field id="wpt" title="Waypoint of the position">
-	`WPT:` takes the position from a waypoint: enter its identifier and press <kbd>ENT</kbd> once. The unit shows no waypoint page to approve; it takes the position of the waypoint and moves the cursor to `Ok?`. The field is blank until you enter one.
+	`WPT:` takes the position from a waypoint: enter its identifier and press <kbd>ENT</kbd> once. The unit shows no waypoint page to approve; it puts the position of the waypoint on the page and moves the cursor to `Ok?`. The field is blank until you enter one.
 </Field>
 
 <Field id="ref" title="Reference airport">
-	`Ref` names the airport nearest to the position on the page, within 200 NM, so that you can check the position. It is blank without one. It belongs to the position that the page showed when it appeared or that you entered last, and so do the radial and the distance.
-	{/* kln90b#639: describes the current behavior; the fix makes the reference follow the position on the page */}
+	`Ref` names the airport nearest to the position on the page, within 200 NM, so that you can check the position. It is blank without one.
 </Field>
 
 <Field id="message" title="No such waypoint">
@@ -28,7 +27,7 @@
 </Field>
 
 <Field id="ok" title="Leave the page">
-	<kbd>ENT</kbd> with the cursor on `Ok?` leaves the page. The unit then shows the next power-on page.
+	<kbd>ENT</kbd> with the cursor on `Ok?` gives the unit a position that you entered and leaves the page. The unit then shows the next power-on page.
 </Field>
 
 <Field id="distance" title="Distance from the reference airport">

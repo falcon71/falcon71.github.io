@@ -3,19 +3,19 @@
     "<Input.BusVoltageSimVar>": {
       "meaning": "Bus voltage, shown on SET 10. When the pilot has switched the alert on, the unit alerts once the voltage has stayed below Input.BusVoltageAlert for longer than Input.BusVoltageAlertDelay.",
       "unit": "",
-      "values": "0 or less, or more than 99.9 V: SET 10 shows dashes, no alert.",
+      "values": "Taken as 0 while Input.ElectricitySimVar is false.",
       "sign": ""
     },
     "<Input.ElectricitySimVar>": {
-      "meaning": "The unit is powered while it is true and the power knob is on.",
+      "meaning": "The unit is powered while the power knob is on and this is true or the emergency battery can supply it.",
       "unit": "",
       "values": "true = electricity available.",
       "sign": ""
     },
     "<Input.EmergencyBattery.ElectricitySimVar>": {
-      "meaning": "",
+      "meaning": "Whether the emergency battery can supply the unit. While it is true, the unit runs on the battery when Input.ElectricitySimVar is false or the bus voltage is below Input.EmergencyBattery.UseBelowVoltage.",
       "unit": "",
-      "values": "",
+      "values": "true = battery available.",
       "sign": ""
     },
     "<Input.HeadingInput>": {
@@ -129,7 +129,7 @@
     "GPS CDI SCALING": {
       "meaning": "Full-scale deflection of the D-bar.",
       "unit": "",
-      "values": "5 NM at power-on and on the Self Test page. 0.3, 1 or 5 NM en route, as the pilot sets it. In approach arm mode 5 NM ramps down to 1 NM once the aircraft is within 30 NM of the airport; 1 and 0.3 NM stay. In approach active mode it ramps down to 0.3 NM, reached at the FAF.",
+      "values": "5 NM at power-on and on the Self Test page. 0.3, 1 or 5 NM en route, as the pilot sets it. In approach arm mode 5 NM ramps down to 1 NM once the aircraft is within 30 NM of the airport; 1 and 0.3 NM stay. In approach active mode it ramps down to 0.3 NM, reached at the FAF. When the mode ends, it widens over 30 s to 1 or 5 NM, unless the pilot has set a smaller scale.",
       "sign": ""
     },
     "GPS DRIVES NAV1": {

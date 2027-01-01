@@ -87,9 +87,9 @@ FPL 0 holds one approach. Loading a second one, also the same approach with anot
 
 Press <kbd>ENT</kbd> to replace it, or <kbd>CLR</kbd> to go back to the waypoints with FPL 0 unchanged. The unit deletes the old approach and puts the new one in front of its own airport, like any approach. When that airport is not in FPL 0, the new approach goes to the end of FPL 0, so an approach to another airport does not go where the old one stood. [Changing or deleting an approach](#changing-or-deleting-an-approach) gives the way from FPL 0.
 
-Loading another approach does not end approach active mode. The unit then flies the legs of the new approach with the CDI scale factor at ±0.30 NM and flags its navigation without RAIM for that mode, as if you were on the final approach ([RAIM in an approach](#raim-in-an-approach)). After the load, return to approach arm mode with a direct-to to the waypoint of the new approach that you are cleared to, or with the GPS APR switch.
+{/* ahead of the KLN 90B, issue 670: the KLN 90B manual still describes the behavior before the fix */}
 
-{/* kln90b#670: describes the current behavior; the fix makes the unit return to approach arm mode */}
+Loading another approach ends approach active mode. The unit returns to en route and arms the new approach like any other, near its airport at once ([Arming the approach](#arming-the-approach)).
 
 ### Where the approach goes in FPL 0
 
@@ -141,11 +141,15 @@ The GPS APR switch, with the ARM annunciator and the ACTV annunciator, is outsid
 
 The unit arms the approach in FPL 0 by itself when the aircraft comes within 30 NM of the approach's airport reference point, straight-line, whichever leg is active. This is approach arm mode, in leg mode and in OBS mode alike. The ARM annunciator of the GPS APR switch lights, and the CDI scale factor narrows ([The CDI scale factor along the approach](#the-cdi-scale-factor-along-the-approach)).
 
-The GPS APR switch arms the approach at any distance. The CDI scale factor then stays where it is until you come within that distance. Pressed in approach arm mode, the switch disarms the approach: the unit returns to en route, the scale widens to ±5.00 NM at once, and the unit does not arm by itself again until you press the switch once more, load an approach anew or turn the unit off and on.
+{/* ahead of the KLN 90B, issue 671: the KLN 90B manual still describes the behavior before the fix */}
+
+The GPS APR switch arms the approach at any distance. The CDI scale factor then stays where it is until you come within that distance. Pressed in approach arm mode, the switch disarms the approach: the unit returns to en route, the scale widens to ±5.00 NM, and the unit does not arm by itself again until you press the switch once more, load an approach anew or turn the unit off and on.
 
 Approach arm mode lasts as long as the approach is in FPL 0, wherever you fly. To return to en route, delete the approach ([Changing or deleting an approach](#changing-or-deleting-an-approach)) or press the GPS APR switch.
 
-On the unit itself only the CDI scale factor shows the approach mode, while the mode annunciation reads `Leg` or the selected course as en route ([The mode annunciations](/kln89/operation/modes-of-operation/#the-mode-annunciations)). Set the second line of NAV 1 to `CDI Scale:` to see it ([The lines that CLR changes](/kln89/pages/nav/#the-lines-that-clr-changes)): it reads `1.0nm` in approach arm mode near the airport and `.30nm` in approach active mode. A factor of the same size that you selected yourself reads the same. The line takes the place of the D-bar; with the cursor on it, <kbd>CLR</kbd> brings the D-bar back.
+{/* ahead of the KLN 90B, issue 660: the KLN 90B manual still describes the behavior before the fix */}
+
+On the unit itself only the CDI scale factor shows the approach mode, while the mode annunciation reads `Leg` or the selected course as en route ([The mode annunciations](/kln89/operation/modes-of-operation/#the-mode-annunciations)). Set the second line of NAV 1 to `CDI Scale:` to see it ([The lines that CLR changes](/kln89/pages/nav/#the-lines-that-clr-changes)): it goes down to `CDI Scale:1.0nm` in approach arm mode near the airport and to `CDI Scale .30nm` in approach active mode. A factor of ±1.00 NM that you selected yourself reads the same; only approach active mode shows `.30nm` without the colon. The line takes the place of the D-bar; with the cursor on it, <kbd>CLR</kbd> brings the D-bar back.
 
 ### `Press ALT To Set Baro`
 
@@ -183,7 +187,9 @@ This is approach active mode: the ACTV annunciator of the GPS APR switch lights,
 
 In OBS mode an armed approach never becomes active, because an approach is flown along its legs. If you are still in OBS mode near the FAF, change to leg mode ([Selecting leg or OBS mode](/kln89/operation/modes-of-operation/#selecting-leg-or-obs-mode)).
 
-These return the unit from approach active mode to approach arm mode, and widen the CDI scale factor to its arm scale at once:
+{/* ahead of the KLN 90B, issue 671: the KLN 90B manual still describes the behavior before the fix */}
+
+These return the unit from approach active mode to approach arm mode, and widen the CDI scale factor to its arm scale:
 
 - **A direct-to,** to any waypoint ([Direct-to](/kln89/operation/direct-to/)). Before the FAF the approach becomes active again by itself once the conditions hold.
 - **The GPS APR switch.** Before the FAF, too, the approach becomes active again at once if the conditions still hold.
@@ -193,18 +199,22 @@ Past the FAF the MAP is the active waypoint, so after one of these the approach 
 
 ## The CDI scale factor along the approach
 
+{/* ahead of the KLN 90B, issues 660 and 671: the KLN 90B manual still describes the behavior before the fix */}
+
 The approach modes change the CDI scale factor by themselves, so that the D-bar becomes more sensitive as you near the runway ([The CDI scale factor](/kln89/operation/modes-of-operation/#the-cdi-scale-factor) gives the factors). Along the approach the factor goes:
 
 1. **En route:** the factor you selected, ±5.00 NM after power-on.
-2. **Armed, near the airport:** down to ±1.00 NM, gradually over 30 seconds. A factor of ±0.30 NM that you selected stays. NAV 1 shows `CDI Scale:1.0nm` as soon as the change starts.
-3. **Active, from where the approach becomes active:** down with the distance to the FAF, from ±1.00 NM, or from what you selected, to ±0.30 NM at the FAF. NAV 1 shows `CDI Scale:.30nm` at once.
+2. **Armed, near the airport:** down to ±1.00 NM, gradually over 30 seconds. A factor of ±0.30 NM that you selected stays. NAV 1 shows the factor in use all along, so its line counts down to `CDI Scale:1.0nm`. If you fly out beyond 30 NM again, the factor returns to ±5.00 NM the same way.
+3. **Active, from where the approach becomes active:** down with the distance to the FAF, from ±1.00 NM to ±0.30 NM at the FAF, where NAV 1 shows `CDI Scale .30nm`. A factor of ±0.30 NM that you selected stays.
 4. **From the FAF to the MAP and past it, while active:** ±0.30 NM.
-5. **Back in arm mode,** after a direct-to, the GPS APR switch or a change to OBS mode: ±1.00 NM at once.
-6. **Back to en route,** when you disarm the approach or remove it from FPL 0: ±5.00 NM at once, whatever you had selected.
+5. **Back in arm mode,** after a direct-to, the GPS APR switch or a change to OBS mode: up to ±1.00 NM, gradually over 30 seconds.
+6. **Back to en route,** when you disarm the approach or remove it from FPL 0: up to ±5.00 NM, gradually over 30 seconds. From approach arm mode, a factor of ±0.30 NM that you selected stays.
 
 <ApproachCdiScale caption="The CDI scale factor along RNAV 17 at Olympia, flown from Seattle over CARRO, not to scale. It goes down to ±1.00 NM where the approach arms 30 NM from KOLM, stays there to 2 NM before the FAF OPOYU, where the approach becomes active, narrows to ±0.30 NM at OPOYU, keeps it past the MAP, and returns to ±1.00 NM with the direct-to into the missed approach." />
 
-An approach that becomes active late, closer to the FAF, narrows the scale over the shorter distance that is left. Flying away from the FAF in approach active mode widens it again, but never beyond ±1.00 NM.
+{/* ahead of the KLN 90B, issue 671: the KLN 90B manual still describes the behavior before the fix */}
+
+An approach that becomes active late, closer to the FAF, narrows the scale within 5 seconds to the factor that belongs to the distance. Flying away from the FAF in approach active mode widens it again.
 
 ## RAIM in an approach
 
@@ -249,7 +259,7 @@ To fly the approach:
    <KlnScreen screen="approaches/armed" />
 
 4. Fly the legs over the IAF and the intermediate fix to the FAF. Fly the altitudes from the chart; the unit gives you none.
-5. Just before the FAF the approach becomes active. The ACTV annunciator lights, and the same line of NAV 1 shows the scale factor of approach active mode. If the ACTV annunciator is not lit at the FAF, or that line still shows `1.0nm`, the approach is not active: look at the message page for the reason. Do not fly the final approach on the unit; fly the missed approach ([`RAIM Not Available` `APR Mode Inhibited`](#raim-not-available-apr-mode-inhibited)).
+5. Just before the FAF the approach becomes active. The ACTV annunciator lights, and the same line of NAV 1 counts down to `CDI Scale .30nm` at the FAF. If the ACTV annunciator is not lit at the FAF, or that line still shows `1.0nm`, the approach is not active: look at the message page for the reason. Do not fly the final approach on the unit; fly the missed approach ([`RAIM Not Available` `APR Mode Inhibited`](#raim-not-available-apr-mode-inhibited)).
 
    <KlnScreen screen="approaches/active" />
 
@@ -293,14 +303,10 @@ You start the missed approach with a direct-to. Once you have passed the MAP, th
 
 <KlnScreen screen="approaches/direct-to-missed" />
 
-{/* kln90b#653: describes the current behavior; the fix makes NAV 4 with the knob pushed in offer the first waypoint of the missed approach like the other pages */}
-
-From NAV 4 with the inner knob pushed in, the Direct To page still offers the MAP. Press <DirectToKey /> on another page, such as NAV 1, or enter the identifier.
-
 To fly the missed approach:
 
 1. Press <DirectToKey />. The Direct To page offers the first waypoint after the MAP, here `CORER`. Before you reach the MAP it offers the MAP itself. If it offers another waypoint, because of the page you were on, enter the identifier. The unit then may ask [`Used as:`](/kln89/operation/direct-to/#used-as-a-waypoint-of-the-approach-that-fpl-0-holds-more-than-once) for a waypoint that has more than one use in FPL 0.
-2. Press <kbd>ENT</kbd>. The unit flies direct to the waypoint, shows NAV 1 and returns to approach arm mode.
+2. Press <kbd>ENT</kbd>. The unit flies direct to the waypoint, shows NAV 1, or NAV 4 if you pressed <DirectToKey /> there, and returns to approach arm mode.
 3. Fly the missed approach as the chart says. The unit sequences through the waypoints of the missed approach to the MAHP.
 
 As you near the MAHP, the unit raises `If Required Select OBS` for the holding pattern, which you fly in OBS mode ([Course reversals and holds in an approach](#course-reversals-and-holds-in-an-approach)). If you fly on in leg mode, the unit sequences from the MAHP to the airport, the next waypoint of FPL 0; without the airport in FPL 0 the MAHP stays the active waypoint. When the missed approach has no waypoint after the MAP, the Direct To page offers the airport behind the approach, or a blank identifier when nothing follows the MAP; enter the waypoint you are cleared to.
@@ -336,7 +342,9 @@ To delete the approach:
 4. Press <kbd>ENT</kbd>. The unit deletes every waypoint of the approach and its header. To keep the approach, press <kbd>CLR</kbd> again instead.
 5. Press <kbd>CRSR</kbd> to turn the cursor off.
 
-The airport stays in FPL 0. Without an approach in FPL 0 the unit returns from approach arm mode or approach active mode to en route, and the scale widens to ±5.00 NM at once ([The CDI scale factor along the approach](#the-cdi-scale-factor-along-the-approach)). When the active leg belonged to the approach, the unit makes the leg of FPL 0 closest to the aircraft the active leg.
+{/* ahead of the KLN 90B, issue 671: the KLN 90B manual still describes the behavior before the fix */}
+
+The airport stays in FPL 0. Without an approach in FPL 0 the unit returns from approach arm mode or approach active mode to en route, and the scale widens to ±5.00 NM ([The CDI scale factor along the approach](#the-cdi-scale-factor-along-the-approach)). When the active leg belonged to the approach, the unit makes the leg of FPL 0 closest to the aircraft the active leg.
 
 The unit keeps the approach in FPL 0 over a short power-off only ([What the unit keeps while it is off](/kln89/unit/power-on/#what-the-unit-keeps-while-it-is-off)). Every power-on starts in en route, and the unit arms an approach that is still in FPL 0 again by itself near the airport.
 

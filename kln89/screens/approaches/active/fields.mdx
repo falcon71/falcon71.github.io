@@ -10,8 +10,10 @@
 	The active waypoint. The distance, the time and the bearing refer to it. A waypoint of an approach shows with its suffix. The field is blank when there is no active waypoint.
 </Field>
 
+{/* ahead of the KLN 90B, issue 660: the KLN 90B manual still describes the behavior before the fix */}
+
 <Field id="scale" title="CDI scale factor">
-	<p>The [CDI scale factor](/kln89/operation/modes-of-operation/#the-cdi-scale-factor): the cross-track error at which the D-bar and the external indicator reach full scale. The choices are `5.0`, `1.0` and `.30` NM, or `9.3`, `1.9` and `.56` km with kilometers selected on SET 8. With the cursor on it, the inner knob selects another one, which takes effect at once. Which you can select depends on the mode.</p>
+	<p>The [CDI scale factor](/kln89/operation/modes-of-operation/#the-cdi-scale-factor): the cross-track error at which the D-bar and the external indicator reach full scale. The choices are `5.0`, `1.0` and `.30` NM, or `9.3`, `1.9` and `.56` km with kilometers selected on SET 8. With the cursor on it, the inner knob selects another one, which takes effect at once. Which you can select depends on the mode. While the unit changes the factor by itself, the field shows the factor in use, such as `.86`. In approach active mode `.30nm` stands without the colon.</p>
 	<p>The line is a [cyclic field](/kln89/unit/controls-and-display/#fields-that-clr-changes): with the cursor on it, <kbd>CLR</kbd> steps to the D-bar, then to the direction to fly with the <Term t="XTK">cross-track error</Term>, and back to this display.</p>
 </Field>
 

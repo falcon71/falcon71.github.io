@@ -130,14 +130,13 @@ A waypoint that you enter in a field takes effect only when you approve its wayp
 
 <KlnScreen screen="pages/apt/apt-confirm" />
 
-The page is the page of the waypoint's type: APT 1 for an airport, VOR 1, NDB 1 or INT 1, and USR 1 for a user waypoint. The inner knob turns through the other pages of the type, so you can look at APT 4 before you accept an airport. An airport has APT 1 to APT 6 there. Of several APT 4 or APT 5 pages only the first shows, although the page identification has the `+`.
+The page is the page of the waypoint's type: APT 1 for an airport, VOR 1, NDB 1 or INT 1, and USR 1 for a user waypoint. The inner knob turns through the other pages of the type, so you can look at APT 4 before you accept an airport.
 
-{/* kln90b#638: describes the current behavior; the fix makes every APT 4 and APT 5 page reachable */}
-
-- **<kbd>ENT</kbd> approves.** The page closes, and the unit does what the field is for: the Direct To page makes the waypoint the direct-to waypoint and NAV 1 shows, an FPL page inserts it, and the other pages take it into their field. On an FPL page the cursor moves on to the next row, on SET 1 to `Ok?`, and on OTH 3, USR 2 and the CAL pages to the next field.
+- **<kbd>ENT</kbd> approves.** The page closes, and the unit does what the field is for: the Direct To page makes the waypoint the direct-to waypoint, an FPL page inserts it, and the other pages take it into their field. On an FPL page the cursor moves on to the next row, on SET 1 to `Ok?`, and on OTH 3, USR 2 and the CAL pages to the next field.
 - **<kbd>CLR</kbd> closes the page and the entry.** The field shows its old value and keeps the cursor, so that you can enter the identifier again if it is the wrong waypoint. On the Direct To page the field is blank instead ([Entries that take effect with ENT](/kln89/unit/controls-and-display/#entries-that-take-effect-with-ent) says what <kbd>ENT</kbd> does on the blank).
 - **A turn of the outer knob leaves the approval** and drops the entry: the unit shows the page type next to the waypoint's own, and the waypoint you looked at is now the one that the pages of its type show.
-- **<kbd>CRSR</kbd> leaves the approval** as well and drops the entry, but stays on the page shown, now an ordinary waypoint page with the cursor on its identifier.
+- **<kbd>CRSR</kbd> leaves the approval** as well and drops the entry, but stays on the page shown, now an ordinary waypoint page with the cursor on.
+- **<kbd>MSG</kbd>, <kbd>NRST</kbd>, <kbd>ALT</kbd> and <DirectToKey /> drop the entry** as well. The waypoint page stays as an ordinary page, and you come back to it when you close the page they open.
 
 The identifier cannot be changed on a page shown for approval, and the scan does nothing there.
 

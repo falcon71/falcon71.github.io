@@ -53,6 +53,20 @@ The id of the unit's [flight planner](/kln89/developers/flight-plan/).
 
 The name of a boolean SimVar that says whether the unit has electricity; empty = always. An index after a colon (`CIRCUIT ON:1`) is switchable at runtime with `L:KLN90B_ElectricitySimVarIndex`.
 
+### Input.EmergencyBattery.ElectricitySimVar
+
+**Values:** Text<br />
+**Default:** empty
+
+The name of a boolean SimVar that says whether an emergency battery can supply the unit; empty = no emergency battery. While the SimVar is `true`, the unit runs on the battery when [`Input.ElectricitySimVar`](#inputelectricitysimvar) is `false` or the bus voltage is below [`Input.EmergencyBattery.UseBelowVoltage`](#inputemergencybatteryusebelowvoltage). `L:KLN90B_EmergencyBatteryInUse` is `true` then. Needs `Input.ElectricitySimVar` and an [`Input.BusVoltageSimVar`](#inputbusvoltagesimvar) that your aircraft drives.
+
+### Input.EmergencyBattery.UseBelowVoltage
+
+**Values:** a number from `0` to `33`<br />
+**Default:** `10.2`
+
+The bus voltage below which the unit runs on the emergency battery. Needs [`Input.EmergencyBattery.ElectricitySimVar`](#inputemergencybatteryelectricitysimvar).
+
 ### Input.HeadingInput
 
 **Values:** `true`, `false`, a SimVar name; `true` means `PLANE HEADING DEGREES GYRO`<br />
@@ -65,7 +79,7 @@ The heading source. A SimVar name reads that SimVar (degrees, magnetic heading, 
 **Values:** Text<br />
 **Default:** `ELECTRICAL MAIN BUS VOLTAGE`
 
-The SimVar of the bus voltage in volts, for SET 10 and its voltage alert. It does not power the unit: [`Input.ElectricitySimVar`](#inputelectricitysimvar) does that.
+The SimVar of the bus voltage in volts, for SET 10, its voltage alert and the [emergency battery](#inputemergencybatteryelectricitysimvar). It does not power the unit: [`Input.ElectricitySimVar`](#inputelectricitysimvar) does that.
 
 ### Input.BusVoltageAlert
 
@@ -151,6 +165,34 @@ The full fuel quantity in [`Input.FuelComputer.Unit`](#inputfuelcomputerunit), o
 
 `true` = the unit writes the [GPS SimVars](/kln89/developers/variables/#gps-simvars) and the `kln89` flight planner ([Switching the GPS SimVars off](#switching-the-gps-simvars-off)). Switchable at runtime with `L:KLN90B_WriteGpsSimvars`.
 
+### Output.ExternalAnnunciators.MsgInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = a remote mounted message annunciator is wired to `L:KLN90B_MsgLight`. The key has no effect ([External annunciators](/kln89/developers/external-annunciators/)).
+
+### Output.ExternalAnnunciators.WptInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = a remote mounted waypoint alert annunciator is wired to `L:KLN90B_WptLight`. The key has no effect.
+
+### Output.ExternalAnnunciators.ArmInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = the ARM annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` values `1` and `3`. The key has no effect.
+
+### Output.ExternalAnnunciators.ActvInstalled
+
+**Values:** `true`, `false`<br />
+**Default:** `false`
+
+`true` = the ACTV annunciator of the GPS APR switch is wired to `GPS APPROACH MODE` values `2` and `3`. The key has no effect.
+
 ## Invalid values
 
 A boolean key takes `true` or `false` in lower case. A choice key takes exactly one of its listed values, in the case listed: `gal` and `01` are rejected. A SimVar name for `Input.HeadingInput` must start with a letter, contain a space or a colon and not end with a colon: `HEADING INDICATOR` and `L:MY_GYRO_HEADING` pass, `GYRO_HEADING` is rejected. A number takes digits, with or without decimals: `10` and `10.5` pass, `10.` and `.5` are rejected. A whole number takes digits only. A rejected value takes the default of its key.
@@ -171,12 +213,15 @@ It keeps writing all `L:KLN90B_…` outputs.
 
 ## Changing keys at runtime
 
-Only `Input.ObsSource`, `Input.HeadingInput`, `Output.WriteGPSSimVars` and the index of `Input.ElectricitySimVar` have an LVar; every other key is read once at load. When the aircraft loads, the unit writes the key's value into the LVar and replaces what your aircraft wrote earlier. From then on it reads the LVar every 100 ms. `L:KLN90B_HeadingInput` switches the heading input on and off. It works only if `Input.HeadingInput` is `true` or names a SimVar and `Input.Airdata.IsInterfaced` is `true`. The unit keeps reading the SimVar named in `Input.HeadingInput`.
+{/* ahead of the KLN 90B, issue 706: the KLN 90B manual still describes the behavior before the fix */}
+Only `Input.ObsSource`, `Input.HeadingInput`, `Output.WriteGPSSimVars` and the index of `Input.ElectricitySimVar` have an LVar; every other key is read once at load. When the aircraft loads, the unit writes the key's value into the LVar. If your aircraft has already written a value other than 0, the unit keeps that value instead. An earlier `0` or `false` is replaced. From then on the unit reads the LVar every 100 ms. `L:KLN90B_HeadingInput` switches the heading input on and off. It works only if `Input.HeadingInput` is `true` or names a SimVar and `Input.Airdata.IsInterfaced` is `true`. The unit keeps reading the SimVar named in `Input.HeadingInput`.
 
 ## Troubleshooting
 
 - Keys have no effect and no error page shows: `<Name>` is not exactly `KLN89`.
 - The unit never powers on: `Input.ElectricitySimVar` names a SimVar that does not exist or reads 0.
+- The unit shows `Turning Power Off` although the bus has power: `Input.BusVoltageSimVar` names a SimVar that does not exist or reads 3 V or less.
+- `Low Bus Voltage` message although the bus has power: `Input.BusVoltageSimVar` names a SimVar that does not exist or reads 0.
 - `Altitude Fail` message: `Input.AltimeterInterfaced` and `Input.Airdata.IsInterfaced` are both false and `Approval` is not `VFR`; set one of the first two to true.
 - No APT 8: `Approval` is not `Approach`.
 - No altitude alert tone: `Output.AltitudeAlertEnabled` is false, sound.xml has no `kln_short_beep`, or the alert is off on SET 9. Off is the default.

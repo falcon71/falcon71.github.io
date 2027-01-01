@@ -1,6 +1,6 @@
 ---
 title: Autopilot
-description: "The outputs of the KLN 89 for an autopilot: the needle and the signal that an approach is active."
+description: "The outputs of the KLN 89 for an autopilot: the needle and the signal for a flight control system."
 ---
 
 There are different ways to implement an autopilot. Your own autopilot can follow the needle of the unit, or you can use the simulator's default autopilot. The KLN 89 has no ARINC 429 output and so no roll steering.
@@ -19,9 +19,9 @@ The simulator's autopilot follows the GPS SimVars that the unit writes while `Ou
 
 | Name | Type, unit | Values |
 | --- | --- | --- |
-| [`L:KLN90B_FcsLocEng`](/kln89/developers/variables/#lkln90b_fcsloceng) | Bool | `true` = an approach is active. |
+| [`L:KLN90B_FcsLocEng`](/kln89/developers/variables/#lkln90b_fcsloceng) | Bool | `true` = an approach is active, or the pilot has set the CDI scale factor to 0.3 NM. |
 
-Your aircraft can use `L:KLN90B_FcsLocEng` to change the sensitivity of the autopilot in the approach phase.
+Your aircraft can use `L:KLN90B_FcsLocEng` to change the sensitivity of the autopilot.
 
 It is always written, regardless of `Output.WriteGPSSimVars`.
 

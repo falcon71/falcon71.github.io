@@ -214,6 +214,16 @@ With the alert on, the voltage of the bus has been below the alert voltage for l
 
 The message goes by the voltage alone, so a fault that leaves the voltage at or above the alert voltage does not raise it. Reading it does not remove it: it stays on the MSG page until the voltage is back at or above the alert voltage or you turn the alert off, and a new drop raises it again after the delay.
 
+### The emergency battery
+
+<Callout kind="availability">
+The second SET 10 page appears only in an aircraft with an emergency battery that supplies the unit. Not every aircraft has one.
+</Callout>
+
+The second SET 10 page shows the voltage of the bus below which the unit uses the emergency battery of the aircraft. The voltage depends on the installation, and you cannot change it. [`Turning Power Off`](/kln89/unit/power-on/#turning-power-off) says what the unit does when the aircraft loses its electrical power.
+
+<KlnScreen screen="pages/set/set-10-emergency-battery" />
+
 ## SET 11: minimum display brightness
 
 SET 11 sets how dim the screen may get in the dark. The unit dims the screen by itself, by the light that the photocell on the [front panel](/kln89/unit/controls-and-display/#the-front-panel) measures, and this setting is the limit of that dimming; in bright light it makes no difference. The setting changes at once.

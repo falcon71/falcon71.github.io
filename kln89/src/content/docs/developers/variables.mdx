@@ -18,7 +18,7 @@ While the unit is off, the LVars that only the unit writes are 0 or `false`. Thr
 **Unit:** Bool<br />
 **Written by:** the unit
 
-Position of the power knob: `true` = on, `false` = off. At load it is `false`, or `true` at a start with the engine running. The unit runs only when the knob is on and the unit has electricity ([`Input.ElectricitySimVar`](/kln89/developers/panel-xml/#inputelectricitysimvar)).
+Position of the power knob: `true` = on, `false` = off. At load it is `false`, or `true` at a start with the engine running. The unit runs only when the knob is on and the unit has electricity ([`Input.ElectricitySimVar`](/kln89/developers/panel-xml/#inputelectricitysimvar) or the [emergency battery](/kln89/developers/panel-xml/#inputemergencybatteryelectricitysimvar)).
 
 ### L:KLN90B_RightScan
 
@@ -116,7 +116,14 @@ Switches the heading input on (`true`) and off (`false`) while the unit runs, fo
 **Unit:** Bool<br />
 **Written by:** the unit
 
-For a flight control system: `true` while an approach is active.
+For a flight control system: `true` while an approach is active or the pilot has set the CDI scale factor to 0.3 NM.
+
+### L:KLN90B_EmergencyBatteryInUse
+
+**Unit:** Bool<br />
+**Written by:** the unit
+
+`true` while the unit runs on the [emergency battery](/kln89/developers/panel-xml/#inputemergencybatteryelectricitysimvar). Put the load of the unit on that battery while it is `true`. Do not use `L:KLN90B_Power` for this: it stays `true` when the unit switches itself off on the battery.
 
 ## GPS SimVars
 
@@ -136,4 +143,4 @@ The unit writes these SimVars only while [`Output.WriteGPSSimVars`](/kln89/devel
 
 ---
 
-Source: [LVars.ts](https://github.com/falcon71/kln90b/blob/b123f9fa53037049be1b0fa7ed77892f3e3cc9f5/kln89/src/LVars.ts) and [NavOutputs.ts](https://github.com/falcon71/kln90b/blob/b123f9fa53037049be1b0fa7ed77892f3e3cc9f5/kln89/src/data/NavOutputs.ts).
+Source: [LVars.ts](https://github.com/falcon71/kln90b/blob/11e8729f55bfb39dfcd8b528efdf215a204edb78/kln89/src/LVars.ts) and [NavOutputs.ts](https://github.com/falcon71/kln90b/blob/11e8729f55bfb39dfcd8b528efdf215a204edb78/kln89/src/data/NavOutputs.ts).

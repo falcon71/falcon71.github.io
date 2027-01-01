@@ -73,3 +73,7 @@ they are only turned past; an alarm that cannot be removed; the waypoint of CAL 
 - `pages/oth.mdx`: the links to Trip planning go to the CAL chapter; the zone sentence. `pages/fpl.mdx`, `navigation/set-2-magvar`,
   `pages/oth/oth-3-no-info`: the zone sentence. `unit/power-on.mdx`, `developers/panel-xml.mdx`: "default first character", "voltage alert".
 - KLN 90B: `pages/set.mdx`, `pages/dt.mdx`, `pages/sta.mdx` and the zone fields of their screens.
+
+## The pin 11e8729f (2027-01-01)
+
+SET 10 has the section `#the-emergency-battery` with the screen `set-10-emergency-battery`, which has no source in the KLN 90B's manual.
