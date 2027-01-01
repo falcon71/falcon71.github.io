@@ -354,6 +354,9 @@ developer is integrating the unit now (maintainer, 2026-12-18).
   unit: how to tell them apart, which bindings to keep for the other, how to read both by one set of names.
 - **The interface may change until the first release.** The overview of the section says so in one caution box,
   because an integration then breaks without an error. No other page repeats it.
+- **A key that nothing reads yet says what it is for.** The `Output.ExternalAnnunciators` keys will be used for the failure
+  simulation in the future, and their sections say so instead of "has no effect" (maintainer, 2027-01-01). This is the
+  one exception to "No promises" of the developer guide, section 5.
 - **Sources.** The code in `vendor/kln89/kln89` and `vendor/kln89/klncore`, as section 3 of the developer guide
   orders them, and the KLN 90B's developer pages for the form. The submodule describes the interface in
   `kln89/docs/aircraft-interface.md` and `kln89/docs/borrowed-identity.md`; these cite pages of the real manuals,
